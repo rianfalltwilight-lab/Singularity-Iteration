@@ -5,8 +5,8 @@
     64
   ],
   "textures": {
-    "particle": "mio_icif:block/producer/advanced_miner/chassis_on",
-    "chassis_on": "mio_icif:block/producer/advanced_miner/chassis_on"
+    "particle": "mio_icif:block/producer/advanced_miner/body_b_on",
+    "body_b_on": "mio_icif:block/producer/advanced_miner/body_b_on"
   },
   "elements": [
     {
@@ -29,7 +29,7 @@
             4.0,
             0.5
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "south": {
           "uv": [
@@ -38,7 +38,7 @@
             4.0,
             0.5
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "west": {
           "uv": [
@@ -47,7 +47,7 @@
             4.0,
             0.5
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "east": {
           "uv": [
@@ -56,7 +56,7 @@
             4.0,
             0.5
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "down": {
           "uv": [
@@ -65,7 +65,7 @@
             8.0,
             4.0
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         }
       }
     },
@@ -89,11 +89,7 @@
             12.0,
             2.25
           ],
-          "texture": "#chassis_on",
-          "neoforge_data": {
-            "block_light": 15,
-            "sky_light": 15
-          }
+          "texture": "#body_b_on"
         },
         "south": {
           "uv": [
@@ -102,7 +98,7 @@
             16.0,
             2.25
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "west": {
           "uv": [
@@ -111,7 +107,7 @@
             3.5,
             6.25
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "east": {
           "uv": [
@@ -120,7 +116,7 @@
             7.0,
             6.25
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "up": {
           "uv": [
@@ -129,7 +125,7 @@
             11.0,
             7.5
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "down": {
           "uv": [
@@ -138,7 +134,7 @@
             15.0,
             7.5
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         }
       }
     },
@@ -162,7 +158,7 @@
             4.0,
             7.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "south": {
           "uv": [
@@ -171,7 +167,7 @@
             8.0,
             7.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "west": {
           "uv": [
@@ -180,7 +176,7 @@
             9.0,
             7.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "east": {
           "uv": [
@@ -189,7 +185,7 @@
             9.0,
             7.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "up": {
           "uv": [
@@ -198,7 +194,7 @@
             13.0,
             8.5
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         }
       }
     },
@@ -222,7 +218,7 @@
             8.0,
             7.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "south": {
           "uv": [
@@ -231,7 +227,7 @@
             4.0,
             7.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "west": {
           "uv": [
@@ -240,7 +236,7 @@
             14.25,
             7.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "east": {
           "uv": [
@@ -249,7 +245,7 @@
             14.25,
             7.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "up": {
           "uv": [
@@ -258,7 +254,7 @@
             4.0,
             9.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         }
       }
     },
@@ -282,7 +278,7 @@
             5.5,
             8.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "east": {
           "uv": [
@@ -291,7 +287,7 @@
             7.0,
             8.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "up": {
           "uv": [
@@ -300,7 +296,7 @@
             8.25,
             10.0
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         }
       }
     },
@@ -324,7 +320,7 @@
             7.0,
             8.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "east": {
           "uv": [
@@ -333,7 +329,7 @@
             5.5,
             8.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "up": {
           "uv": [
@@ -342,7 +338,7 @@
             8.25,
             10.0
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         }
       }
     },
@@ -366,7 +362,7 @@
             9.75,
             10.0
           ],
-          "texture": "#chassis_on",
+          "texture": "#body_b_on",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15
@@ -394,7 +390,7 @@
             10.75,
             10.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "west": {
           "uv": [
@@ -403,7 +399,7 @@
             11.0,
             10.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "east": {
           "uv": [
@@ -412,7 +408,7 @@
             11.25,
             10.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         }
       }
     },
@@ -436,7 +432,7 @@
             10.75,
             10.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "west": {
           "uv": [
@@ -445,7 +441,7 @@
             11.25,
             10.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "east": {
           "uv": [
@@ -454,7 +450,7 @@
             11.0,
             10.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         }
       }
     },
@@ -478,7 +474,7 @@
             13.25,
             8.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "up": {
           "uv": [
@@ -487,7 +483,7 @@
             13.25,
             8.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         }
       }
     },
@@ -511,7 +507,7 @@
             13.75,
             9.75
           ],
-          "texture": "#chassis_on",
+          "texture": "#body_b_on",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15
@@ -524,7 +520,7 @@
             14.0,
             9.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "east": {
           "uv": [
@@ -533,7 +529,7 @@
             14.0,
             9.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "up": {
           "uv": [
@@ -542,7 +538,7 @@
             14.5,
             8.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "down": {
           "uv": [
@@ -551,7 +547,7 @@
             14.5,
             8.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         }
       }
     },
@@ -575,7 +571,7 @@
             13.75,
             9.75
           ],
-          "texture": "#chassis_on",
+          "texture": "#body_b_on",
           "neoforge_data": {
             "block_light": 15,
             "sky_light": 15
@@ -588,7 +584,7 @@
             14.0,
             9.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "east": {
           "uv": [
@@ -597,7 +593,7 @@
             14.0,
             9.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "up": {
           "uv": [
@@ -606,7 +602,7 @@
             14.5,
             8.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
         },
         "down": {
           "uv": [
@@ -615,7 +611,199 @@
             14.5,
             8.75
           ],
-          "texture": "#chassis_on"
+          "texture": "#body_b_on"
+        }
+      }
+    },
+    {
+      "name": "panel_sensor_w_glow",
+      "from": [
+        5,
+        4,
+        1
+      ],
+      "to": [
+        6,
+        10,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.5,
+            8.5,
+            14.75,
+            10.0
+          ],
+          "texture": "#body_b_on",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "west": {
+          "uv": [
+            14.75,
+            8.5,
+            15.0,
+            10.0
+          ],
+          "texture": "#body_b_on"
+        },
+        "east": {
+          "uv": [
+            14.75,
+            8.5,
+            15.0,
+            10.0
+          ],
+          "texture": "#body_b_on"
+        },
+        "up": {
+          "uv": [
+            15.0,
+            8.5,
+            15.25,
+            8.75
+          ],
+          "texture": "#body_b_on"
+        },
+        "down": {
+          "uv": [
+            15.0,
+            8.5,
+            15.25,
+            8.75
+          ],
+          "texture": "#body_b_on"
+        }
+      }
+    },
+    {
+      "name": "panel_sensor_e_glow",
+      "from": [
+        10,
+        4,
+        1
+      ],
+      "to": [
+        11,
+        10,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14.5,
+            8.5,
+            14.75,
+            10.0
+          ],
+          "texture": "#body_b_on",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "west": {
+          "uv": [
+            14.75,
+            8.5,
+            15.0,
+            10.0
+          ],
+          "texture": "#body_b_on"
+        },
+        "east": {
+          "uv": [
+            14.75,
+            8.5,
+            15.0,
+            10.0
+          ],
+          "texture": "#body_b_on"
+        },
+        "up": {
+          "uv": [
+            15.0,
+            8.5,
+            15.25,
+            8.75
+          ],
+          "texture": "#body_b_on"
+        },
+        "down": {
+          "uv": [
+            15.0,
+            8.5,
+            15.25,
+            8.75
+          ],
+          "texture": "#body_b_on"
+        }
+      }
+    },
+    {
+      "name": "panel_beam_glow",
+      "from": [
+        7,
+        4,
+        1
+      ],
+      "to": [
+        9,
+        10,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15.25,
+            8.5,
+            15.75,
+            10.0
+          ],
+          "texture": "#body_b_on",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        "west": {
+          "uv": [
+            14.75,
+            8.5,
+            15.0,
+            10.0
+          ],
+          "texture": "#body_b_on"
+        },
+        "east": {
+          "uv": [
+            14.75,
+            8.5,
+            15.0,
+            10.0
+          ],
+          "texture": "#body_b_on"
+        },
+        "up": {
+          "uv": [
+            14.0,
+            8.5,
+            14.5,
+            8.75
+          ],
+          "texture": "#body_b_on"
+        },
+        "down": {
+          "uv": [
+            14.0,
+            8.5,
+            14.5,
+            8.75
+          ],
+          "texture": "#body_b_on"
         }
       }
     }
