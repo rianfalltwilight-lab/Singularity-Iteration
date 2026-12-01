@@ -1,0 +1,549 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "mn1_c_chuck",
+  "model_identifier": "mn1_c_chuck",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "resolution": {
+    "width": 64,
+    "height": 64
+  },
+  "elements": [
+    {
+      "name": "chuck_hub",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "from": [
+        5,
+        12,
+        5
+      ],
+      "to": [
+        11,
+        14,
+        11
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            0.5
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            0.5
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            0.5
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            0.5
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            1.5,
+            0.0,
+            3.0,
+            1.5
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            3.0,
+            0.0,
+            4.5,
+            1.5
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "62c5a17d-c0bc-58df-b71a-419316190cdd"
+    },
+    {
+      "name": "chuck_jaw_north",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "from": [
+        7,
+        12,
+        4
+      ],
+      "to": [
+        9,
+        15,
+        6
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            0.0,
+            5.0,
+            0.75
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            4.5,
+            0.0,
+            5.0,
+            0.75
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            4.5,
+            0.0,
+            5.0,
+            0.75
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            4.5,
+            0.0,
+            5.0,
+            0.75
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.5
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.5
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "05a00050-dcbe-5554-9310-db6d34903469"
+    },
+    {
+      "name": "chuck_jaw_south",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "from": [
+        7,
+        12,
+        10
+      ],
+      "to": [
+        9,
+        15,
+        12
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            0.0,
+            5.0,
+            0.75
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            4.5,
+            0.0,
+            5.0,
+            0.75
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            4.5,
+            0.0,
+            5.0,
+            0.75
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            4.5,
+            0.0,
+            5.0,
+            0.75
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.5
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.5
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "0431fbd2-277f-5c7b-9a67-fd9532c7b3df"
+    },
+    {
+      "name": "chuck_jaw_west",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "from": [
+        4,
+        12,
+        7
+      ],
+      "to": [
+        6,
+        15,
+        9
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            0.0,
+            5.0,
+            0.75
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            4.5,
+            0.0,
+            5.0,
+            0.75
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            4.5,
+            0.0,
+            5.0,
+            0.75
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            4.5,
+            0.0,
+            5.0,
+            0.75
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.5
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.5
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "8a789146-293c-51ab-8dbc-10b58745f78d"
+    },
+    {
+      "name": "chuck_jaw_east",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "from": [
+        10,
+        12,
+        7
+      ],
+      "to": [
+        12,
+        15,
+        9
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            0.0,
+            5.0,
+            0.75
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            4.5,
+            0.0,
+            5.0,
+            0.75
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            4.5,
+            0.0,
+            5.0,
+            0.75
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            4.5,
+            0.0,
+            5.0,
+            0.75
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.5
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.5
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "3fd6f373-e839-5718-a89a-5a42566c912b"
+    },
+    {
+      "name": "chuck_cap",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "from": [
+        6,
+        14,
+        6
+      ],
+      "to": [
+        10,
+        15,
+        10
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            0.0,
+            6.5,
+            0.25
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            5.5,
+            0.0,
+            6.5,
+            0.25
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            5.5,
+            0.0,
+            6.5,
+            0.25
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            5.5,
+            0.0,
+            6.5,
+            0.25
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            6.5,
+            0.0,
+            7.5,
+            1.0
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            6.5,
+            0.0,
+            7.5,
+            1.0
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "432668ac-64b8-5e13-9623-2a459f65a44e"
+    }
+  ],
+  "outliner": [
+    "62c5a17d-c0bc-58df-b71a-419316190cdd",
+    "05a00050-dcbe-5554-9310-db6d34903469",
+    "0431fbd2-277f-5c7b-9a67-fd9532c7b3df",
+    "8a789146-293c-51ab-8dbc-10b58745f78d",
+    "3fd6f373-e839-5718-a89a-5a42566c912b",
+    "432668ac-64b8-5e13-9623-2a459f65a44e"
+  ],
+  "textures": [
+    {
+      "path": "../textures/chassis.png",
+      "name": "chassis.png",
+      "folder": "block/producer/miner",
+      "namespace": "mio_icif",
+      "id": "0",
+      "width": 64,
+      "height": 64,
+      "uv_width": 64,
+      "uv_height": 64,
+      "particle": true,
+      "mode": "bitmap",
+      "saved": true,
+      "uuid": "8dffa74c-575f-5ef8-a361-aaacde8e3fc2",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEr0lEQVR4nO1bz0tUQRz/vmEOQZTgwS4esqKLkD8gMSIpEg+hBK2EyoaXsPwHAk8djYyoSMuLIYlKoB1WOoiiIpGs4GqHTtl20KCixc0SyoPxfTXLvNmZ9/bNvn276+sD7+3bmfnMz+985zu/jGPHT+6BJhovXoT+/kews7OjxY/H41BZWZkx3214Gb+kpMTiRvB1+NBBrQeBmRkeHobdX79dPchxw3cbXsUXYaAEnDh+TKtGjx6tgL6+O2YCMjwZfAprq2tQVV0F3TdupvlvfNqEioqKNL6KpwofmYpI029pbklLT5QAiq8vXz6DbgWowAqBwN+O8DUYHXnuGKdbHiv8m6Vli/uZ+tOmn1gJIii+ysqOpHk0N1+Czs7OlOhMTb1yzLxYiPfr6/B9+6fZXTANp8Lo8rDwM7OzFrePH+PQ3nbVMa9UJQFDQ8/M3wcPH0Nt9SlpGCYB2z9/WNxZC2Ih2G9ZGUjD8m5ueV6A2kkAAguvCqMC9l0sDLYga0kveZlWxsbmpmNY6iQBOjogHA7D4uJrs9JYCyIGB5/YxqfLywYEX38TdP8wRCLpWljMtPif5/DfKp4sDV7h4UjGP+fOnc2oAgwcBtGg0QUOg7OCAsoUya0tuBIKZcxn4ROJhMV9fm7OIva8RFn4yWTaMGjE43FtSzAfKC0tNUemlhb74U0ESlBDQ8P+qIDZLCTu/IULFjejq6tbuwKi0SWoq6sHv/hepxeNLv0dBRLfvmpHyiLyk59tfnk+zSomAOjpuQV+orf3rmkpZgOeT6HI4HWFEwg4CAQcBAIOAgEHgYCDQMBBIOCg+MrWsCj6CqjTtK/RhC0vL0+t0/Pr9vg9MDCYCre8HJWGY/9lYdEdV4F19wn4eFX5p9na1pg4v0wt/mdxozs/jxfDiWGZnzj354FTWzFeGezKR8FHxGKx1LTUrmV14xWB6Th1ceoUwCtgK9XU1Pgerzj/F0G9mFyIK6+ZrtrahcvVMrgIAgEHgYCD5jNxXimKugj9ZGt4BVkBMUG7s8zbKVhRefEFzZXClMFoDbXuray+NQ87MONgYWFeaUzwC4v4HQpdMXdzXtx/B9dv18HY+FjKiMnkMINoPLnl6B6MYKDft3+YOykINiLwhgUS7UaKkZEReL/+AWovH4DaaqsRww4zdLS1S7mj42PmWr0ux82GiqorUfAATHpkFhcWpLGpScqbmZ42Dy3ocLzqJhRbz+mwgx3E7ScZsJu4hQ5HBxS3v1EH5BITE5NSd9mxmWw4OqB99/og1yhoCQAfUNASAD4gk9bkbX/8VnG8niNQyAHEwqha006B6nCKWgICqQPC/yVAjUBLQCQSsfVDU3jf6YDYvxkkziZxpVm1zmf6rax4Nk2mUAASwNv1fk6FfakAFNmXLyd9EeeCqYBYnsRZB8bu7u6e1zc+3CxsqBYq/ALx4saH6Mfc7eJV3eDwG0YymdxT3fhwArvBIW5N4ZFU2c0OGT/fEkC9iETs46z/+7W5kdcKSNgMW6jlVWd6C2EEyPkwWOgjQEoHOG0vqyA7fl5sIBBwEAg4CAQcxOk+jgo6nEKEgUrQyxsYxQaj2K7MeA2S7wzkG38A3goA5YhYG8oAAAAASUVORK5CYII="
+    },
+    {
+      "path": "../textures/mech.png",
+      "name": "mech.png",
+      "folder": "block/producer/miner",
+      "namespace": "mio_icif",
+      "id": "1",
+      "width": 64,
+      "height": 64,
+      "uv_width": 64,
+      "uv_height": 64,
+      "particle": false,
+      "mode": "bitmap",
+      "saved": true,
+      "uuid": "3efcb705-6925-5048-bee0-dc879ad7e3ab",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABFUlEQVR4nOXVPU5CQRSG4ZcvdwUYt0IspYV9kFionQkrIGExUGGLpaGSXnIbqYxuQYMJBRcIhBgB3yeZYs7MnJz5SabW6dx8UTGZPHN/d1sNMxo9Ur+4ZNv8xXi73VqbtxhvNK5W+sPhgFNQLAva5G0+3xj//HjfmbjbfVjp93r9vdb9taJa6NLTeHxQwutm86edi+K3Eu2z8dfZjH97ALtse2knfQDTl+nZ3OShamVZrv0CJkEuyAW5IBfkglyQC3JBLsgFuSAX5IJckAtyQS7IBbkgF+SCXJALckEuyAW5IBfkglyQC3JBLsgFuSAX5IJckAtyQS7IBbkgF+SCXJALckEuyAW5IBfkglyQC3I5dgHH9g1W3ToLPd3bEwAAAABJRU5ErkJggg=="
+    }
+  ]
+}

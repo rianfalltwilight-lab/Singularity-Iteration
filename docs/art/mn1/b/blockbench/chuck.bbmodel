@@ -1,0 +1,467 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "mn1_b_chuck",
+  "model_identifier": "mn1_b_chuck",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "resolution": {
+    "width": 64,
+    "height": 64
+  },
+  "elements": [
+    {
+      "name": "chuck_hub",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "from": [
+        5,
+        12,
+        5
+      ],
+      "to": [
+        11,
+        14,
+        11
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            0.5
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            0.5
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            0.5
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            0.5
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            1.5,
+            0.0,
+            3.0,
+            1.5
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            3.0,
+            0.0,
+            4.5,
+            1.5
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "7355cb5e-f5a8-5eb6-a575-55c372dfd43e"
+    },
+    {
+      "name": "chuck_jaw_north",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "from": [
+        7,
+        12,
+        4
+      ],
+      "to": [
+        9,
+        15,
+        6
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            0.0,
+            5.0,
+            0.75
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.75
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.75
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.75
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            5.5,
+            0.0,
+            6.0,
+            0.5
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            5.5,
+            0.0,
+            6.0,
+            0.5
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "17bae43a-bb4e-5cb7-bce8-69c7021bc3dc"
+    },
+    {
+      "name": "chuck_jaw_south",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "from": [
+        7,
+        12,
+        10
+      ],
+      "to": [
+        9,
+        15,
+        12
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.75
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            4.5,
+            0.0,
+            5.0,
+            0.75
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.75
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.75
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            5.5,
+            0.0,
+            6.0,
+            0.5
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            5.5,
+            0.0,
+            6.0,
+            0.5
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "159ead56-6533-553d-9d97-04584265404c"
+    },
+    {
+      "name": "chuck_jaw_west",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "from": [
+        4,
+        12,
+        7
+      ],
+      "to": [
+        6,
+        15,
+        9
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.75
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.75
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.75
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.75
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            5.5,
+            0.0,
+            6.0,
+            0.5
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            5.5,
+            0.0,
+            6.0,
+            0.5
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "bee90636-6b06-5a15-a246-32f7eff39949"
+    },
+    {
+      "name": "chuck_jaw_east",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "from": [
+        10,
+        12,
+        7
+      ],
+      "to": [
+        12,
+        15,
+        9
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.75
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.75
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.75
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            5.0,
+            0.0,
+            5.5,
+            0.75
+          ],
+          "texture": 1
+        },
+        "up": {
+          "uv": [
+            5.5,
+            0.0,
+            6.0,
+            0.5
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            5.5,
+            0.0,
+            6.0,
+            0.5
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "880ff878-851a-5742-ae13-f054d787347a"
+    }
+  ],
+  "outliner": [
+    "7355cb5e-f5a8-5eb6-a575-55c372dfd43e",
+    "17bae43a-bb4e-5cb7-bce8-69c7021bc3dc",
+    "159ead56-6533-553d-9d97-04584265404c",
+    "bee90636-6b06-5a15-a246-32f7eff39949",
+    "880ff878-851a-5742-ae13-f054d787347a"
+  ],
+  "textures": [
+    {
+      "path": "../textures/chassis.png",
+      "name": "chassis.png",
+      "folder": "block/producer/miner",
+      "namespace": "mio_icif",
+      "id": "0",
+      "width": 64,
+      "height": 64,
+      "uv_width": 64,
+      "uv_height": 64,
+      "particle": true,
+      "mode": "bitmap",
+      "saved": true,
+      "uuid": "2e41a14d-3939-56af-bab1-e4dedb522947",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAES0lEQVR4nOWby2sTQRjAvx32IIgWeoiXHvoQLwX7AENFWiz1JA1C04OWlCpItf+A0JPHioKo2NYci6EpvaZ4MrSliCWFPjx4at1DH2DF0DRtQXOofJEJs5N972a36fxgszuz3zczOzuPb+bbSI1N107BIXd6emB8/B2cnJw40lcUBZqbmy3r25XX0q+pqVHFyfjz6OEgLC19sZVYZ+ct2N7eKxZmamoKBu4/sKU/PZOErq4uy/p25fX0eSRsAW4q4NWrF1D481dTZjL+ATbWN6CltQVGnjwtu7+ztwsNDQ1l+np6evKpuZRm/pHeSFl+mi1Ai97eu6rw3NwnsAN9CATPA7FBmE589FyPPvzX5RVV/M2OG8V7fCXwEKObQ0ND4AT6EJtbW7C6/q14RvBhKqGHD/85nVYdyZlZS2WVjW5iX3vz9j20t143TCR/fKQK0zd4mD8unUMhbVk2zq6eFxAzAbOH1wL7LnL50kXV2Ss9rAx6GLGzu2sqK+sp2+3zLLFYrDiohkJXSm8QiccnK6JX0RZghVSqfBTmC82HWR32Wk9PKw92wLva1Kg6cJaygoTTIBo0TsFpMJ1OO9LNHRxAXzRqWZ/KZ7NZVfzC/Lyq2bMtSqWfy5VNg5KiKI4twSCora0tDs6RiPH0xoMtCA2hc1EBaRct7nZ3typOGh4ecVwBmcwyhMMd4Je+1/llMsv/Z4Hs71+OE6UJ+anvtrysvuwqJQAYHX0GfjI29rJkITqF1ZehyvC6wgkIDgHBISA4BASHgOAQEBwCgiPjj1vDouorIOzQvkYTtq6urrRPz+7b4/XERLwkt7KS0ZSjYS1ZjMddYKd+AjZdvfLLbm1rzJzdpubDNG2MZ9fxvBwvS+/xa38WXNry6Wph9Hwy+Mja2lppWWr0Zp2my4P5mHVx2UzAK/AttbW1+Z4uv/7nkb1YXPA7rla3sI3kKrUNzkNAcAgIjlyJwQ3DVgagc1EBWW4QYsNmAxBbcXxl0Uo0S8MtUn+0/xQdkdQ3gMbB4uKCrjHBbizidTTaV/TmzL7+Do+fhyE5kywZMaxR5PZDCDdp6OkqigLyYf6o6ElB6IzAGhZobBjNFIlEAja3fkD7vQvQ3qo2YvhrOw4Q7EqsPI2z+zEFmz+rS2Xk/f2fxYj6eueGCW09RhaXXTtATx4dImZTJMqgF8hIl8rI1BXtFN79VGnQw2PmFaJeICNdKiOj+xvHgGoBF196pq9KZnW1zNxmdamM5LVrDF1X2O/Y73m0vs3xAywLdiUtpyiFgOCQSmfgl03vFAKCQ+Ccg4MeDna+bojkz0izt2J7EBAcAoJDgu6DQSNX4z6glxAQHAKCQ0BwCAgOEXHkZ5EKhcKp1l5ZEMvXICB0rwzX7XjgtUhIuVzulPfSBrWBEZghlD8ji5fABsGUzp8XhOkCaW6/3g+PzFlBqrb/C3gNAcEhIDgEBIcEXYCg+QffIih03w3yaQAAAABJRU5ErkJggg=="
+    },
+    {
+      "path": "../textures/mech.png",
+      "name": "mech.png",
+      "folder": "block/producer/miner",
+      "namespace": "mio_icif",
+      "id": "1",
+      "width": 64,
+      "height": 64,
+      "uv_width": 64,
+      "uv_height": 64,
+      "particle": false,
+      "mode": "bitmap",
+      "saved": true,
+      "uuid": "3bfb8cf3-c20b-58f5-b007-9f8c478ee698",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABGElEQVR4nOXVsUrCURTH8a8//ktr0vvkmq/QGEJDugU+gz1IU0626hTilHvyX3SKeoKg6A8G6Z8gCNS+H7jcc889HO6ZbqPTuXxnw2w2pde92kwzGt1z3Dyhrn5ye1TFw4eLqq7dPqv2wc2AfVasB6izXK1q868vz9vJtyWn5016XQ5K0e9f115MxuNfNfoc/tu51arWviv+qtFwePcVH8Lga0Gu+Oly/jivzT8tFvwXjbIst34BkyAX5IJckAtyQS7IBbkgF+SCXJALckEuyAW5IBfkglyQC3JBLsgFuSAX5IJckAtyQS7IBbkgF+SCXJALckEuyAW5IBfkglyQC3JBLsgFuSAX5IJckAtyQS7IBbns+gG79gG/rTGqNudPDwAAAABJRU5ErkJggg=="
+    }
+  ]
+}
