@@ -7,78 +7,10 @@
   "textures": {
     "particle": "mio_icif:block/producer/miner/chassis",
     "chassis": "mio_icif:block/producer/miner/chassis",
-    "frame": "mio_icif:block/producer/miner/frame"
+    "frame": "mio_icif:block/producer/miner/frame",
+    "mark": "mio_icif:block/producer/miner/mark_iron"
   },
   "elements": [
-    {
-      "name": "td_motor_housing",
-      "from": [
-        4,
-        2,
-        4
-      ],
-      "to": [
-        12,
-        7,
-        12
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            5.0,
-            8.25,
-            7.0,
-            9.5
-          ],
-          "texture": "#chassis"
-        },
-        "south": {
-          "uv": [
-            5.0,
-            8.25,
-            7.0,
-            9.5
-          ],
-          "texture": "#chassis"
-        },
-        "west": {
-          "uv": [
-            5.0,
-            8.25,
-            7.0,
-            9.5
-          ],
-          "texture": "#chassis"
-        },
-        "east": {
-          "uv": [
-            5.0,
-            8.25,
-            7.0,
-            9.5
-          ],
-          "texture": "#chassis"
-        },
-        "up": {
-          "uv": [
-            11.25,
-            7.5,
-            13.25,
-            9.5
-          ],
-          "texture": "#frame"
-        },
-        "down": {
-          "uv": [
-            0.0,
-            10.0,
-            2.0,
-            12.0
-          ],
-          "texture": "#frame"
-        }
-      }
-    },
     {
       "name": "td_lower_collar",
       "from": [
@@ -94,55 +26,175 @@
       "faces": {
         "north": {
           "uv": [
-            2.0,
+            0.0,
             10.0,
-            3.5,
+            1.5,
             10.5
           ],
           "texture": "#frame"
         },
         "south": {
           "uv": [
-            2.0,
+            0.0,
             10.0,
-            3.5,
+            1.5,
             10.5
           ],
           "texture": "#frame"
         },
         "west": {
           "uv": [
-            2.0,
+            0.0,
             10.0,
-            3.5,
+            1.5,
             10.5
           ],
           "texture": "#frame"
         },
         "east": {
           "uv": [
-            2.0,
+            0.0,
             10.0,
-            3.5,
+            1.5,
             10.5
           ],
           "texture": "#frame"
         },
         "up": {
           "uv": [
-            3.5,
+            1.5,
             10.0,
-            5.0,
+            3.0,
             11.5
           ],
           "texture": "#frame"
         },
         "down": {
           "uv": [
-            3.5,
+            1.5,
+            10.0,
+            3.0,
+            11.5
+          ],
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "name": "td_motor_lower",
+      "from": [
+        4,
+        2,
+        4
+      ],
+      "to": [
+        12,
+        5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11.0,
+            7.75,
+            13.0,
+            8.5
+          ],
+          "texture": "#chassis"
+        },
+        "south": {
+          "uv": [
+            11.0,
+            7.75,
+            13.0,
+            8.5
+          ],
+          "texture": "#chassis"
+        },
+        "west": {
+          "uv": [
+            11.0,
+            7.75,
+            13.0,
+            8.5
+          ],
+          "texture": "#chassis"
+        },
+        "east": {
+          "uv": [
+            11.0,
+            7.75,
+            13.0,
+            8.5
+          ],
+          "texture": "#chassis"
+        },
+        "down": {
+          "uv": [
+            3.0,
             10.0,
             5.0,
-            11.5
+            12.0
+          ],
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "name": "td_bit_mark_ring",
+      "from": [
+        4,
+        5,
+        4
+      ],
+      "to": [
+        12,
+        7,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            2.0
+          ],
+          "texture": "#mark"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            2.0
+          ],
+          "texture": "#mark"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            2.0
+          ],
+          "texture": "#mark"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            2.0
+          ],
+          "texture": "#mark"
+        },
+        "up": {
+          "uv": [
+            11.25,
+            7.5,
+            13.25,
+            9.5
           ],
           "texture": "#frame"
         }
