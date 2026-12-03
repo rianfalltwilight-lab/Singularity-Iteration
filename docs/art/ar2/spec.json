@@ -1,0 +1,31 @@
+{
+  "about": "AR2: the parts of the Armory hangar (3 x 3 x 3). Units are 1/16 of a block; x east, y up, z south; the hangar's front is north. Hangar space: the pad block is x 0-16, y 0-16, z 0-16, so the hangar spans x -16..32, y 0..48, z -16..32 and its centre line is x 8, z 8. pad, deck, post and post_top are block models, one per block; beam, skirt, rack and rack_light are drawn by the game's code once the hangar is built, where 'place' puts them. The iris, its ring of light, the suits and the colour of the rack lights are drawn by the code.",
+  "parts": {
+    "pad":        {"from": [0, 0, 0],       "to": [16, 16, 16],   "elements": 32, "block": true, "place": "pad"},
+    "deck":       {"from": [0, 0, 0],       "to": [16, 16, 16],   "elements": 20, "block": true, "place": "decks"},
+    "post":       {"from": [5.5, 0, 5.5],   "to": [10.5, 16, 10.5], "elements": 12, "block": true, "place": "posts"},
+    "post_top":   {"from": [5.5, 0, 5.5],   "to": [10.5, 16, 10.5], "elements": 16, "block": true, "place": "post_tops"},
+    "beam":       {"from": [2.5, 12, 4],    "to": [29.5, 16, 12],  "elements": 10, "place": "beams"},
+    "skirt":      {"from": [-16, 0, -1],    "to": [32, 18, 2],     "elements": 24, "place": "skirts"},
+    "rack":       {"from": [3, 0, 3.5],     "to": [13, 28, 13],    "elements": 24, "place": "racks"},
+    "rack_light": {"from": [3, 0, 3.5],     "to": [13, 28, 13],    "elements": 8,  "place": "racks", "tinted": true}
+  },
+  "place": {
+    "decks": "the eight blocks round the pad: offset (dx * 16, 0, dz * 16), dx and dz -1..1, not both 0",
+    "posts": "the four corners, one above the deck: offset (dx * 16, 16, dz * 16), dx and dz -1 or 1",
+    "post_tops": "the same corners, two above the deck: offset (dx * 16, 32, dz * 16)",
+    "beams": "four: the file's (0, y, 8) is the centre of one post_top and (32, y, 8) the centre of the next; z below 8 faces out of the hangar. North beam: (x - 8, y + 32, z - 16), then turned round the centre line by 0, 90, 180, 270 degrees",
+    "skirts": "four: the file is the north edge in hangar x and y, z moved by 16 (file z 0 = the outer face of the decks); turned round the centre line by 0, 90, 180, 270 degrees. Below y 16 only z 0 or less (outside the decks)",
+    "racks": "six in an arc round the back of the pad, standing on the deck (y + 16). The file's (8, 0, 8) goes to the centre line moved by (sin a, cos a) * radius, then the rack turns by a round y; its front (-z) faces the pad. a = (i - 2.5) * step for i 0..5"
+  },
+  "racks": {"radius": 17.0, "step": 0.78, "floor": 16,
+            "suit": {"from": [3, 1, 4.76], "to": [13, 20.2, 9.96], "stand": [8, 1.6, 7.36], "note": "the suit on the rack (0.55 size, its feet at the stand point), drawn by the code; rack and rack_light keep out of it"},
+            "colours": [[85, 216, 255], [85, 216, 255], [255, 179, 71], [124, 255, 154], [42, 48, 56], [85, 216, 255]]},
+  "well": {"center": [8, 8], "radius": 5.5, "flat": 4.76, "bottom": 11, "top": 16, "iris": 5.44, "ring": [6.4, 7.5]},
+  "clear": {"note": "room the Wingmen fly through: no built part above the pad", "from": [0, 16, 0], "to": [16, 48, 16]},
+  "walk": {"parts": ["deck", "pad"], "top": [15, 16], "free": 7.5, "note": "on the pad, cells within free of the middle (the iris and its ring) need not be walkable"},
+  "drawn_faces": 900,
+  "texture_prefix": "mio_icif:block/armory/hangar/",
+  "shared_prefix": "mio_icif:block/armory/table/",
+  "shared_folder": "src/main/resources/assets/mio_icif/textures/block/armory/table"
+}
