@@ -2,7 +2,7 @@
 
 奇点迭代（Singularity Iteration，mod id `mio_icif`，NeoForge 1.21.1）这一轮的套装模块美术由 GPT 来画，代码和接入由 Claude 负责。本文是你的入口：先读它，再读它点名的文件，然后按“批次”交付。
 
-> **当前没有进行中的批次。** 最近完成的是 [MN2：高级采矿机](batches/MN2.md)（Gemini，Blockbench 模型）。下面第 0 到 3 节是为图标批次写的；第 4 节的分支、推送和报告规矩适用于 MN1、MN2 以外的批次。
+> **当前批次：[AR1：武装库全息作战台](batches/AR1.md)（Gemini，Blockbench 模型）。** 那份说明可以单独使用，**以它为准，不用读下面第 0 到 4 节**。最近完成的是 [MN2：高级采矿机](batches/MN2.md)（Gemini，Blockbench 模型）。下面第 0 到 3 节是为图标批次写的；第 4 节的分支、推送和报告规矩适用于 MN1、MN2、AR1 以外的批次。
 
 ## 0. 你负责什么
 

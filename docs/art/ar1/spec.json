@@ -1,0 +1,28 @@
+{
+  "about": "AR1: the parts of the Armory holo table. Units are 1/16 of a block; x east, y up, z south; the table's front is north (z = 0). 'from'/'to' bound a part in its own file. The table stands as it is; the three arm parts are moved and turned by the game's code round their pivot (8, 0, 8), see 'arms'. The hologram, the iris hatch, the six status lights and the screen's rows are drawn by the code.",
+  "parts": {
+    "table":     {"stage": 1, "from": [0, 0, 0],      "to": [16, 18, 16],   "elements": 48, "states": ["idle", "lit", "working"]},
+    "table_on":  {"stage": 1, "from": [0, 0, 0],      "to": [16, 18, 16],   "elements": 48, "same_as": "table"},
+    "arm_upper": {"stage": 1, "from": [5, -2, 5],     "to": [11, 9.5, 11],  "elements": 10, "arm": "upper"},
+    "arm_fore":  {"stage": 1, "from": [5.5, -1.5, 5.5], "to": [10.5, 6, 10.5], "elements": 8, "arm": "fore"},
+    "arm_tool":  {"stage": 1, "from": [6, -1, 6],     "to": [10, 3, 10],    "elements": 6,  "arm": "tool"}
+  },
+  "arms": {
+    "shoulders": [[2, 17.2, 14.1], [14, 17.2, 14.1]],
+    "pivot": [8, 0, 8],
+    "upper": 8,
+    "fore": 4.8,
+    "tip": [8, 3, 8],
+    "poses": [0, 0.5, 1],
+    "sink": 0.25
+  },
+  "above": {"parts": ["table", "table_on"], "y": 16, "mounts": [[[0, 0, 10], [5, 18, 16]], [[11, 0, 10], [16, 18, 16]]]},
+  "holo": {"parts": ["table", "table_on"], "center": [8, 8], "radius": 5.5, "flat": 4.76, "bottom": 14.5, "top": 30},
+  "named": {
+    "screen": {"face": "north", "covers": [[4.5, 5.5], [11.5, 11.5]], "plane": [0, 2]},
+    "status_rail": {"face": "up", "covers": [[3.5, 1.9], [12.5, 3.1]], "plane": [15, 16]}
+  },
+  "flush": {"parts": ["table", "table_on"], "faces": ["east", "south", "west"], "span": [4, 12], "height": [4, 12]},
+  "max_faces": 620,
+  "texture_prefix": "mio_icif:block/armory/table/"
+}
