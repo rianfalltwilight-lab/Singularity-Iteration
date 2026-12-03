@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "ar2_a_beam",
+  "model_identifier": "ar2_a_beam",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "resolution": {
+    "width": 64,
+    "height": 64
+  },
+  "elements": [
+    {
+      "name": "beam_spar",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "from": [
+        2.5,
+        13.5,
+        6
+      ],
+      "to": [
+        29.5,
+        16,
+        10
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.0,
+            0.0,
+            15.75,
+            0.625
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            9.0,
+            0.0,
+            15.75,
+            0.625
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0.0,
+            3.25,
+            6.75,
+            4.25
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6.75,
+            3.25,
+            13.5,
+            4.25
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "2647691a-9f0f-51f4-bfd0-6ae62dda9fc1"
+    },
+    {
+      "name": "beam_line_glow",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "from": [
+        3,
+        12.5,
+        7
+      ],
+      "to": [
+        29,
+        13.5,
+        9
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            6.5,
+            0.25
+          ],
+          "texture": 1
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            6.5,
+            0.25
+          ],
+          "texture": 1
+        },
+        "west": {
+          "uv": [
+            6.5,
+            0.0,
+            7.0,
+            0.25
+          ],
+          "texture": 1
+        },
+        "east": {
+          "uv": [
+            6.5,
+            0.0,
+            7.0,
+            0.25
+          ],
+          "texture": 1
+        },
+        "down": {
+          "uv": [
+            7.0,
+            0.0,
+            13.5,
+            0.5
+          ],
+          "texture": 1
+        }
+      },
+      "type": "cube",
+      "uuid": "e080eb03-c827-51c0-88a2-138207f42886"
+    }
+  ],
+  "outliner": [
+    "2647691a-9f0f-51f4-bfd0-6ae62dda9fc1",
+    "e080eb03-c827-51c0-88a2-138207f42886"
+  ],
+  "textures": [
+    {
+      "path": "../textures/main.png",
+      "name": "main.png",
+      "folder": "block/armory/hangar",
+      "namespace": "mio_icif",
+      "id": "0",
+      "width": 64,
+      "height": 64,
+      "uv_width": 64,
+      "uv_height": 64,
+      "particle": true,
+      "mode": "bitmap",
+      "saved": true,
+      "uuid": "bd261140-fc5e-5bef-930e-6a47af8652c0",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACwElEQVR4nO2az2tTQRDHv29YEBQFQfEgHiroRRDx7lGpqActxB+gIh68+C948+bViyCIgoi96EHwn6hepEhbqCcRsRJsWpukEWW2zGOz3bx9bZLNa8bP5SWTefvrzeybmU125tyVv3BYnJ/F0eMn4MvmPn/Kv9eXV3Hj5t2e94T09+/b09VmWdmw4L6MMTAyYJ+p2jU8e/IYd+7dx6OHD6ysvd7Jf59+9bxLv3b9tr2HCemHvjNPX77FrdpFvJh+h6lLZ62s8buFVBh/IjIZnjwj10HQWv+zSXb18nkr52uns7FAC1++YthMHDlkr9YCQvCT9y0gRkzPnZgM4PWb93byfGUL4Kd/bOIwUpF9+9no2gPEAny3YJ8WE15da1n/KWLv7l1Rfdb5OLvYtSixdpMswHYn5OuLL7Npp55YWUy/PrzTISiHoByCcswwG5fXnrzyVC1AI/H7PMkCLOyAJ7pVspW1dqk4oF9SJzpusubDQd7Mhxn72S5AKEkZNBw88QKk6qts4GVSBzhVC6ZM6uwrZV9lyPyCSK+ixnb87MDBjYEs/fietyV7gdzvFlNCxRi3Pf4tphMrxIhcXMSE6gGhgoWLW7yQwomLm0I3m81cXuT/Mg7ORJfrS4gRKuIIkmGKJbgZpytnojuFP3mR8UbTq2DSbxGFLaaIoofmxx+xeMRUbdOKWeSgISiHYgpcqiqSsb/7hGRVxcQUTp86uenVxbKiOmDZGmLlF6AR2UBi/jo5eQFVh6AcgnIoZWdVywOY/xYA5ZhRdp466gtBUA5BOQTlEJRDUA5BOTTsDlYav/LPKQqifR2M1J1CpRwcqAiE2gkOK6pK5p4MbeVEZVwwVc3SUkFQjhnXY++B/01uXCEoh6AcgnIIyiEoh6AcgnIIyiEoh6AcgnIIyiEoh6AcgnIIyiEoh6AcGvUARs0/VOB03fWulT0AAAAASUVORK5CYII="
+    },
+    {
+      "path": "../textures/trim.png",
+      "name": "trim.png",
+      "folder": "block/armory/hangar",
+      "namespace": "mio_icif",
+      "id": "1",
+      "width": 64,
+      "height": 64,
+      "uv_width": 64,
+      "uv_height": 64,
+      "particle": false,
+      "mode": "bitmap",
+      "saved": true,
+      "uuid": "49ca1292-0717-5f2c-8067-b932429be3dc",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABd0lEQVR4nOXVPUvDUBTG8X8eugmConZS0MGlQ93FVYoOguAiCIKLn8EP4GfoqJOgg5PSwUnsB3DooqBQEFErhb74tkRSqJNDTWxTeH6Qe8lwck9Obs5lvHgVLlTDsPgR9m2O1ujeD2q9x9dmT1cQDQxQ7uSa/e1Fis+wO0Vf5up5mcpGvqd8gtb7V+wC1BttxkZH4ob/PGNzayd2/N1Nhbn5HMdHh7HiM9HQfPuMnUDS+EymkwKNei1RDrHXB7i9f4gVPDud/bdEai9PpCFYWl4Pk2y/iclsopeO4suXFyTV/R3/uhuDpE2wUFhN9PWiApRKZ6QlSNIEu5XPn1aYWVn8tSvvHZQ7XX+t3WIYBYM+BoeNMCfMCXPCnDAnzAlzwpwwJ8wJc8KcMCfMCXPCnDAnzAlzwpwwJ8wJc8KcMCfMCXPCnDAnzAlzwpwwJ8wJc8KcMCfMCXPCnDAnzAlzwpwwJ8wJc8KcMCfMCXPCnDAnzCntBNL2DYH3RV91Wrp+AAAAAElFTkSuQmCC"
+    }
+  ]
+}

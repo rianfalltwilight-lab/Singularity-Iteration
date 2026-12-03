@@ -1,0 +1,287 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "ar2_a_rack_light",
+  "model_identifier": "ar2_a_rack_light",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "resolution": {
+    "width": 64,
+    "height": 64
+  },
+  "elements": [
+    {
+      "name": "spine_light_w_glow",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "from": [
+        5.2,
+        14,
+        10.3
+      ],
+      "to": [
+        6.2,
+        21,
+        11.5
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            7.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            7.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            1.0,
+            0.0,
+            2.2,
+            7.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1.0,
+            0.0,
+            2.2,
+            7.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            3.0,
+            0.0,
+            4.0,
+            1.2
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3.0,
+            0.0,
+            4.0,
+            1.2
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "01ce8357-c4b6-51b6-9b01-002d5a215a51"
+    },
+    {
+      "name": "spine_light_e_glow",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "from": [
+        9.8,
+        14,
+        10.3
+      ],
+      "to": [
+        10.8,
+        21,
+        11.5
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            7.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            7.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            1.0,
+            0.0,
+            2.2,
+            7.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1.0,
+            0.0,
+            2.2,
+            7.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            3.0,
+            0.0,
+            4.0,
+            1.2
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3.0,
+            0.0,
+            4.0,
+            1.2
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b2b1bc0e-893e-5c30-a166-4499d2c56577"
+    },
+    {
+      "name": "head_light_glow",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "from": [
+        6.5,
+        22.5,
+        4.8
+      ],
+      "to": [
+        9.5,
+        23.5,
+        5.9
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0,
+            0.0,
+            7.0,
+            1.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4.0,
+            0.0,
+            7.0,
+            1.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            7.0,
+            0.0,
+            8.1,
+            1.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            7.0,
+            0.0,
+            8.1,
+            1.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            9.0,
+            0.0,
+            12.0,
+            1.1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            9.0,
+            0.0,
+            12.0,
+            1.1
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "c3d7fcd9-3598-5f0f-ae97-013e145f8f08"
+    }
+  ],
+  "outliner": [
+    "01ce8357-c4b6-51b6-9b01-002d5a215a51",
+    "b2b1bc0e-893e-5c30-a166-4499d2c56577",
+    "c3d7fcd9-3598-5f0f-ae97-013e145f8f08"
+  ],
+  "textures": [
+    {
+      "path": "../textures/light.png",
+      "name": "light.png",
+      "folder": "block/armory/hangar",
+      "namespace": "mio_icif",
+      "id": "0",
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "mode": "bitmap",
+      "saved": true,
+      "uuid": "0cadc252-4015-58db-9223-4ef2aea7d27e",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAUElEQVR4nGP89uPXfwYSwJMnz1D4LDDGoUNHGOzsbDAUgICMjBRYHgSUlJSwGwAC2DTDxNE1wgATA4WAaegbwHjrzoP/A+oCplEDGIZBGAAAw4wYvQBL9bYAAAAASUVORK5CYII="
+    }
+  ]
+}
