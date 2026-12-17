@@ -722,7 +722,7 @@ protected static final int CHARGE_SLOT = 1;
         @Override
         public @NotNull ItemStack insertItem(int slot, @NotNull ItemStack stack, boolean simulate) {
             if (itemHandler == null) return stack;
-            if (!canPlaceItemThroughFace(slot, stack, side)) {
+            if (itemHandler.isBlockedByContents(slot, stack) || !canPlaceItemThroughFace(slot, stack, side)) {
                 return stack;
             }
             return itemHandler.insertItem(slot, stack, simulate);

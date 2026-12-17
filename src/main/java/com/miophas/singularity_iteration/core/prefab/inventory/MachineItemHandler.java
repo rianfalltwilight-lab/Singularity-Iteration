@@ -60,8 +60,20 @@ public class MachineItemHandler extends StoredItems {
     @Override
     public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
         if (stack == null || stack.isEmpty()) return ItemStack.EMPTY;
-        if (!isValidSlotIndex(slot)) return stack;
+        if (!isValidSlotIndex(slot) || isBlockedByContents(slot, stack)) return stack;
         return super.insertItem(slot, stack, simulate);
+    }
+
+    /**
+     * True if what is in the slot already refuses the stack: it is full, or holds something else. Automation asks full
+     * machines far more often than free ones, so callers check this before {@link #isItemValid}, which looks up
+     * capabilities and recipes. It never refuses a stack that {@link #insertItem} would take.
+     */
+    public final boolean isBlockedByContents(int slot, ItemStack stack) {
+        if (!isValidSlotIndex(slot)) return false;
+        ItemStack current = stacks.get(slot);
+        return !current.isEmpty()
+            && (current.getCount() >= getStackLimit(slot, stack) || !ItemStack.isSameItemSameComponents(current, stack));
     }
 
     @Override

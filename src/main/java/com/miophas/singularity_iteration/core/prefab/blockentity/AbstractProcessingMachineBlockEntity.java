@@ -419,12 +419,10 @@ public abstract class AbstractProcessingMachineBlockEntity extends AbstractEnerg
      */
     protected boolean canInsertItem(int slot, ItemStack stack, @Nullable Direction side) {
         SlotType type = slotLayout.getInternalSlotType(slot);
-        if (type == null) return false;
+        // Automation never fills output or upgrade slots (same as original IC2)
+        if (type == null || type == SlotType.OUTPUT || type == SlotType.UPGRADE) return false;
 
-        if (!itemHandler.isItemValid(slot, stack)) {
-            return false;
-        }
-
+        // The contents of the slot are cheaper to check than the item (capabilities, recipes)
         ItemStack currentStack = itemHandler.getStackInSlot(slot);
         if (!currentStack.isEmpty()) {
             if (!ItemStack.isSameItem(currentStack, stack)) {
@@ -435,12 +433,13 @@ public abstract class AbstractProcessingMachineBlockEntity extends AbstractEnerg
             }
         }
 
+        if (!itemHandler.isItemValid(slot, stack)) {
+            return false;
+        }
+
         return switch (type) {
             case INPUT -> !isBattery(stack);
             case BATTERY -> isBattery(stack);
-            case UPGRADE -> false; // Automation cannot insert into upgrade slots (same as original IC2)
-            case OUTPUT -> false;
-            case FILTER -> isItemValidForSlot(slot, stack);
             default -> isItemValidForSlot(slot, stack);
         };
     }
@@ -2494,7 +2493,7 @@ public abstract class AbstractProcessingMachineBlockEntity extends AbstractEnerg
         @Override
         public @NotNull ItemStack insertItem(int slot, @NotNull ItemStack stack, boolean simulate) {
             // Check if items can be inserted from the given side
-            if (!canInsertItem(slot, stack, side)) {
+            if (itemHandler.isBlockedByContents(slot, stack) || !canInsertItem(slot, stack, side)) {
                 return stack;
             }
             return itemHandler.insertItem(slot, stack, simulate);

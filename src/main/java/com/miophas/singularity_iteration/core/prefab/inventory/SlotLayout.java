@@ -12,6 +12,8 @@ public class SlotLayout implements ISlotLayout {
 
     private final ImmutableList<SlotRange> ranges;
     private final ImmutableMap<SlotType, ImmutableList<SlotRange>> rangesByType;
+    /** The type of each slot: automation asks for it on every insert, so it is not searched in the ranges. */
+    private final SlotType[] typeBySlot;
     private final int totalSlots;
 
     private SlotLayout(Builder builder) {
@@ -29,6 +31,8 @@ public class SlotLayout implements ISlotLayout {
 
         this.ranges = listBuilder.build();
         this.totalSlots = index;
+        this.typeBySlot = new SlotType[index];
+        for (SlotRange range : ranges) Arrays.fill(typeBySlot, range.start, range.start + range.count, range.type);
 
         for (Map.Entry<SlotType, ImmutableList.Builder<SlotRange>> e : typeBuilders.entrySet()) {
             mapBuilder.put(e.getKey(), e.getValue().build());
@@ -71,20 +75,11 @@ public class SlotLayout implements ISlotLayout {
     }
 
     private SlotType getTypeInternal(int slotIndex) {
-        if (slotIndex < 0 || slotIndex >= totalSlots) return null;
-        for (SlotRange range : ranges) {
-            if (range.contains(slotIndex)) return range.type;
-        }
-        return null;
+        return slotIndex >= 0 && slotIndex < totalSlots ? typeBySlot[slotIndex] : null;
     }
 
     public boolean isType(int slot, SlotType type) {
-        ImmutableList<SlotRange> list = rangesByType.get(type);
-        if (list == null) return false;
-        for (SlotRange range : list) {
-            if (range.contains(slot)) return true;
-        }
-        return false;
+        return type != null && getTypeInternal(slot) == type;
     }
 
     public int[] getSlotsOfType(SlotType type) {

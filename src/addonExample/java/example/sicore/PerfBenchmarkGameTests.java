@@ -69,6 +69,8 @@ public final class PerfBenchmarkGameTests {
         tests.add(test("storage_bank", PerfBenchmarkGameTests::storageBank));
         // 0.1.11.300: induction furnaces asked by an exporter for 32 kinds of item every tick (a player report)
         tests.add(test("probed_inductions", PerfBenchmarkGameTests::probedInductions));
+        // machines with a full input slot, asked to take more by pattern providers that walk over every slot
+        tests.add(test("saturated_inserts", () -> PerfBenchmarkGameTests::saturatedInserts));
         // 0.1.11.357: induction furnaces left alone (cold, and hot so they cool), working, and overclocked past one smelting a tick
         tests.add(test("idle_inductions", () -> inductions(false, false, 0)));
         tests.add(test("cooling_inductions", () -> inductions(false, true, 0)));
@@ -908,5 +910,31 @@ public final class PerfBenchmarkGameTests {
                 }
             });
         };
+    }
+
+    /** One insert per slot into machines whose input is full, as AE2's brute-force insertion does it; nothing may be taken. */
+    private static void saturatedInserts(GameTestHelper h) {
+        List<IItemHandler> handlers = new ArrayList<>();
+        for (int i = 0; i < MACHINES; i++) {
+            BlockPos at = new BlockPos(i % 8, 2, i / 8);
+            h.setBlock(at, BuiltInRegistries.BLOCK.get(id(FURNACE)));
+            BlockEntity be = h.getBlockEntity(at);
+            ((net.neoforged.neoforge.items.IItemHandlerModifiable) call(be, "getItemHandler")).setStackInSlot(0, new ItemStack(Items.RAW_IRON, 64));
+            handlers.add(h.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                h.absolutePos(at), net.minecraft.core.Direction.UP));
+        }
+        ItemStack stack = new ItemStack(Items.RAW_IRON, 16);
+        double[] windows = new double[WINDOWS];
+        for (int round = -WINDOWS; round < WINDOWS; round++) {
+            long start = System.nanoTime();
+            for (int pass = 0; pass < 2_000; pass++)
+                for (IItemHandler handler : handlers)
+                    for (int slot = 0; slot < handler.getSlots(); slot++)
+                        if (handler.insertItem(slot, stack, true) != stack) throw new AssertionError("a full machine took items in slot " + slot);
+            if (round >= 0) windows[round] = (System.nanoTime() - start) / (2_000.0 * MACHINES);
+        }
+        Arrays.sort(windows);
+        LOG.info("[bench] saturated inserts | {} ns per machine and push", String.format("%.1f", windows[WINDOWS / 2]));
+        h.succeed();
     }
 }

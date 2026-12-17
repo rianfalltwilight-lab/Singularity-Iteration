@@ -388,7 +388,7 @@ public class mio_icif_blast_furnace_advanced extends AbstractHeatBlockEntity imp
 
         @Override
         public @NotNull ItemStack insertItem(int slot, @NotNull ItemStack stack, boolean simulate) {
-            if (!canInsertItem(slot, stack, side)) {
+            if (itemHandler.isBlockedByContents(slot, stack) || !canInsertItem(slot, stack, side)) {
                 return stack;
             }
             return itemHandler.insertItem(slot, stack, simulate);
