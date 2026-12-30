@@ -7,6 +7,7 @@ import com.miophas.singularity_iteration.common.recipe.ItemRecipes;
 import com.miophas.singularity_iteration.common.processing.Pressing;
 import com.miophas.singularity_iteration.common.processing.ProcessStatus;
 import com.miophas.singularity_iteration.common.registry.mio_icif_block_entities;
+import com.miophas.singularity_iteration.core.prefab.state.StateIO;
 import com.miophas.singularity_iteration.core.api.energy.storage.CableTier;
 import com.miophas.singularity_iteration.core.api.machine.ProcessCost;
 import com.miophas.singularity_iteration.core.prefab.inventory.SlotLayout;
@@ -32,7 +33,11 @@ import com.miophas.singularity_iteration.core.runtime.upgrade.MachineUpgradeStat
  * carries over as accumulator charge.
  */
 @SuppressWarnings("null")
-public class AdvancedCompressorBlockEntity extends SingleInputMachineBlockEntity<ItemRecipe> implements ProcessCost.Source {
+public class AdvancedCompressorBlockEntity extends SingleInputMachineBlockEntity<ItemRecipe> implements ProcessCost.Source, WorkshopSignalPacket.Receiver {
+    private final WorkshopTrip trip = new WorkshopTrip(WorkshopSignalPacket.HYDRAULIC_TRIP);
+    public int acousticTripCount() { return trip.count(); }
+    public long acousticTrip() { return trip.received(); }
+    private final WorkshopSignal.Press acoustics = new WorkshopSignal.Press(true);
     public static final int INPUT_SLOT = 0, OUTPUT_SLOT = 1, BATTERY_SLOT = 2, UPGRADE_SLOT_START = 3, SLOT_COUNT = 7;
     private static final SlotLayout LAYOUT = SlotLayout.builder().input(1).output(1).battery().upgrade(4).build();
 
@@ -133,7 +138,33 @@ public class AdvancedCompressorBlockEntity extends SingleInputMachineBlockEntity
 
     @Override
     protected void afterWork() {
+        // A paid stroke can exhaust the accumulator exactly. Waiting for the next one is normal.
+        boolean blocked = !isWorking() && trip.checking() && processStatus() == ProcessStatus.OUTPUT_FULL;
+        trip.tick(this, isWorking() && !charging, blocked ? ProcessStatus.OUTPUT_FULL : 0);
         if (!isWorking()) charging = false;
+        acoustics.observe(this, isWorking() && !charging && progress > 0, charging, apiGetStoredEnergy(), getEffectiveCapacity());
     }
 
+    @Override
+    protected void onOperationsFinished(SingleInputRecipe.Operation<ItemRecipe> operation, int count) {
+        acoustics.completed(count);
+    }
+
+    @Override
+    protected void state(StateIO s) {
+        super.state(s);
+        acoustics.state(s);
+    }
+
+    @Override
+    public void acceptAcousticSample(WorkshopSignalPacket packet) {
+        if (!acoustics.receiveDelta(packet)) trip.receive(packet);
+    }
+
+    public boolean hasAcousticState() { return acoustics.known(); }
+    public boolean acousticPressing() { return acoustics.pressing(); }
+    public boolean acousticPumping() { return acoustics.pumping(); }
+    public double acousticPressure() { return acoustics.pressure(); }
+    public int acousticStrokes() { return acoustics.strokes(); }
+    public int acousticSyncCount() { return acoustics.syncCount(); }
 }

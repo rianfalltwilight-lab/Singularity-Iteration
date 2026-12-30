@@ -1,5 +1,6 @@
 package com.miophas.singularity_iteration.common.blockentity.kuentity.kugenerator;
 
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopSignalPacket;
 import com.miophas.singularity_iteration.core.prefab.blockentity.AbstractKineticGeneratorBlockEntity;
 import com.miophas.singularity_iteration.common.registry.mio_icif_block_entities;
 import com.miophas.singularity_iteration.core.prefab.inventory.SlotLayout;
@@ -33,7 +34,15 @@ import com.miophas.singularity_iteration.core.api.machine.MachineProblem.Cause;
  * - 适合早期游戏或紧急情况使
  */
 @SuppressWarnings("null")
-public class mio_icif_Manual_KineticU_Generator extends AbstractKineticGeneratorBlockEntity {
+public class mio_icif_Manual_KineticU_Generator extends AbstractKineticGeneratorBlockEntity implements WorkshopSignalPacket.Receiver {
+    private long nextCrank, clientCrank;
+
+    public long acousticCrank() { return clientCrank; }
+
+    @Override public void acceptAcousticSample(WorkshopSignalPacket packet) {
+        if (packet.kind() == WorkshopSignalPacket.CRANK) clientCrank = packet.sample();
+    }
+
 
     // 每次点击产生的动(KU)
     private static final int KINETIC_PER_CLICK = 400;
@@ -97,7 +106,14 @@ public class mio_icif_Manual_KineticU_Generator extends AbstractKineticGenerator
             if (remaining == 0) break;
         }
         boolean emitted = remaining < KINETIC_PER_CLICK;
-        if (emitted) player.getFoodData().addExhaustion(HUNGER_COST_PER_CLICK);
+        if (emitted) {
+            player.getFoodData().addExhaustion(HUNGER_COST_PER_CLICK);
+            long now = server.getGameTime();
+            if (now >= nextCrank) {
+                nextCrank = now + 5;
+                WorkshopSignalPacket.crank(this, now + 1);
+            }
+        }
         return emitted;
     }
 

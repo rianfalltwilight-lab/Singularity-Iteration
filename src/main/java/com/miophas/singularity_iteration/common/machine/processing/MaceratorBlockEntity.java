@@ -18,7 +18,19 @@ import com.miophas.singularity_iteration.core.api.machine.ProcessCost;
  * 使用电力将物品粉碎成粉末
  */
 @SuppressWarnings("null")
-public class MaceratorBlockEntity extends SingleInputMachineBlockEntity<ItemRecipe> implements ProcessCost.Source {
+public class MaceratorBlockEntity extends SingleInputMachineBlockEntity<ItemRecipe> implements ProcessCost.Source, WorkshopSignalPacket.Receiver {
+    private final WorkshopTrip trip = new WorkshopTrip(WorkshopSignalPacket.MILL_TRIP);
+    public int acousticTripCount() { return trip.count(); }
+    public long acousticTrip() { return trip.received(); }
+
+    @Override
+    public void acceptAcousticSample(WorkshopSignalPacket packet) { trip.receive(packet); }
+
+    @Override
+    protected void afterWork() {
+        trip.tick(this, isWorking(), !isWorking() && trip.checking() ? processStatus() : 0);
+    }
+
     private final SingleInputRecipe<ItemRecipe> recipeLogic = SingleInputRecipe.of(ItemRecipes.POWDER, INPUT_SLOT, OUTPUT_SLOT);
 
     @Override

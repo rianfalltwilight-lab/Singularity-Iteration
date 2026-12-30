@@ -12,7 +12,12 @@ import com.miophas.singularity_iteration.core.api.energy.storage.CableTier;
 import com.miophas.singularity_iteration.core.api.machine.ProcessCost;
 import com.miophas.singularity_iteration.core.prefab.inventory.SlotLayout;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
 import com.miophas.singularity_iteration.common.processing.SiMaterials;
 
@@ -37,7 +42,8 @@ import com.miophas.singularity_iteration.common.processing.SiMaterials;
  * load unchanged; the rotor starts at rest.
  */
 @SuppressWarnings("null")
-public class AdvancedMaceratorBlockEntity extends SingleInputMachineBlockEntity<ItemRecipe> implements ProcessCost.Source {
+public class AdvancedMaceratorBlockEntity extends SingleInputMachineBlockEntity<ItemRecipe>
+        implements ProcessCost.Source, WorkshopSignalPacket.Receiver {
     public static final int INPUT_SLOT = 0, OUTPUT_SLOT = 1, BATTERY_SLOT = 2, UPGRADE_SLOT_START = 3, SLOT_COUNT = 7;
     private static final SlotLayout LAYOUT = SlotLayout.builder().input(1).output(1).battery().upgrade(4).build();
 
@@ -74,6 +80,26 @@ public class AdvancedMaceratorBlockEntity extends SingleInputMachineBlockEntity<
     private boolean holdSpeed;
     /** The rotor is held this tick (for the screen). */
     private boolean holding;
+    private net.minecraft.world.item.Item grainItem;
+    private int grainGeneration, grainCode;
+    private int grindingMaterial() {
+        if (!isWorking) return 0;
+        var input = itemHandler.getStackInSlot(INPUT_SLOT);
+        // The final operation may already have consumed the last item in afterWork.
+        if (input.isEmpty()) return grainCode;
+        if (grainItem != input.getItem() || grainGeneration != SiMaterials.generation()) {
+            grainItem = input.getItem();
+            grainGeneration = SiMaterials.generation();
+            grainCode = GrindingMaterial.describe(input);
+        }
+        return grainCode;
+    }
+
+    public int acousticMaterial() { return acoustics.material(); }
+    private final CycloneAcousticState acoustics = new CycloneAcousticState();
+    private final WorkshopTrip trip = new WorkshopTrip(WorkshopSignalPacket.CYCLONE_TRIP);
+    private long firstAcousticTick = Long.MIN_VALUE;
+    private int acousticSyncs;
 
     public AdvancedMaceratorBlockEntity(BlockPos pos, BlockState state) {
         super(pos, state, mio_icif_block_entities.POWDER_ADVANCED_ELC_ENTITY_TYPE.get(), DEFAULT_CAPACITY, DEFAULT_MAX_RECEIVE, DEFAULT_WORK_TIME, LAYOUT,
@@ -127,7 +153,43 @@ public class AdvancedMaceratorBlockEntity extends SingleInputMachineBlockEntity<
             if (speed == 0) carry = 0;
         }
         if (speed != before) setChanged();
+        if (level instanceof ServerLevel server && !isRemoved()) {
+            long now = server.getGameTime();
+            // A new block in an already watched chunk must reach clients before its first delta.
+            if (firstAcousticTick == Long.MIN_VALUE) firstAcousticTick = now;
+            else if (firstAcousticTick != now && acoustics.due(now, speed, isWorking, holding, grindingMaterial())) sendRotor(server);
+            long event = trip.observe(now, isWorking, !isWorking && trip.checking() ? processStatus() : 0);
+            if (event != 0) WorkshopSignal.publish(this, WorkshopSignalPacket.CYCLONE_TRIP, event);
+        }
     }
+
+    // As with the armory's condition update, send only the changed display data to chunk trackers.
+    // No block update, mesh rebuild, custom payload registration or inventory transfer is required.
+    private void sendRotor(ServerLevel server) {
+        var players = server.getChunkSource().chunkMap.getPlayers(new ChunkPos(worldPosition), false);
+        if (players.isEmpty()) return;
+        var packet = ClientboundBlockEntityDataPacket.create(this, (be, registries) -> acoustics.delta());
+        for (var player : players) player.connection.send(packet);
+        acousticSyncs++;
+    }
+
+    @Override
+    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet, HolderLookup.Provider registries) {
+        if (!acoustics.receiveDelta(packet.getTag())) super.onDataPacket(net, packet, registries);
+    }
+
+    /** False for an observer on an older server. The ordinary loop remains available as a fallback. */
+    public boolean hasAcousticState() { return acoustics.known(); }
+    public double acousticSpeed() { return acoustics.speedAt(level == null ? 0 : level.getGameTime()); }
+    public boolean acousticGrinding() { return acoustics.grinding(); }
+    public boolean acousticHolding() { return acoustics.holding(); }
+    /** Diagnostic server-side push batches, excluding initial chunk data and independent of listener count. */
+    public int acousticSyncCount() { return acousticSyncs; }
+    public int acousticTripCount() { return trip.count(); }
+    public long acousticTrip() { return trip.received(); }
+
+    @Override
+    public void acceptAcousticSample(WorkshopSignalPacket packet) { trip.receive(packet); }
 
     /** 0.1.11.110: the work index of the input ×10 (0 without input), for the screen. */
     public int workIndexTenths() {
@@ -170,6 +232,7 @@ public class AdvancedMaceratorBlockEntity extends SingleInputMachineBlockEntity<
         speed = s.io("cyclone_speed", speed);
         carry = s.io("cyclone_carry", carry);
         holdSpeed = s.io("cyclone_hold", holdSpeed);
+        acoustics.state(s, level == null ? 0 : level.getGameTime(), speed, isWorking, holding, s.sending() ? grindingMaterial() : 0);
         if (s.loading()) {
             speed = Math.max(0, Math.min(1, speed));
             carry = Math.max(0, Math.min(1, carry));

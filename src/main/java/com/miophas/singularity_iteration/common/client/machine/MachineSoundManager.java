@@ -45,38 +45,34 @@ import com.miophas.singularity_iteration.common.item.armor.mio_icif_soundproof_e
  * <ul>
  *   <li>Run state: the block-state property (active / lit / working / running), the synced status
  *       lamp ({@link AbstractEnergyBlockEntity#clientMachineStatus()} = RUNNING), or a synced flag
- *       ({@link ClientRunState}). No new network traffic and no server tick cost.</li>
- *   <li>Every {@link #SCAN_INTERVAL} ticks the block entities of the 3 x 3 chunks around the
- *       player are scanned. The nearest {@link #MAX_LOOPS} running machines within
- *       {@link #RADIUS} blocks get a looping, fading sound; at most {@link #MAX_PER_SOUND} use the
- *       same loop. Big factories thus cost one short scan every half second and a few channels.</li>
+ *       ({@link ClientRunState}). Some workshop machines also sync sparse motion samples.</li>
+ *   <li>Every {@link #SCAN_INTERVAL} ticks, ordinary loops within {@link #RADIUS} blocks share
+ *       {@link #MAX_LOOPS} slots with the dynamic workshop layers. Only these layers need the
+ *       outer ring of loaded chunks (up to 32 blocks). At most {@link #MAX_PER_SOUND} per event.</li>
  *   <li>Each machine family has its own loop (0.1.11.353). A profile can still be "phased": its loop
  *       then starts on the machine's animation cycle. No profile uses this since the new loops.</li>
- *   <li>Each mod machine is either mapped to a loop ({@code map}) or marked silent with a reason
- *       ({@code silent}). {@code tools/sound_audit_181.py} reads both lists and reports every
- *       machine that has neither.</li>
+ *   <li>{@link WorkshopSource} selects a motion model, an action or a spatial loop.
+ *       Use {@code tools/workshop_coverage.py} with the registry test log to audit the routes.</li>
  * </ul>
  * <p><b>ZH:</b> 运行中机器的循环音效，完全在客户端处理。
  * <ul>
  *   <li>运行状态：方块状态属性（active / lit / working / running）、已同步的状态灯（RUNNING）或已同步的标志
- *       （{@link ClientRunState}）。不增加网络流量，也不占用服务器 tick。</li>
- *   <li>每 {@link #SCAN_INTERVAL} tick 扫描玩家周围 3 × 3 区块的方块实体。{@link #RADIUS} 格内最近的
- *       {@link #MAX_LOOPS} 台运行中机器播放带淡入淡出的循环音；同一循环音最多 {@link #MAX_PER_SOUND} 台。
- *       大型工厂每半秒只需一次短扫描和少量声道。</li>
+ *       （{@link ClientRunState}）。部分设备按需同步转速、负载和工况。</li>
+ *   <li>每 {@link #SCAN_INTERVAL} tick 扫描已加载区块。车间动态层可延伸到 32 格，与
+ *       {@link #RADIUS} 格内其他机器共用 {@link #MAX_LOOPS} 个目标声道，每个声音事件最多 {@link #MAX_PER_SOUND} 路。</li>
  *   <li>每类机器有自己的循环音（0.1.11.353）。配置仍可设为“按动画相位”，循环音就从动画周期起点开始；换成新循环音后没有配置使用它。</li>
- *   <li>每台本模组机器要么映射到循环音（{@code map}），要么带理由标记为静音（{@code silent}）。
- *       {@code tools/sound_audit_181.py} 读取这两个列表，并报告两者都没有的机器。</li>
+ *   <li>{@link WorkshopSource} 选择运动模型、动作或空间循环。
+ *       用 {@code tools/workshop_coverage.py} 和注册表测试日志核对声音分配。</li>
  * </ul>
  * <p><b>JA:</b> 稼働中の機械のループ音。すべてクライアント側で処理する。
  * <ul>
  *   <li>稼働状態：ブロックステートのプロパティ（active / lit / working / running）、同期済みのステータスランプ（RUNNING）、
- *       または同期済みフラグ（{@link ClientRunState}）。通信量もサーバーの tick コストも増えない。</li>
- *   <li>{@link #SCAN_INTERVAL} tick ごとにプレイヤー周囲 3 × 3 チャンクのブロックエンティティを走査する。
- *       {@link #RADIUS} ブロック以内で最も近い {@link #MAX_LOOPS} 台がフェード付きループ音を鳴らす。同じループ音は最大
- *       {@link #MAX_PER_SOUND} 台。大工場でも 0.5 秒ごとの短い走査と少数のチャンネルで済む。</li>
+ *       または同期済みフラグ（{@link ClientRunState}）。一部の機械は回転速度と負荷も必要に応じて同期する。</li>
+ *   <li>{@link #SCAN_INTERVAL} tick ごとに読み込み済みチャンクを走査する。工場の動的レイヤーは最大 32 ブロック、
+ *       ほかは {@link #RADIUS} ブロックまで。全体で {@link #MAX_LOOPS} 枠、同じイベントは最大 {@link #MAX_PER_SOUND} 枠。</li>
  *   <li>機械の種類ごとに専用のループ音がある（0.1.11.353）。設定を「位相合わせ」にするとアニメーション周期の始点でループが始まるが、新しいループ音では使っていない。</li>
- *   <li>本 MOD の各機械は、ループ音への割り当て（{@code map}）か、理由付きの無音指定（{@code silent}）のどちらかを持つ。
- *       {@code tools/sound_audit_181.py} が両方の一覧を読み、どちらもない機械を報告する。</li>
+ *   <li>{@link WorkshopSource} は運動モデル、動作または空間ループを選択する。
+ *       {@code tools/workshop_coverage.py} とレジストリのテストログで音の割り当てを確認する。</li>
  * </ul>
  */
 @OnlyIn(Dist.CLIENT)
@@ -87,7 +83,7 @@ public final class MachineSoundManager {
     public static final double RADIUS = 16.0;
     public static final int MAX_PER_SOUND = 2;
 
-    /** Loop sound, volume and pitch per machine (registry path). Machines not listed are silent. */
+    /** Fallback loop sound, volume and pitch by registry path. Dedicated models can supply their own events. */
     record Profile(Supplier<SoundEvent> sound, float volume, float pitch, boolean phased) {}
     private static final Map<String, Profile> BY_PATH = new HashMap<>();
     private static final Map<Block, Profile> CACHE = new IdentityHashMap<>();
@@ -98,13 +94,12 @@ public final class MachineSoundManager {
         // Every file is leveled so that volume 0.6 gives the target loudness (IC2 counterpart + 2 dB(A)).
         // Industrial machines: a low motor drone under a regular mechanism cycle; high-tech machines: warm synthetic pulses.
         map(p(mio_icif_sounds.LOOP_RECYCLER), "producer/block_recycler_elc");
-        map(p(mio_icif_sounds.LOOP_EXTRUDER), "producer/block_extruding_machine");
         map(p(mio_icif_sounds.LOOP_METAL_FORMER), "producer/block_metal_former", "producer/block_metal_former_advanced");
         map(p(mio_icif_sounds.LOOP_LATHE), "producer/block_lathe");
         map(p(mio_icif_sounds.LOOP_CENTRIFUGE), "producer/block_centrifuge_elc");
         map(p(mio_icif_sounds.LOOP_WASHER), "producer/block_washer_elc");
         map(p(mio_icif_sounds.LOOP_BATCH_CRAFTER), "producer/block_batch_crafter");
-        map(p(mio_icif_sounds.LOOP_SERVO), "producer/block_harvest_elc", "producer/block_sorter_elc");
+        map(p(mio_icif_sounds.LOOP_SERVO), "producer/block_harvest_elc", "producer/block_sorter_elc", "producer/block_item_distributor_elc");
         map(p(mio_icif_sounds.LOOP_MAGNETIZER), "producer/block_magnetizer");
         map(p(mio_icif_sounds.LOOP_CROP_MATRON), "producer/block_matron_elc");
         map(p(mio_icif_sounds.LOOP_INDUCTION_FURNACE), "producer/block_induction_elc");
@@ -202,6 +197,11 @@ public final class MachineSoundManager {
      * <p><b>JA:</b> クライアントから機械の稼働が分かるとき真（プロパティ、ランプ、フラグ）。
      */
     static boolean isRunning(BlockEntity be) {
+        if (be instanceof com.miophas.singularity_iteration.common.blockentity.producer.mio_icif_pattern_storage) return false;
+        if (be instanceof com.miophas.singularity_iteration.common.machine.processing.WorkshopActivity.Source s)
+            return s.acousticActivity() > 0;
+        if (be instanceof com.miophas.singularity_iteration.core.platform.neoforge.energy.IndependentTransformerBlockEntity t)
+            return t.throughputRatio() > 0;
         if (MachineRunState.isRunning(be.getBlockState())) return true;
         if (be instanceof AbstractEnergyBlockEntity energy && energy.clientMachineStatus() == MachineStatus.RUNNING) return true;
         return be instanceof ClientRunState flag && flag.clientRunning();
@@ -209,8 +209,15 @@ public final class MachineSoundManager {
 
     private static final Map<BlockPos, MachineLoopSound> PLAYING = ClientState.perLevel(new HashMap<>(), MachineLoopSound::fadeOut);
     private static final Map<BlockPos, Profile> PENDING = ClientState.perLevel(new HashMap<>());
+    private static final List<MachineLoopSound> RETIRING = ClientState.perLevel(new ArrayList<>());
     private static int tick;
+    private static final WorkshopAcoustics WORKSHOP = new WorkshopAcoustics();
     private static long lastScanNanos;
+    private static long scans;
+
+    /** Read by the development scene after the scan, without formatting or logging inside the timed section. */
+    public static long scanCount() { return scans; }
+    public static long lastScanNanos() { return lastScanNanos; }
 
     private MachineSoundManager() {}
 
@@ -218,7 +225,7 @@ public final class MachineSoundManager {
     public static String describe() {
         StringBuilder b = new StringBuilder().append(String.format(Locale.ROOT, "scan %.3f ms; ", lastScanNanos / 1e6)).append(PLAYING.size()).append(" loops, ").append(PENDING.size()).append(" pending");
         PLAYING.forEach((pos, s) -> b.append(" | ").append(pos.toShortString()).append(' ').append(s.getLocation().getPath()));
-        return b.toString();
+        return b.append(WORKSHOP.describe(PLAYING.size() + PENDING.size())).toString();
     }
 
     @SubscribeEvent
@@ -227,14 +234,19 @@ public final class MachineSoundManager {
         ClientLevel level = mc.level;
         if (level == null || mc.player == null || mc.isPaused()) return;
         if (muted()) {
-            if (!PLAYING.isEmpty() || !PENDING.isEmpty()) stopAll();
+            stopAll();
             return;
         }
-        if (!PENDING.isEmpty()) startPhased(mc, level);
-        if (++tick % SCAN_INTERVAL != 0) return;
+        RETIRING.removeIf(s -> !LoopSounds.playing(s));
+        if (++tick % SCAN_INTERVAL != 0) {
+            WORKSHOP.admit(mc, liveSlots());
+            if (!PENDING.isEmpty()) startPending(mc, level);
+            return;
+        }
         long t0 = System.nanoTime();
         scan(mc, level);
         lastScanNanos = System.nanoTime() - t0;
+        scans++;
     }
 
     /**
@@ -258,7 +270,11 @@ public final class MachineSoundManager {
     @SubscribeEvent
     static void onPlaySound(PlaySoundEvent event) {
         SoundInstance sound = event.getSound();
-        if (sound != null && isMachineNoise(sound.getLocation()) && muted()) event.setSound(null);
+        if (sound == null || !isMachineNoise(sound.getLocation())) return;
+        if (muted()) event.setSound(null);
+        else if (sound.getLocation().getPath().equals("machine.complete") && FcsClientConfig.dynamicMacerator()
+            && sound.getSource() == SoundSource.BLOCKS && !sound.isRelative())
+            event.setSound(WORKSHOP.completion(sound, tick));
     }
 
     private static void scan(Minecraft mc, ClientLevel level) {
@@ -267,11 +283,23 @@ public final class MachineSoundManager {
         List<BlockPos> candidates = new ArrayList<>();
         Map<BlockPos, Profile> profiles = new HashMap<>();
         double r2 = RADIUS * RADIUS;
-        for (int cx = pcx - 1; cx <= pcx + 1; cx++) {
-            for (int cz = pcz - 1; cz <= pcz + 1; cz++) {
+        boolean dynamic = FcsClientConfig.dynamicMacerator();
+        int radius = dynamic ? 2 : 1;
+        Map<BlockPos, WorkshopSource> sources = new HashMap<>();
+        for (int cx = pcx - radius; cx <= pcx + radius; cx++) {
+            for (int cz = pcz - radius; cz <= pcz + radius; cz++) {
                 LevelChunk chunk = level.getChunkSource().getChunk(cx, cz, false);
                 if (chunk == null) continue;
+                boolean outer = Math.abs(cx - pcx) > 1 || Math.abs(cz - pcz) > 1;
                 for (BlockEntity be : chunk.getBlockEntities().values()) {
+                    if (dynamic && be.getBlockPos().distToCenterSqr(player) <= MaceratorMix.RANGE * MaceratorMix.RANGE) {
+                        var source = WorkshopSource.sample(be);
+                        if (source != null) {
+                            sources.put(be.getBlockPos(), source);
+                            continue;
+                        }
+                    }
+                    if (outer) continue;
                     Profile prof = profile(be.getBlockState().getBlock());
                     if (prof == SILENT || !isRunning(be)) continue;
                     BlockPos pos = be.getBlockPos();
@@ -284,37 +312,48 @@ public final class MachineSoundManager {
         candidates.sort((a, b) -> Double.compare(a.getCenter().distanceToSqr(player), b.getCenter().distanceToSqr(player)));
         // nearest machines first, at most MAX_PER_SOUND loops of one kind (a varied, uncluttered mix)
         List<BlockPos> wanted = new ArrayList<>(MAX_LOOPS);
-        Map<Profile, Integer> perKind = new IdentityHashMap<>();
+        Map<ResourceLocation, Integer> perKind = new HashMap<>();
+        if (!dynamic) WORKSHOP.reset();
+        else WORKSHOP.plan(mc, sources, tick);
+        int reserved = 0;
+        // Merge the two distance-ordered lists. A distant factory cannot borrow a closer one's priority.
         for (BlockPos pos : candidates) {
-            if (wanted.size() >= MAX_LOOPS) break;
+            double d = pos.getCenter().distanceTo(player);
+            while (wanted.size() + reserved < MAX_LOOPS && WORKSHOP.distance(reserved) <= d) reserved++;
+            if (wanted.size() + reserved >= MAX_LOOPS) break;
             Profile prof = profiles.get(pos);
-            int n = perKind.getOrDefault(prof, 0);
+            ResourceLocation id = prof.sound.get().getLocation();
+            int n = perKind.getOrDefault(id, 0);
             if (n >= MAX_PER_SOUND) continue;
-            perKind.put(prof, n + 1);
+            perKind.put(id, n + 1);
             wanted.add(pos);
         }
-
         for (Iterator<Map.Entry<BlockPos, MachineLoopSound>> it = PLAYING.entrySet().iterator(); it.hasNext(); ) {
             var e = it.next();
             if (!wanted.contains(e.getKey()) || !LoopSounds.playing(e.getValue())) {
                 e.getValue().fadeOut();
+                if (LoopSounds.playing(e.getValue())) RETIRING.add(e.getValue());
                 it.remove();
             }
         }
-        PENDING.keySet().removeIf(p -> !wanted.contains(p));
+        if (dynamic) WORKSHOP.apply(mc, MAX_LOOPS - wanted.size(), liveSlots());
+        PENDING.keySet().removeIf(p -> !wanted.contains(p) || PENDING.get(p) != profiles.get(p));
         for (BlockPos pos : wanted) {
             if (PLAYING.containsKey(pos) || PENDING.containsKey(pos)) continue;
             Profile prof = profiles.get(pos);
-            if (prof.phased) PENDING.put(pos, prof); else start(mc, pos, prof);
+            if (prof.phased || liveSlots() <= WORKSHOP.liveVoices()) PENDING.put(pos, prof);
+            else start(mc, pos, prof);
         }
     }
 
-    /** Phased loops start exactly on the machine's animation cycle boundary (unused since 0.1.11.353). */
-    private static void startPhased(Minecraft mc, ClientLevel level) {
+    private static int liveSlots() { return MAX_LOOPS - PLAYING.size() - RETIRING.size(); }
+
+    private static void startPending(Minecraft mc, ClientLevel level) {
         long time = level.getGameTime();
         for (Iterator<Map.Entry<BlockPos, Profile>> it = PENDING.entrySet().iterator(); it.hasNext(); ) {
             var e = it.next();
-            if ((time + MachineRunState.phaseOffset(e.getKey())) % MachineRunState.CYCLE_TICKS == 0) {
+            if (liveSlots() <= WORKSHOP.liveVoices()) return;
+            if (!e.getValue().phased || (time + MachineRunState.phaseOffset(e.getKey())) % MachineRunState.CYCLE_TICKS == 0) {
                 start(mc, e.getKey(), e.getValue());
                 it.remove();
             }
@@ -330,6 +369,8 @@ public final class MachineSoundManager {
     }
 
     private static void stopAll() {
+        WORKSHOP.reset();
+        RETIRING.addAll(PLAYING.values());
         PLAYING.values().forEach(MachineLoopSound::fadeOut);
         PLAYING.clear();
         PENDING.clear();

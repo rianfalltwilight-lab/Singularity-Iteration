@@ -1,6 +1,7 @@
 package com.miophas.singularity_iteration.common.blockentity.generator;
 
 import com.miophas.singularity_iteration.core.prefab.state.StateIO;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopActivity;
 import com.miophas.singularity_iteration.common.registry.mio_icif_block_entities;
 import com.miophas.singularity_iteration.core.prefab.blockentity.AbstractGeneratorBlockEntity;
 import com.miophas.singularity_iteration.core.prefab.inventory.SlotLayout;
@@ -43,7 +44,11 @@ import com.miophas.singularity_iteration.core.api.machine.MachineProblem.Unit;
  *   6个= 64 EU/t
  */
 @SuppressWarnings("null")
-public class mio_icif_rt_generator extends AbstractGeneratorBlockEntity {
+public class mio_icif_rt_generator extends AbstractGeneratorBlockEntity implements WorkshopActivity.Source {
+    // The front lamp indicates fuel, even when the buffer cannot take any EU.
+    private final WorkshopActivity generation = new WorkshopActivity((byte) 41);
+
+    @Override public WorkshopActivity workshopActivity() { return generation; }
 
     // 槽位数量：6个靶丸槽位
     public static final int SLOT_COUNT = 6;
@@ -111,6 +116,7 @@ public class mio_icif_rt_generator extends AbstractGeneratorBlockEntity {
             blockEntity.getEnergyStorage().getAmount() < blockEntity.getEnergyStorage().getCapacity()) {
             blockEntity.generateEnergyInternal();
         }
+        blockEntity.generation.tick(blockEntity);
 
         blockEntity.chart.tick(level.getGameTime(), blockEntity.lastEu * 10);   // x10: tenths of an EU/t
 
@@ -134,7 +140,7 @@ public class mio_icif_rt_generator extends AbstractGeneratorBlockEntity {
     private void generateEnergyInternal() {
         if (currentGenerationRate > 0) {
             double eu = currentGenerationRate * coldSide().factor() * outputScale();
-            produce(eu);   // 0.1.8.4 multiplier; 0.1.11.13: the framework's sink
+            if (produce(eu) > 0) generation.moved(1); // Count fractional EU only after the sink accepts them.
             lastEu = eu;
         }
     }
@@ -229,6 +235,7 @@ public class mio_icif_rt_generator extends AbstractGeneratorBlockEntity {
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        generation.state(s);
         cachedPelletCount = s.io("CachedPelletCount", cachedPelletCount, StateIO.READING);
         currentGenerationRate = s.io("CurrentGenerationRate", currentGenerationRate, StateIO.READING);
         if (s.loading()) {

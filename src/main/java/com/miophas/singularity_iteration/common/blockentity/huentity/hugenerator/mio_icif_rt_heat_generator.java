@@ -1,6 +1,7 @@
 package com.miophas.singularity_iteration.common.blockentity.huentity.hugenerator;
 
 import com.miophas.singularity_iteration.core.prefab.state.StateIO;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopActivity;
 import com.miophas.singularity_iteration.core.prefab.blockentity.AbstractHeatGeneratorBlockEntity;
 import com.miophas.singularity_iteration.common.registry.mio_icif_block_entities;
 import com.miophas.singularity_iteration.core.prefab.inventory.MachineItemHandler;
@@ -42,7 +43,10 @@ import com.miophas.singularity_iteration.core.api.machine.MachineProblem.Cause;
  *   6 pellets = 64 HU/t
  */
 @SuppressWarnings("null")
-public class mio_icif_rt_heat_generator extends AbstractHeatGeneratorBlockEntity implements BlockEntityCapabilities.ItemOwner, BlockEntityCapabilities.HeatOwner {
+public class mio_icif_rt_heat_generator extends AbstractHeatGeneratorBlockEntity implements BlockEntityCapabilities.ItemOwner, BlockEntityCapabilities.HeatOwner, WorkshopActivity.Source {
+    private final WorkshopActivity delivery = new WorkshopActivity((byte) 42);
+
+    @Override public WorkshopActivity workshopActivity() { return delivery; }
 
     // Number of slots: 6 pellet slots.
 public static final int SLOT_COUNT = 6;
@@ -101,6 +105,8 @@ private int currentHeatRate = 0;
         blockEntity.cachedPelletCount = count;
         blockEntity.currentHeatRate = HEAT_RATES[count];
         long taken = ThermalOutput.offer(ThermalOutput.front(blockEntity), blockEntity.currentHeatRate);
+        if (taken > 0) blockEntity.delivery.moved(1);
+        blockEntity.delivery.tick(blockEntity);
         blockEntity.untaken = taken > 0 ? 0 : blockEntity.untaken + 1;
         // 对齐原版 IC2：激活状态只看“是否有靶丸在产热”，不看本 tick 是否真的输出出去了
         boolean active = blockEntity.currentHeatRate > 0;
@@ -189,6 +195,7 @@ private int currentHeatRate = 0;
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        delivery.state(s);
         s.off(StateIO.READING, "CachedPelletCount", "CurrentHeatRate");
         if (s.loading()) {
             cachedPelletCount = -1;

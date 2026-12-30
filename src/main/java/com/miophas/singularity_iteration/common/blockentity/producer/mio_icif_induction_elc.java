@@ -3,6 +3,7 @@ package com.miophas.singularity_iteration.common.blockentity.producer;
 import com.miophas.singularity_iteration.core.api.machine.SpecSheet;
 import com.miophas.singularity_iteration.core.api.machine.SettingSheet;
 import com.miophas.singularity_iteration.common.machine.Explain;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopThermal;
 import com.miophas.singularity_iteration.core.api.machine.MachineProblem;
 import com.miophas.singularity_iteration.core.prefab.inventory.SlotType;
 import com.miophas.singularity_iteration.core.prefab.state.StateIO;
@@ -54,7 +55,10 @@ import net.minecraft.server.level.ServerPlayer;
  * - 最大持续耗电约128EU/t（MV）
  */
 @SuppressWarnings("null")
-public class mio_icif_induction_elc extends AbstractProcessingMachineBlockEntity {
+public class mio_icif_induction_elc extends AbstractProcessingMachineBlockEntity implements WorkshopThermal.Source {
+    private final WorkshopThermal thermal = WorkshopThermal.induction();
+
+    @Override public WorkshopThermal acousticThermal() { return thermal; }
     // Per-call-site recipe memo: canWork() runs every tick, getRecipeFor is a linear scan.
     // electric_furnace recipes (recipe API, datapacks) first, then vanilla smelting
     private final ElectricSmelting recipeCache1 = new ElectricSmelting();
@@ -434,7 +438,12 @@ public class mio_icif_induction_elc extends AbstractProcessingMachineBlockEntity
             return;
         }
 
+        int completed = blockEntity.finishedOperations();
         AbstractProcessingMachineBlockEntity.tick(level, pos, state, blockEntity);
+        // Completion clears isWorking in the same tick, including batches above one smelt per tick.
+        blockEntity.thermal.observe(blockEntity, (blockEntity.temperature - AMBIENT) / (MAX_TEMPERATURE - AMBIENT),
+            blockEntity.heaterDraw / (double) HEATER_EU, blockEntity.isWorking || completed != blockEntity.finishedOperations(),
+            blockEntity.smeltRate());
 
         blockEntity.syncLit(level, pos, state, StandardMachineBlock.LIT);   // 0.1.10.38: off after LIT_OFF_DELAY idle ticks
     }
@@ -517,6 +526,7 @@ public class mio_icif_induction_elc extends AbstractProcessingMachineBlockEntity
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        thermal.state(s);
         heatHold = s.io("heat_hold", heatHold);
         if (s.loading()) {
             CompoundTag tag = s.tag();

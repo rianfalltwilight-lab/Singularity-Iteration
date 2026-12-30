@@ -1,5 +1,6 @@
 package com.miophas.singularity_iteration.common.blockentity.producer;
 
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopActivity;
 import com.miophas.singularity_iteration.core.api.machine.SpecSheet;
 import com.miophas.singularity_iteration.core.prefab.inventory.ItemHandlerContainer;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
@@ -37,7 +38,10 @@ import com.miophas.singularity_iteration.core.prefab.inventory.StoredItems;
 import net.minecraft.util.Mth;
 
 @SuppressWarnings("null")
-public class mio_icif_item_buffer_elc extends StatefulBlockEntity implements ItemHandlerContainer, WorldlyContainer, MenuProvider, IItemBuffer, BlockEntityCapabilities.ItemOwner {
+public class mio_icif_item_buffer_elc extends StatefulBlockEntity implements ItemHandlerContainer, WorldlyContainer, MenuProvider, IItemBuffer, BlockEntityCapabilities.ItemOwner, WorkshopActivity.Source {
+    private final WorkshopActivity activity = new WorkshopActivity(WorkshopActivity.BUFFER);
+
+    @Override public WorkshopActivity workshopActivity() { return activity; }
 
     private static final List<Direction> ALL_DIRECTIONS = List.of(Direction.values());
 
@@ -141,6 +145,7 @@ public class mio_icif_item_buffer_elc extends StatefulBlockEntity implements Ite
         if (second.ejectorCount > 0) blockEntity.bufferEjectItems(second, 0, contentSlots);
         if (first.pullingCount > 0) blockEntity.bufferPullItems(first, 0, contentSlots);
         if (second.pullingCount > 0) blockEntity.bufferPullItems(second, 0, contentSlots);
+        blockEntity.activity.tick(blockEntity);
     }
 
     private void bufferEjectItems(MachineUpgradeStats stats, int slotStart, int slotCount) {
@@ -155,7 +160,9 @@ public class mio_icif_item_buffer_elc extends StatefulBlockEntity implements Ite
             for (Direction dir : targetDirs) {
                 IItemHandler target = neighbours[dir.ordinal()];
                 if (target == null) continue;
-                if (ItemMoves.push(this, itemHandler, slot, target, maxPerTick) > 0) {
+                int moved = ItemMoves.push(this, itemHandler, slot, target, maxPerTick);
+                if (moved > 0) {
+                    activity.moved(moved);
                     stack = itemHandler.getStackInSlot(slot);
                     if (stack.isEmpty()) break;
                 }
@@ -175,7 +182,11 @@ public class mio_icif_item_buffer_elc extends StatefulBlockEntity implements Ite
             for (Direction dir : targetDirs) {
                 IItemHandler source = neighbours[dir.ordinal()];
                 if (source == null) continue;
-                if (ItemMoves.pull(this, source, itemHandler, slot, maxPerTick) > 0) break;
+                int moved = ItemMoves.pull(this, source, itemHandler, slot, maxPerTick);
+                if (moved > 0) {
+                    activity.moved(moved);
+                    break;
+                }
                 // 0.1.11.384: an empty slot takes anything, so this neighbour has nothing to give this tick
                 if (current.isEmpty()) neighbours[dir.ordinal()] = null;
             }
@@ -266,6 +277,7 @@ public class mio_icif_item_buffer_elc extends StatefulBlockEntity implements Ite
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        activity.state(s);
         s.items("items", itemHandler);
         if (s.loading()) upgradeStatsDirty = true;
     }

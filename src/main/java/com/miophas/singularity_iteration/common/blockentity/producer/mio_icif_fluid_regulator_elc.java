@@ -1,5 +1,6 @@
 package com.miophas.singularity_iteration.common.blockentity.producer;
 
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopActivity;
 import com.miophas.singularity_iteration.core.api.machine.SpecSheet;
 import com.miophas.singularity_iteration.core.api.machine.SettingSheet;
 import net.minecraft.network.chat.Component;
@@ -29,7 +30,10 @@ import com.miophas.singularity_iteration.core.prefab.fluid.SidedFluidHandler;
 import com.miophas.singularity_iteration.core.runtime.energy.ContainerToTank;
 
 @SuppressWarnings("null")
-public class mio_icif_fluid_regulator_elc extends AbstractProcessingMachineBlockEntity implements BlockEntityCapabilities.FluidOwner {
+public class mio_icif_fluid_regulator_elc extends AbstractProcessingMachineBlockEntity implements BlockEntityCapabilities.FluidOwner, WorkshopActivity.Source {
+    private final WorkshopActivity activity = new WorkshopActivity(WorkshopActivity.REGULATOR);
+
+    @Override public WorkshopActivity workshopActivity() { return activity; }
 
     private static final SlotLayout LAYOUT = SlotLayout.builder()
         .battery()
@@ -141,6 +145,7 @@ public class mio_icif_fluid_regulator_elc extends AbstractProcessingMachineBlock
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        activity.state(s);
         outputmb = s.io("outputmb", outputmb, StateIO.SYNC);
         mode = s.io("mode", mode, StateIO.SYNC);
         s.beside(tag -> fluidTank.writeToNBT(s.registries(), tag), tag -> fluidTank.readFromNBT(s.registries(), tag), StateIO.SYNC);
@@ -215,7 +220,8 @@ public class mio_icif_fluid_regulator_elc extends AbstractProcessingMachineBlock
 
         FluidStack drained = fluidTank.drain(amount, IFluidHandler.FluidAction.EXECUTE);
         if (!drained.isEmpty()) {
-            target.fill(drained, IFluidHandler.FluidAction.EXECUTE);
+            int accepted = target.fill(drained, IFluidHandler.FluidAction.EXECUTE);
+            activity.moved(accepted, mode == 0 ? TICK_RATE : 1);
             apiUseEnergy(ENERGY_PER_OPERATION, false);
             return true;
         }
@@ -249,6 +255,7 @@ public class mio_icif_fluid_regulator_elc extends AbstractProcessingMachineBlock
 
     public static void tick(Level level, BlockPos pos, BlockState state, mio_icif_fluid_regulator_elc blockEntity) {
         AbstractProcessingMachineBlockEntity.tick(level, pos, state, blockEntity);
+        if (!level.isClientSide()) blockEntity.activity.tick(blockEntity);
     }
 
 }

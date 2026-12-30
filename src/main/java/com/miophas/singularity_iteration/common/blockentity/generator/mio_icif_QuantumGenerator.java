@@ -3,6 +3,7 @@ package com.miophas.singularity_iteration.common.blockentity.generator;
 import com.miophas.singularity_iteration.core.api.machine.SettingSheet;
 import com.miophas.singularity_iteration.core.api.machine.SpecSheet;
 import com.miophas.singularity_iteration.core.prefab.state.StateIO;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopActivity;
 import com.miophas.singularity_iteration.core.prefab.blockentity.AbstractEnergyBlockEntity;
 import com.miophas.singularity_iteration.common.registry.mio_icif_block_entities;
 import com.miophas.singularity_iteration.core.api.energy.storage.CableTier;
@@ -30,7 +31,10 @@ import com.miophas.singularity_iteration.core.api.machine.MachineProblem.Unit;
  * - 电压等级: IV，每 tick 一个包
  */
 @SuppressWarnings("null")
-public class mio_icif_QuantumGenerator extends AbstractEnergyBlockEntity implements IComparatorSource, IGeneratorBlock {
+public class mio_icif_QuantumGenerator extends AbstractEnergyBlockEntity implements IComparatorSource, IGeneratorBlock, WorkshopActivity.Source {
+    private final WorkshopActivity generation = new WorkshopActivity((byte) 40);
+
+    @Override public WorkshopActivity workshopActivity() { return generation; }
 
     // 默认配置 (参考ASP)
     /** 0.1.11.12: an endgame generator (was 512 EU/t at HV); 0.1.11.103: made from both solar routes' top panels. */
@@ -115,10 +119,11 @@ public class mio_icif_QuantumGenerator extends AbstractEnergyBlockEntity impleme
             long energyToGenerate = Math.min(GeneratorOutput.eu(blockEntity, blockEntity.production),   // 0.1.8.4
                 blockEntity.energyStorage.getCapacity() - blockEntity.energyStorage.getAmount());
             if (energyToGenerate > 0) {
-                blockEntity.apiGenerateEnergy(energyToGenerate, false);
+                if (blockEntity.apiGenerateEnergy(energyToGenerate, false) > 0) blockEntity.generation.moved(1);
                 blockEntity.lastGenerated = energyToGenerate;
             }
         }
+        blockEntity.generation.tick(blockEntity);
 
         // 0.1.10.10 (D1): save mark only (setChanged() every tick also updated the six neighbours)
         TickMarks.saved(blockEntity);
@@ -163,6 +168,7 @@ public class mio_icif_QuantumGenerator extends AbstractEnergyBlockEntity impleme
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        generation.state(s);
         production = Math.max(DEFAULT_PRODUCTION, s.io("Production", production, StateIO.SYNC));
         tier = Math.clamp(s.io("Tier", tier, StateIO.SYNC), DEFAULT_TIER, 14);
         active = s.io("Active", active, StateIO.SYNC);

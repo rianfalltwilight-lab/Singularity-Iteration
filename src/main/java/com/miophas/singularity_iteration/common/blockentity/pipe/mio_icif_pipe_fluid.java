@@ -1,6 +1,8 @@
 package com.miophas.singularity_iteration.common.blockentity.pipe;
 
 import com.miophas.singularity_iteration.core.prefab.state.StateIO;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopFlow;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopSignalPacket;
 import com.miophas.singularity_iteration.core.api.machine.SpecSheet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -41,7 +43,15 @@ import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
  * 3. 管道间采用均衡分配算法，防止循环和死 * 4. 使用简单的冲存储，容量基于传输速率
  */
 @SuppressWarnings("null")
-public class mio_icif_pipe_fluid extends mio_icif_pipe_default implements BlockEntityCapabilities.FluidOwner {
+public class mio_icif_pipe_fluid extends mio_icif_pipe_default implements BlockEntityCapabilities.FluidOwner, WorkshopSignalPacket.Receiver {
+    private WorkshopFlow flow;
+    public WorkshopFlow acousticFlow() { return flow; }
+    private WorkshopFlow meter() {
+        if (flow == null) flow = new WorkshopFlow();
+        return flow;
+    }
+    @Override public void acceptAcousticSample(WorkshopSignalPacket packet) { meter().receiveDelta(packet); }
+
 
     public static final String PIPE_TYPE = "fluid";
 
@@ -93,6 +103,7 @@ public class mio_icif_pipe_fluid extends mio_icif_pipe_default implements BlockE
     @Override
     protected void doTransfer() {
         if (transferring || !liveOwner()) return;
+        if (flow != null) flow.tick(this, outputRate);
         if (shownEmpty == null) shownEmpty = bufferFluid.isEmpty();   // the look before this pipe's first move
 
         if (level.getGameTime() < retryAfter) { syncVisual(); return; }
@@ -210,8 +221,11 @@ public class mio_icif_pipe_fluid extends mio_icif_pipe_default implements BlockE
                     LevelChunk.EntityCreationType.CHECK) == neighbor;
         };
         // A thrown call may have accepted; keep its reservation for this Tick.
+        var face = transfers[side.ordinal()];
+        var medium = (face.hasPending() ? face.pending() : bufferFluid).getFluid();
         int moved = transfers[side.ordinal()].move(internalHandler, target, reserved, current);
         if (external) externalBudget.settle(reserved, moved);
+        if (moved > 0) meter().moved(moved, medium.getFluidType().getViscosity());
         return moved;
     }
 
@@ -507,6 +521,7 @@ public class mio_icif_pipe_fluid extends mio_icif_pipe_default implements BlockE
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        if (flow != null || (s.receiving() && s.has("si_flow"))) meter().state(s);
         for (int i = 0; i < transfers.length; i++) {
             var transfer = transfers[i];
             s.part("scex_transfer_" + i, () -> transfer.save(s.registries()), t -> transfer.load(s.registries(), t));

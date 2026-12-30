@@ -7,6 +7,7 @@ import com.miophas.singularity_iteration.core.runtime.NeighbourCaps;
 import com.miophas.singularity_iteration.core.prefab.state.StateIO;
 import com.miophas.singularity_iteration.common.block.environment.fluid.mio_icif_fluids;
 import com.miophas.singularity_iteration.common.blockentity.MachineConversion;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopThermal;
 import com.miophas.singularity_iteration.common.registry.mio_icif_blocks;
 import com.miophas.singularity_iteration.core.prefab.blockentity.AbstractHeatBlockEntity;
 import com.miophas.singularity_iteration.common.registry.mio_icif_block_entities;
@@ -59,7 +60,10 @@ HU 热量
  * - 使用普通水会钙化，蒸馏水不
  */
 @SuppressWarnings("null")
-public class mio_icif_steam_generator extends AbstractHeatBlockEntity implements BlockEntityCapabilities.ItemOwner, BlockEntityCapabilities.FluidOwner, BlockEntityCapabilities.HeatOwner {
+public class mio_icif_steam_generator extends AbstractHeatBlockEntity implements BlockEntityCapabilities.ItemOwner, BlockEntityCapabilities.FluidOwner, BlockEntityCapabilities.HeatOwner, WorkshopThermal.Source {
+    private final WorkshopThermal thermal = WorkshopThermal.boiler();
+
+    @Override public WorkshopThermal acousticThermal() { return thermal; }
 
     private static final SlotLayout LAYOUT = SlotLayout.builder()
         .extra(2)
@@ -85,6 +89,7 @@ public static final float HEAT_PER_HU = 5.0E-4F;   //
     public static final float MAX_SYSTEM_HEAT = 500.0F; // 系统热量上限（超过爆炸）
     public static final int MAX_HU_PER_TICK = 1200;     // 
     public static final int STEAM_EXPANSION = 100;      // 1mB
+    private static final double RATED_STEAM = Math.floor(MAX_HU_PER_TICK / huPerMb(0)) * STEAM_EXPANSION;
     public static final int MAX_PRESSURE = 300;         // 压力阀上限（bar）
     public static final int MAX_INPUT_MB = 1000;        // 给水量上限（mB/t）
     public static final int SUPERHEATED_PRESSURE = 220; // 从该压力起目标温度达到 374℃，产出过热蒸汽
@@ -168,7 +173,8 @@ IC2 风格
         if (level.isClientSide()) return;
 
         // 原版 IC2（L67）：systemHeat 每 tick 的下限 = 生物群系温度
-        blockEntity.systemHeat = Math.max(blockEntity.systemHeat, blockEntity.biomeTemperature());
+        int ambient = blockEntity.biomeTemperature();
+        blockEntity.systemHeat = Math.max(blockEntity.systemHeat, ambient);
 
         boolean calcified = blockEntity.isCalcified();
 
@@ -199,6 +205,12 @@ IC2 风格
         if (wasWorking != blockEntity.isWorking) {
             blockEntity.updateBlockState(blockEntity.isWorking);
         }
+
+        // A calcified boiler skips work() and keeps the previous GUI counters. Count only this tick's transfers.
+        int steam = blockEntity.isWorking ? blockEntity.lastSteamOutput : 0;
+        blockEntity.thermal.observe(blockEntity, (blockEntity.systemHeat - ambient) / (MAX_SYSTEM_HEAT - ambient),
+            blockEntity.isWorking ? blockEntity.lastHeatInput / (double) MAX_HU_PER_TICK : 0,
+            steam > 0, steam / RATED_STEAM, blockEntity.pressure);
 
         // 0.1.10.10 (D1): save mark only (setChanged() every tick also updated the six neighbours)
         TickMarks.saved(blockEntity);
@@ -529,6 +541,7 @@ IC2 风格
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        thermal.state(s);
         s.tank("waterTank", waterTank);
         s.tank("steamTank", steamTank);
         s.items("items", itemHandler);

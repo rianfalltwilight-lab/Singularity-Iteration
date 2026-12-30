@@ -97,6 +97,8 @@ public final class FcsClientConfig {
     public static final ModConfigSpec.BooleanValue JETPACK_CUES;
     /** 0.1.10.14: machine working sounds (the loops and the job-finished chime). */
     public static final ModConfigSpec.BooleanValue MACHINE_SOUNDS;
+    public static final ModConfigSpec.BooleanValue DYNAMIC_MACERATOR;
+    public static final ModConfigSpec.BooleanValue MACERATOR_EFFECTS;
     /** 0.1.8.5: nano suit HUD and effects. */
     public static final ModConfigSpec.BooleanValue NANO_HUD;
     public static final ModConfigSpec.BooleanValue NANO_REFRACTION;
@@ -169,6 +171,12 @@ public final class FcsClientConfig {
         JETPACK_CUES = b.comment("Ignition and shutdown sounds of the thrusters.").define("jetpack_cues", true);
         MACHINE_SOUNDS = b.comment("Working sounds of machines: their loops and the job-finished chime. Alarms, explosions and tool sounds",
                 "still play. Soundproof Earmuffs mute the same sounds while worn.").define("machine_sounds", true);
+        DYNAMIC_MACERATOR = b.comment("Mix factory machines, generators and energy terminals by load, distance and surroundings.",
+                "On compatible servers the sound also follows machine activity.",
+                "Disable to restore the original loops.").define("dynamic_macerator", true);
+        MACERATOR_EFFECTS = b.comment("OpenAL filters and shared room reverb for dynamic workshop sounds.",
+                "Keeps the layered mix if disabled or unsupported. Defers to Sound Physics Remastered.")
+            .define("macerator_effects", true);
         b.pop();
         b.push("suit_visuals");
         HAND_ARMOR_FIRST_PERSON = b.comment("Nano and quantum chestplates show their arm armor and hand cover on your first-person arm.")
@@ -317,6 +325,8 @@ public final class FcsClientConfig {
     public static float jetpackVolume() { return loaded() ? JETPACK_VOLUME.get().floatValue() : 1.0F; }
     public static boolean jetpackCues() { return !loaded() || JETPACK_CUES.get(); }
     public static boolean machineSounds() { return !loaded() || MACHINE_SOUNDS.get(); }
+    public static boolean dynamicMacerator() { return !loaded() || DYNAMIC_MACERATOR.get(); }
+    public static boolean maceratorEffects() { return !loaded() || MACERATOR_EFFECTS.get(); }
 
     public static boolean nanoHud() { return !loaded() || NANO_HUD.get(); }
     public static boolean nanoRefraction() { return !loaded() || NANO_REFRACTION.get(); }

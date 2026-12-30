@@ -4,6 +4,7 @@ package com.miophas.singularity_iteration.common.blockentity.huentity.hugenerato
 import com.miophas.singularity_iteration.core.api.machine.SettingSheet;
 import com.miophas.singularity_iteration.core.api.machine.SpecSheet;
 import com.miophas.singularity_iteration.core.prefab.state.StateIO;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopActivity;
 import com.miophas.singularity_iteration.common.registry.mio_icif_block_entities;
 import com.miophas.singularity_iteration.core.prefab.blockentity.AbstractProcessingMachineBlockEntity;
 import com.miophas.singularity_iteration.core.prefab.inventory.MachineItemHandler;
@@ -37,7 +38,10 @@ import com.miophas.singularity_iteration.core.api.machine.MachineProblem.Unit;
 /** Independent R106 adapter. R102 normal fixed-binary observations specify 1 EU/HU and 10 HU/coil/tick.
  * R104 public SI ABI specifies inventory/menu integration. The predecessor body was never opened. */
 public class mio_icif_heat_generator_elc extends AbstractProcessingMachineBlockEntity
-        implements IHeatGeneratorBlock, IMioIcifCapabilities.IHeatStorage, BlockEntityCapabilities.HeatOwner {
+        implements IHeatGeneratorBlock, IMioIcifCapabilities.IHeatStorage, BlockEntityCapabilities.HeatOwner, WorkshopActivity.Source {
+    private final WorkshopActivity heater = new WorkshopActivity((byte) 46);
+    @Override public WorkshopActivity workshopActivity() { return heater; }
+
     public static final int BATTERY_SLOT=0, COIL_SLOT_START=1, COIL_SLOT_COUNT=10, TOTAL_SLOTS=11;
     /** IC2 getMaxHeatEmittedPerTick() 的绝对上限：10 枚线圈 × 10 HU/t。 */
     private static final int MAX_HEAT=100;
@@ -128,6 +132,8 @@ public class mio_icif_heat_generator_elc extends AbstractProcessingMachineBlockE
         }
         // 对齐原版 IC2：缓冲已满时不算“停机”（IC2 的激活状态在缓冲满时保持上一次的值），
         // 否则用热方满时会在 100/0 之间抖动。
+        m.heater.moved(made);
+        m.heater.tick(m);
         boolean bufferFull=generation>0 && m.heat>=generation;
         m.isWorking=generation>0 && (made>0||bufferFull);m.progress=m.isWorking?1:0;
         var actual=m.getBlockState();
@@ -227,6 +233,7 @@ public class mio_icif_heat_generator_elc extends AbstractProcessingMachineBlockE
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        heater.state(s);
         CompoundTag tag = s.tag();
         if (s.saving()) {
             var saved=new CompoundTag();saved.putInt("version",1);

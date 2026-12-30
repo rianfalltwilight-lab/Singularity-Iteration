@@ -3,6 +3,7 @@ package com.miophas.singularity_iteration.common.blockentity.huentity.hugenerato
 import com.miophas.singularity_iteration.core.prefab.inventory.ItemHandlerContainer;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import com.miophas.singularity_iteration.core.prefab.state.StateIO;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopActivity;
 import com.miophas.singularity_iteration.common.blockentity.generator.SemifluidFuels;
 import com.miophas.singularity_iteration.common.registry.mio_icif_block_entities;
 import com.miophas.singularity_iteration.core.prefab.inventory.SlotLayout;
@@ -42,7 +43,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
  * 通过燃烧沼气液体来产生热能
  */
 @SuppressWarnings("null")
-public class mio_icif_fluid_heat_generator extends AbstractHeatBlockEntity implements ItemHandlerContainer, WorldlyContainer, BlockEntityCapabilities.ItemOwner, BlockEntityCapabilities.HeatOwner {
+public class mio_icif_fluid_heat_generator extends AbstractHeatBlockEntity implements ItemHandlerContainer, WorldlyContainer, BlockEntityCapabilities.ItemOwner, BlockEntityCapabilities.HeatOwner, WorkshopActivity.Source {
+    private final WorkshopActivity delivery = new WorkshopActivity((byte) 44);
+
+    @Override public WorkshopActivity workshopActivity() { return delivery; }
 
     private static final SlotLayout LAYOUT = SlotLayout.builder()
         .extra(1)
@@ -101,6 +105,7 @@ public class mio_icif_fluid_heat_generator extends AbstractHeatBlockEntity imple
 
         blockEntity.handleFuelBucketSlot();
         blockEntity.burnFluid();
+        blockEntity.delivery.tick(blockEntity);
 
         boolean wasActive = state.getValue(StandardMachineBlock.ACTIVE);
         boolean shouldBeActive = blockEntity.isWorking;
@@ -150,6 +155,7 @@ public class mio_icif_fluid_heat_generator extends AbstractHeatBlockEntity imple
             ThermalOutput.front(this),
             Math.min(rate, scexHeatCredit));
         scexHeatCredit -= accepted;
+        if (accepted > 0) delivery.moved(1);
         untaken = accepted > 0 ? 0 : untaken + 1;
         // 输出读数用粘滞的“最近一次实际输出”，不要用实时 credit：
         // 1 mB = heatPerMb(=2×rate) HU，credit 每 tick 就在 0 与 rate 之间交替，直接显示会变成 0/32 方波。
@@ -218,6 +224,7 @@ public class mio_icif_fluid_heat_generator extends AbstractHeatBlockEntity imple
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        delivery.state(s);
         s.items("Items", itemHandler);
         burnTime = s.io("burnTime", burnTime);
         maxBurnTime = s.io("maxBurnTime", maxBurnTime);

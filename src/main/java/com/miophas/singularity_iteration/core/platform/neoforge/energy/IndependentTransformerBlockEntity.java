@@ -9,6 +9,7 @@ import com.miophas.singularity_iteration.core.prefab.state.StateIO;
 import com.miophas.singularity_iteration.core.runtime.energy.engine.NetworkCell;
 import com.miophas.singularity_iteration.core.runtime.energy.engine.EnergyAmount;
 import com.miophas.singularity_iteration.core.runtime.energy.engine.TransformerAccounting;
+import com.miophas.singularity_iteration.core.runtime.energy.grid.EnergyNetGlobal;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -38,6 +39,9 @@ public final class IndependentTransformerBlockEntity extends StatefulBlockEntity
     private volatile NetworkCell cell;
     private boolean modeObserved;
     private volatile boolean observedStepUp;
+    private static final int FLOW_TICKS = 10, FLOW_STEPS = 16;
+    private double sampledInput, sampledOutput;
+    private int flowTicks, throughputBand;
 
     public record Snapshot(NetworkCell.Quote energy, BlockState state, int mode,
                            boolean stepUp, TransformerAccounting.Configuration limits) { }
@@ -91,6 +95,28 @@ public final class IndependentTransformerBlockEntity extends StatefulBlockEntity
     /** Packet size on the high-voltage side. This implementation uses a 4x step per tier, the same as the legacy CableTier sequence. */
     public long highPacket() { return lowPacket * 4; }
 
+    /** Observed load over ten settled frames. The active block property only indicates step-up mode. */
+    public double throughputRatio() { return throughputBand / (double) FLOW_STEPS; }
+
+    private void sampleThroughput() {
+        var flow = EnergyNetGlobal.getNodeStats(level, worldPosition);
+        if (flow != null) {
+            sampledInput += flow.energyIn();
+            sampledOutput += flow.energyOut();
+        }
+        if (++flowTicks < FLOW_TICKS) return;
+        // Both sides can transfer in one frame. A constant buffer may still be at full load.
+        double rating = (double) highPacket() * FLOW_TICKS;
+        double ratio = Math.max(sampledInput, sampledOutput) / rating;
+        int next = ratio > 0 ? Math.clamp(Math.round(ratio * FLOW_STEPS), 1, FLOW_STEPS) : 0;
+        sampledInput = sampledOutput = 0;
+        flowTicks = 0;
+        if (throughputBand != next) {
+            throughputBand = next;
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
+        }
+    }
+
     /** Buffer capacity. It uses the legacy formula (low-side rating x 8). */
     public double bufferCapacity() { return lowPacket * 8.0d; }
 
@@ -115,6 +141,7 @@ public final class IndependentTransformerBlockEntity extends StatefulBlockEntity
     /** Observe public redstone input once per world frame; energy changes do not renew routing. */
     public boolean refreshMode() {
         requireServerThread();
+        sampleThroughput();
         boolean stepUp = stepUpNow();
         boolean changed = modeObserved && observedStepUp != stepUp;
         modeObserved = true;
@@ -215,6 +242,9 @@ public final class IndependentTransformerBlockEntity extends StatefulBlockEntity
             tag.putBoolean("active", observedStepUp);
         }
         if (s.loading()) {
+            sampledInput = sampledOutput = 0;
+            flowTicks = 0;
+            throughputBand = s.receiving() ? Math.clamp(tag.getByte("si_throughput"), 0, FLOW_STEPS) : 0;
             // Legacy saves use buffer_long / buffer_fraction / redstone_signal.
             // This code moves them to the new names one time, so that stored energy is not lost after the change.
             if (tag.contains("buffer_long")) {
@@ -237,13 +267,14 @@ public final class IndependentTransformerBlockEntity extends StatefulBlockEntity
     }
 
     /**
-     * 0.1.10.17 (E-2): the client gets the mode and the step-up flag only. The stored energy reaches the
+     * The client gets mode, step-up flag and a transient load band. The stored energy reaches the
      * screen through the menu data; the buffer is server data.
      */
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         tag.putInt("mode", savedMode);
         tag.putBoolean("active", observedStepUp);
+        if (throughputBand > 0) tag.putByte("si_throughput", (byte) throughputBand);
         return tag;
     }
 

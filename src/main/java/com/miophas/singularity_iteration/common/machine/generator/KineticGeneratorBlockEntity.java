@@ -6,6 +6,7 @@ import com.miophas.singularity_iteration.core.runtime.energy.KineticOutput;
 import com.miophas.singularity_iteration.common.energy.ShaftMachine;
 import com.miophas.singularity_iteration.common.menu.generator.KineticGeneratorMenu;
 import com.miophas.singularity_iteration.core.prefab.state.StateIO;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopActivity;
 import com.miophas.singularity_iteration.core.prefab.blockentity.AbstractEnergyBlockEntity;
 import com.miophas.singularity_iteration.core.prefab.blockentity.AbstractGeneratorBlockEntity;
 import com.miophas.singularity_iteration.core.prefab.inventory.SlotLayout;
@@ -40,7 +41,12 @@ import com.miophas.singularity_iteration.core.api.machine.MachineProblem.Cause;
 import com.miophas.singularity_iteration.core.api.machine.MachineProblem.Unit;
 
 @SuppressWarnings("null")
-public class KineticGeneratorBlockEntity extends AbstractGeneratorBlockEntity implements ShaftMachine {
+public class KineticGeneratorBlockEntity extends AbstractGeneratorBlockEntity implements ShaftMachine, WorkshopActivity.Source {
+    // ACTIVE also includes stored energy. Only committed shaft conversion drives the rotor sound.
+    private final WorkshopActivity conversion = new WorkshopActivity((byte) 33);
+
+    @Override public WorkshopActivity workshopActivity() { return conversion; }
+
 
     private final KineticGenerator model;
     private final KineticReceiver kineticStorage;
@@ -76,6 +82,8 @@ public class KineticGeneratorBlockEntity extends AbstractGeneratorBlockEntity im
         blockEntity.convertKineticToEnergy();
         long euAfter = blockEntity.getEnergyStorage().getAmount();
         blockEntity.lastProduction = euAfter - euBefore;
+        blockEntity.conversion.moved(blockEntity.lastProduction > 0 ? 1 : 0);
+        blockEntity.conversion.tick(blockEntity);
         // 0.1.11.79: EU made from kinetic energy: "Full of Kinetics" for players nearby (checked once a second)
         if (blockEntity.lastProduction > 0 && level.getGameTime() % 20 == 0) MioAchievements.at(level, pos, "kinetic_running", "running");
 
@@ -227,6 +235,7 @@ public class KineticGeneratorBlockEntity extends AbstractGeneratorBlockEntity im
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        conversion.state(s);
         s.beside(kineticStorage::saveToNBT, kineticStorage::loadFromNBT, StateIO.SYNC);
         if (model.otherEuPerKu != model.euPerKu) effectivePercent = s.io("EffectivePercent", effectivePercent, StateIO.SYNC);
     }

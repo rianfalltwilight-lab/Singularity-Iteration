@@ -16,6 +16,7 @@ public final class EnergyTerminalClient {
     private static final int AMBIENT_PERIOD = 40;   // the hum clip is 2 s long
 
     public static void tick(Level level, BlockPos pos, BlockState state, EnergyTerminalBlockEntity terminal) {
+        if (com.miophas.singularity_iteration.common.client.suit.FcsClientConfig.dynamicMacerator()) return;
         if (!state.hasProperty(mio_icif_block_energy_terminal.ACTIVE) || !state.getValue(mio_icif_block_energy_terminal.ACTIVE)) return;
         if (--terminal.clientAmbientTimer > 0) return;
         terminal.clientAmbientTimer = AMBIENT_PERIOD;

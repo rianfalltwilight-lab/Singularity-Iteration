@@ -2,6 +2,8 @@ package com.miophas.singularity_iteration.common.blockentity.producer;
 
 import com.miophas.singularity_iteration.core.api.machine.SpecSheet;
 import com.miophas.singularity_iteration.common.machine.Explain;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopSignal;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopSignalPacket;
 import com.miophas.singularity_iteration.core.api.machine.MachineProblem;
 import com.miophas.singularity_iteration.common.recipe.ItemRecipes;
 import com.miophas.singularity_iteration.common.recipe.SeparationRecipe;
@@ -43,7 +45,8 @@ import java.util.Collections;
  * - The machine accepts MV-tier energy.
  */
 @SuppressWarnings("null")
-public class mio_icif_centrifuge_elc extends AbstractProcessingMachineBlockEntity {
+public class mio_icif_centrifuge_elc extends AbstractProcessingMachineBlockEntity implements WorkshopSignalPacket.Receiver {
+    private final WorkshopSignal.Thermal acoustics = new WorkshopSignal.Thermal();
     // Per-call-site recipe memo: canWork() runs every tick, getRecipeFor is a linear scan.
     private final RecipeLookupCache<mio_icif_SingleItemRecipeInput, SeparationRecipe> recipeCache2 = RecipeLookupCache.of(ItemRecipes.CENTRIFUGE.type());
 
@@ -238,11 +241,13 @@ public class mio_icif_centrifuge_elc extends AbstractProcessingMachineBlockEntit
 
         if (blockEntity.recipeTicks() != blockEntity.timedFor) blockEntity.updateProcessingParameters();
         // Update the heat system.
+        int heatBefore = blockEntity.heatStorage;
         blockEntity.updateHeat();
 
         // The parent tick does the processing, progress and battery slot logic.
         AbstractProcessingMachineBlockEntity.tick(level, pos, state, blockEntity);
         blockEntity.turnRotor();   // 0.1.11.114
+        blockEntity.acoustics.observe(blockEntity, blockEntity.rotorSpeed, blockEntity.isWorking(), heatBefore, blockEntity.heatStorage);
 
         // Update the LIT block state to show if the machine is working.
         blockEntity.syncLit(level, pos, state, StandardMachineBlock.LIT);   // 0.1.10.38: off after LIT_OFF_DELAY idle ticks
@@ -317,6 +322,18 @@ public class mio_icif_centrifuge_elc extends AbstractProcessingMachineBlockEntit
     }
 
     public double getRotorSpeed() { return rotorSpeed; }
+
+    public boolean hasAcousticState() { return acoustics.known(); }
+    public boolean acousticHeating() { return acoustics.heating(); }
+    public boolean acousticProcessing() { return acoustics.processing(); }
+    public double acousticSpeed() { return acoustics.speed(level == null ? 0 : level.getGameTime()); }
+    public double acousticHeat() { return acoustics.heat(level == null ? 0 : level.getGameTime()); }
+    public int acousticSyncCount() { return acoustics.syncCount(); }
+
+    @Override
+    public void acceptAcousticSample(WorkshopSignalPacket packet) {
+        acoustics.receiveDelta(packet);
+    }
 
     /** 0.1.11.286: past one operation a tick it runs several in the same tick, as many as the rotor speed allows. */
     @Override
@@ -471,6 +488,7 @@ public class mio_icif_centrifuge_elc extends AbstractProcessingMachineBlockEntit
         super.state(s);
         heatStorage = s.io("heat_storage", heatStorage);
         rotorSpeed = s.io("centrifuge_speed", rotorSpeed);
+        acoustics.state(s);
         if (s.loading()) {
             rotorSpeed = Math.max(0, Math.min(1, rotorSpeed));
         }

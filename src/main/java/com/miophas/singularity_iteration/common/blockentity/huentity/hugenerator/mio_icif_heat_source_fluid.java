@@ -4,6 +4,7 @@ import com.miophas.singularity_iteration.core.prefab.inventory.ItemHandlerContai
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import com.miophas.singularity_iteration.core.runtime.energy.ThermalOutput;
 import com.miophas.singularity_iteration.core.prefab.state.StateIO;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopActivity;
 import com.miophas.singularity_iteration.common.block.environment.fluid.mio_icif_fluids;
 import com.miophas.singularity_iteration.common.blockentity.MachineConversion;
 import com.miophas.singularity_iteration.common.registry.mio_icif_blocks;
@@ -65,7 +66,10 @@ import com.miophas.singularity_iteration.core.api.machine.MachineProblem.Unit;
  * - 热缓冲上限 = 一 tick 产热（与原版 IC2 一致，无过热爆炸）
  */
 @SuppressWarnings("null")
-public class mio_icif_heat_source_fluid extends AbstractHeatBlockEntity implements ItemHandlerContainer, WorldlyContainer, IHeatGeneratorBlock, IBurnControl, BlockEntityCapabilities.ItemOwner, BlockEntityCapabilities.HeatOwner {
+public class mio_icif_heat_source_fluid extends AbstractHeatBlockEntity implements ItemHandlerContainer, WorldlyContainer, IHeatGeneratorBlock, IBurnControl, BlockEntityCapabilities.ItemOwner, BlockEntityCapabilities.HeatOwner, WorkshopActivity.Source {
+    private final WorkshopActivity delivery = new WorkshopActivity((byte) 45);
+
+    @Override public WorkshopActivity workshopActivity() { return delivery; }
 
     private static final SlotLayout LAYOUT = SlotLayout.builder()
         .input(1)            // 0 热流体容器输入（IC2: hotfluidinputSlot, TOP）
@@ -221,6 +225,7 @@ public class mio_icif_heat_source_fluid extends AbstractHeatBlockEntity implemen
         blockEntity.outputHeat();
 
         if (blockEntity.isRemoved()) return;
+        blockEntity.delivery.tick(blockEntity);
 
         // 更新工作状态：IC2 TileEntityLiquidHeatExchanger#updateEntityServer 里是
         //     this.newActive = (this.HeatBuffer > 0);
@@ -420,6 +425,7 @@ public class mio_icif_heat_source_fluid extends AbstractHeatBlockEntity implemen
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        delivery.state(s);
         s.items("Items", itemHandler);
         s.tank("InputTank", inputTank);
         s.tank("OutputTank", outputTank);
@@ -463,6 +469,7 @@ public class mio_icif_heat_source_fluid extends AbstractHeatBlockEntity implemen
      */
     public void recordDrawnHeat(int amount) {
         if (amount > 0) {
+            delivery.moved(amount); // Includes both successful front-face pulls and fallback pushes.
             this.transmitHeat = amount;
             untaken = 0;
         }

@@ -1,5 +1,6 @@
 package com.miophas.singularity_iteration.common.blockentity.producer;
 
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopActivity;
 import com.miophas.singularity_iteration.core.api.machine.SpecSheet;
 import com.miophas.singularity_iteration.core.api.machine.SettingSheet;
 import net.minecraft.network.chat.Component;
@@ -34,7 +35,10 @@ import com.miophas.singularity_iteration.core.runtime.energy.ContainerToTank;
 import com.miophas.singularity_iteration.core.runtime.sync.ClientSyncThrottle;
 
 @SuppressWarnings("null")
-public class mio_icif_fluid_distributor_elc extends AbstractProcessingMachineBlockEntity implements BlockEntityCapabilities.FluidOwner {
+public class mio_icif_fluid_distributor_elc extends AbstractProcessingMachineBlockEntity implements BlockEntityCapabilities.FluidOwner, WorkshopActivity.Source {
+    private final WorkshopActivity activity = new WorkshopActivity(WorkshopActivity.FLUID);
+
+    @Override public WorkshopActivity workshopActivity() { return activity; }
 
     private static final SlotLayout LAYOUT = SlotLayout.builder()
         .fluidInput(1)
@@ -118,6 +122,7 @@ public class mio_icif_fluid_distributor_elc extends AbstractProcessingMachineBlo
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        activity.state(s);
         active = s.io("active", active, StateIO.SYNC);
         s.beside(tag -> fluidTank.writeToNBT(s.registries(), tag), tag -> fluidTank.readFromNBT(s.registries(), tag), StateIO.SYNC);
     }
@@ -160,7 +165,7 @@ public class mio_icif_fluid_distributor_elc extends AbstractProcessingMachineBlo
 
     /** One container from the input slot, filled from the tank, goes to the output slot (IC2's processFromTank). */
     private void processInputSlot() {
-        ContainerToTank.fillOne(itemHandler, FLUID_INPUT_SLOT, FLUID_OUTPUT_SLOT, fluidTank);
+        if (ContainerToTank.fillOne(itemHandler, FLUID_INPUT_SLOT, FLUID_OUTPUT_SLOT, fluidTank)) activity.moved(1);
     }
 
     /** Game time of the last fluid that went out (not saved): the tank is often empty right after it. */
@@ -214,7 +219,7 @@ public class mio_icif_fluid_distributor_elc extends AbstractProcessingMachineBlo
                 if (amount > 0) {
                     FluidStack drained = fluidTank.drain(amount, IFluidHandler.FluidAction.EXECUTE);
                     if (!drained.isEmpty()) {
-                        target.fill(drained, IFluidHandler.FluidAction.EXECUTE);
+                        activity.moved(target.fill(drained, IFluidHandler.FluidAction.EXECUTE));
                     }
                 }
             }
@@ -251,6 +256,7 @@ public class mio_icif_fluid_distributor_elc extends AbstractProcessingMachineBlo
                         FluidStack copy = fluid.copy();
                         copy.setAmount(Math.min(amount, fluid.getAmount()));
                         int cAmount = target.fill(copy, IFluidHandler.FluidAction.EXECUTE);
+                        activity.moved(cAmount);
                         fluidTank.drain(cAmount, IFluidHandler.FluidAction.EXECUTE);
                         acceptedVolume -= cAmount;
                         if (cAmount < copy.getAmount()) it.remove();
@@ -266,6 +272,7 @@ public class mio_icif_fluid_distributor_elc extends AbstractProcessingMachineBlo
                     copy.setAmount(Math.min(acceptedVolume, fluid.getAmount()));
                     if (copy.getAmount() <= 0) break;
                     int cAmount = target.fill(copy, IFluidHandler.FluidAction.EXECUTE);
+                    activity.moved(cAmount);
                     fluidTank.drain(cAmount, IFluidHandler.FluidAction.EXECUTE);
                     acceptedVolume -= cAmount;
                 }
@@ -276,6 +283,7 @@ public class mio_icif_fluid_distributor_elc extends AbstractProcessingMachineBlo
 
     public static void tick(Level level, BlockPos pos, BlockState state, mio_icif_fluid_distributor_elc blockEntity) {
         AbstractProcessingMachineBlockEntity.tick(level, pos, state, blockEntity);
+        if (!level.isClientSide()) blockEntity.activity.tick(blockEntity);
 
         boolean shouldBeLit = blockEntity.active;
         if (state.getValue(StandardMachineBlock.LIT) != shouldBeLit) {

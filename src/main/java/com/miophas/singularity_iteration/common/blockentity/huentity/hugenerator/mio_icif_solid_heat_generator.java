@@ -3,6 +3,7 @@ package com.miophas.singularity_iteration.common.blockentity.huentity.hugenerato
 import com.miophas.singularity_iteration.core.prefab.inventory.ItemHandlerContainer;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import com.miophas.singularity_iteration.core.prefab.state.StateIO;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopActivity;
 import com.miophas.singularity_iteration.common.registry.mio_icif_block_entities;
 import com.miophas.singularity_iteration.common.item.resource.mio_icif_resources;
 import com.miophas.singularity_iteration.core.api.capability.IMioIcifCapabilities;
@@ -42,7 +43,10 @@ import com.miophas.singularity_iteration.core.api.machine.MachineProblem.Cause;
  * - 等效于火力发电加电力加热器
  */
 @SuppressWarnings("null")
-public class mio_icif_solid_heat_generator extends AbstractHeatBlockEntity implements ItemHandlerContainer, WorldlyContainer, IHeatGeneratorBlock, IBurnControl, BlockEntityCapabilities.ItemOwner, BlockEntityCapabilities.HeatOwner {
+public class mio_icif_solid_heat_generator extends AbstractHeatBlockEntity implements ItemHandlerContainer, WorldlyContainer, IHeatGeneratorBlock, IBurnControl, BlockEntityCapabilities.ItemOwner, BlockEntityCapabilities.HeatOwner, WorkshopActivity.Source {
+    private final WorkshopActivity delivery = new WorkshopActivity((byte) 43);
+
+    @Override public WorkshopActivity workshopActivity() { return delivery; }
 
     // 槽位定义
     public static final int FUEL_SLOT = 0;
@@ -93,6 +97,7 @@ public class mio_icif_solid_heat_generator extends AbstractHeatBlockEntity imple
 
         // 处理燃烧逻辑 - 只在前面有方块需要热能时才燃烧
         blockEntity.handleBurning();
+        blockEntity.delivery.tick(blockEntity);
 
         // 更新方块状态（运行/停止）
         boolean isActive = state.getValue(StandardMachineBlock.ACTIVE);
@@ -149,6 +154,7 @@ public class mio_icif_solid_heat_generator extends AbstractHeatBlockEntity imple
         }
         long accepted = ThermalOutput.offer(receiver, Math.min(HEAT_GENERATION_RATE, scexHeatCredit));
         scexHeatCredit -= accepted;
+        if (accepted > 0) delivery.moved(1);
         untaken = accepted > 0 ? 0 : untaken + 1;
         burnTime = (int) Math.min(Integer.MAX_VALUE, (scexHeatCredit + HEAT_GENERATION_RATE - 1) / HEAT_GENERATION_RATE);
         // 原版 IC2 的激活状态 = “还在燃烧”(fuel > 0)，而不是“本 tick 真的输出出去了”
@@ -202,6 +208,7 @@ public class mio_icif_solid_heat_generator extends AbstractHeatBlockEntity imple
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        delivery.state(s);
         s.items("Items", itemHandler);
         burnTime = s.io("burnTime", burnTime);
         maxBurnTime = s.io("maxBurnTime", maxBurnTime);

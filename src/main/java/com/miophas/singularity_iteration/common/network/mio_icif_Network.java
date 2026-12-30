@@ -34,6 +34,7 @@ import com.miophas.singularity_iteration.common.item.tools.NanoArrowMark;
 import com.miophas.singularity_iteration.common.item.tools.NanoBowPackets;
 import com.miophas.singularity_iteration.common.item.tools.WeaponChargeFx;
 import com.miophas.singularity_iteration.common.machine.MachineStatusPacket;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopSignalPacket;
 import com.miophas.singularity_iteration.common.machine.MinerFxPacket;
 import com.miophas.singularity_iteration.common.menu.tool.CropScannerPacket;
 import com.miophas.singularity_iteration.common.menu.tool.MeterHudPacket;
@@ -53,7 +54,7 @@ import net.neoforged.fml.ModList;
  * <ul>
  *   <li>Channel version: the mod version ({@link #protocolVersion()}). NeoForge refuses a
  *       client and a server with different versions at login.</li>
- *   <li>No payload is optional. NeoForge refuses a vanilla client at login. A fake player or a
+ *   <li>Workshop audio deltas are optional. Required channels still reject a vanilla client. A fake player or a
  *       test player can still exist without the channel. A server-to-client sender must check
  *       {@code connection.hasChannel(type)} or catch the send error.</li>
  *   <li>Handler thread: the registrar uses the NeoForge default, the main thread (the server
@@ -81,9 +82,8 @@ public class mio_icif_Network {
      * its purpose.
      *
      * <p>{@code playToServer} registers a client-to-server payload. {@code playToClient}
-     * registers a server-to-client payload. All payloads use the play protocol. The registrar
-     * does not call {@code optional()} or {@code executesOn(...)}. Thus each payload is
-     * required, and each handler runs on the main thread.
+     * registers a server-to-client payload. All use the play protocol and main-thread handlers.
+     * Only the workshop observer uses an optional copy of the registrar.
      *
      * @param event the NeoForge payload registration event
      */
@@ -166,6 +166,7 @@ public class mio_icif_Network {
         registrar.playToClient(DiagnosisPacket.Reply.TYPE, DiagnosisPacket.Reply.CODEC, DiagnosisPacket::handleReply);   // answer to DiagnosisPacket.Request
         registrar.playToClient(MeterNetworkPacket.TYPE, MeterNetworkPacket.CODEC, MeterNetworkPacket::handle);   // network data and samples for the open EU meter menu
         registrar.playToClient(MachineStatusPacket.TYPE, MachineStatusPacket.CODEC, MachineStatusPacket::handle);   // status lamp states of machines in one chunk
+        registrar.optional().playToClient(WorkshopSignalPacket.TYPE, WorkshopSignalPacket.CODEC, WorkshopSignalPacket::handle);
         registrar.playToClient(MinerFxPacket.TYPE, MinerFxPacket.CODEC, MinerFxPacket::handle);   // blocks an advanced miner found and mined, for its effects
         registrar.playToClient(ScannerDetailPacket.TYPE, ScannerDetailPacket.CODEC, ScannerDetailPacket::handle);   // one level of what a UU price is made of, for the open Scanner
         registrar.playToClient(ReplicatorPackets.Queue.TYPE, ReplicatorPackets.Queue.CODEC, ReplicatorPackets.Queue::handle);   // the queue of the open Replicator

@@ -5,6 +5,8 @@ import com.miophas.singularity_iteration.core.api.machine.MachineProblem;
 import com.miophas.singularity_iteration.core.runtime.reactor.SteamReactorCycle;
 import com.miophas.singularity_iteration.core.api.machine.SpecSheet;
 import com.miophas.singularity_iteration.common.machine.Explain;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopSteam;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopSignalPacket;
 import com.miophas.singularity_iteration.common.item.reactor.mio_icif_reactors;
 import com.miophas.singularity_iteration.core.runtime.reactor.ReactorCycle;
 import java.util.List;
@@ -40,7 +42,7 @@ import org.jetbrains.annotations.Nullable;
  *       adjacent fluid handlers every tick. It opens the fluid reactor screen (water / steam tanks).</li>
  * </ul>
  */
-public class mio_icif_steam_reactor extends mio_icif_nuclear_reactor_generator {
+public class mio_icif_steam_reactor extends mio_icif_nuclear_reactor_generator implements WorkshopSignalPacket.Receiver {
     public static final int WATER_CAPACITY = 16_000, STEAM_CAPACITY = 128_000;
     /** mB of steam pushed into each adjacent fluid handler per tick. */
     public static final int PUSH_PER_SIDE = 8_000;
@@ -52,6 +54,10 @@ public class mio_icif_steam_reactor extends mio_icif_nuclear_reactor_generator {
         @Override protected void onContentsChanged() { setChanged(); }
     };
     private int lastSteam;
+    private final WorkshopSteam steamCycle = WorkshopSteam.reactor();
+
+    public WorkshopSteam acousticSteam() { return steamCycle; }
+    @Override public void acceptAcousticSample(WorkshopSignalPacket packet) { steamCycle.receiveDelta(packet); }
 
     /** Water in (water, distilled water), steam out. */
     private final IFluidHandler tanks = new IFluidHandler() {
@@ -124,7 +130,11 @@ public class mio_icif_steam_reactor extends mio_icif_nuclear_reactor_generator {
     /** The reactor cycle, then steam into the adjacent fluid handlers (pipes, turbines, kinetic generators). */
     public static void tick(Level level, BlockPos pos, BlockState state, mio_icif_steam_reactor reactor) {
         mio_icif_nuclear_reactor_generator.tick(level, pos, state, reactor);
-        if (!(level instanceof ServerLevel server) || reactor.isRemoved() || reactor.steam.isEmpty()) return;
+        if (!(level instanceof ServerLevel server) || reactor.isRemoved()) return;
+        // A hot vent can still boil water after the rods stop generating heat.
+        int produced = reactor.hasCommittedCycle() ? reactor.lastSteam : 0;
+        reactor.steamCycle.observe(reactor, produced > 0 || reactor.isRunning(), produced, 0);
+        if (reactor.steam.isEmpty()) return;
         for (Direction side : Direction.values()) {
             if (reactor.steam.isEmpty()) break;
             BlockPos at = pos.relative(side);
@@ -142,6 +152,7 @@ public class mio_icif_steam_reactor extends mio_icif_nuclear_reactor_generator {
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        steamCycle.state(s);
         s.part("SteamTanks", () -> {
             var tanks = new CompoundTag();
             tanks.put("water", water.writeToNBT(s.registries(), new CompoundTag()));

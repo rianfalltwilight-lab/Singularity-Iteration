@@ -3,6 +3,7 @@ package com.miophas.singularity_iteration.common.machine.processing;
 import com.miophas.singularity_iteration.common.recipe.ItemRecipe;
 import com.miophas.singularity_iteration.common.recipe.ItemRecipes;
 import com.miophas.singularity_iteration.common.registry.mio_icif_block_entities;
+import com.miophas.singularity_iteration.core.prefab.state.StateIO;
 import com.miophas.singularity_iteration.core.prefab.inventory.SlotLayout;
 import com.miophas.singularity_iteration.core.api.energy.storage.CableTier;
 import net.minecraft.core.BlockPos;
@@ -16,7 +17,11 @@ import com.miophas.singularity_iteration.core.api.machine.ProcessCost;
  * 拥有4个物品槽：输入槽、电池槽、输出槽、额外槽
  */
 @SuppressWarnings("null")
-public class CompressorBlockEntity extends SingleInputMachineBlockEntity<ItemRecipe> implements ProcessCost.Source {
+public class CompressorBlockEntity extends SingleInputMachineBlockEntity<ItemRecipe> implements ProcessCost.Source, WorkshopSignalPacket.Receiver {
+    private final WorkshopTrip trip = new WorkshopTrip(WorkshopSignalPacket.PRESS_TRIP);
+    public int acousticTripCount() { return trip.count(); }
+    public long acousticTrip() { return trip.received(); }
+    private final WorkshopSignal.Press acoustics = new WorkshopSignal.Press();
     private final SingleInputRecipe<ItemRecipe> recipeLogic = SingleInputRecipe.of(ItemRecipes.COMPRESSOR, INPUT_SLOT, OUTPUT_SLOT);
 
     @Override
@@ -62,4 +67,34 @@ public class CompressorBlockEntity extends SingleInputMachineBlockEntity<ItemRec
     protected boolean idleSleepAllowed() {
         return true;
     }
+
+    @Override
+    protected void afterWork() {
+        trip.tick(this, isWorking(), !isWorking() && trip.checking() ? processStatus() : 0);
+        // A conventional compressor has no accumulator.
+        acoustics.observe(this, isWorking() && progress > 0, false, 0, 1);
+    }
+
+    @Override
+    protected void onOperationsFinished(SingleInputRecipe.Operation<ItemRecipe> operation, int count) {
+        acoustics.completed(count);
+    }
+
+    @Override
+    protected void state(StateIO s) {
+        super.state(s);
+        acoustics.state(s);
+    }
+
+    @Override
+    public void acceptAcousticSample(WorkshopSignalPacket packet) {
+        if (!acoustics.receiveDelta(packet)) trip.receive(packet);
+    }
+
+    public boolean hasAcousticState() { return acoustics.known(); }
+    public boolean acousticPressing() { return acoustics.pressing(); }
+    public boolean acousticPumping() { return acoustics.pumping(); }
+    public double acousticPressure() { return acoustics.pressure(); }
+    public int acousticStrokes() { return acoustics.strokes(); }
+    public int acousticSyncCount() { return acoustics.syncCount(); }
 }

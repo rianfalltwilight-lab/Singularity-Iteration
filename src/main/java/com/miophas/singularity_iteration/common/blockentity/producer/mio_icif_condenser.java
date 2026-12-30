@@ -7,6 +7,8 @@ import com.miophas.singularity_iteration.common.block.environment.fluid.mio_icif
 import com.miophas.singularity_iteration.common.registry.mio_icif_block_entities;
 import com.miophas.singularity_iteration.common.registry.mio_icif_blocks;
 import com.miophas.singularity_iteration.common.blockentity.MachineConversion;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopCondensation;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopSignalPacket;
 import com.miophas.singularity_iteration.core.prefab.blockentity.AbstractProcessingMachineBlockEntity;
 import com.miophas.singularity_iteration.core.prefab.inventory.SlotLayout;
 import com.miophas.singularity_iteration.common.item.cell.mio_icif_cells;
@@ -48,7 +50,8 @@ import com.miophas.singularity_iteration.core.api.machine.MachineProblem.Unit;
  * drain = 基础 100 + 每个散热片 100 mB/t（最多 4 个），每个散热片耗 2 EU/t（无散热片则完全不耗电）；
  * 散热片槽只接受普通散热片。旧存档的罐体迁移仍需单独证据。
  */
-public class mio_icif_condenser extends AbstractProcessingMachineBlockEntity implements BlockEntityCapabilities.FluidOwner {
+public class mio_icif_condenser extends AbstractProcessingMachineBlockEntity
+        implements BlockEntityCapabilities.FluidOwner, WorkshopSignalPacket.Receiver {
     public static final int TOTAL_SLOTS = 8;
     public static final int VENT_SLOT_1 = 0, VENT_SLOT_2 = 1, VENT_SLOT_3 = 2, VENT_SLOT_4 = 3;
     public static final int INPUT_BUCKET_SLOT = 4, EMPTY_BUCKET_SLOT = 5, BATTERY_SLOT = 6, UPGRADE_SLOT = 7;
@@ -77,6 +80,7 @@ public class mio_icif_condenser extends AbstractProcessingMachineBlockEntity imp
     private final FluidTank steamTank;
     private final FluidTank distilledTank;
     private final IFluidHandler fluidPort;
+    private final WorkshopCondensation condensation = new WorkshopCondensation();
     private long steamCredit;
     private boolean changing;
     private CompoundTag unmappedLegacy;
@@ -135,9 +139,13 @@ public class mio_icif_condenser extends AbstractProcessingMachineBlockEntity imp
 
     public static void tick(Level level, BlockPos pos, BlockState state, mio_icif_condenser machine) {
         if (!(level instanceof ServerLevel server) || !server.getServer().isSameThread() || machine.hasUnmappedLegacy()) return;
+        long before = machine.steamCredit;
         AbstractProcessingMachineBlockEntity.tick(level, pos, state, machine);
+        machine.condensation.observe(machine, machine.steamCredit - before);
         machine.syncLit();   // 0.1.11.361: off 20 ticks after the work
     }
+    public WorkshopCondensation acousticCondensation() { return condensation; }
+    @Override public void acceptAcousticSample(WorkshopSignalPacket packet) { condensation.receiveDelta(packet); }
     @Override protected int[] getSlotsForDirection(Direction side) { return new int[]{INPUT_BUCKET_SLOT, EMPTY_BUCKET_SLOT}; }
     @Override protected boolean canExtractItem(int slot, @Nullable Direction side) { return slot == EMPTY_BUCKET_SLOT; }
     @Override public boolean isItemValidForSlot(int slot, ItemStack stack) {
@@ -215,6 +223,7 @@ public class mio_icif_condenser extends AbstractProcessingMachineBlockEntity imp
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        condensation.state(s);
         CompoundTag tag = s.tag();
         if (s.saving()) {
                     var own = new CompoundTag(); own.putLong("SteamCredit", steamCredit);

@@ -1,6 +1,6 @@
 package com.miophas.singularity_iteration.common.blockentity.generator;
 
-import com.miophas.singularity_iteration.common.energy.EngineMachine;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopSignal;
 import com.miophas.singularity_iteration.core.prefab.state.StateIO;
 import com.miophas.singularity_iteration.core.prefab.inventory.SlotLayout;
 import com.miophas.singularity_iteration.core.api.MioIcifAPI;
@@ -36,7 +36,7 @@ import com.miophas.singularity_iteration.core.api.machine.MachineProblem;
 import net.minecraft.network.chat.Component;
 
 @SuppressWarnings("null")
-public class mio_icif_diesel_generator extends GenericGeneratorBlockEntity implements EngineMachine {
+public class mio_icif_diesel_generator extends GenericGeneratorBlockEntity implements WorkshopSignal.Governed {
 
     public static final int SLOT_COUNT = 3;
     public static final int FUEL_BUCKET_SLOT = 0;
@@ -158,6 +158,7 @@ public class mio_icif_diesel_generator extends GenericGeneratorBlockEntity imple
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        acoustics.state(s);
         s.tank("FuelTank", fuelTank, StateIO.SYNC);
         scexFuelCredit = Math.clamp(s.io("scex_fuel_credit_eu", scexFuelCredit, StateIO.SYNC), 0L, ENERGY_GENERATION_RATE);
         s.beside(engine::save, tag -> engine.load(tag, scexFuelCredit));   // 0.1.11.15: older saves start cold with their fuel credit
@@ -226,6 +227,9 @@ public class mio_icif_diesel_generator extends GenericGeneratorBlockEntity imple
     // ---- 0.1.11.15: the engine -----------------------------------------------------------------------------------------
 
     protected final EngineGovernor engine = new EngineGovernor(6);
+    private final WorkshopSignal.Engine acoustics = WorkshopSignal.Engine.diesel();
+
+    @Override public WorkshopSignal.Engine acousticEngine() { return acoustics; }
 
     /** Full output in EU/t of the fuel in the tank (multiplier included); 0 without fuel. */
     public double engineRated() {
@@ -243,8 +247,10 @@ public class mio_icif_diesel_generator extends GenericGeneratorBlockEntity imple
         boolean wasBurning = burnTime > 0;
         handleFuelBucketSlot();
         chargeItems();
-        double made = engine.tick(energyStorage.getAmount(), energyStorage.getCapacity(), engineRated(), engineEuPerMb(),
+        double rated = engineRated();
+        double made = engine.tick(energyStorage.getAmount(), energyStorage.getCapacity(), rated, engineEuPerMb(),
             n -> fuelTank.drain(n, IFluidHandler.FluidAction.EXECUTE).getAmount(), this::produce);
+        acoustics.observe(this, engine, rated);
         burnTime = made > 0 ? 1 : 0;
         burnDuration = 1;
         if (wasBurning != burnTime > 0) {

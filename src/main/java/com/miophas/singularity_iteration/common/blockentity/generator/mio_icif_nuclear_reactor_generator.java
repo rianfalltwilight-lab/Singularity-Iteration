@@ -179,6 +179,8 @@ public class mio_icif_nuclear_reactor_generator extends AbstractGeneratorBlockEn
     protected int steamRoom(){return 0;}
     /** Commits the tanks of a committed cycle. */
     protected void commitSteam(int waterUsed,int steamMade){}
+    /** A saved output reading is historical until this server commits the first live cycle. */
+    protected final boolean hasCommittedCycle(){return cycleVerified&&!hasReactorAccident();}
     /** The fluid handler of a steam reactor (water in, steam out). */
     protected @org.jetbrains.annotations.Nullable IFluidHandler steamFluids(){return null;}
     /** GUI fluid kinds (0 coolant, 1 water, 2 water and steam; -1 empty) and capacities. */

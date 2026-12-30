@@ -29,7 +29,11 @@ import net.minecraft.core.component.DataComponents;
  * 使用电力进行冶炼，不需要燃
  */
 @SuppressWarnings("null")
-public class ElectricFurnaceBlockEntity extends SingleInputMachineBlockEntity<SmeltingRecipe> {
+public class ElectricFurnaceBlockEntity extends SingleInputMachineBlockEntity<SmeltingRecipe> implements WorkshopThermal.Source {
+    private final WorkshopThermal thermal = WorkshopThermal.furnace();
+
+    @Override public WorkshopThermal acousticThermal() { return thermal; }
+
     // remembers the recipe of the last input; electric_furnace recipes (recipe API, datapacks) first, then vanilla smelting
     private final ElectricSmelting smelting = new ElectricSmelting();
     /** 0.1.11.372: the shared recipe step (find, fit, status, settle); one item per operation. */
@@ -140,11 +144,14 @@ public class ElectricFurnaceBlockEntity extends SingleInputMachineBlockEntity<Sm
     @Override
     protected void afterWork() {
         double before = temperature();
+        boolean paid = false;
         if (isWorking() && canWorkRedstone()) {
-            boolean paid = advancedThisTick || apiUseEnergy(DEFAULT_ENERGY_PER_TICK, true) >= DEFAULT_ENERGY_PER_TICK
+            paid = advancedThisTick || apiUseEnergy(DEFAULT_ENERGY_PER_TICK, true) >= DEFAULT_ENERGY_PER_TICK
                 && apiUseEnergy(DEFAULT_ENERGY_PER_TICK, false) >= DEFAULT_ENERGY_PER_TICK;
             if (paid) temperature = Math.min(MAX_TEMPERATURE, temperature + HEAT_PER_TICK);
         }
+        thermal.observe(this, (temperature - AMBIENT) / (MAX_TEMPERATURE - AMBIENT),
+            paid ? 1 : 0, paid && advancedThisTick, 1);
         advancedThisTick = false;
         if (Math.abs(temperature - before) > 0.5) setChanged();
     }
@@ -179,6 +186,7 @@ public class ElectricFurnaceBlockEntity extends SingleInputMachineBlockEntity<Sm
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        thermal.state(s);
         temperatureTime = s.io("furnace_temperature_time", temperatureTime);
         if (s.loading()) {
             CompoundTag tag = s.tag();

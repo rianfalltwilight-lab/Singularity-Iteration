@@ -3,6 +3,8 @@ package com.miophas.singularity_iteration.common.blockentity.producer;
 
 import com.miophas.singularity_iteration.core.api.machine.SpecSheet;
 import com.miophas.singularity_iteration.common.machine.Explain;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopActivity;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopSignalPacket;
 import com.miophas.singularity_iteration.core.api.machine.MachineProblem;
 import com.miophas.singularity_iteration.core.prefab.inventory.ItemHandlerContainer;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
@@ -44,7 +46,12 @@ import com.miophas.singularity_iteration.core.runtime.uu.UuQuoteBook;
 import java.util.Set;
 
 /** Bounded pattern ownership, registry-aware saves and paid copy operations. */
-public class mio_icif_pattern_storage extends AbstractEnergyBlockEntity implements ItemHandlerContainer, BlockEntityCapabilities.ItemOwner {
+public class mio_icif_pattern_storage extends AbstractEnergyBlockEntity implements ItemHandlerContainer, BlockEntityCapabilities.ItemOwner, WorkshopSignalPacket.Receiver {
+    private final WorkshopActivity.PatternWrites writes = new WorkshopActivity.PatternWrites();
+
+    public int acousticOperations() { return writes.operations(); }
+    @Override public void acceptAcousticSample(WorkshopSignalPacket packet) { writes.receiveDelta(packet); }
+
     @Override protected boolean supportsFeCapability() { return true; }
     public static final int MAX_PATTERNS=64,SLOT_COUNT=1,MEMORY_SLOT=0;
     public static final long ENERGY_PER_OPERATION=100,DEFAULT_CAPACITY=100000,DEFAULT_MAX_RECEIVE=128,DEFAULT_MAX_EXTRACT=0;
@@ -108,13 +115,14 @@ public class mio_icif_pattern_storage extends AbstractEnergyBlockEntity implemen
         try{
             try{prepared.save(patternRegistries());}catch(RuntimeException invalid){return false;}
             if(index>=0)storedPatterns.set(index,prepared);else storedPatterns.add(prepared);
+            writes.committed();
             revision++;setChanged();return true;
         }finally{changing=false;}
     }
     public boolean removePattern(int index){
         if(changing||!operational()||index<0||index>=storedPatterns.size()||!hasEnoughEnergy())return false;
         if(energyStorage.consumeEnergyInternal(ENERGY_PER_OPERATION,false)!=ENERGY_PER_OPERATION)return false;
-        storedPatterns.remove(index);clampIndex();revision++;setChanged();return true;
+        storedPatterns.remove(index);clampIndex();revision++;writes.committed();setChanged();return true;
     }
     public List<UuScanResult> getStoredPatterns(){
         var copy=new ArrayList<UuScanResult>();for(var pattern:storedPatterns)copy.add(pattern.legacyView());return copy;
@@ -136,7 +144,11 @@ public class mio_icif_pattern_storage extends AbstractEnergyBlockEntity implemen
         maskRevision=revision;maskGeneration=generation;mask=value;return value;
     }
     public boolean isFull(){return storedPatterns.size()>=MAX_PATTERNS;}
-    public void clear(){if(changing||!operational())return;storedPatterns.clear();currentIndex=0;revision++;setChanged();}
+    public void clear(){
+        if(changing||!operational())return;
+        if(!storedPatterns.isEmpty())writes.committed();
+        storedPatterns.clear();currentIndex=0;revision++;setChanged();
+    }
     public int getCurrentIndex(){return currentIndex;}
     public void setCurrentIndex(int index){
         if(changing||!operational())return;int old=currentIndex;currentIndex=index;clampIndex();
@@ -195,6 +207,7 @@ public class mio_icif_pattern_storage extends AbstractEnergyBlockEntity implemen
                     ||!balance.equals(energyStorage.scexNetworkQuote())||!hasEnoughEnergy())return false;
             if(energyStorage.consumeEnergyInternal(ENERGY_PER_OPERATION,false)!=ENERGY_PER_OPERATION)throw new IllegalStateException("Owned export payment changed");
             if(!itemHandler.scexCommitSlots(new int[]{MEMORY_SLOT},new ItemStack[]{before},new ItemStack[]{after}))throw new IllegalStateException("Owned memory slot changed");
+            writes.committed();
             setChanged();return true;
         }finally{changing=false;}
     }
@@ -223,6 +236,7 @@ public class mio_icif_pattern_storage extends AbstractEnergyBlockEntity implemen
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        writes.state(s);
         s.beside(tag -> savePatternData(tag, s.registries()), tag -> loadPatterns(tag, s.registries()), StateIO.SYNC);
         s.items("inventory", itemHandler);
     }
@@ -244,7 +258,13 @@ public class mio_icif_pattern_storage extends AbstractEnergyBlockEntity implemen
     }
     @Override public Component getDisplayName(){return Component.translatable("container.mio_icif.pattern_storage");}
     @Override public AbstractContainerMenu createMenu(int id,Inventory inventory,Player player){return new PatternStorageMenu(id,inventory,this);}
-    public static void tick(Level level,BlockPos pos,BlockState state,mio_icif_pattern_storage storage){if(!level.isClientSide()){AbstractEnergyBlockEntity.tick(level,pos,state,storage);storage.refreshStoredQuotes();}}
+    public static void tick(Level level,BlockPos pos,BlockState state,mio_icif_pattern_storage storage){
+        if(!level.isClientSide()){
+            AbstractEnergyBlockEntity.tick(level,pos,state,storage);
+            storage.refreshStoredQuotes();
+            storage.writes.tick(storage);
+        }
+    }
     @Override public IItemHandlerModifiable containerItems(){return itemHandler;}
     @Override public boolean canPlaceItem(int slot,ItemStack item){return isItemValidForSlot(slot,item);}
 }

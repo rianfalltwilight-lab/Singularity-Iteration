@@ -16,6 +16,8 @@
     "ServerMoveSpeedMixin"
   ],
   "client": [
+    "client.WorkshopChannelAccessor",
+    "client.WorkshopLibraryMixin",
     "client.ItemInHandReequipMixin",
     "client.AdvancementTabMiophaMixin",
     "client.AdvancementWidgetHintMixin",

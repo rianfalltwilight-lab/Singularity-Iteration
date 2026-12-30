@@ -1,5 +1,6 @@
 package com.miophas.singularity_iteration.common.blockentity.producer;
 
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopActivity;
 import com.miophas.singularity_iteration.core.api.machine.SpecSheet;
 import com.miophas.singularity_iteration.core.api.machine.SettingSheet;
 import com.miophas.singularity_iteration.common.settings.SideSettings;
@@ -38,7 +39,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 
 @SuppressWarnings("null")
-public class mio_icif_item_distributor_elc extends StatefulBlockEntity implements MenuProvider, IItemDistributor, BlockEntityCapabilities.ItemOwner, PriorityDistributor {
+public class mio_icif_item_distributor_elc extends StatefulBlockEntity implements MenuProvider, IItemDistributor, BlockEntityCapabilities.ItemOwner, PriorityDistributor, WorkshopActivity.Source {
+    private final WorkshopActivity activity = new WorkshopActivity(WorkshopActivity.DISTRIBUTOR);
+
+    @Override public WorkshopActivity workshopActivity() { return activity; }
 
     public static final int BUFFER_SLOT_COUNT = 9;
 
@@ -99,6 +103,7 @@ public class mio_icif_item_distributor_elc extends StatefulBlockEntity implement
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        activity.state(s);
         s.items("inventory", itemHandler);
         s.order("priority", priority, StateIO.SYNC);
         if (s.loading()) priority.remove(getFacing());
@@ -161,7 +166,11 @@ public class mio_icif_item_distributor_elc extends StatefulBlockEntity implement
 
     public static void tick(Level level, BlockPos pos, BlockState state, mio_icif_item_distributor_elc blockEntity) {
         if (level.isClientSide()) return;
+        distribute(pos, blockEntity);
+        blockEntity.activity.tick(blockEntity);
+    }
 
+    private static void distribute(BlockPos pos, mio_icif_item_distributor_elc blockEntity) {
         if (blockEntity.priority.isEmpty()) return;
 
         boolean hasItems = false;
@@ -197,7 +206,10 @@ public class mio_icif_item_distributor_elc extends StatefulBlockEntity implement
             if (hasChanged && allEmpty) break;
         }
 
-        if (hasChangedOuter) blockEntity.setChanged();
+        if (hasChangedOuter) {
+            blockEntity.activity.moved(1);
+            blockEntity.setChanged();
+        }
     }
     
 

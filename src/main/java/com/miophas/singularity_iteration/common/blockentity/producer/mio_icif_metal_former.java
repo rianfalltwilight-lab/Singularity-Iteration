@@ -1,5 +1,9 @@
 package com.miophas.singularity_iteration.common.blockentity.producer;
 
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopSignal;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopSignalPacket;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopTrip;
+
 import com.miophas.singularity_iteration.core.api.machine.SpecSheet;
 import com.miophas.singularity_iteration.core.api.machine.SettingSheet;
 import java.util.Locale;
@@ -44,7 +48,20 @@ import java.util.List;
  * 包含7个槽位：输入槽、电池槽、输出槽、4个升级件槽
  */
 @SuppressWarnings("null")
-public class mio_icif_metal_former extends AbstractProcessingMachineBlockEntity implements BlockStateMirror {
+public class mio_icif_metal_former extends AbstractProcessingMachineBlockEntity implements BlockStateMirror, WorkshopSignalPacket.Receiver {
+    private final WorkshopSignal.Former acoustics = new WorkshopSignal.Former(false);
+    private final WorkshopTrip trip = new WorkshopTrip(WorkshopSignalPacket.FORMER_TRIP);
+    public int acousticTripCount() { return trip.count(); }
+    public long acousticTrip() { return trip.received(); }
+
+    @Override
+    public void acceptAcousticSample(WorkshopSignalPacket packet) {
+        if (!acoustics.receiveDelta(packet)) trip.receive(packet);
+    }
+
+    public boolean hasAcousticState() { return acoustics.known(); }
+    public boolean acousticForming() { return acoustics.forming(); }
+
     /** The recipes of each mode, remembered for the current input: canWork() asks every tick and a search reads them all. */
     private final Map<MetalFormerMode, RecipeLookupCache<mio_icif_SingleItemRecipeInput, ItemRecipe>> recipes = new EnumMap<>(MetalFormerMode.class);
 
@@ -284,6 +301,7 @@ public class mio_icif_metal_former extends AbstractProcessingMachineBlockEntity 
         if (itemHandler.getStackInSlot(INPUT_SLOT).isEmpty()) return ProcessStatus.NO_INPUT;
         ItemRecipe recipe = currentRecipe();
         if (recipe == null) return ProcessStatus.NO_RECIPE;
+        if (itemHandler.getStackInSlot(INPUT_SLOT).getCount() < recipe.getIngredientCount()) return ProcessStatus.NO_INPUT;
         if (!hasRoom(recipe)) return ProcessStatus.OUTPUT_FULL;
         if (isWorking()) return ProcessStatus.RUNNING;
         // 0.1.11.174: idle with everything ready means it starts on the next tick; "not enough power" only when it is short
@@ -329,6 +347,7 @@ public class mio_icif_metal_former extends AbstractProcessingMachineBlockEntity 
      */
     public void setMode(MetalFormerMode mode) {
         if (mode == null || mode == currentMode) return;
+        trip.disarm();
         stopWork();
         this.currentMode = mode;
         this.progress = 0;
@@ -368,6 +387,7 @@ public class mio_icif_metal_former extends AbstractProcessingMachineBlockEntity 
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        acoustics.state(s);
         int mode = s.io("Mode", currentMode.ordinal());
         if (mode >= 0 && mode < MetalFormerMode.values().length) currentMode = MetalFormerMode.values()[mode];
     }
@@ -390,6 +410,9 @@ public class mio_icif_metal_former extends AbstractProcessingMachineBlockEntity 
         AbstractProcessingMachineBlockEntity.tick(level, pos, state, blockEntity);
 
         // 更新方块状态（运行/停止）
+        blockEntity.acoustics.observe(blockEntity, blockEntity.isWorking());
+        blockEntity.trip.tick(blockEntity, blockEntity.isWorking(),
+            !blockEntity.isWorking() && blockEntity.trip.checking() ? blockEntity.processStatus() : 0);
         blockEntity.syncLit(level, pos, state, mio_icif_block_metal_former.LIT);   // 0.1.10.38: off after LIT_OFF_DELAY idle ticks
     }
 

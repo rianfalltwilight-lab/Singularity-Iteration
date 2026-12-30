@@ -356,7 +356,10 @@ public final class CaptureDirector {
     }
 
     @SubscribeEvent
-    static void onFrame(net.neoforged.neoforge.client.event.RenderFrameEvent.Post event) { if (film != null) film.run(); }
+    static void onFrame(net.neoforged.neoforge.client.event.RenderFrameEvent.Post event) {
+        WorkshopMetrics.frame();
+        if (film != null) film.run();
+    }
 
     static void shot(int delay, String name) {
         client(delay, () -> {
@@ -7412,6 +7415,48 @@ public final class CaptureDirector {
 
     static {
         if (OUT != null && "loop_sounds".equals(System.getProperty("si.capture.scene"))) LoopSoundScene.run();
+        if (OUT != null && "macerator_sound".equals(System.getProperty("si.capture.scene"))) MaceratorSoundScene.run();
+        if (OUT != null && "workshop_load".equals(System.getProperty("si.capture.scene"))) WorkshopLoadScene.run();
+        if (OUT != null && "dual_workshop".equals(System.getProperty("si.capture.scene"))) DualWorkshopScene.run();
+        if (OUT != null && "building".equals(System.getProperty("si.capture.scene"))) BuildingScene.run();
+        if (OUT != null && "acoustic_lab".equals(System.getProperty("si.capture.scene"))) AcousticLabScene.run();
+        if (OUT != null && "workshop_reload".equals(System.getProperty("si.capture.scene"))) WorkshopReloadScene.run();
+        if (OUT != null && "cyclone".equals(System.getProperty("si.capture.scene"))) CycloneScene.run();
+        if (OUT != null && "cyclone_mixed".equals(System.getProperty("si.capture.scene"))) CycloneMixedScene.run();
+        if (OUT != null && "living_factory".equals(System.getProperty("si.capture.scene"))) LivingFactoryScene.run();
+        if (OUT != null && "flow".equals(System.getProperty("si.capture.scene"))) LivingFactoryScene.run();
+        if (OUT != null && "press_lab".equals(System.getProperty("si.capture.scene"))) PressLabScene.run();
+        if (OUT != null && "process_lab".equals(System.getProperty("si.capture.scene"))) ProcessLabScene.run();
+        if (OUT != null && "engine_lab".equals(System.getProperty("si.capture.scene"))) EngineLabScene.run();
+        if (OUT != null && "grid_lab".equals(System.getProperty("si.capture.scene"))) GridSoundScene.run();
+        if (OUT != null && "district_lab".equals(System.getProperty("si.capture.scene"))) DistrictSoundScene.run();
+        if (OUT != null && "diagnosis_lab".equals(System.getProperty("si.capture.scene"))) DiagnosisScene.run();
+        if (OUT != null && "trip_lab".equals(System.getProperty("si.capture.scene"))) TripLabScene.run();
+        if (OUT != null && "chain_lab".equals(System.getProperty("si.capture.scene"))) FactoryChainScene.run();
+        if (OUT != null && "family_lab".equals(System.getProperty("si.capture.scene"))) FamilyLabScene.run();
+        if (OUT != null && "plant_lab".equals(System.getProperty("si.capture.scene"))) PlantLabScene.run();
+        if (OUT != null && "exterior_lab".equals(System.getProperty("si.capture.scene"))) ExteriorLabScene.run();
+        if (OUT != null && "field_lab".equals(System.getProperty("si.capture.scene"))) FieldLabScene.run();
+        if (OUT != null && "return_lab".equals(System.getProperty("si.capture.scene"))) ReturnLabScene.run();
+        if (OUT != null && "courtyard".equals(System.getProperty("si.capture.scene"))) CourtyardScene.run();
+        if (OUT != null && "ten_rotors".equals(System.getProperty("si.capture.scene"))) TenRotorScene.run();
+        if (OUT != null && "hundred_rotors".equals(System.getProperty("si.capture.scene"))) HundredRotorScene.run();
+        if (OUT != null && "materials".equals(System.getProperty("si.capture.scene"))) MaterialLabScene.run();
+        if (OUT != null && "passage".equals(System.getProperty("si.capture.scene"))) PassageScene.run();
+        if (OUT != null && "foundry".equals(System.getProperty("si.capture.scene"))) FoundryScene.run();
+        if (OUT != null && "coupled".equals(System.getProperty("si.capture.scene"))) CoupledScene.run();
+        if (OUT != null && "city".equals(System.getProperty("si.capture.scene"))) CityScene.run();
+        if (OUT != null && "life".equals(System.getProperty("si.capture.scene"))) LifeScene.run();
+        if (OUT != null && "grain".equals(System.getProperty("si.capture.scene"))) GrainScene.run();
+        if (OUT != null && "character".equals(System.getProperty("si.capture.scene"))) CharacterScene.run();
+        if (OUT != null && "shift".equals(System.getProperty("si.capture.scene"))) ShiftScene.run();
+        if (OUT != null && "grid_actions".equals(System.getProperty("si.capture.scene"))) GridLabScene.run();
+        if (OUT != null && "power".equals(System.getProperty("si.capture.scene"))) PowerScene.run();
+        if (OUT != null && "liquid_lab".equals(System.getProperty("si.capture.scene"))) FlowScene.run();
+        if (OUT != null && "heat".equals(System.getProperty("si.capture.scene"))) HeatScene.run();
+        if (OUT != null && "breath_lab".equals(System.getProperty("si.capture.scene"))) BreathScene.run();
+        if (OUT != null && "memory_lab".equals(System.getProperty("si.capture.scene"))) MemoryScene.run();
+        if (OUT != null && "workshop_mixed".equals(System.getProperty("si.capture.scene"))) WorkshopMixedScene.run();
     }
 
     static {
@@ -9136,6 +9181,7 @@ public final class CaptureDirector {
     @SubscribeEvent
     static void tick(ClientTickEvent.Post event) {
         if (OUT == null) return;
+        WorkshopMetrics.tick();
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) {
             if (!worldRequested && mc.getOverlay() == null && mc.screen != null) {

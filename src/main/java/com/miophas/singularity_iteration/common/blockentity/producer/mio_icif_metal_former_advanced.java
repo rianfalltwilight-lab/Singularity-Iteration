@@ -1,5 +1,9 @@
 package com.miophas.singularity_iteration.common.blockentity.producer;
 
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopSignal;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopSignalPacket;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopTrip;
+
 import com.miophas.singularity_iteration.core.api.machine.SpecSheet;
 import com.miophas.singularity_iteration.core.api.machine.SettingSheet;
 import com.miophas.singularity_iteration.common.machine.Explain;
@@ -38,7 +42,20 @@ import com.miophas.singularity_iteration.common.processing.ProcessStatus;
 import java.util.List;
 
 @SuppressWarnings("null")
-public class mio_icif_metal_former_advanced extends GenericMachineBlockEntity implements BlockStateMirror {
+public class mio_icif_metal_former_advanced extends GenericMachineBlockEntity implements BlockStateMirror, WorkshopSignalPacket.Receiver {
+    private final WorkshopSignal.Former acoustics = new WorkshopSignal.Former(true);
+    private final WorkshopTrip trip = new WorkshopTrip(WorkshopSignalPacket.FAST_FORMER_TRIP);
+    public int acousticTripCount() { return trip.count(); }
+    public long acousticTrip() { return trip.received(); }
+
+    @Override
+    public void acceptAcousticSample(WorkshopSignalPacket packet) {
+        if (!acoustics.receiveDelta(packet)) trip.receive(packet);
+    }
+
+    public boolean hasAcousticState() { return acoustics.known(); }
+    public boolean acousticForming() { return acoustics.forming(); }
+
 
     public static final long DEFAULT_CAPACITY = 1000L;
     public static final long DEFAULT_MAX_RECEIVE = 128L;
@@ -235,7 +252,10 @@ public class mio_icif_metal_former_advanced extends GenericMachineBlockEntity im
         if (level == null) return ProcessStatus.NO_INPUT;
         if (!canWorkRedstone()) return ProcessStatus.stopped(this);
         if (itemHandler.getStackInSlot(inputSlot).isEmpty()) return ProcessStatus.NO_INPUT;
-        if (findRecipeForMode().isEmpty()) return ProcessStatus.NO_RECIPE;
+        var recipe = findRecipeForMode();
+        if (recipe.isEmpty()) return ProcessStatus.NO_RECIPE;
+        if (itemHandler.getStackInSlot(inputSlot).getCount() < MioIcifAPI.instance().getRecipeAPI().getRecipeIngredientCount(recipe.get()))
+            return ProcessStatus.NO_INPUT;
         if (prepareOperation().isEmpty()) return ProcessStatus.OUTPUT_FULL;
         if (isWorking()) return ProcessStatus.RUNNING;
         // 0.1.11.174: idle with everything ready means it starts on the next tick; "not enough power" only when it is short
@@ -309,6 +329,7 @@ public class mio_icif_metal_former_advanced extends GenericMachineBlockEntity im
     @Override
     public void setMetalFormerMode(IMachineAPI.MetalFormerMode mode) {
         if (mode == null || mode == currentMode) return;
+        trip.disarm();
         stopWork();
         this.currentMode = mode;
         this.progress = 0;
@@ -336,6 +357,7 @@ public class mio_icif_metal_former_advanced extends GenericMachineBlockEntity im
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        acoustics.state(s);
         currentMode = IMachineAPI.MetalFormerMode.fromId(s.io("Mode", currentMode.getId()));
     }
 
@@ -344,6 +366,9 @@ public class mio_icif_metal_former_advanced extends GenericMachineBlockEntity im
         if (blockEntity instanceof IProducerBlock producer) {
             producer.serverTick();
         }
+        blockEntity.acoustics.observe(blockEntity, blockEntity.isWorking());
+        blockEntity.trip.tick(blockEntity, blockEntity.isWorking(),
+            !blockEntity.isWorking() && blockEntity.trip.checking() ? blockEntity.processStatus() : 0);
         blockEntity.syncLit();   // 0.1.11.361: off 20 ticks after the work
     }
 

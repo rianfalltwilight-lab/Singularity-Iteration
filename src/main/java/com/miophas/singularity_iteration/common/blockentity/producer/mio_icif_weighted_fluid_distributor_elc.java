@@ -1,5 +1,6 @@
 package com.miophas.singularity_iteration.common.blockentity.producer;
 
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopActivity;
 import com.miophas.singularity_iteration.core.api.machine.SpecSheet;
 import com.miophas.singularity_iteration.core.api.machine.SettingSheet;
 import com.miophas.singularity_iteration.common.settings.SideSettings;
@@ -32,7 +33,10 @@ import com.miophas.singularity_iteration.core.runtime.energy.ContainerToTank;
 import net.neoforged.neoforge.items.IItemHandler;
 
 @SuppressWarnings("null")
-public class mio_icif_weighted_fluid_distributor_elc extends AbstractProcessingMachineBlockEntity implements BlockEntityCapabilities.FluidOwner, PriorityDistributor {
+public class mio_icif_weighted_fluid_distributor_elc extends AbstractProcessingMachineBlockEntity implements BlockEntityCapabilities.FluidOwner, PriorityDistributor, WorkshopActivity.Source {
+    private final WorkshopActivity activity = new WorkshopActivity(WorkshopActivity.WEIGHTED_FLUID);
+
+    @Override public WorkshopActivity workshopActivity() { return activity; }
 
     /**
  * 加权流体分配机方块实体
@@ -68,6 +72,7 @@ public class mio_icif_weighted_fluid_distributor_elc extends AbstractProcessingM
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        activity.state(s);
         s.beside(tag -> fluidTank.writeToNBT(s.registries(), tag), tag -> fluidTank.readFromNBT(s.registries(), tag), StateIO.SYNC);
         s.order("priority", priority, StateIO.SYNC);
         if (s.loading()) priority.remove(getFacing());
@@ -146,8 +151,9 @@ public class mio_icif_weighted_fluid_distributor_elc extends AbstractProcessingM
     private void processFluidContainer() {
         var container = itemHandler.getStackInSlot(WeightedFluidDistributorElcMenu.FLUID_INPUT_SLOT).getCapability(Capabilities.FluidHandler.ITEM);
         if (container == null || !container.getFluidInTank(0).isEmpty()) return;
-        ContainerToTank.fillOne(itemHandler,
-            WeightedFluidDistributorElcMenu.FLUID_INPUT_SLOT, WeightedFluidDistributorElcMenu.FLUID_OUTPUT_SLOT, fluidTank);
+        if (ContainerToTank.fillOne(itemHandler,
+            WeightedFluidDistributorElcMenu.FLUID_INPUT_SLOT, WeightedFluidDistributorElcMenu.FLUID_OUTPUT_SLOT, fluidTank))
+            activity.moved(1);
     }
 
     /** Game time of the last fluid that went out (not saved): the tank is often empty right after it. */
@@ -204,7 +210,7 @@ public class mio_icif_weighted_fluid_distributor_elc extends AbstractProcessingM
             if (filled > 0) {
                 FluidStack drained = fluidTank.drain(filled, IFluidHandler.FluidAction.EXECUTE);
                 if (!drained.isEmpty()) {
-                    target.fill(drained, IFluidHandler.FluidAction.EXECUTE);
+                    activity.moved(target.fill(drained, IFluidHandler.FluidAction.EXECUTE));
                     didWork = true;
                     if (level != null) movedAt = level.getGameTime();
                 }
@@ -224,6 +230,7 @@ public class mio_icif_weighted_fluid_distributor_elc extends AbstractProcessingM
 
     public static void tick(Level level, BlockPos pos, BlockState state, mio_icif_weighted_fluid_distributor_elc blockEntity) {
         AbstractProcessingMachineBlockEntity.tick(level, pos, state, blockEntity);
+        if (!level.isClientSide()) blockEntity.activity.tick(blockEntity);
     }
 
 }

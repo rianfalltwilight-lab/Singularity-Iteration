@@ -1,6 +1,7 @@
 package com.miophas.singularity_iteration.common.blockentity.generator;
 
-import com.miophas.singularity_iteration.common.energy.EngineMachine;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopSignal;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopSignalPacket;
 import com.miophas.singularity_iteration.common.registry.mio_icif_menus;
 import com.miophas.singularity_iteration.common.menu.generator.EngineMenu;
 import com.miophas.singularity_iteration.core.prefab.state.StateIO;
@@ -62,7 +63,7 @@ import net.neoforged.neoforge.items.IItemHandler;
  * 数值对齐原版 IC2 半流质发电机（沼气 32 EU/mB、输出 16 EU/t、内部储能 32000 EU）
  */
 @SuppressWarnings("null")
-public class mio_icif_Semifluid_generator extends AbstractGeneratorBlockEntity implements EngineMachine {
+public class mio_icif_Semifluid_generator extends AbstractGeneratorBlockEntity implements WorkshopSignal.Governed {
 
     // 槽位数量：3个槽位
     public static final int SLOT_COUNT = 3;
@@ -241,8 +242,9 @@ public class mio_icif_Semifluid_generator extends AbstractGeneratorBlockEntity i
             return;
         }
         // 0.1.11.15: the engine model, in both energy modes (the steam turbine keeps its own turbine behaviour)
-        if (!(blockEntity instanceof mio_icif_steam_turbine)) { blockEntity.engineTick(level, pos); return; }
+        if (!(blockEntity instanceof mio_icif_steam_turbine turbine)) { blockEntity.engineTick(level, pos); return; }
         blockEntity.scexTickFuel(level, pos);
+        turbine.observeSteam();
     }
 
     // ==================== WorldlyContainer 接口实现 ====================
@@ -347,6 +349,7 @@ public class mio_icif_Semifluid_generator extends AbstractGeneratorBlockEntity i
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        if (!(this instanceof mio_icif_steam_turbine)) acoustics.state(s);
         s.tank("FuelTank", fuelTank, StateIO.SYNC);
         currentFuelBurning = s.io("CurrentFuelBurning", currentFuelBurning, StateIO.SYNC);
         currentFuelEnergyGenerated = s.io("CurrentFuelEnergyGenerated", currentFuelEnergyGenerated, StateIO.SYNC);
@@ -441,6 +444,14 @@ public class mio_icif_Semifluid_generator extends AbstractGeneratorBlockEntity i
     // ---- 0.1.11.15: the engine -----------------------------------------------------------------------------------------
 
     protected final EngineGovernor engine = new EngineGovernor(4);
+    private final WorkshopSignal.Engine acoustics = WorkshopSignal.Engine.semifluid();
+
+    @Override public WorkshopSignal.Engine acousticEngine() { return acoustics; }
+
+    // The turbine inherits this tank and inventory, but never runs the combustion governor.
+    @Override public void acceptAcousticSample(WorkshopSignalPacket packet) {
+        if (!(this instanceof mio_icif_steam_turbine)) acoustics.receiveDelta(packet);
+    }
 
     /** Full output in EU/t of the fuel in the tank (multiplier included); 0 without fuel. */
     public double engineRated() {
@@ -462,8 +473,10 @@ public class mio_icif_Semifluid_generator extends AbstractGeneratorBlockEntity i
         boolean wasBurning = burnTime > 0;
         handleFuelBucketSlot();
         chargeItems();
-        double made = engine.tick(energyStorage.getAmount(), energyStorage.getCapacity(), engineRated(), engineEuPerMb(),
+        double rated = engineRated();
+        double made = engine.tick(energyStorage.getAmount(), energyStorage.getCapacity(), rated, engineEuPerMb(),
             n -> fuelTank.drain(n, IFluidHandler.FluidAction.EXECUTE).getAmount(), this::produce);
+        acoustics.observe(this, engine, rated);
         burnTime = made > 0 ? 1 : 0;
         burnDuration = 1;
         if (wasBurning != burnTime > 0) {

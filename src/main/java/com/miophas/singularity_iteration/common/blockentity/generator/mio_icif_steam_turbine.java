@@ -2,6 +2,9 @@
 package com.miophas.singularity_iteration.common.blockentity.generator;
 
 import com.miophas.singularity_iteration.core.runtime.NeighbourCaps;
+import com.miophas.singularity_iteration.core.prefab.state.StateIO;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopSteam;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopSignalPacket;
 import com.miophas.singularity_iteration.common.block.environment.fluid.mio_icif_fluids;
 import com.miophas.singularity_iteration.common.menu.generator.SteamTurbineMenu;
 import com.miophas.singularity_iteration.common.registry.mio_icif_block_entities;
@@ -46,6 +49,21 @@ public class mio_icif_steam_turbine extends mio_icif_Semifluid_generator {
     private boolean condensing;
     /** mB of exhaust the condenser took / mB vented on the last burning tick (for the screen). */
     private int lastCondensed, lastVented;
+    private final WorkshopSteam exhaust = WorkshopSteam.turbine();
+
+    public WorkshopSteam acousticSteam() { return exhaust; }
+
+    void observeSteam() {
+        int flow = lastCondensed + lastVented;
+        exhaust.observe(this, flow > 0, flow, lastVented);
+    }
+
+    @Override public void acceptAcousticSample(WorkshopSignalPacket packet) { exhaust.receiveDelta(packet); }
+
+    @Override protected void state(StateIO s) {
+        super.state(s);
+        exhaust.state(s);
+    }
 
     public boolean isCondensing() { return condensing; }
     public int getLastCondensed() { return lastCondensed; }

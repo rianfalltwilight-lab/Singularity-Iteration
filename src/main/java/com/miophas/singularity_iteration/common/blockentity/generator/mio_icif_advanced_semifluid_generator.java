@@ -1,6 +1,6 @@
 package com.miophas.singularity_iteration.common.blockentity.generator;
 
-import com.miophas.singularity_iteration.common.energy.EngineMachine;
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopSignal;
 import com.miophas.singularity_iteration.core.prefab.state.StateIO;
 import com.miophas.singularity_iteration.common.block.environment.fluid.mio_icif_fluids;
 import com.miophas.singularity_iteration.common.registry.mio_icif_block_entities;
@@ -41,7 +41,7 @@ import com.miophas.singularity_iteration.common.machine.Explain;
 import com.miophas.singularity_iteration.core.api.machine.MachineProblem;
 
 @SuppressWarnings("null")
-public class mio_icif_advanced_semifluid_generator extends AbstractGeneratorBlockEntity implements EngineMachine {
+public class mio_icif_advanced_semifluid_generator extends AbstractGeneratorBlockEntity implements WorkshopSignal.Governed {
 
     public static final int SLOT_COUNT = 3;
     public static final int FUEL_BUCKET_SLOT = 0;
@@ -249,6 +249,7 @@ public class mio_icif_advanced_semifluid_generator extends AbstractGeneratorBloc
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        acoustics.state(s);
         s.tank("FuelTank", fuelTank, StateIO.SYNC);
         currentFuelBurning = s.io("CurrentFuelBurning", currentFuelBurning, StateIO.SYNC);
         currentFuelEnergyGenerated = s.io("CurrentFuelEnergyGenerated", currentFuelEnergyGenerated, StateIO.SYNC);
@@ -309,6 +310,9 @@ public class mio_icif_advanced_semifluid_generator extends AbstractGeneratorBloc
     // ---- 0.1.11.15: the engine -----------------------------------------------------------------------------------------
 
     protected final EngineGovernor engine = new EngineGovernor(6);
+    private final WorkshopSignal.Engine acoustics = WorkshopSignal.Engine.advancedSemifluid();
+
+    @Override public WorkshopSignal.Engine acousticEngine() { return acoustics; }
 
     /** Full output in EU/t of the fuel in the tank (multiplier included); 0 without fuel. */
     public double engineRated() {
@@ -328,8 +332,10 @@ public class mio_icif_advanced_semifluid_generator extends AbstractGeneratorBloc
         boolean wasBurning = burnTime > 0;
         handleFuelBucketSlot();
         chargeItems();
-        double made = engine.tick(energyStorage.getAmount(), energyStorage.getCapacity(), engineRated(), engineEuPerMb(),
+        double rated = engineRated();
+        double made = engine.tick(energyStorage.getAmount(), energyStorage.getCapacity(), rated, engineEuPerMb(),
             n -> fuelTank.drain(n, IFluidHandler.FluidAction.EXECUTE).getAmount(), this::produce);
+        acoustics.observe(this, engine, rated);
         burnTime = made > 0 ? 1 : 0;
         burnDuration = 1;
         if (wasBurning != burnTime > 0) {

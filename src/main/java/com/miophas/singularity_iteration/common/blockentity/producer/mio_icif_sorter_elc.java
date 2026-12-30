@@ -1,5 +1,6 @@
 package com.miophas.singularity_iteration.common.blockentity.producer;
 
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopActivity;
 import com.miophas.singularity_iteration.core.api.machine.SpecSheet;
 import com.miophas.singularity_iteration.core.api.machine.SettingSheet;
 import com.miophas.singularity_iteration.common.settings.ListSettings;
@@ -34,7 +35,10 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Items;
 
 @SuppressWarnings("null")
-public class mio_icif_sorter_elc extends AbstractProcessingMachineBlockEntity {
+public class mio_icif_sorter_elc extends AbstractProcessingMachineBlockEntity implements WorkshopActivity.Source {
+    private final WorkshopActivity activity = new WorkshopActivity(WorkshopActivity.SORTER);
+
+    @Override public WorkshopActivity workshopActivity() { return activity; }
 
     private static final SlotLayout LAYOUT = SlotLayout.builder()
         .battery()
@@ -167,6 +171,7 @@ public class mio_icif_sorter_elc extends AbstractProcessingMachineBlockEntity {
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        activity.state(s);
         s.grid("filterStacks", filterStacks);
         defaultOutputDirection = Direction.from3DDataValue(s.io("defaultOutputDir", (byte) defaultOutputDirection.get3DDataValue()));
     }
@@ -320,7 +325,9 @@ public class mio_icif_sorter_elc extends AbstractProcessingMachineBlockEntity {
                 ItemStack remaining = ItemHandlerHelper.insertItemStacked(target, transferStack, true);
                 // 整批全塞入-> 执行 + 返回; 否则该邻居不再尝试其它过滤(break)
                 if (remaining.isEmpty()) {
-                    apiUseEnergy(ENERGY_PER_ITEM * ItemMoves.push(this, itemHandler, slotIndex, target, filterSize), false);
+                    int amount = ItemMoves.push(this, itemHandler, slotIndex, target, filterSize);
+                    activity.moved(amount);
+                    apiUseEnergy(ENERGY_PER_ITEM * amount, false);
                     return true;
                 }
                 // 匹配但塞不下: 跳过该邻居的其他过滤(对应IC2的break)
@@ -336,6 +343,7 @@ public class mio_icif_sorter_elc extends AbstractProcessingMachineBlockEntity {
             if (target != null) {
                 int amount = ItemMoves.push(this, itemHandler, slotIndex, target, 1);   // 对齐 IC2：一次一个，按实际塞入扣电
                 if (amount > 0) {
+                    activity.moved(amount);
                     apiUseEnergy(ENERGY_PER_ITEM * amount, false);
                     return true;
                 }
@@ -425,6 +433,7 @@ public class mio_icif_sorter_elc extends AbstractProcessingMachineBlockEntity {
 
     public static void tick(Level level, BlockPos pos, BlockState state, mio_icif_sorter_elc blockEntity) {
         AbstractProcessingMachineBlockEntity.tick(level, pos, state, blockEntity);
+        if (!level.isClientSide()) blockEntity.activity.tick(blockEntity);
     }
 
 }

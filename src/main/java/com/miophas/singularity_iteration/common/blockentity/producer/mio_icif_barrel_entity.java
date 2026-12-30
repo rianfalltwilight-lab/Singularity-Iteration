@@ -1,5 +1,6 @@
 package com.miophas.singularity_iteration.common.blockentity.producer;
 
+import com.miophas.singularity_iteration.common.machine.processing.WorkshopActivity;
 import com.miophas.singularity_iteration.common.machine.Explain;
 import com.miophas.singularity_iteration.core.api.machine.MachineProblem;
 import java.util.List;
@@ -42,7 +43,10 @@ import com.miophas.singularity_iteration.core.prefab.inventory.StoredItems;
  * 交换方式根据酒类在GUI上不同显示
  */
 @SuppressWarnings("null")
-public class mio_icif_barrel_entity extends StatefulBlockEntity implements MenuProvider, IStorageBlock {
+public class mio_icif_barrel_entity extends StatefulBlockEntity implements MenuProvider, IStorageBlock, WorkshopActivity.Source {
+    private final WorkshopActivity activity = new WorkshopActivity(WorkshopActivity.BARREL);
+
+    @Override public WorkshopActivity workshopActivity() { return activity; }
 
     // 桶酒类型定义
     public static final int TYPE_EMPTY = 0;
@@ -466,7 +470,12 @@ public class mio_icif_barrel_entity extends StatefulBlockEntity implements MenuP
 
     public static void tick(Level level, BlockPos pos, BlockState state, mio_icif_barrel_entity entity) {
         if (level.isClientSide()) return;
+        advanceBrewing(entity);
+        entity.activity.observe(entity, !entity.isEmpty() && entity.treetapSide < 2
+            && entity.getBrewProgressPercent() < 100);
+    }
 
+    private static void advanceBrewing(mio_icif_barrel_entity entity) {
         // 检查如果木桶为空时尝试从GUI槽位自动添加原料开始酿造
         if (entity.isEmpty()) {
             entity.tryConsumeIngredients();
@@ -535,6 +544,7 @@ public class mio_icif_barrel_entity extends StatefulBlockEntity implements MenuP
     @Override
     protected void state(StateIO s) {
         super.state(s);
+        activity.state(s);
         type = s.io("type", (byte) type);
         boozeAmount = s.io("waterCount", (byte) boozeAmount);
         age = s.io("age", age);
