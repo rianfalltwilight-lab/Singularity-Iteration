@@ -1,0 +1,101 @@
+label	event	asset	subtitle	variant	loop	seconds	lufs	peak	seam	sha256	group	sharpness	jumps
+控制台点击	ui.click	sfx_ui_click	mio_icif.subtitle.ui.click	1	False	0.117	-31.1	-11.4	0	a993c6355778df63fcdb938cd313ea34d053bf0756b4a52845a69454c791e1e2	替换	0.0515	0
+控制台点击	ui.click	s7/ui/click_2	mio_icif.subtitle.ui.click	2	False	0.114	-31.0	-11.0	0	c1607cf43371c25861f6f97356deeee331374158c12ce2a99c77e74dd6795064	变体	0.0455	0
+控制台点击	ui.click	s7/ui/click_3	mio_icif.subtitle.ui.click	3	False	0.117	-32.1	-11.2	0	3d2f2ce2047c08ae7c0aac66462945f80b785c48231660958b78612372c1aa88	变体	0.0502	0
+开关切换	ui.toggle	sfx_ui_toggle	mio_icif.subtitle.ui.toggle	1	False	0.2	-28.9	-11.3	0	fff80d4d40992fb1b298777b6344bdb19989104a3348e3bf9645b769c5be5e4b	替换	0.0375	0
+开关切换	ui.toggle	s7/ui/toggle_2	mio_icif.subtitle.ui.toggle	2	False	0.195	-29.3	-11.2	0	c2b907cdc5bcf31045ca54791c7e9305590cf27d4b7ea0b8d6b815cdfd3bcbce	变体	0.0353	0
+开关切换	ui.toggle	s7/ui/toggle_3	mio_icif.subtitle.ui.toggle	3	False	0.205	-30.9	-11.1	0	22685ef5383c157ff043f40a86a5c02f78c2cf60a90fda434e8a55dab5f7cd60	变体	0.0397	0
+终端嗡鸣	terminal.ambient	sfx_terminal_ambient	mio_icif.subtitle.terminal.ambient	1	False	2.0	-31.6	-21.0	0	a2713259d6bae89006a28edf67588db22a1c70ee777c144bf96742f61fdf1d9c	替换	0.003	0
+终端嗡鸣	terminal.ambient	s7/terminal/ambient_2	mio_icif.subtitle.terminal.ambient	2	False	2.0	-31.5	-20.2	0	bc26b53fc9c1214702f51ee5bee2148cee4db2cf3d43ddf901df171d462066e7	变体	0.0028	0
+终端嗡鸣	terminal.ambient	s7/terminal/ambient_3	mio_icif.subtitle.terminal.ambient	3	False	2.0	-31.5	-20.5	0	0b84892ab97eafb4d9b492ac0fb2aedb11d45d22a6281e31128ca33ae1616403	变体	0.0027	0
+标签切换	ui.tab	s7/ui/tab_1	mio_icif.subtitle.ui.tab	1	False	0.139	-31.6	-11.2	0	4a67cdb0ad35225f9801659e5c7eaddfa3ef0d0e710ca6196c4e4d8df8f64c22	预留	0.0354	0
+标签切换	ui.tab	s7/ui/tab_2	mio_icif.subtitle.ui.tab	2	False	0.14	-31.0	-11.1	0	6c33a96cc055ddc8ed3c7eae88570c4cad2f2c0c7766ad4bca32a1a29138d8d6	预留	0.0314	0
+标签切换	ui.tab	s7/ui/tab_3	mio_icif.subtitle.ui.tab	3	False	0.134	-31.4	-11.2	0	7361e7541e52517fd428dae8d9c111c0a4672cd20512fbc6cbbb1cd0bc347ca6	预留	0.0378	0
+翻页	ui.page	s7/ui/page_1	mio_icif.subtitle.ui.page	1	False	0.175	-31.2	-13.3	0	0e76474e31fd4675474fbc702ae81b9804f4241c8f5af7a1ccff71bab83fdac3	预留	0.0706	0
+翻页	ui.page	s7/ui/page_2	mio_icif.subtitle.ui.page	2	False	0.176	-32.0	-11.4	0	bbd17b4c3f9349390ca6f33e4b4a304bda9a10ed7040a920c1581918b6b2a213	预留	0.0623	0
+翻页	ui.page	s7/ui/page_3	mio_icif.subtitle.ui.page	3	False	0.171	-31.2	-13.0	0	476f76a0243520bc535e10061b939c62b8b81a13cd5d1c351088d02191affef0	预留	0.0653	0
+选择条目	ui.select	s7/ui/select_1	mio_icif.subtitle.ui.select	1	False	0.097	-32.3	-11.0	0	60685472b0d8b6f466f1230d58d42fb9156e842c9d2b3eee9661b0e2b63b4e92	预留	0.0576	0
+选择条目	ui.select	s7/ui/select_2	mio_icif.subtitle.ui.select	2	False	0.099	-32.4	-11.2	0	3363c6a573ea67c5a3d3f70e6cfa943aef5b2c841876fbcb4a530c2a36237774	预留	0.045	0
+选择条目	ui.select	s7/ui/select_3	mio_icif.subtitle.ui.select	3	False	0.099	-31.0	-11.2	0	159d0a9610f41f0520a69111759edf21cad727d10fe327a94e23723cf6bd423e	预留	0.0572	0
+操作确认	ui.confirm	s7/ui/confirm_1	mio_icif.subtitle.ui.confirm	1	False	0.28	-30.2	-11.4	0	33861d27f46960cf04bd52f07dc8e161b176bc82159b940b06ce1a78b8d2025b	预留	0.0432	0
+操作确认	ui.confirm	s7/ui/confirm_2	mio_icif.subtitle.ui.confirm	2	False	0.272	-30.4	-11.0	0	904461708cea6bc86f80a5427bcffa6a1569bc8ce4985b652e8f7602fd464922	预留	0.0572	0
+操作确认	ui.confirm	s7/ui/confirm_3	mio_icif.subtitle.ui.confirm	3	False	0.278	-29.6	-11.0	0	c9997b81db97d297852232c48385f3cf5f531ec7ce790e5ea4f4c62e2727b0bd	预留	0.0485	0
+操作取消	ui.cancel	s7/ui/cancel_1	mio_icif.subtitle.ui.cancel	1	False	0.212	-29.3	-10.8	0	eab1b0d891e378a659d75793bf42537bf4def765fa88ba063501f641585d2bf5	预留	0.0152	0
+操作取消	ui.cancel	s7/ui/cancel_2	mio_icif.subtitle.ui.cancel	2	False	0.212	-29.3	-11.0	0	a45f09910e4840696996b7b7d1ae55bb6b3f10056029ff099242513a166469fd	预留	0.0165	0
+操作取消	ui.cancel	s7/ui/cancel_3	mio_icif.subtitle.ui.cancel	3	False	0.223	-29.0	-11.0	0	bd9e3dd23c55e672c9681ae56d7cb4c8213679fd9e8accd024cf01abd0a9d25d	预留	0.0145	0
+操作受阻	ui.reject	s7/ui/reject_1	mio_icif.subtitle.ui.reject	1	False	0.247	-28.8	-11.2	0	502d3d266b941be59cc6677912a160b2af484d25d081bb9a6eb26612cac5c487	预留	0.0104	0
+操作受阻	ui.reject	s7/ui/reject_2	mio_icif.subtitle.ui.reject	2	False	0.254	-28.6	-12.2	0	cb2b992de74990d6a98dd1809bd746be37d950eac264c366dd8cb2a3a598e4f4	预留	0.0105	0
+操作受阻	ui.reject	s7/ui/reject_3	mio_icif.subtitle.ui.reject	3	False	0.242	-28.5	-12.4	0	7d957eda946bf983a308c9489749c03b2febe699306cf11a5307133c8214b8a6	预留	0.01	0
+滑块刻度	ui.slider	s7/ui/slider_1	mio_icif.subtitle.ui.slider	1	False	0.078	-34.2	-11.1	0	ff1b9c9fc479846cb3438796057283aa68d60045c707a71ac1c62ea773326640	预留	0.0389	0
+滑块刻度	ui.slider	s7/ui/slider_2	mio_icif.subtitle.ui.slider	2	False	0.103	-34.4	-11.1	0	32b2677d41a7bfaa309d348dd23ea4492862012996a74d7b27c946ebbf6ae089	预留	0.0334	0
+滑块刻度	ui.slider	s7/ui/slider_3	mio_icif.subtitle.ui.slider	3	False	0.076	-31.9	-11.1	0	5f2614d1eb0ccfafcc02204d2b2feb7fc3ad02e5d1964b6c69ffec0d99c02485	预留	0.0327	0
+放入槽位	ui.slot	s7/ui/slot_1	mio_icif.subtitle.ui.slot	1	False	0.149	-29.2	-11.0	0	50844a6f461db3bb0753e7eccd5d62aedaafb0d240e9ee73f6080679a7289eef	预留	0.0414	0
+放入槽位	ui.slot	s7/ui/slot_2	mio_icif.subtitle.ui.slot	2	False	0.167	-29.1	-11.1	0	9a04310c7d92844389f6d68cfd2fdc2f4cb3c43d5716bf388788060c27e83a45	预留	0.0366	0
+放入槽位	ui.slot	s7/ui/slot_3	mio_icif.subtitle.ui.slot	3	False	0.144	-29.6	-11.5	0	47633b642777be59be39a7a95197205f1fb039698a4ac9cb3c300fb92efaeb7c	预留	0.0434	0
+筛选条件	ui.filter	s7/ui/filter_1	mio_icif.subtitle.ui.filter	1	False	0.136	-31.2	-11.3	0	f96cc7d5dc83a4298c724f4099aa8a96441a641c3b675f490e1b7d3e2997280c	预留	0.0607	0
+筛选条件	ui.filter	s7/ui/filter_2	mio_icif.subtitle.ui.filter	2	False	0.136	-31.4	-11.1	0	ee8ccff699f72cf5c1490ca1a20096bf2aa4aca5ed7b7f1a3ccec959d7ca8c1b	预留	0.0535	0
+筛选条件	ui.filter	s7/ui/filter_3	mio_icif.subtitle.ui.filter	3	False	0.138	-32.9	-11.2	0	a158d65b22f8ca73a61d550fe6beffc27884e94b22e68dbdc2e4000d0ff255c2	预留	0.054	0
+界面打开	ui.open	s7/ui/open	mio_icif.subtitle.ui.open	1	False	0.286	-28.5	-12.6	0	feaee6cfaa6500763a24a90d8b2afb23cccb17dd3da935c1416f56a1e17fbf5e	预留	0.0289	0
+界面关闭	ui.close	s7/ui/close	mio_icif.subtitle.ui.close	1	False	0.235	-28.6	-12.7	0	290be77120cf528e2f5574ad1bed5e52d723bab2e4eed7d17d017c30faaa526d	预留	0.0331	0
+展开面板	ui.expand	s7/ui/expand	mio_icif.subtitle.ui.expand	1	False	0.211	-31.3	-12.8	0	c66c75f791fd3a8c85b777aefa348282379e2b7d23af76c22dfaa1f1ef576d27	预留	0.0762	0
+收起面板	ui.collapse	s7/ui/collapse	mio_icif.subtitle.ui.collapse	1	False	0.187	-28.5	-13.3	0	2c50e7b0e906a941313e75a99a55e697ddcb1aea8d6bac1bc2c78c2f41151e49	预留	0.0213	0
+固定条目	ui.pin	s7/ui/pin	mio_icif.subtitle.ui.pin	1	False	0.19	-29.4	-10.9	0	e16eb14584d23a9d659be1eaa9ab79f97b8f8e8980af2bd846ceadc20e4a0721	预留	0.0566	0
+搜索结果	ui.search	s7/ui/search	mio_icif.subtitle.ui.search	1	False	0.233	-28.6	-11.6	0	51ba198a12c4ad241b32c048017a27e112f956aa3ba4ee2ff00c3e2b55f8ad24	预留	0.0764	0
+未找到条目	ui.empty	s7/ui/empty	mio_icif.subtitle.ui.empty	1	False	0.181	-28.4	-11.8	0	51013872ee8009c735bda84f4589c8376091f5d399e218df31be48777f1b5901	预留	0.0123	0
+重置设置	ui.reset	s7/ui/reset	mio_icif.subtitle.ui.reset	1	False	0.354	-28.6	-13.0	0	05a69ca9858bdd5935a8bbd8a2f1e565b73ffd69a26fd0bbd19b5375973fae1a	预留	0.0276	0
+配置已保存	ui.save	s7/ui/save	mio_icif.subtitle.ui.save	1	False	0.359	-28.6	-13.1	0	1dbad92d2a4ac3cbf93078e91390356ef09e9d8cc0997fa44ec886bc97902354	预留	0.03	0
+功能解锁	ui.unlock	s7/ui/unlock	mio_icif.subtitle.ui.unlock	1	False	0.509	-28.6	-14.3	0	da019c69776515808b45d75a7133d34fc3da4ea2a125a38744d56d11625c9c0e	预留	0.0331	0
+能源终端启动	terminal.boot	s7/terminal/boot	mio_icif.subtitle.terminal.boot	1	False	1.37	-26.6	-12.6	0	c9357d974b26f4449bd0c67b40864cb9393e789754367e70d4c5fc14ee6c44c5	预留	0.0197	0
+终端接入	terminal.login	s7/terminal/login	mio_icif.subtitle.terminal.login	1	False	0.713	-26.6	-13.6	0	c97d940e9beec44d63d19407552553f6fedc6616996938a7c083290b6ab4f0b2	预留	0.0312	0
+终端退出	terminal.logout	s7/terminal/logout	mio_icif.subtitle.terminal.logout	1	False	0.503	-26.6	-14.6	0	3a7936b7c92fba2bb8f9234b7ce92f2bad10dd28788f18508e89af3c7f1ca042	预留	0.0259	0
+终端关闭	terminal.shutdown	s7/terminal/shutdown	mio_icif.subtitle.terminal.shutdown	1	False	1.007	-26.6	-12.9	0	b1f5bff45879fcc626c90b57fbf24a21b6be7baf024098358ce936643b997af3	预留	0.0174	0
+网络快照更新	terminal.refresh	s7/terminal/refresh	mio_icif.subtitle.terminal.refresh	1	False	0.313	-26.6	-10.9	0	091e87b3555c1ec5bc40a92b2306c714c841fe5749944b7cae76ba268e7fa91c	预留	0.0695	0
+电网节点接入	terminal.connect	s7/terminal/connect	mio_icif.subtitle.terminal.connect	1	False	0.47	-26.5	-11.6	0	ce3fddf6de34c093df31e2828fd10df3771f65de3c6dda5417346fcaf752dcf8	预留	0.0252	0
+电网节点断开	terminal.disconnect	s7/terminal/disconnect	mio_icif.subtitle.terminal.disconnect	1	False	0.42	-26.5	-12.2	0	3e9d50dc96f4f688e6b2f9fc3fe1f1d8a8b55e6bfe20e1e4eb77d1e6ef53d861	预留	0.0244	0
+追踪供电路径	terminal.route	s7/terminal/route	mio_icif.subtitle.terminal.route	1	False	0.571	-26.6	-12.7	0	464d88fb3ad653e04ef91e1ac146afe40d1abf3ba8070c8376121e182adda3d0	预留	0.0685	0
+调整供电优先级	terminal.priority	s7/terminal/priority	mio_icif.subtitle.terminal.priority	1	False	0.297	-26.5	-7.6	0	034d6b675091da64335f095081451f4846bc2ad78885e43e767763764cb2e4e6	预留	0.0438	0
+隔离支路	terminal.isolate	s7/terminal/isolate	mio_icif.subtitle.terminal.isolate	1	False	0.356	-26.6	-10.0	0	3dc64f91898e582494e630e25b07e4ccb2a15801027409807dccb106bce28701	预留	0.0291	0
+支路恢复送电	terminal.restore	s7/terminal/restore	mio_icif.subtitle.terminal.restore	1	False	0.542	-26.6	-12.3	0	a41aa7e9bdefc39ef37b130ae4f2e63873fba69092412499c70ee2635af70495	预留	0.0273	0
+网络过载告警	terminal.overload	s7/terminal/overload	mio_icif.subtitle.terminal.overload	1	False	0.783	-26.6	-14.7	0	34079a8e7d09cc2267747018f81f3f4c00ce376cad4c9ecc6965751a194d6621	预留	0.0302	0
+告警解除	terminal.normal	s7/terminal/normal	mio_icif.subtitle.terminal.normal	1	False	0.583	-26.6	-13.9	0	dba961d0d3b8bd967b47ce9bba99bfe695e221d0f9d3f957f3ff9bcf20439d67	预留	0.0285	0
+终端失去供电	terminal.offline	s7/terminal/offline	mio_icif.subtitle.terminal.offline	1	False	0.654	-26.6	-13.8	0	a3abfe3eb8e742460ceb03569ec4bfbc871cd929a7a4c84fca7f09f6625b485a	预留	0.0256	0
+选择物质模式	pattern.pick	s7/pattern/pick	mio_icif.subtitle.pattern.pick	1	False	0.188	-31.0	-11.9	0	c5e6911b3ef2e1c8bcd3e8926f9486222b6599db5c9b9a54da7a2372dcec355d	预留	0.0358	0
+读取模式	pattern.read	s7/pattern/read	mio_icif.subtitle.pattern.read	1	False	0.53	-28.7	-14.7	0	0a106c24906755374fd27493260f798ea0875575c3adc72a8dcd7358f2e3d8c7	预留	0.0829	0
+写入模式	pattern.write	s7/pattern/write	mio_icif.subtitle.pattern.write	1	False	0.632	-28.6	-15.4	0	0daf0b329bdf922e2f2716f6c0d8eb7d6621cdd6667d9b95ec998c281cbc3b76	预留	0.0529	0
+复制模式	pattern.copy	s7/pattern/copy	mio_icif.subtitle.pattern.copy	1	False	0.54	-28.6	-15.0	0	6f1e0311055d56cfe1cb221627becfef1ca434020631b9ed66b7d7add8859bc1	预留	0.0533	0
+清除模式	pattern.erase	s7/pattern/erase	mio_icif.subtitle.pattern.erase	1	False	0.463	-28.7	-15.1	0	2626f67c661c8b342c83ac20b970ef23947dfc70f564aa68f809ced46b9150d3	预留	0.0679	0
+模式存储已满	pattern.full	s7/pattern/full	mio_icif.subtitle.pattern.full	1	False	0.38	-28.6	-11.1	0	a82e1d803fdd61150434057ee94788ee4eb8f2156adec01b9dddcf8f916d96ae	预留	0.013	0
+校验通过	pattern.verify	s7/pattern/verify	mio_icif.subtitle.pattern.verify	1	False	0.404	-28.5	-12.9	0	dccc019c44ebf08f80329f0dfe9ba4fd17a598993555e7836a255949d01fb6d3	预留	0.0342	0
+开始传输	data.begin	s7/data/begin	mio_icif.subtitle.data.begin	1	False	0.452	-26.5	-12.2	0	009c953ddaeced301be3a0849b2287cfb0fdfbcff66e5445ac4c38d8ac359799	预留	0.0352	0
+数据传输	data.transfer	s7/data/transfer	mio_icif.subtitle.data.transfer	1	False	0.997	-26.7	-14.9	0	3fa1d45aad39433c3cc7a31a5449179020c906dd9ef3ba6f968de552720e25ca	预留	0.0715	0
+传输完成	data.complete	s7/data/complete	mio_icif.subtitle.data.complete	1	False	0.528	-26.6	-12.6	0	60cf886ee70ec55ad0c092913777fce876d40ae4d3c2d4504562b8eb4ebf589d	预留	0.0297	0
+传输失败	data.failed	s7/data/failed	mio_icif.subtitle.data.failed	1	False	0.474	-26.6	-12.8	0	db53abfffa491e9e6286bdd91199ecda23d13e09a6d7c53fc636284526cfdeac	预留	0.0265	0
+蓝图预览	blueprint.preview	s7/blueprint/preview	mio_icif.subtitle.blueprint.preview	1	False	0.539	-26.6	-13.3	0	9c5ab82b163104d384bcb2136d3e08739eda15ff635530d38d8a6e4262097038	预留	0.0569	0
+蓝图上传	blueprint.upload	s7/blueprint/upload	mio_icif.subtitle.blueprint.upload	1	False	0.759	-25.9	-13.1	0	518294aecb41024af0cedfa8ef8b02ed9b075479e55186517db5357a83d8d7d1	预留	0.0553	0
+蓝图定位	blueprint.place	s7/blueprint/place	mio_icif.subtitle.blueprint.place	1	False	0.306	-26.5	-10.0	0	1134b37f51bcc3e064fe973fd57fab38d4770deb0ad7ca37913e42bb6074de44	预留	0.0274	0
+蓝图建造完成	blueprint.finish	s7/blueprint/finish	mio_icif.subtitle.blueprint.finish	1	False	0.82	-26.6	-14.3	0	d5688dfa2c2862768c7ed12979d0ab7b9484d50ee1a276ba6e43c803d91cda2f	预留	0.0298	0
+交易委托提交	trade.order	s7/trade/order	mio_icif.subtitle.trade.order	1	False	0.297	-28.6	-12.0	0	9966cf0167f7fb640627113854a944d171f789da75822fbd873a74259ab43ed2	预留	0.0267	0
+交易成交	trade.sold	s7/trade/sold	mio_icif.subtitle.trade.sold	1	False	0.456	-28.4	-13.2	0	7afbb93608f2f6ad3b7f6b2124f3224fc19bcd864f3b0507ea9093168e83f915	预留	0.0506	0
+竞价更新	trade.bid	s7/trade/bid	mio_icif.subtitle.trade.bid	1	False	0.233	-31.0	-12.9	0	68fee45d75422175032f56d3f628c4d1c8e829bb4783cdd4d2ab198f36a3aa8f	预留	0.0291	0
+交易失败	trade.failed	s7/trade/failed	mio_icif.subtitle.trade.failed	1	False	0.269	-28.5	-10.7	0	84f4c38573300e39a1f3221f43b3296e404d1dc0480b4286abd0442da9a1a546	预留	0.0136	0
+手册打开	guide.open	s7/guide/open	mio_icif.subtitle.guide.open	1	False	0.375	-31.2	-15.4	0	762e96e85f5781f4fe9e567b772fc607c088a85233d8931474a724220c8b4cdc	预留	0.0747	0
+手册书签	guide.bookmark	s7/guide/bookmark	mio_icif.subtitle.guide.bookmark	1	False	0.17	-31.0	-12.7	0	1898a2e1fce5e4c46b5d3088d450c3d04734795dea46496c42ffd79e155647ae	预留	0.0305	0
+发现新条目	guide.discover	s7/guide/discover	mio_icif.subtitle.guide.discover	1	False	0.459	-28.5	-13.8	0	771dd47128ca6c6b89f20df93025870a7275fd27403ccc70d14d0f8ba1e144e5	预留	0.0389	0
+进度达成 · 奇点迭代	progress.root	s7/progress/root	mio_icif.subtitle.progress.root	1	False	1.2	-24.1	-12.0	0	8f39a58cf3e7b9fc0c5f1d6a702d10cf7c42d784f0ad894e9cf059452c4f48ce	预留	0.0178	0
+进度达成 · 安全传输	progress.industrial_prologue	s7/progress/industrial_prologue	mio_icif.subtitle.progress.industrial_prologue	1	False	1.05	-24.1	-10.1	0	08caf489ccbc1d0f41bc1e859b769841f8817205f1a7d6e91044631c3e1b6cae	预留	0.0133	0
+进度达成 · 工业时代	progress.industrial_age	s7/progress/industrial_age	mio_icif.subtitle.progress.industrial_age	1	False	1.39	-24.1	-10.2	0	c9034d8a7cfae1c93a3b92cd87e2b0b1630713dc12672cad492bcc5f0c3c896d	预留	0.0124	0
+进度达成 · 这个电表可以倒转吗	progress.energy_terminal	s7/progress/energy_terminal	mio_icif.subtitle.progress.energy_terminal	1	False	1.11	-24.0	-10.7	0	31274fb3199ffb436277eb0f63e7cbd39912dd7e9518665e2b8e801fa5809f94	预留	0.0148	0
+进度达成 · 蒸汽时代	progress.steam_engine	s7/progress/steam_engine	mio_icif.subtitle.progress.steam_engine	1	False	1.273	-24.1	-11.7	0	adca1856b36b87e10de14ad4c9ce011c8c7e2731e6b74a0e6cfd4b9e1a599c79	预留	0.0234	0
+进度达成 · 纳米级材料	progress.nano_set	s7/progress/nano_set	mio_icif.subtitle.progress.nano_set	1	False	1.172	-24.1	-11.1	0	a738bd5924e5365dad63a6ea620acd2c288d75f6535c2337ad330d63f62856a6	预留	0.0212	0
+进度达成 · 薛定谔见了都说好	progress.quantum_set	s7/progress/quantum_set	mio_icif.subtitle.progress.quantum_set	1	False	1.42	-24.0	-11.6	0	b370269b8bdad08bbe2347c1bbdd4e2f65b64ac1ca6a0893d697b23e3b9d7cab	预留	0.0214	0
+进度达成 · 甜甜圈里的恒星	progress.fusion_formed	s7/progress/fusion_formed	mio_icif.subtitle.progress.fusion_formed	1	False	1.45	-24.1	-11.6	0	364bd7791c4f1c1c1fe1c2f504baba263eeb19d6b59361197f846d69f894058a	预留	0.0103	0
+进度达成 · 点火	progress.fusion_ignition	s7/progress/fusion_ignition	mio_icif.subtitle.progress.fusion_ignition	1	False	1.74	-24.0	-10.5	0	adeddba26e2329d980c2b0ea03a57b067027eaa450224cff4333a4381961bd53	预留	0.012	0
+进度达成 · 二倍的人造太阳	progress.fusion_full_power	s7/progress/fusion_full_power	mio_icif.subtitle.progress.fusion_full_power	1	False	1.99	-24.0	-11.6	0	08349869496d9b33c2fe44741d8e8fec1f5fab6fddb7f502737072960c8818bb	预留	0.0079	0
+进度达成 · 奇点迭代的银色闪光	progress.quantum_jump	s7/progress/quantum_jump	mio_icif.subtitle.progress.quantum_jump	1	False	1.329	-24.0	-10.3	0	7af0fcd3459846f19092086b3d1c13803560e3af6da95bbbc9854f6d1c4c4ebb	预留	0.0249	0
+进度达成 · 重构现实	progress.reality_refactor	s7/progress/reality_refactor	mio_icif.subtitle.progress.reality_refactor	1	False	1.83	-24.0	-11.8	0	8d6ad2d06eb7a5b9bd166f9585ed949b3a19bc562953e875a4f7556bec4573b3	预留	0.0191	0
+进度达成 · 奇点启程	progress.singularity_ore	s7/progress/singularity_ore	mio_icif.subtitle.progress.singularity_ore	1	False	1.542	-24.0	-11.1	0	32f391d039d81a43bd150b366cfed655ccb2c9c3754eb5e95fbb33d87538acc9	预留	0.0121	0
+奇点短标记	brand.micro	s7/brand/micro	mio_icif.subtitle.brand.micro	1	False	0.391	-24.1	-8.4	0	699465b230347f5dda77c76bf218f305c006b582fd276684b44acf652ff184b1	预留	0.0206	0
+奇点标准标记	brand.standard	s7/brand/standard	mio_icif.subtitle.brand.standard	1	False	1.053	-24.1	-10.9	0	e4dc7e2862eb0508c49cdb9a49a5c761b84a42a725899f308469c1aefe5f6f68	预留	0.0187	0
+奇点完整标记	brand.full	s7/brand/full	mio_icif.subtitle.brand.full	1	False	1.95	-24.1	-11.3	0	701e4532c2f4d5e388204301834faab9f2d5ba8d7ecfc100b9315d7484049699	预留	0.0208	0
+奇点归档	brand.return	s7/brand/return	mio_icif.subtitle.brand.return	1	False	1.395	-24.0	-10.9	0	89ccb1a895077549ff7f17ac66391c7aa91127a07b1d77402f8805f5c5e0f195	预留	0.0172	0
+技术突破	brand.discovery	s7/brand/discovery	mio_icif.subtitle.brand.discovery	1	False	1.538	-24.1	-10.5	0	b2275f7010ab508d923756dca504b1269fe4bb5e0ad1ee68d571c20678ec5431	预留	0.0172	0

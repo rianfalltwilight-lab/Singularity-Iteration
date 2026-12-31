@@ -1,0 +1,782 @@
+{
+  "ui.click": {
+    "subtitle": "mio_icif.subtitle.ui.click",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_ui_click",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:s7/ui/click_2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:s7/ui/click_3",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "ui.toggle": {
+    "subtitle": "mio_icif.subtitle.ui.toggle",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_ui_toggle",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:s7/ui/toggle_2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:s7/ui/toggle_3",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "terminal.ambient": {
+    "subtitle": "mio_icif.subtitle.terminal.ambient",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_terminal_ambient",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:s7/terminal/ambient_2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:s7/terminal/ambient_3",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "ui.tab": {
+    "subtitle": "mio_icif.subtitle.ui.tab",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/tab_1"
+      },
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/tab_2"
+      },
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/tab_3"
+      }
+    ]
+  },
+  "ui.page": {
+    "subtitle": "mio_icif.subtitle.ui.page",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/page_1"
+      },
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/page_2"
+      },
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/page_3"
+      }
+    ]
+  },
+  "ui.select": {
+    "subtitle": "mio_icif.subtitle.ui.select",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/select_1"
+      },
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/select_2"
+      },
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/select_3"
+      }
+    ]
+  },
+  "ui.confirm": {
+    "subtitle": "mio_icif.subtitle.ui.confirm",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/confirm_1"
+      },
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/confirm_2"
+      },
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/confirm_3"
+      }
+    ]
+  },
+  "ui.cancel": {
+    "subtitle": "mio_icif.subtitle.ui.cancel",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/cancel_1"
+      },
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/cancel_2"
+      },
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/cancel_3"
+      }
+    ]
+  },
+  "ui.reject": {
+    "subtitle": "mio_icif.subtitle.ui.reject",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/reject_1"
+      },
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/reject_2"
+      },
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/reject_3"
+      }
+    ]
+  },
+  "ui.slider": {
+    "subtitle": "mio_icif.subtitle.ui.slider",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/slider_1"
+      },
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/slider_2"
+      },
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/slider_3"
+      }
+    ]
+  },
+  "ui.slot": {
+    "subtitle": "mio_icif.subtitle.ui.slot",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/slot_1"
+      },
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/slot_2"
+      },
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/slot_3"
+      }
+    ]
+  },
+  "ui.filter": {
+    "subtitle": "mio_icif.subtitle.ui.filter",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/filter_1"
+      },
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/filter_2"
+      },
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/filter_3"
+      }
+    ]
+  },
+  "ui.open": {
+    "subtitle": "mio_icif.subtitle.ui.open",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/open"
+      }
+    ]
+  },
+  "ui.close": {
+    "subtitle": "mio_icif.subtitle.ui.close",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/close"
+      }
+    ]
+  },
+  "ui.expand": {
+    "subtitle": "mio_icif.subtitle.ui.expand",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/expand"
+      }
+    ]
+  },
+  "ui.collapse": {
+    "subtitle": "mio_icif.subtitle.ui.collapse",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/collapse"
+      }
+    ]
+  },
+  "ui.pin": {
+    "subtitle": "mio_icif.subtitle.ui.pin",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/pin"
+      }
+    ]
+  },
+  "ui.search": {
+    "subtitle": "mio_icif.subtitle.ui.search",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/search"
+      }
+    ]
+  },
+  "ui.empty": {
+    "subtitle": "mio_icif.subtitle.ui.empty",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/empty"
+      }
+    ]
+  },
+  "ui.reset": {
+    "subtitle": "mio_icif.subtitle.ui.reset",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/reset"
+      }
+    ]
+  },
+  "ui.save": {
+    "subtitle": "mio_icif.subtitle.ui.save",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/save"
+      }
+    ]
+  },
+  "ui.unlock": {
+    "subtitle": "mio_icif.subtitle.ui.unlock",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/ui/unlock"
+      }
+    ]
+  },
+  "terminal.boot": {
+    "subtitle": "mio_icif.subtitle.terminal.boot",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/terminal/boot"
+      }
+    ]
+  },
+  "terminal.login": {
+    "subtitle": "mio_icif.subtitle.terminal.login",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/terminal/login"
+      }
+    ]
+  },
+  "terminal.logout": {
+    "subtitle": "mio_icif.subtitle.terminal.logout",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/terminal/logout"
+      }
+    ]
+  },
+  "terminal.shutdown": {
+    "subtitle": "mio_icif.subtitle.terminal.shutdown",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/terminal/shutdown"
+      }
+    ]
+  },
+  "terminal.refresh": {
+    "subtitle": "mio_icif.subtitle.terminal.refresh",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/terminal/refresh"
+      }
+    ]
+  },
+  "terminal.connect": {
+    "subtitle": "mio_icif.subtitle.terminal.connect",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/terminal/connect"
+      }
+    ]
+  },
+  "terminal.disconnect": {
+    "subtitle": "mio_icif.subtitle.terminal.disconnect",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/terminal/disconnect"
+      }
+    ]
+  },
+  "terminal.route": {
+    "subtitle": "mio_icif.subtitle.terminal.route",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/terminal/route"
+      }
+    ]
+  },
+  "terminal.priority": {
+    "subtitle": "mio_icif.subtitle.terminal.priority",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/terminal/priority"
+      }
+    ]
+  },
+  "terminal.isolate": {
+    "subtitle": "mio_icif.subtitle.terminal.isolate",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/terminal/isolate"
+      }
+    ]
+  },
+  "terminal.restore": {
+    "subtitle": "mio_icif.subtitle.terminal.restore",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/terminal/restore"
+      }
+    ]
+  },
+  "terminal.overload": {
+    "subtitle": "mio_icif.subtitle.terminal.overload",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/terminal/overload"
+      }
+    ]
+  },
+  "terminal.normal": {
+    "subtitle": "mio_icif.subtitle.terminal.normal",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/terminal/normal"
+      }
+    ]
+  },
+  "terminal.offline": {
+    "subtitle": "mio_icif.subtitle.terminal.offline",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/terminal/offline"
+      }
+    ]
+  },
+  "pattern.pick": {
+    "subtitle": "mio_icif.subtitle.pattern.pick",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/pattern/pick"
+      }
+    ]
+  },
+  "pattern.read": {
+    "subtitle": "mio_icif.subtitle.pattern.read",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/pattern/read"
+      }
+    ]
+  },
+  "pattern.write": {
+    "subtitle": "mio_icif.subtitle.pattern.write",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/pattern/write"
+      }
+    ]
+  },
+  "pattern.copy": {
+    "subtitle": "mio_icif.subtitle.pattern.copy",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/pattern/copy"
+      }
+    ]
+  },
+  "pattern.erase": {
+    "subtitle": "mio_icif.subtitle.pattern.erase",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/pattern/erase"
+      }
+    ]
+  },
+  "pattern.full": {
+    "subtitle": "mio_icif.subtitle.pattern.full",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/pattern/full"
+      }
+    ]
+  },
+  "pattern.verify": {
+    "subtitle": "mio_icif.subtitle.pattern.verify",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/pattern/verify"
+      }
+    ]
+  },
+  "data.begin": {
+    "subtitle": "mio_icif.subtitle.data.begin",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/data/begin"
+      }
+    ]
+  },
+  "data.transfer": {
+    "subtitle": "mio_icif.subtitle.data.transfer",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/data/transfer"
+      }
+    ]
+  },
+  "data.complete": {
+    "subtitle": "mio_icif.subtitle.data.complete",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/data/complete"
+      }
+    ]
+  },
+  "data.failed": {
+    "subtitle": "mio_icif.subtitle.data.failed",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/data/failed"
+      }
+    ]
+  },
+  "blueprint.preview": {
+    "subtitle": "mio_icif.subtitle.blueprint.preview",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/blueprint/preview"
+      }
+    ]
+  },
+  "blueprint.upload": {
+    "subtitle": "mio_icif.subtitle.blueprint.upload",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/blueprint/upload"
+      }
+    ]
+  },
+  "blueprint.place": {
+    "subtitle": "mio_icif.subtitle.blueprint.place",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/blueprint/place"
+      }
+    ]
+  },
+  "blueprint.finish": {
+    "subtitle": "mio_icif.subtitle.blueprint.finish",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/blueprint/finish"
+      }
+    ]
+  },
+  "trade.order": {
+    "subtitle": "mio_icif.subtitle.trade.order",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/trade/order"
+      }
+    ]
+  },
+  "trade.sold": {
+    "subtitle": "mio_icif.subtitle.trade.sold",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/trade/sold"
+      }
+    ]
+  },
+  "trade.bid": {
+    "subtitle": "mio_icif.subtitle.trade.bid",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/trade/bid"
+      }
+    ]
+  },
+  "trade.failed": {
+    "subtitle": "mio_icif.subtitle.trade.failed",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/trade/failed"
+      }
+    ]
+  },
+  "guide.open": {
+    "subtitle": "mio_icif.subtitle.guide.open",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/guide/open"
+      }
+    ]
+  },
+  "guide.bookmark": {
+    "subtitle": "mio_icif.subtitle.guide.bookmark",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/guide/bookmark"
+      }
+    ]
+  },
+  "guide.discover": {
+    "subtitle": "mio_icif.subtitle.guide.discover",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/guide/discover"
+      }
+    ]
+  },
+  "progress.root": {
+    "subtitle": "mio_icif.subtitle.progress.root",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/progress/root"
+      }
+    ]
+  },
+  "progress.industrial_prologue": {
+    "subtitle": "mio_icif.subtitle.progress.industrial_prologue",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/progress/industrial_prologue"
+      }
+    ]
+  },
+  "progress.industrial_age": {
+    "subtitle": "mio_icif.subtitle.progress.industrial_age",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/progress/industrial_age"
+      }
+    ]
+  },
+  "progress.energy_terminal": {
+    "subtitle": "mio_icif.subtitle.progress.energy_terminal",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/progress/energy_terminal"
+      }
+    ]
+  },
+  "progress.steam_engine": {
+    "subtitle": "mio_icif.subtitle.progress.steam_engine",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/progress/steam_engine"
+      }
+    ]
+  },
+  "progress.nano_set": {
+    "subtitle": "mio_icif.subtitle.progress.nano_set",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/progress/nano_set"
+      }
+    ]
+  },
+  "progress.quantum_set": {
+    "subtitle": "mio_icif.subtitle.progress.quantum_set",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/progress/quantum_set"
+      }
+    ]
+  },
+  "progress.fusion_formed": {
+    "subtitle": "mio_icif.subtitle.progress.fusion_formed",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/progress/fusion_formed"
+      }
+    ]
+  },
+  "progress.fusion_ignition": {
+    "subtitle": "mio_icif.subtitle.progress.fusion_ignition",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/progress/fusion_ignition"
+      }
+    ]
+  },
+  "progress.fusion_full_power": {
+    "subtitle": "mio_icif.subtitle.progress.fusion_full_power",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/progress/fusion_full_power"
+      }
+    ]
+  },
+  "progress.quantum_jump": {
+    "subtitle": "mio_icif.subtitle.progress.quantum_jump",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/progress/quantum_jump"
+      }
+    ]
+  },
+  "progress.reality_refactor": {
+    "subtitle": "mio_icif.subtitle.progress.reality_refactor",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/progress/reality_refactor"
+      }
+    ]
+  },
+  "progress.singularity_ore": {
+    "subtitle": "mio_icif.subtitle.progress.singularity_ore",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/progress/singularity_ore"
+      }
+    ]
+  },
+  "brand.micro": {
+    "subtitle": "mio_icif.subtitle.brand.micro",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/brand/micro"
+      }
+    ]
+  },
+  "brand.standard": {
+    "subtitle": "mio_icif.subtitle.brand.standard",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/brand/standard"
+      }
+    ]
+  },
+  "brand.full": {
+    "subtitle": "mio_icif.subtitle.brand.full",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/brand/full"
+      }
+    ]
+  },
+  "brand.return": {
+    "subtitle": "mio_icif.subtitle.brand.return",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/brand/return"
+      }
+    ]
+  },
+  "brand.discovery": {
+    "subtitle": "mio_icif.subtitle.brand.discovery",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s7/brand/discovery"
+      }
+    ]
+  }
+}
