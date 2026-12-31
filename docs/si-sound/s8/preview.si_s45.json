@@ -1,0 +1,1254 @@
+{
+  "kinds": {
+    "compressor": {
+      "body": "press",
+      "simple": "machine.loop.compressor",
+      "layers": [
+        {
+          "sound": "machine.workshop.pump",
+          "by": "speed",
+          "gain": -3
+        },
+        {
+          "sound": "machine.workshop.press",
+          "by": "load",
+          "gain": -1
+        }
+      ],
+      "events": {
+        "no_power": {
+          "sound": "machine.stop.power_large",
+          "gain": -5
+        },
+        "blocked": {
+          "sound": "machine.stop.jam",
+          "gain": -4
+        },
+        "stop": {
+          "sound": "machine.stop.brake",
+          "gain": -9
+        },
+        "start": {
+          "sound": "machine.start.contactor",
+          "gain": -9
+        }
+      }
+    },
+    "centrifuge": {
+      "body": "turbine",
+      "level": 1,
+      "simple": "machine.loop.centrifuge",
+      "floor": -2,
+      "layers": [
+        {
+          "sound": "machine.workshop.spindle",
+          "by": "speed"
+        },
+        {
+          "sound": "machine.workshop.separate",
+          "by": "load",
+          "gain": -4
+        },
+        {
+          "sound": "machine.workshop.heater",
+          "by": "heat",
+          "gain": -8
+        }
+      ],
+      "events": {
+        "no_power": {
+          "sound": "machine.stop.power_large",
+          "gain": -5
+        },
+        "blocked": {
+          "sound": "machine.stop.jam",
+          "gain": -4
+        },
+        "stop": {
+          "sound": "machine.stop.brake",
+          "gain": -9
+        },
+        "start": {
+          "sound": "machine.start.contactor",
+          "gain": -9
+        }
+      }
+    },
+    "metal_former": {
+      "body": "press",
+      "simple": "machine.loop.metal_former",
+      "layers": [
+        {
+          "sound": "machine.workshop.belt",
+          "by": "speed",
+          "gain": -7
+        },
+        {
+          "sound": [
+            "machine.workshop.roll",
+            "machine.workshop.cut",
+            "machine.workshop.extrude"
+          ],
+          "by": "load"
+        }
+      ],
+      "events": {
+        "no_power": {
+          "sound": "machine.stop.power_large",
+          "gain": -5
+        },
+        "blocked": {
+          "sound": "machine.stop.jam",
+          "gain": -4
+        },
+        "stop": {
+          "sound": "machine.stop.brake",
+          "gain": -9
+        },
+        "start": {
+          "sound": "machine.start.contactor",
+          "gain": -9
+        }
+      }
+    },
+    "recycler": {
+      "body": "mill",
+      "level": -1,
+      "floor": -2,
+      "layers": [
+        {
+          "sound": "machine.recycler.shafts",
+          "by": "run",
+          "gain": -3
+        },
+        {
+          "sound": "machine.recycler.shred",
+          "by": "load",
+          "gain": -3
+        }
+      ],
+      "events": {
+        "no_power": {
+          "sound": "machine.stop.power_large",
+          "gain": -5
+        },
+        "blocked": {
+          "sound": "machine.stop.jam",
+          "gain": -4
+        },
+        "stop": {
+          "sound": "machine.stop.brake",
+          "gain": -9
+        },
+        "start": {
+          "sound": "machine.start.contactor",
+          "gain": -9
+        }
+      },
+      "simple": "machine.loop.recycler"
+    },
+    "extractor": {
+      "body": "mill",
+      "level": -2,
+      "floor": -6,
+      "layers": [
+        {
+          "sound": "machine.extractor.motor",
+          "by": "run",
+          "gain": -3
+        },
+        {
+          "sound": "machine.extractor.squeeze",
+          "by": "load",
+          "gain": -3
+        }
+      ],
+      "events": {
+        "no_power": {
+          "sound": "machine.stop.power_small",
+          "gain": -5
+        },
+        "blocked": {
+          "sound": "machine.stop.jam",
+          "gain": -4
+        },
+        "stop": {
+          "sound": "machine.stop.coast",
+          "gain": -9
+        },
+        "start": {
+          "sound": "machine.start.resume",
+          "gain": -9
+        }
+      },
+      "simple": "machine.loop.extractor"
+    },
+    "saw": {
+      "body": "mill",
+      "floor": -2,
+      "layers": [
+        {
+          "sound": "machine.saw.blade",
+          "by": "run",
+          "gain": -3
+        },
+        {
+          "sound": "machine.saw.cut",
+          "by": "load",
+          "gain": -3
+        }
+      ],
+      "events": {
+        "no_power": {
+          "sound": "machine.stop.power_small",
+          "gain": -5
+        },
+        "blocked": {
+          "sound": "machine.stop.jam",
+          "gain": -4
+        },
+        "stop": {
+          "sound": "machine.stop.coast",
+          "gain": -9
+        },
+        "start": {
+          "sound": "machine.start.resume",
+          "gain": -9
+        }
+      },
+      "simple": "machine.loop.saw"
+    },
+    "washer": {
+      "body": "mill",
+      "level": -1,
+      "floor": -6,
+      "layers": [
+        {
+          "sound": "machine.washer.drum",
+          "by": "run",
+          "gain": -3
+        },
+        {
+          "sound": "machine.washer.water",
+          "by": "load",
+          "gain": -3
+        }
+      ],
+      "events": {
+        "no_power": {
+          "sound": "machine.stop.power_small",
+          "gain": -5
+        },
+        "blocked": {
+          "sound": "machine.stop.jam",
+          "gain": -4
+        },
+        "stop": {
+          "sound": "machine.stop.coast",
+          "gain": -9
+        },
+        "start": {
+          "sound": "machine.start.resume",
+          "gain": -9
+        }
+      },
+      "simple": "machine.loop.washer"
+    },
+    "batch_crafter": {
+      "body": "press",
+      "level": -4,
+      "floor": -6,
+      "layers": [
+        {
+          "sound": "machine.loop.batch_crafter"
+        }
+      ],
+      "events": {
+        "no_power": {
+          "sound": "machine.stop.power_small",
+          "gain": -5
+        },
+        "blocked": {
+          "sound": "machine.stop.jam",
+          "gain": -4
+        },
+        "stop": {
+          "sound": "machine.stop.coast",
+          "gain": -9
+        },
+        "start": {
+          "sound": "machine.start.resume",
+          "gain": -9
+        }
+      }
+    },
+    "canner": {
+      "body": "press",
+      "level": -3,
+      "floor": -6,
+      "layers": [
+        {
+          "sound": "machine.loop.canner"
+        }
+      ],
+      "events": {
+        "no_power": {
+          "sound": "machine.stop.power_small",
+          "gain": -5
+        },
+        "blocked": {
+          "sound": "machine.stop.jam",
+          "gain": -4
+        },
+        "stop": {
+          "sound": "machine.stop.unload",
+          "gain": -9
+        },
+        "start": {
+          "sound": "machine.start.resume",
+          "gain": -9
+        }
+      }
+    },
+    "drill": {
+      "body": "mill",
+      "level": 3,
+      "radius": 1.2,
+      "floor": 5,
+      "layers": [
+        {
+          "sound": "machine.drill.motor",
+          "by": "run",
+          "gain": -3
+        },
+        {
+          "sound": [
+            "machine.drill.stone",
+            "machine.drill.soil",
+            "machine.drill.deep",
+            "machine.drill.ore"
+          ],
+          "by": "load",
+          "gain": -3
+        }
+      ],
+      "events": {
+        "no_power": {
+          "sound": "machine.stop.power_large",
+          "gain": -5
+        },
+        "blocked": {
+          "sound": "machine.stop.jam",
+          "gain": -4
+        },
+        "stop": {
+          "sound": "machine.stop.brake",
+          "gain": -9
+        },
+        "start": {
+          "sound": "machine.start.contactor",
+          "gain": -9
+        }
+      },
+      "simple": "machine.loop.drill"
+    },
+    "electric_furnace": {
+      "body": "fire",
+      "level": -3,
+      "floor": -6,
+      "layers": [
+        {
+          "sound": "machine.furnace.coil",
+          "by": "run",
+          "gain": -3
+        },
+        {
+          "sound": "machine.furnace.heat",
+          "by": "run",
+          "gain": -5
+        }
+      ],
+      "events": {
+        "no_power": {
+          "sound": "machine.workshop.release",
+          "gain": -9
+        },
+        "warm": {
+          "sound": "machine.workshop.expand",
+          "gain": -13
+        },
+        "cool": {
+          "sound": "machine.workshop.contract",
+          "gain": -10
+        }
+      },
+      "simple": "machine.loop.electric_furnace"
+    },
+    "induction_furnace": {
+      "body": "fire",
+      "level": -1,
+      "floor": -6,
+      "layers": [
+        {
+          "sound": "machine.induction.inverter",
+          "by": "run",
+          "gain": -3
+        },
+        {
+          "sound": "machine.induction.melt",
+          "by": "heat",
+          "gain": -5
+        }
+      ],
+      "events": {
+        "no_power": {
+          "sound": "machine.workshop.release",
+          "gain": -4
+        },
+        "warm": {
+          "sound": "machine.workshop.expand",
+          "gain": -13
+        },
+        "cool": {
+          "sound": "machine.workshop.contract",
+          "gain": -10
+        }
+      },
+      "simple": "machine.loop.induction_furnace"
+    },
+    "blast_furnace": {
+      "body": "fire",
+      "level": 4,
+      "radius": 1.5,
+      "floor": -4,
+      "layers": [
+        {
+          "sound": "machine.blast.blower",
+          "by": "run",
+          "gain": -3
+        },
+        {
+          "sound": "machine.blast.hearth",
+          "by": "heat",
+          "gain": -5
+        }
+      ],
+      "events": {
+        "warm": {
+          "sound": "machine.tick.heavy",
+          "gain": -13
+        },
+        "cool": {
+          "sound": "machine.tick.heavy",
+          "gain": -10
+        }
+      },
+      "simple": "machine.loop.blast_furnace"
+    },
+    "electric_heater": {
+      "body": "hum",
+      "level": -5,
+      "floor": -6,
+      "layers": [
+        {
+          "sound": "machine.loop.electric_heater"
+        }
+      ],
+      "events": {
+        "no_power": {
+          "sound": "machine.workshop.release",
+          "gain": -9
+        },
+        "warm": {
+          "sound": "machine.tick.sheet",
+          "gain": -13
+        },
+        "cool": {
+          "sound": "machine.tick.sheet",
+          "gain": -10
+        }
+      }
+    },
+    "rtg": {
+      "body": "hum",
+      "level": -10,
+      "floor": -20,
+      "layers": [
+        {
+          "sound": "machine.loop.rtg",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.isotope.heat",
+          "by": "run",
+          "gain": -10
+        }
+      ],
+      "simple": "machine.loop.rtg"
+    },
+    "item_burner": {
+      "body": "fire",
+      "level": -1,
+      "floor": -6,
+      "layers": [
+        {
+          "sound": "machine.loop.item_burner",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.power.intake",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "events": {
+        "warm": {
+          "sound": "machine.workshop.expand",
+          "gain": -13
+        },
+        "cool": {
+          "sound": "machine.workshop.contract",
+          "gain": -10
+        }
+      },
+      "simple": "machine.loop.item_burner"
+    },
+    "geothermal": {
+      "body": "fire",
+      "floor": -6,
+      "layers": [
+        {
+          "sound": "machine.loop.geothermal",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.power.flash",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "events": {
+        "warm": {
+          "sound": "machine.workshop.expand",
+          "gain": -13
+        },
+        "cool": {
+          "sound": "machine.workshop.contract",
+          "gain": -10
+        }
+      },
+      "simple": "machine.loop.geothermal"
+    },
+    "pump": {
+      "body": "flow",
+      "level": -2,
+      "floor": -3,
+      "layers": [
+        {
+          "sound": "machine.pump.motor",
+          "by": "run",
+          "gain": -3
+        },
+        {
+          "sound": "machine.pump.impeller",
+          "by": "run",
+          "gain": -5
+        }
+      ],
+      "events": {
+        "no_power": {
+          "sound": "machine.stop.power_small",
+          "gain": -5
+        },
+        "blocked": {
+          "sound": "machine.stop.jam",
+          "gain": -4
+        },
+        "stop": {
+          "sound": "machine.stop.unload",
+          "gain": -9
+        },
+        "start": {
+          "sound": "machine.start.resume",
+          "gain": -9
+        }
+      },
+      "simple": "machine.loop.pump"
+    },
+    "refinery": {
+      "body": "flow",
+      "level": 1,
+      "radius": 1.2,
+      "floor": -6,
+      "layers": [
+        {
+          "sound": "machine.refinery.burner",
+          "by": "run",
+          "gain": -3
+        },
+        {
+          "sound": "machine.refinery.column",
+          "by": "run",
+          "gain": -5
+        }
+      ],
+      "events": {
+        "no_power": {
+          "sound": "machine.stop.power_large",
+          "gain": -5
+        },
+        "blocked": {
+          "sound": "machine.stop.jam",
+          "gain": -4
+        },
+        "stop": {
+          "sound": "machine.stop.brake",
+          "gain": -9
+        },
+        "start": {
+          "sound": "machine.start.contactor",
+          "gain": -9
+        }
+      },
+      "simple": "machine.loop.refinery"
+    },
+    "steam_boiler": {
+      "body": "fire",
+      "level": 1,
+      "radius": 1.1,
+      "floor": -6,
+      "layers": [
+        {
+          "sound": "machine.boiler.fire",
+          "by": "load",
+          "gain": -2
+        },
+        {
+          "sound": "machine.boiler.water",
+          "by": "heat",
+          "gain": -4
+        },
+        {
+          "sound": "machine.boiler.drum",
+          "by": "flow",
+          "gain": -7
+        }
+      ],
+      "events": {
+        "warm": {
+          "sound": "machine.tick.heavy",
+          "gain": -13
+        },
+        "cool": {
+          "sound": "machine.tick.heavy",
+          "gain": -10
+        }
+      },
+      "simple": "machine.loop.steam_boiler"
+    },
+    "steam_turbine": {
+      "body": "turbine",
+      "level": 5,
+      "radius": 1.6,
+      "floor": 4,
+      "layers": [
+        {
+          "sound": "machine.steam.rotor",
+          "by": "speed",
+          "gain": 0
+        },
+        {
+          "sound": "machine.steam.generator",
+          "by": "load",
+          "gain": -4
+        },
+        {
+          "sound": "machine.steam.admission",
+          "by": "load",
+          "gain": -8
+        },
+        {
+          "sound": "machine.steam.vent",
+          "by": "flow",
+          "gain": -10
+        }
+      ],
+      "events": {
+        "warm": {
+          "sound": "machine.tick.heavy",
+          "gain": -13
+        },
+        "cool": {
+          "sound": "machine.tick.heavy",
+          "gain": -10
+        }
+      },
+      "simple": "machine.loop.steam_turbine"
+    },
+    "stirling": {
+      "body": "engine",
+      "level": -1,
+      "floor": -6,
+      "layers": [
+        {
+          "sound": "machine.stirling.piston",
+          "by": "speed",
+          "gain": 0
+        },
+        {
+          "sound": "machine.stirling.burner",
+          "by": "heat",
+          "gain": -7
+        }
+      ],
+      "events": {
+        "warm": {
+          "sound": "machine.tick.sheet",
+          "gain": -13
+        },
+        "cool": {
+          "sound": "machine.tick.sheet",
+          "gain": -10
+        }
+      },
+      "simple": "machine.loop.stirling"
+    },
+    "diesel": {
+      "body": "engine",
+      "level": 2,
+      "radius": 1.2,
+      "floor": 5,
+      "layers": [
+        {
+          "sound": "machine.loop.diesel",
+          "by": "speed"
+        },
+        {
+          "sound": "machine.workshop.combustion",
+          "by": "load",
+          "gain": -4
+        },
+        {
+          "sound": "machine.workshop.fan",
+          "by": "heat",
+          "gain": -10
+        },
+        {
+          "sound": "machine.power.alternator",
+          "by": "load",
+          "gain": -9
+        }
+      ],
+      "events": {
+        "warm": {
+          "sound": "machine.workshop.expand",
+          "gain": -13
+        },
+        "cool": {
+          "sound": "machine.workshop.contract",
+          "gain": -10
+        },
+        "stop": {
+          "sound": "machine.macerator.latch",
+          "gain": -6
+        }
+      }
+    },
+    "transformer": {
+      "body": "hum",
+      "level": -5,
+      "floor": -10,
+      "layers": [
+        {
+          "sound": "machine.loop.transformer",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.power.winding",
+          "by": "load",
+          "gain": -6
+        },
+        {
+          "sound": "machine.power.oil",
+          "by": "load",
+          "gain": -9
+        }
+      ],
+      "simple": "machine.loop.transformer"
+    },
+    "storage": {
+      "body": "hum",
+      "level": -12,
+      "floor": -20,
+      "reach": 20,
+      "layers": [
+        {
+          "sound": "machine.power.cell",
+          "by": "run",
+          "gain": 0
+        }
+      ],
+      "simple": "machine.loop.charger"
+    },
+    "large_storage": {
+      "body": "hum",
+      "level": -5,
+      "floor": -8,
+      "layers": [
+        {
+          "sound": "machine.power.busbar",
+          "by": "run",
+          "gain": 0
+        }
+      ],
+      "simple": "machine.loop.transformer"
+    },
+    "charger": {
+      "body": "hum",
+      "level": -9,
+      "floor": -25,
+      "layers": [
+        {
+          "sound": "machine.loop.charger",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.power.rectifier",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.charger"
+    },
+    "magnetizer": {
+      "body": "hum",
+      "level": -4,
+      "floor": -12,
+      "layers": [
+        {
+          "sound": "machine.loop.magnetizer",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.power.pole",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "events": {
+        "no_power": {
+          "sound": "machine.workshop.release",
+          "gain": -9
+        }
+      },
+      "simple": "machine.loop.magnetizer"
+    },
+    "tesla": {
+      "body": "hum",
+      "level": -3,
+      "floor": -20,
+      "layers": [
+        {
+          "sound": "machine.loop.tesla",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.power.corona",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.tesla"
+    },
+    "wireless_node": {
+      "body": "field",
+      "level": -8,
+      "floor": -25,
+      "layers": [
+        {
+          "sound": "machine.loop.wireless_node",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.power.transfer",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.wireless_node"
+    },
+    "wind": {
+      "body": "turbine",
+      "radius": 1.6,
+      "floor": -8,
+      "layers": [
+        {
+          "sound": "machine.loop.wind",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.power.wind",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.wind"
+    },
+    "water_wheel": {
+      "body": "turbine",
+      "radius": 1.4,
+      "floor": -6,
+      "layers": [
+        {
+          "sound": "machine.loop.water_wheel",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.power.water",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.water_wheel"
+    },
+    "geomagnetic": {
+      "body": "field",
+      "level": -4,
+      "floor": -12,
+      "layers": [
+        {
+          "sound": "machine.loop.geomagnetic",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.power.induction",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.geomagnetic"
+    },
+    "photon_solar": {
+      "body": "field",
+      "level": -9,
+      "floor": -25,
+      "layers": [
+        {
+          "sound": "machine.loop.photon_solar",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.power.inverter",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.photon_solar"
+    },
+    "reactor": {
+      "body": "field",
+      "level": 3,
+      "radius": 1.6,
+      "layers": [
+        {
+          "sound": "machine.reactor.core",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.reactor.coolant",
+          "by": "flow",
+          "gain": -4
+        },
+        {
+          "sound": "machine.reactor.vessel",
+          "by": "load",
+          "gain": -8
+        },
+        {
+          "sound": "machine.reactor.pump",
+          "by": "flow",
+          "gain": -10
+        }
+      ],
+      "events": {
+        "warm": {
+          "sound": "machine.workshop.expand",
+          "gain": -13
+        },
+        "cool": {
+          "sound": "machine.workshop.contract",
+          "gain": -10
+        }
+      },
+      "simple": "machine.loop.reactor"
+    },
+    "fusion": {
+      "body": "field",
+      "level": 5,
+      "radius": 3,
+      "floor": 4,
+      "layers": [
+        {
+          "sound": "machine.fusion.magnet",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.fusion.plasma",
+          "by": "load",
+          "gain": -2
+        },
+        {
+          "sound": "machine.fusion.jacket",
+          "by": "run",
+          "gain": -10
+        },
+        {
+          "sound": "machine.fusion.ring",
+          "by": "load",
+          "gain": -9
+        }
+      ],
+      "simple": "machine.workshop.plasma"
+    },
+    "quantum_gen": {
+      "body": "field",
+      "level": -2,
+      "floor": -8,
+      "layers": [
+        {
+          "sound": "machine.quantum.vacuum",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.quantum.flux",
+          "by": "load",
+          "gain": -4
+        }
+      ],
+      "simple": "machine.loop.quantum_gen"
+    },
+    "matter_fab": {
+      "body": "field",
+      "floor": -3,
+      "layers": [
+        {
+          "sound": "machine.loop.matter_fab",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.matter.press",
+          "by": "load",
+          "gain": -7
+        }
+      ],
+      "simple": "machine.loop.matter_fab"
+    },
+    "fabricator": {
+      "body": "field",
+      "level": 4,
+      "radius": 2,
+      "floor": 2,
+      "layers": [
+        {
+          "sound": "machine.matter.chamber",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.matter.lattice",
+          "by": "load",
+          "gain": -5
+        }
+      ],
+      "simple": "machine.loop.matter_fab"
+    },
+    "replicator": {
+      "body": "field",
+      "level": -2,
+      "floor": -10,
+      "layers": [
+        {
+          "sound": "machine.loop.replicator",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.replica.deposit",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.replicator"
+    },
+    "scanner": {
+      "body": "field",
+      "level": -5,
+      "floor": -20,
+      "layers": [
+        {
+          "sound": "machine.loop.scanner",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.scan.head",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.scanner"
+    },
+    "pattern_storage": {
+      "body": "hum",
+      "level": -11,
+      "floor": -25,
+      "layers": [
+        {
+          "sound": "machine.loop.pattern_storage",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.pattern.read",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.pattern_storage"
+    },
+    "molecular": {
+      "body": "field",
+      "level": -2,
+      "floor": -8,
+      "layers": [
+        {
+          "sound": "machine.loop.molecular",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.molecule.bond",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.molecular"
+    },
+    "neutron": {
+      "body": "turbine",
+      "level": 1,
+      "floor": -2,
+      "layers": [
+        {
+          "sound": "machine.loop.neutron",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.particle.beam",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.neutron"
+    },
+    "teleporter": {
+      "body": "field",
+      "level": -4,
+      "floor": -15,
+      "layers": [
+        {
+          "sound": "machine.loop.teleporter",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.portal.aperture",
+          "by": "load",
+          "gain": -5
+        },
+        {
+          "sound": "machine.portal.link",
+          "by": "load",
+          "gain": -9
+        }
+      ],
+      "simple": "machine.loop.teleporter"
+    },
+    "chunk_loader": {
+      "body": "hum",
+      "level": -10,
+      "floor": -20,
+      "layers": [
+        {
+          "sound": "machine.loop.chunk_loader",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.anchor.grid",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.chunk_loader"
+    },
+    "terraformer": {
+      "body": "turbine",
+      "level": 2,
+      "radius": 1.2,
+      "layers": [
+        {
+          "sound": "machine.terra.drive",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.loop.terraformer",
+          "by": "load",
+          "gain": -4
+        },
+        {
+          "sound": "machine.terra.soil",
+          "by": "load",
+          "gain": -9
+        }
+      ],
+      "simple": "machine.loop.terraformer"
+    },
+    "quantum_station": {
+      "body": "field",
+      "level": -4,
+      "floor": -15,
+      "layers": [
+        {
+          "sound": "machine.loop.quantum_station",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.station.focus",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.quantum_station"
+    }
+  }
+}

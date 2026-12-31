@@ -1,0 +1,288 @@
+{
+  "power.spin": {
+    "subtitle": "mio_icif.subtitle.power.spin",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/spin1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/spin2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "power.warm": {
+    "subtitle": "mio_icif.subtitle.power.warm",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/warm1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/warm2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "power.load": {
+    "subtitle": "mio_icif.subtitle.power.load",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/load1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/load2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "power.cut": {
+    "subtitle": "mio_icif.subtitle.power.cut",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/cut1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/cut2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "power.cool": {
+    "subtitle": "mio_icif.subtitle.power.cool",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/cool1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/cool2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "power.fold": {
+    "subtitle": "mio_icif.subtitle.power.fold",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/fold1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/fold2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "tac.low": {
+    "subtitle": "mio_icif.subtitle.tac.low",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/low1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/low2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "tac.drive": {
+    "subtitle": "mio_icif.subtitle.tac.drive",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/drive1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/drive2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "tac.jam": {
+    "subtitle": "mio_icif.subtitle.tac.jam",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/jam1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/jam2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "tac.hit": {
+    "subtitle": "mio_icif.subtitle.tac.hit",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/hit1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/hit2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "tac.hot": {
+    "subtitle": "mio_icif.subtitle.tac.hot",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/hot1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/hot2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "tac.phase": {
+    "subtitle": "mio_icif.subtitle.tac.phase",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/phase1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/phase2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "tac.field": {
+    "subtitle": "mio_icif.subtitle.tac.field",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/field1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/field2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "tac.rescue": {
+    "subtitle": "mio_icif.subtitle.tac.rescue",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/rescue1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/rescue2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "tac.caught": {
+    "subtitle": "mio_icif.subtitle.tac.caught",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/caught1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/caught2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "tac.join": {
+    "subtitle": "mio_icif.subtitle.tac.join",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/join1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/join2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "tac.home": {
+    "subtitle": "mio_icif.subtitle.tac.home",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/home1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/home2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "tac.relief": {
+    "subtitle": "mio_icif.subtitle.tac.relief",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/relief1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/relief2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "tac.reserve": {
+    "subtitle": "mio_icif.subtitle.tac.reserve",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/reserve1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/reserve2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "tac.enter": {
+    "subtitle": "mio_icif.subtitle.tac.enter",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/enter1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/enter2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "tac.exit": {
+    "subtitle": "mio_icif.subtitle.tac.exit",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/exit1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/exit2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "tac.withdraw": {
+    "subtitle": "mio_icif.subtitle.tac.withdraw",
+    "sounds": [
+      {
+        "name": "mio_icif:si8/withdraw1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:si8/withdraw2",
+        "attenuation_distance": 12
+      }
+    ]
+  }
+}
