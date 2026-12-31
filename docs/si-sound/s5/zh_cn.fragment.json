@@ -1,0 +1,16 @@
+{
+  "mio_icif.subtitle.wingman.engine": "僚机巡航引擎",
+  "mio_icif.subtitle.wingman.pass": "僚机近场飞掠",
+  "mio_icif.subtitle.flight.hover": "悬停微调",
+  "mio_icif.subtitle.flight.dive": "俯冲气流",
+  "mio_icif.subtitle.flight.afterburn": "加力推进",
+  "mio_icif.subtitle.flight.brake": "空中制动",
+  "mio_icif.subtitle.flight.touchdown": "轻触地面",
+  "mio_icif.subtitle.armor.visor_close": "面罩合拢",
+  "mio_icif.subtitle.armor.visor_open": "面罩开启",
+  "mio_icif.subtitle.armor.servo": "关节伺服",
+  "mio_icif.subtitle.armor.step": "重装迈步",
+  "mio_icif.subtitle.armor.charge": "护盾回充",
+  "mio_icif.subtitle.armor.break": "护盾破裂",
+  "mio_icif.subtitle.weapon.rocket.pass": "火箭掠过"
+}

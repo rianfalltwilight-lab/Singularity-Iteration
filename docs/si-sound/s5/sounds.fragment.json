@@ -1,0 +1,605 @@
+{
+  "tower.fire": {
+    "subtitle": "mio_icif.subtitle.tower.fire",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_tower_fire",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "mio_icif:s5/tower/fire_2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "mio_icif:s5/tower/fire_3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "tower.hit": {
+    "subtitle": "mio_icif.subtitle.tower.hit",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_tower_hit",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "mio_icif:s5/tower/hit_2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "mio_icif:s5/tower/hit_3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "armory.latch": {
+    "subtitle": "mio_icif.subtitle.armory.latch",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_armory_latch",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/armory/latch_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/armory/latch_3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "armory.lock": {
+    "subtitle": "mio_icif.subtitle.armory.lock",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_armory_lock",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/armory/lock_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/armory/lock_3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "armory.hiss": {
+    "subtitle": "mio_icif.subtitle.armory.hiss",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_armory_hiss",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/armory/hiss_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/armory/hiss_3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "armory.unlock": {
+    "subtitle": "mio_icif.subtitle.armory.unlock",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_armory_unlock",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/armory/unlock_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/armory/unlock_3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "armory.pulse": {
+    "subtitle": "mio_icif.subtitle.armory.pulse",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_armory_pulse",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/armory/pulse_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/armory/pulse_3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "tool.laser.shot": {
+    "subtitle": "mio_icif.subtitle.tool.laser.shot",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_laser_shot",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "mio_icif:s5/tool/laser/shot_2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "mio_icif:s5/tool/laser/shot_3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "weapon.rifle.shot": {
+    "subtitle": "mio_icif.subtitle.weapon.rifle.shot",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_weapon_rifle_shot",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "mio_icif:s5/weapon/rifle/shot_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "mio_icif:s5/weapon/rifle/shot_3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "weapon.plasma.shot": {
+    "subtitle": "mio_icif.subtitle.weapon.plasma.shot",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_weapon_plasma_shot",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "mio_icif:s5/weapon/plasma/shot_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "mio_icif:s5/weapon/plasma/shot_3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "weapon.tachyon.shot": {
+    "subtitle": "mio_icif.subtitle.weapon.tachyon.shot",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_weapon_tachyon_shot",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "mio_icif:s5/weapon/tachyon/shot_2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "mio_icif:s5/weapon/tachyon/shot_3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "weapon.tachyon.hit": {
+    "subtitle": "mio_icif.subtitle.weapon.tachyon.hit",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_weapon_tachyon_hit",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "mio_icif:s5/weapon/tachyon/hit_2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "mio_icif:s5/weapon/tachyon/hit_3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "weapon.energy.hit": {
+    "subtitle": "mio_icif.subtitle.weapon.energy.hit",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_weapon_energy_hit",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/weapon/energy/hit_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/weapon/energy/hit_3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "weapon.air_cannon.hit": {
+    "subtitle": "mio_icif.subtitle.weapon.air_cannon.hit",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_weapon_air_cannon_hit",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/weapon/air_cannon/hit_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/weapon/air_cannon/hit_3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "weapon.rocket.launch": {
+    "subtitle": "mio_icif.subtitle.weapon.rocket.launch",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_weapon_rocket_launch",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "mio_icif:s5/weapon/rocket/launch_2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "mio_icif:s5/weapon/rocket/launch_3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "suit.em_hum": {
+    "subtitle": "mio_icif.subtitle.suit.em_hum",
+    "sounds": [
+      {
+        "name": "mio_icif:s5/suit/em_hum",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "maneuver.boom": {
+    "subtitle": "subtitles.mio_icif.maneuver.boom",
+    "sounds": [
+      {
+        "name": "mio_icif:maneuver_boom",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "mio_icif:s5/maneuver/boom_2",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "mio_icif:s5/maneuver/boom_3",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "nano.dash": {
+    "subtitle": "mio_icif.subtitle.nano.dash",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_nano_dash",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "mio_icif:s5/nano/dash_2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "mio_icif:s5/nano/dash_3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "nano.mesh_hit": {
+    "subtitle": "mio_icif.subtitle.nano.mesh_hit",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_nano_mesh_hit",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/nano/mesh_hit_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/nano/mesh_hit_3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "nano.rebound": {
+    "subtitle": "mio_icif.subtitle.nano.rebound",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_nano_rebound",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/nano/rebound_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/nano/rebound_3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "wingman.boost": {
+    "subtitle": "mio_icif.subtitle.wingman.boost",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_wingman_boost",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "mio_icif:s5/wingman/boost_2",
+        "attenuation_distance": 20
+      },
+      {
+        "name": "mio_icif:s5/wingman/boost_3",
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "suit.quantum_blink": {
+    "subtitle": "mio_icif.subtitle.suit.quantum_blink",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_suit_quantum_blink",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "mio_icif:s5/suit/quantum_blink_2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "mio_icif:s5/suit/quantum_blink_3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "suit.field_catch": {
+    "subtitle": "mio_icif.subtitle.suit.field_catch",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_suit_field_catch",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/suit/field_catch_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/suit/field_catch_3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "suit.volley_impact": {
+    "subtitle": "mio_icif.subtitle.suit.volley_impact",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_suit_volley_impact",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "mio_icif:s5/suit/volley_impact_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "mio_icif:s5/suit/volley_impact_3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "suit.thruster_land": {
+    "subtitle": "mio_icif.subtitle.suit.thruster_land",
+    "sounds": [
+      {
+        "name": "mio_icif:sfx_suit_thruster_land",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/suit/thruster_land_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "mio_icif:s5/suit/thruster_land_3",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "suit.scheme": {
+    "subtitle": "mio_icif.subtitle.suit.scheme",
+    "sounds": [
+      {
+        "name": "mio_icif:s5/suit/scheme",
+        "volume": 0.8,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "suit.unit_out": {
+    "subtitle": "mio_icif.subtitle.suit.unit_out",
+    "sounds": [
+      {
+        "name": "mio_icif:s5/suit/unit_out",
+        "volume": 0.5,
+        "attenuation_distance": 8
+      }
+    ]
+  },
+  "suit.unit_in": {
+    "subtitle": "mio_icif.subtitle.suit.unit_in",
+    "sounds": [
+      {
+        "name": "mio_icif:s5/suit/unit_in",
+        "volume": 0.5,
+        "attenuation_distance": 8
+      }
+    ]
+  },
+  "suit.totality_on": {
+    "subtitle": "mio_icif.subtitle.suit.totality_on",
+    "sounds": [
+      {
+        "name": "mio_icif:s5/suit/totality_on",
+        "volume": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "suit.totality_off": {
+    "subtitle": "mio_icif.subtitle.suit.totality_off",
+    "sounds": [
+      {
+        "name": "mio_icif:s5/suit/totality_off",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "core.gravity_well": {
+    "subtitle": "mio_icif.subtitle.core.gravity_well",
+    "sounds": [
+      {
+        "name": "mio_icif:s5/core/gravity_well",
+        "volume": 1.0,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "wingman.engine": {
+    "subtitle": "mio_icif.subtitle.wingman.engine",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s5/wingman/engine"
+      }
+    ]
+  },
+  "wingman.pass": {
+    "subtitle": "mio_icif.subtitle.wingman.pass",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s5/wingman/pass"
+      }
+    ]
+  },
+  "flight.hover": {
+    "subtitle": "mio_icif.subtitle.flight.hover",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s5/flight/hover"
+      }
+    ]
+  },
+  "flight.dive": {
+    "subtitle": "mio_icif.subtitle.flight.dive",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s5/flight/dive"
+      }
+    ]
+  },
+  "flight.afterburn": {
+    "subtitle": "mio_icif.subtitle.flight.afterburn",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s5/flight/afterburn"
+      }
+    ]
+  },
+  "flight.brake": {
+    "subtitle": "mio_icif.subtitle.flight.brake",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s5/flight/brake"
+      }
+    ]
+  },
+  "flight.touchdown": {
+    "subtitle": "mio_icif.subtitle.flight.touchdown",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s5/flight/touchdown"
+      }
+    ]
+  },
+  "armor.visor_close": {
+    "subtitle": "mio_icif.subtitle.armor.visor_close",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s5/armor/visor_close"
+      }
+    ]
+  },
+  "armor.visor_open": {
+    "subtitle": "mio_icif.subtitle.armor.visor_open",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s5/armor/visor_open"
+      }
+    ]
+  },
+  "armor.servo": {
+    "subtitle": "mio_icif.subtitle.armor.servo",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s5/armor/servo"
+      }
+    ]
+  },
+  "armor.step": {
+    "subtitle": "mio_icif.subtitle.armor.step",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s5/armor/step"
+      }
+    ]
+  },
+  "armor.charge": {
+    "subtitle": "mio_icif.subtitle.armor.charge",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s5/armor/charge"
+      }
+    ]
+  },
+  "armor.break": {
+    "subtitle": "mio_icif.subtitle.armor.break",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s5/armor/break"
+      }
+    ]
+  },
+  "weapon.rocket.pass": {
+    "subtitle": "mio_icif.subtitle.weapon.rocket.pass",
+    "sounds": [
+      {
+        "attenuation_distance": 16,
+        "name": "mio_icif:s5/weapon/rocket/pass"
+      }
+    ]
+  }
+}
