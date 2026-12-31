@@ -1,0 +1,7 @@
+{
+  "mio_icif.subtitle.machine.stop.jam": "堵料制动",
+  "mio_icif.subtitle.machine.stop.coast": "正常归位",
+  "mio_icif.subtitle.machine.stop.brake": "重型制动",
+  "mio_icif.subtitle.machine.stop.unload": "卸载回弹",
+  "mio_icif.subtitle.machine.start.resume": "机构复位"
+}

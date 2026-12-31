@@ -1,0 +1,262 @@
+{
+  "machine.extractor.motor": {
+    "subtitle": "mio_icif.subtitle.machine.loop.extractor",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/extractor/motor",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.extractor.squeeze": {
+    "subtitle": "mio_icif.subtitle.machine.loop.extractor",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/extractor/squeeze",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.recycler.shafts": {
+    "subtitle": "mio_icif.subtitle.machine.loop.recycler",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/recycler/shafts",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.recycler.shred": {
+    "subtitle": "mio_icif.subtitle.machine.loop.recycler",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/recycler/shred",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.washer.drum": {
+    "subtitle": "mio_icif.subtitle.machine.loop.washer",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/washer/drum",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.washer.water": {
+    "subtitle": "mio_icif.subtitle.machine.loop.washer",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/washer/water",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.saw.blade": {
+    "subtitle": "mio_icif.subtitle.machine.loop.saw",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/saw/blade",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.saw.cut": {
+    "subtitle": "mio_icif.subtitle.machine.loop.saw",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/saw/cut",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.furnace.coil": {
+    "subtitle": "mio_icif.subtitle.machine.loop.electric_furnace",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/furnace/coil",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.furnace.heat": {
+    "subtitle": "mio_icif.subtitle.machine.loop.electric_furnace",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/furnace/heat",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.induction.inverter": {
+    "subtitle": "mio_icif.subtitle.machine.loop.induction_furnace",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/induction/inverter",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.induction.melt": {
+    "subtitle": "mio_icif.subtitle.machine.loop.induction_furnace",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/induction/melt",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.blast.blower": {
+    "subtitle": "mio_icif.subtitle.machine.loop.blast_furnace",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/blast/blower",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.blast.hearth": {
+    "subtitle": "mio_icif.subtitle.machine.loop.blast_furnace",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/blast/hearth",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.pump.motor": {
+    "subtitle": "mio_icif.subtitle.machine.loop.pump",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/pump/motor",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.pump.impeller": {
+    "subtitle": "mio_icif.subtitle.machine.loop.pump",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/pump/impeller",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.refinery.burner": {
+    "subtitle": "mio_icif.subtitle.machine.loop.refinery",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/refinery/burner",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.refinery.column": {
+    "subtitle": "mio_icif.subtitle.machine.loop.refinery",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/refinery/column",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.drill.motor": {
+    "subtitle": "mio_icif.subtitle.machine.loop.drill",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/drill/motor",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.drill.stone": {
+    "subtitle": "mio_icif.subtitle.machine.loop.drill",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/drill/stone",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.drill.soil": {
+    "subtitle": "mio_icif.subtitle.machine.loop.drill",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/drill/soil",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.drill.deep": {
+    "subtitle": "mio_icif.subtitle.machine.loop.drill",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/drill/deep",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.drill.ore": {
+    "subtitle": "mio_icif.subtitle.machine.loop.drill",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/drill/ore",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "machine.stop.jam": {
+    "subtitle": "mio_icif.subtitle.machine.stop.jam",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/stop/jam1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:machine/stop/jam2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "mio_icif:machine/stop/jam3",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.stop.coast": {
+    "subtitle": "mio_icif.subtitle.machine.stop.coast",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/stop/coast",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.stop.brake": {
+    "subtitle": "mio_icif.subtitle.machine.stop.brake",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/stop/brake",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.stop.unload": {
+    "subtitle": "mio_icif.subtitle.machine.stop.unload",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/stop/unload",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.start.resume": {
+    "subtitle": "mio_icif.subtitle.machine.start.resume",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/start/resume",
+        "attenuation_distance": 12
+      }
+    ]
+  }
+}
