@@ -1,0 +1,443 @@
+{
+  "machine.fusion.magnet": {
+    "subtitle": "mio_icif.subtitle.machine.workshop.plasma",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/fusion/magnet",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.fusion.plasma": {
+    "subtitle": "mio_icif.subtitle.machine.workshop.plasma",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/fusion/plasma",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.fusion.jacket": {
+    "subtitle": "mio_icif.subtitle.machine.workshop.plasma",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/fusion/jacket",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.fusion.ring": {
+    "subtitle": "mio_icif.subtitle.machine.workshop.plasma",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/fusion/ring",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.reactor.core": {
+    "subtitle": "mio_icif.subtitle.machine.loop.reactor",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/reactor/core",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.reactor.coolant": {
+    "subtitle": "mio_icif.subtitle.machine.loop.reactor",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/reactor/coolant",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.reactor.vessel": {
+    "subtitle": "mio_icif.subtitle.machine.loop.reactor",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/reactor/vessel",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.reactor.pump": {
+    "subtitle": "mio_icif.subtitle.machine.loop.reactor",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/reactor/pump",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.isotope.heat": {
+    "subtitle": "mio_icif.subtitle.machine.loop.rtg",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/isotope/heat",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.matter.press": {
+    "subtitle": "mio_icif.subtitle.machine.loop.matter_fab",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/matter/press",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.matter.chamber": {
+    "subtitle": "mio_icif.subtitle.machine.loop.matter_fab",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/matter/chamber",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.matter.lattice": {
+    "subtitle": "mio_icif.subtitle.machine.loop.matter_fab",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/matter/lattice",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.replica.deposit": {
+    "subtitle": "mio_icif.subtitle.machine.loop.replicator",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/replica/deposit",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.scan.head": {
+    "subtitle": "mio_icif.subtitle.machine.loop.scanner",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/scan/head",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.pattern.read": {
+    "subtitle": "mio_icif.subtitle.machine.loop.pattern_storage",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/pattern/read",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.molecule.bond": {
+    "subtitle": "mio_icif.subtitle.machine.loop.molecular",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/molecule/bond",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.particle.beam": {
+    "subtitle": "mio_icif.subtitle.machine.loop.neutron",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/particle/beam",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.portal.aperture": {
+    "subtitle": "mio_icif.subtitle.machine.loop.teleporter",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/portal/aperture",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.anchor.grid": {
+    "subtitle": "mio_icif.subtitle.machine.loop.chunk_loader",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/anchor/grid",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.terra.soil": {
+    "subtitle": "mio_icif.subtitle.machine.loop.terraformer",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/terra/soil",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.station.focus": {
+    "subtitle": "mio_icif.subtitle.machine.loop.quantum_station",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/station/focus",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.quantum.vacuum": {
+    "subtitle": "mio_icif.subtitle.machine.loop.quantum_gen",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/quantum/vacuum",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.quantum.flux": {
+    "subtitle": "mio_icif.subtitle.machine.loop.quantum_gen",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/quantum/flux",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.portal.link": {
+    "subtitle": "mio_icif.subtitle.machine.loop.teleporter",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/portal/link",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.terra.drive": {
+    "subtitle": "mio_icif.subtitle.machine.loop.terraformer",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/terra/drive",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "machine.fusion.lock": {
+    "subtitle": "mio_icif.subtitle.machine.workshop.plasma",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/fusion/lock",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.fusion.ignite": {
+    "subtitle": "mio_icif.subtitle.machine.workshop.plasma",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/fusion/ignite",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.fusion.release": {
+    "subtitle": "mio_icif.subtitle.machine.workshop.plasma",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/fusion/release",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.reactor.seal": {
+    "subtitle": "mio_icif.subtitle.machine.loop.reactor",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/reactor/seal",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.reactor.damp": {
+    "subtitle": "mio_icif.subtitle.machine.loop.reactor",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/reactor/damp",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.reactor.valve": {
+    "subtitle": "mio_icif.subtitle.machine.loop.reactor",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/reactor/valve",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.matter.form": {
+    "subtitle": "mio_icif.subtitle.machine.loop.matter_fab",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/matter/form",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.matter.eject": {
+    "subtitle": "mio_icif.subtitle.machine.loop.matter_fab",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/matter/eject",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.replica.accept": {
+    "subtitle": "mio_icif.subtitle.machine.loop.replicator",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/replica/accept",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.replica.finish": {
+    "subtitle": "mio_icif.subtitle.machine.loop.replicator",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/replica/finish",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.scan.capture": {
+    "subtitle": "mio_icif.subtitle.machine.loop.scanner",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/scan/capture",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.pattern.store": {
+    "subtitle": "mio_icif.subtitle.machine.loop.pattern_storage",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/pattern/store",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.pattern.fetch": {
+    "subtitle": "mio_icif.subtitle.machine.loop.pattern_storage",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/pattern/fetch",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.molecule.join": {
+    "subtitle": "mio_icif.subtitle.machine.loop.molecular",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/molecule/join",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.particle.focus": {
+    "subtitle": "mio_icif.subtitle.machine.loop.neutron",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/particle/focus",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.particle.pulse": {
+    "subtitle": "mio_icif.subtitle.machine.loop.neutron",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/particle/pulse",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.portal.send": {
+    "subtitle": "mio_icif.subtitle.machine.loop.teleporter",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/portal/send",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.portal.receive": {
+    "subtitle": "mio_icif.subtitle.machine.loop.teleporter",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/portal/receive",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.anchor.set": {
+    "subtitle": "mio_icif.subtitle.machine.loop.chunk_loader",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/anchor/set",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.terra.shift": {
+    "subtitle": "mio_icif.subtitle.machine.loop.terraformer",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/terra/shift",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.station.attach": {
+    "subtitle": "mio_icif.subtitle.machine.loop.quantum_station",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/station/attach",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.station.apply": {
+    "subtitle": "mio_icif.subtitle.machine.loop.quantum_station",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/station/apply",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.quantum.couple": {
+    "subtitle": "mio_icif.subtitle.machine.loop.quantum_gen",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/quantum/couple",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "machine.quantum.fade": {
+    "subtitle": "mio_icif.subtitle.machine.loop.quantum_gen",
+    "sounds": [
+      {
+        "name": "mio_icif:machine/quantum/fade",
+        "attenuation_distance": 12
+      }
+    ]
+  }
+}

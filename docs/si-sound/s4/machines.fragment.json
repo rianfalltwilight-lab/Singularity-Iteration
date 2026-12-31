@@ -1,0 +1,259 @@
+{
+  "kinds": {
+    "fusion": {
+      "layers": [
+        {
+          "sound": "machine.fusion.magnet",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.fusion.plasma",
+          "by": "load",
+          "gain": -2
+        },
+        {
+          "sound": "machine.fusion.jacket",
+          "by": "run",
+          "gain": -10
+        },
+        {
+          "sound": "machine.fusion.ring",
+          "by": "load",
+          "gain": -9
+        }
+      ],
+      "simple": "machine.workshop.plasma"
+    },
+    "reactor": {
+      "layers": [
+        {
+          "sound": "machine.reactor.core",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.reactor.coolant",
+          "by": "flow",
+          "gain": -4
+        },
+        {
+          "sound": "machine.reactor.vessel",
+          "by": "load",
+          "gain": -8
+        },
+        {
+          "sound": "machine.reactor.pump",
+          "by": "flow",
+          "gain": -10
+        }
+      ],
+      "simple": "machine.loop.reactor"
+    },
+    "rtg": {
+      "layers": [
+        {
+          "sound": "machine.loop.rtg",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.isotope.heat",
+          "by": "run",
+          "gain": -10
+        }
+      ],
+      "simple": "machine.loop.rtg"
+    },
+    "matter_fab": {
+      "layers": [
+        {
+          "sound": "machine.loop.matter_fab",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.matter.press",
+          "by": "load",
+          "gain": -7
+        }
+      ],
+      "simple": "machine.loop.matter_fab"
+    },
+    "fabricator": {
+      "layers": [
+        {
+          "sound": "machine.matter.chamber",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.matter.lattice",
+          "by": "load",
+          "gain": -5
+        }
+      ],
+      "simple": "machine.loop.matter_fab"
+    },
+    "quantum_gen": {
+      "layers": [
+        {
+          "sound": "machine.quantum.vacuum",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.quantum.flux",
+          "by": "load",
+          "gain": -4
+        }
+      ],
+      "simple": "machine.loop.quantum_gen"
+    },
+    "teleporter": {
+      "layers": [
+        {
+          "sound": "machine.loop.teleporter",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.portal.aperture",
+          "by": "load",
+          "gain": -5
+        },
+        {
+          "sound": "machine.portal.link",
+          "by": "load",
+          "gain": -9
+        }
+      ],
+      "simple": "machine.loop.teleporter"
+    },
+    "terraformer": {
+      "layers": [
+        {
+          "sound": "machine.terra.drive",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.loop.terraformer",
+          "by": "load",
+          "gain": -4
+        },
+        {
+          "sound": "machine.terra.soil",
+          "by": "load",
+          "gain": -9
+        }
+      ],
+      "simple": "machine.loop.terraformer"
+    },
+    "replicator": {
+      "layers": [
+        {
+          "sound": "machine.loop.replicator",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.replica.deposit",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.replicator"
+    },
+    "scanner": {
+      "layers": [
+        {
+          "sound": "machine.loop.scanner",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.scan.head",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.scanner"
+    },
+    "pattern_storage": {
+      "layers": [
+        {
+          "sound": "machine.loop.pattern_storage",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.pattern.read",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.pattern_storage"
+    },
+    "molecular": {
+      "layers": [
+        {
+          "sound": "machine.loop.molecular",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.molecule.bond",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.molecular"
+    },
+    "neutron": {
+      "layers": [
+        {
+          "sound": "machine.loop.neutron",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.particle.beam",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.neutron"
+    },
+    "chunk_loader": {
+      "layers": [
+        {
+          "sound": "machine.loop.chunk_loader",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.anchor.grid",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.chunk_loader"
+    },
+    "quantum_station": {
+      "layers": [
+        {
+          "sound": "machine.loop.quantum_station",
+          "by": "run",
+          "gain": 0
+        },
+        {
+          "sound": "machine.station.focus",
+          "by": "load",
+          "gain": -6
+        }
+      ],
+      "simple": "machine.loop.quantum_station"
+    }
+  }
+}
