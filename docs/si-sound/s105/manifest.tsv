@@ -1,0 +1,448 @@
+批次	分组	中文	事件	相对路径	路由建议	循环	秒	采样峰值	原响度	现响度	还原增益	锐度	跳转点	SHA256
+S91	可选	普通机体 系统启动	wingman.plain.boot	s91/plain/boot1.ogg	suit	否	1.85	-13.737	-21.7	-21.7	0.0	0.087	0	af9ee33e1879c6b0b5952eb79fc1057ab77023472c63d5df2ce0fc705b2e7387
+S91	可选	普通机体 伺服动作	wingman.plain.servo	s91/plain/servo1.ogg	suit	否	0.57733	-17.597	-25.7	-25.9	0.2	0.110	0	48ae2369f20665b0f9908ccf44d80f721856aab697a130848671d4f0251e2010
+S91	可选	普通机体 伺服动作	wingman.plain.servo	s91/plain/servo2.ogg	suit	否	0.58	-17.837	-25.9	-25.9	0.0	0.129	0	2e23360dd89358d35d68a35ed755cc7aafb25040ae3b5b0f9b41b44d38e57957
+S91	可选	普通机体 机构锁定	wingman.plain.lock	s91/plain/lock1.ogg	suit	否	0.51733	-14.475	-24.7	-25.6	0.9	0.095	0	07381769b694b92b92f3438d1d857d0fd893efba6585a8af0937798958063a69
+S91	可选	普通机体 怠速	wingman.plain.idle	s91/plain/idle1.ogg	持续层	是	28.0	-18.521	-32.1	-31.1	-1.0	0.044	40	6e8e352bb9c6e1e600171431a1f4cac12d5e81b619e567aea0f49a1e4191924f
+S91	可选	普通机体 巡航	wingman.plain.cruise	s91/plain/cruise1.ogg	持续层	是	24.0	-15.033	-27.1	-27.1	0.0	0.053	40	024a223120d0b5a79925cfd9dabde723733dd665110e8f257166ed9f960ac098
+S91	可选	普通机体 加速	wingman.plain.boost	s91/plain/boost1.ogg	drive_push	否	1.26	-12.665	-20.9	-20.9	0.0	0.080	0	a6364617fa183b6b2ae927ed343ccd695e99a3e206e56fe535527ace08dd1c73
+S91	可选	普通机体 掠过	wingman.plain.pass	s91/plain/pass1.ogg	pass	否	2.68	-11.289	-18.0	-18.0	0.0	0.066	0	b32cbb2c5aaa804c9c3634e37d181452a62ac387e7c1e9413fb0916a499e3b23
+S91	可选	普通机体 制动	wingman.plain.brake	s91/plain/brake1.ogg	suit	否	1.17	-14.061	-22.1	-22.1	0.0	0.105	0	c13031e4d2d7cb4db898e5a13cfd6ed0409727c9bb4465ace738bef7a999a03f
+S91	可选	普通机体 着陆	wingman.plain.land	s91/plain/land1.ogg	landing	否	0.97	-10.449	-18.8	-19.0	0.2	0.100	0	927e08539cf6d5c901874b7df56624582977d97ae4a934b7669f17aaf3c5fb33
+S91	可选	普通机体 停机	wingman.plain.off	s91/plain/off1.ogg	suit	否	2.04	-15.142	-24.3	-24.3	0.0	0.106	0	38579f6822fda926e4d25e521e0eb591d2d7d81bf5b488fd30ffd5be6f4b013b
+S91	可选	纳米机体 系统启动	wingman.nano.boot	s91/nano/boot1.ogg	suit	否	1.85	-14.978	-22.5	-22.8	0.3	0.113	0	64e517fff70104b7eba4979ba84b4eb4de72a84cca604799e39568f7caf2ef50
+S91	可选	纳米机体 伺服动作	wingman.nano.servo	s91/nano/servo1.ogg	suit	否	0.57733	-17.381	-25.7	-26.1	0.4	0.105	0	59bfa1be27555c2348386280240c85388cafc72dd2a91f97d5cd4c3b32c43160
+S91	可选	纳米机体 伺服动作	wingman.nano.servo	s91/nano/servo2.ogg	suit	否	0.57733	-17.653	-26.5	-27.2	0.7	0.101	0	c39c1dcaaff7c9a12b4fdac456921659d0e200716948d82452c818f0c6bf023a
+S91	可选	纳米机体 机构锁定	wingman.nano.lock	s91/nano/lock1.ogg	suit	否	0.51733	-15.585	-25.9	-26.9	1.0	0.102	0	575dd8c83cee50a8af114736d70421c4d1649ba242d8e1ec77e30587ce12f614
+S91	可选	纳米机体 怠速	wingman.nano.idle	s91/nano/idle1.ogg	持续层	是	28.0	-19.259	-34.1	-31.1	-3.0	0.086	40	6623c3eccf63b6b5d1db08910ec9104212b4bdd70c6991ce3ad796691d4d2f35
+S91	可选	纳米机体 巡航	wingman.nano.cruise	s91/nano/cruise1.ogg	持续层	是	24.0	-18.064	-29.2	-29.2	0.0	0.090	40	a1745579309cb4b46ba64a8f665814cd1b501cf7bc1359a71677e8c6391530c7
+S91	可选	纳米机体 加速	wingman.nano.boost	s91/nano/boost1.ogg	drive_push	否	1.26	-13.058	-20.9	-20.9	0.0	0.123	0	16f031442aa0f67cf150976023a3bda95b813e085a26c7e721b6d0ce8d496c19
+S91	可选	纳米机体 掠过	wingman.nano.pass	s91/nano/pass1.ogg	pass	否	2.68	-11.37	-17.9	-17.9	0.0	0.133	0	b2c2e1e0f4f5c27d5ffc73e544aaa745ea0f9761735d829b047b3e35f40c7ec7
+S91	可选	纳米机体 制动	wingman.nano.brake	s91/nano/brake1.ogg	suit	否	1.17	-12.877	-22.3	-22.6	0.3	0.101	0	6b40d14e495cf3a789137012a52ecf01db39ba7018b188a336ef1178d15b6618
+S91	可选	纳米机体 着陆	wingman.nano.land	s91/nano/land1.ogg	landing	否	0.97	-11.35	-20.4	-20.5	0.1	0.110	0	a0ec0eb7caf731fa8120b0b806d8982647ab67d164b2ca068020b0c1cf4dc2e4
+S91	可选	纳米机体 停机	wingman.nano.off	s91/nano/off1.ogg	suit	否	2.04	-16.296	-24.2	-24.6	0.4	0.109	0	527605c96bb299d1d22b3a72e8cdb832bb4a7b67589b4f4164c0f894638b7694
+S91	可选	量子机体 系统启动	wingman.quantum.boot	s91/quantum/boot1.ogg	suit	否	1.85	-14.148	-21.8	-21.8	0.0	0.049	0	b7e6c52a8d46772bf082d451b932fc59d0ca113c3c74e0df4e07c437c65aac7f
+S91	可选	量子机体 伺服动作	wingman.quantum.servo	s91/quantum/servo1.ogg	suit	否	0.58	-17.612	-25.2	-25.2	0.0	0.104	0	263256837d48a66dbfefb45aa2f212f744ea6b4b5e3ec2c3833185396c7a38cc
+S91	可选	量子机体 伺服动作	wingman.quantum.servo	s91/quantum/servo2.ogg	suit	否	0.58	-18.308	-25.8	-25.8	0.0	0.105	0	e459aaa52a8061beddd42d0cbf1405b8fdad23cd023c3ccd93f0d28e8fc949b2
+S91	可选	量子机体 机构锁定	wingman.quantum.lock	s91/quantum/lock1.ogg	suit	否	0.51733	-16.08	-25.0	-25.3	0.3	0.097	0	09d014d986eb3e8f1b3fb3f18dc857a96e88da6493f14c4645b1b3f194f52661
+S91	可选	量子机体 怠速	wingman.quantum.idle	s91/quantum/idle1.ogg	持续层	是	28.0	-19.251	-32.0	-31.1	-0.9	0.008	40	e26fdab45027a577a1f51681a22f5c118ea0bc9f582265c63100b8692a0aebad
+S91	可选	量子机体 巡航	wingman.quantum.cruise	s91/quantum/cruise1.ogg	持续层	是	24.0	-15.898	-27.1	-27.1	0.0	0.021	40	3b621eb4cfe46c3133c390ac3ba07506cf8cc8b49c11e85e8d31ba3790784319
+S91	可选	量子机体 加速	wingman.quantum.boost	s91/quantum/boost1.ogg	drive_push	否	1.26	-13.523	-21.6	-21.6	0.0	0.053	0	b11e3c3fd513cd508244456777b00e24bf1c5073b6752013bf3d607169fbee4b
+S91	可选	量子机体 掠过	wingman.quantum.pass	s91/quantum/pass1.ogg	pass	否	2.68	-11.428	-18.5	-18.5	0.0	0.044	0	2161ed613ff1a3511c55dcf9700a62bdc2a19ac739d6f49b14b88f1d0cb2d8f1
+S91	可选	量子机体 制动	wingman.quantum.brake	s91/quantum/brake1.ogg	suit	否	1.17	-14.004	-22.8	-22.8	0.0	0.071	0	11fcb96fbdb699577875eab4f92dd12919a131f0ee50a147b3b635447701504a
+S91	可选	量子机体 着陆	wingman.quantum.land	s91/quantum/land1.ogg	landing	否	0.97	-12.032	-21.4	-21.3	-0.1	0.105	0	8f74e4f34fc7973722b29c5bc0a8c6ba6adf115812a0d5073772f146f14b61fe
+S91	可选	量子机体 停机	wingman.quantum.off	s91/quantum/off1.ogg	suit	否	2.04	-15.959	-25.2	-25.2	0.0	0.068	0	f7a00d80095287b330e5ccb1688677cd439fbb2645abc6b48c69dddc980f3e58
+S91	可选	顶级机体 系统启动	wingman.apex.boot	s91/apex/boot1.ogg	suit	否	1.85	-13.211	-23.0	-23.0	0.0	0.061	0	f3dd275eba5a802e0f3798ed0cb0e4a5ef199753bf7eb32e5598956550daea0c
+S91	可选	顶级机体 伺服动作	wingman.apex.servo	s91/apex/servo1.ogg	suit	否	0.58	-16.928	-26.1	-26.1	0.0	0.115	0	2eacdf8b23d40c71cd2b31c533d896d18bfcc60455770b45f7f7e03f4c0cfb53
+S91	可选	顶级机体 伺服动作	wingman.apex.servo	s91/apex/servo2.ogg	suit	否	0.58	-16.882	-25.3	-25.3	0.0	0.122	0	e7dadda9713d07102cc53b6f5cd1a0e3504c3a90eb7aec87ec024cc66bf8a159
+S91	可选	顶级机体 机构锁定	wingman.apex.lock	s91/apex/lock1.ogg	suit	否	0.51733	-14.555	-24.7	-25.2	0.5	0.092	0	ecd64ba22d58bc55bb84374d8f4ffc99125dc142fe3e912706c89841ba501895
+S91	可选	顶级机体 怠速	wingman.apex.idle	s91/apex/idle1.ogg	持续层	是	28.0	-17.883	-36.1	-31.1	-5.0	0.003	40	66d4092da68e96c5e938ab2ab78809f7ef0b64c960552f59ac893d946664590f
+S91	可选	顶级机体 巡航	wingman.apex.cruise	s91/apex/cruise1.ogg	持续层	是	24.0	-18.723	-31.1	-31.1	0.0	0.020	40	962b238b91736118aab5dabbd93f3f9b055a1d249c9fb96b60a97bff890bdcb3
+S91	可选	顶级机体 加速	wingman.apex.boost	s91/apex/boost1.ogg	drive_push	否	1.26	-11.404	-19.9	-19.9	0.0	0.050	0	d9e59e29e946791ff8be6153b45233e51615a1fd1fd32f1ccb78af32cf4abfd1
+S91	可选	顶级机体 掠过	wingman.apex.pass	s91/apex/pass1.ogg	pass	否	2.68	-10.956	-18.0	-18.0	0.0	0.031	0	f014a2d7e0112f0b27cb37228d8ec23349e675dfdefca9080fd182b094de69ac
+S91	可选	顶级机体 制动	wingman.apex.brake	s91/apex/brake1.ogg	suit	否	1.17	-12.913	-21.9	-21.9	0.0	0.073	0	9cdabd3b7a1d2e30e084127dbd6c638882522277e68387be946a1d9315d86ad1
+S91	可选	顶级机体 着陆	wingman.apex.land	s91/apex/land1.ogg	landing	否	0.97	-12.101	-21.3	-21.5	0.2	0.103	0	5569ce78aedfe3f88e505e966f5b67c94d6346c73a49aecff5081352831c2ef6
+S91	可选	顶级机体 停机	wingman.apex.off	s91/apex/off1.ogg	suit	否	2.04	-14.546	-22.5	-22.5	0.0	0.069	0	4ae50a92f1242fba9e17a509bb2e9265cc0bbfe19185796945a374a5bb34913c
+S92	可选	太阳能核心启动	core.solar.online	s92/solar/online1.ogg	suit	否	1.71	-17.933	-25.6	-25.9	0.3	0.088	0	5c7286ae0020deaf798456affaf9c2d74d1f125fcd728b92d770510c69ea9830
+S92	可选	太阳能核心待机	core.solar.idle	s92/solar/idle1.ogg	持续层	是	21.0	-18.857	-36.1	-30.0	-6.1	0.051	40	7dbc0e59914c04b91635820fe04acd5717d50eb0062df91f0b2b8dd5931e7e3d
+S92	可选	太阳能核心负载上升	core.solar.rise	s92/solar/rise1.ogg	suit	否	1.39	-19.13	-27.3	-27.3	0.0	0.096	0	a29790d5ce21ba69dc5f644dd3efea76596796ead4e39825da9715f0c684f241
+S92	可选	太阳能核心持续供能	core.solar.active	s92/solar/active1.ogg	持续层	是	27.0	-20.04	-31.1	-31.1	0.0	0.049	40	fa625abc2c16fdc7b755a5ef3a99dfe94204c0538a3900c9e2e0e7bef34bf7fb
+S92	可选	太阳能核心峰值输出	core.solar.peak	s92/solar/peak1.ogg	suit	否	1.56	-15.141	-22.4	-22.6	0.2	0.107	0	c125dd567d0d772a82443b68ed8474463a837c1c5ce12cd49be13fbfe96521de
+S92	可选	太阳能核心卸载	core.solar.release	s92/solar/release1.ogg	suit	否	1.41	-18.109	-25.8	-25.7	-0.1	0.100	0	51258d6d7b5889735890bcffd6ef97e3638804ae71b5457946c2a26badcba1d7
+S92	可选	太阳能核心停机	core.solar.offline	s92/solar/offline1.ogg	suit	否	2.07	-20.897	-28.9	-29.5	0.6	0.103	0	f3c2d4f1717f4442e10e74db749c2c8c1d46ed9196882f974dc51e4edac24629
+S92	可选	太阳能核心恢复日照	core.solar.sunlight	s92/solar/sunlight1.ogg	suit	否	1.24	-18.886	-26.2	-27.7	1.5	0.101	0	8136acd6ac2934e481e61022cdf9b2906746c37ba35190637a99e27ac42b8b24
+S92	可选	太阳能核心日照减弱	core.solar.shade	s92/solar/shade1.ogg	suit	否	1.76	-17.019	-24.0	-24.0	0.0	0.055	0	93dc73b5bb009ae6d504b253cd5fd37a4862e3bf610e8da52d6dedb337d7fc22
+S92	可选	太阳能核心转移电力	core.solar.transfer	s92/solar/transfer1.ogg	suit	否	2.35	-15.709	-24.2	-24.6	0.4	0.109	0	a08779464f42421fad16a51f577550d6af662df6924dff699a9d042f1f6a900f
+S92	可选	推进核心启动	core.propulsion.online	s92/propulsion/online1.ogg	suit	否	1.71	-16.508	-25.2	-25.5	0.3	0.109	0	27895bc7884c4c4efa811ee9f36d7795bc894e9b8f3d93107b9c30825a5e1874
+S92	可选	推进核心待机	core.propulsion.idle	s92/propulsion/idle1.ogg	持续层	是	21.0	-18.653	-35.1	-30.0	-5.1	0.111	40	4a881104dfeab2accbe93000a6b4d3cf44f8f7e0d0d69e9173573b167ddc745e
+S92	可选	推进核心负载上升	core.propulsion.rise	s92/propulsion/rise1.ogg	suit	否	1.39	-18.541	-26.1	-26.5	0.4	0.107	0	9200493f4a2723409aa4e4b55423871653fc93656da9e76caaf157495852d788
+S92	可选	推进核心持续供能	core.propulsion.active	s92/propulsion/active1.ogg	持续层	是	27.0	-18.813	-30.2	-30.2	0.0	0.109	40	41fa71255e5c6d3633125d3743a70a97c803323bfa9e85cf6e9b3c31f12ddaa6
+S92	可选	推进核心峰值输出	core.propulsion.peak	s92/propulsion/peak1.ogg	suit	否	1.56	-13.728	-21.9	-21.9	0.0	0.139	0	0231e0fb32f8695aa965338347d47600b5ebf3fb38ef928e477db9780ba22d24
+S92	可选	推进核心卸载	core.propulsion.release	s92/propulsion/release1.ogg	suit	否	1.41	-18.121	-26.2	-26.7	0.5	0.108	0	d03791fc511010e5a55c3779abaa926a4c78e6b26fd49e91c4bf1405027155e3
+S92	可选	推进核心停机	core.propulsion.offline	s92/propulsion/offline1.ogg	suit	否	2.07	-18.922	-27.4	-27.5	0.1	0.108	0	298a1a64211b621992b6f58e8fcf79132c5e3893e3981b142cdbb39690ab6f6b
+S92	可选	推进核心改变推力方向	core.propulsion.vector	s92/propulsion/vector1.ogg	suit	否	1.24	-17.002	-25.8	-26.4	0.6	0.106	0	9ffeb8c5a8c6cfb67e42aa00e915920cc71d7bafa23be34ae4008433a512a752
+S92	可选	推进核心加力	core.propulsion.surge	s92/propulsion/surge1.ogg	suit	否	1.76	-15.247	-23.0	-23.0	0.0	0.129	0	d68968d4428d23235e9c84dbc13193ada0b70ebc33dd7d00ff8551057b223c5b
+S92	可选	推进核心电弧放电	core.propulsion.arc	s92/propulsion/arc1.ogg	suit	否	2.35	-15.947	-23.2	-24.2	1.0	0.103	0	078e6575fb363ae253916cbca4c96a1ae76c511e7d4b241a8539257b757c12c1
+S92	可选	引力核心启动	core.gravity.online	s92/gravity/online1.ogg	suit	否	1.71	-15.381	-24.4	-24.4	0.0	0.005	0	676a0af5d0afa4992dd60b318f2ac5a60b7f4af699bc8a9e8eb25de14e3e750c
+S92	可选	引力核心待机	core.gravity.idle	s92/gravity/idle1.ogg	持续层	是	21.0	-17.456	-35.1	-30.0	-5.1	0.002	40	e88ac655cf79e8bcc40afaf170e30a534895aa90f21df5a19ba01071189f51fa
+S92	可选	引力核心负载上升	core.gravity.rise	s92/gravity/rise1.ogg	suit	否	1.39	-17.095	-25.4	-25.4	0.0	0.005	0	8a9f0b0bb5a69cf3066bfc901da45d38cc50d769d0afd6853d8708a581cf0e44
+S92	可选	引力核心持续供能	core.gravity.active	s92/gravity/active1.ogg	持续层	是	27.0	-17.426	-30.1	-30.1	0.0	0.002	40	262547e62e4c1b58fb3af163904058fdb005568fc259cb68c778b8ba192719b9
+S92	可选	引力核心峰值输出	core.gravity.peak	s92/gravity/peak1.ogg	suit	否	1.56	-12.497	-20.0	-20.0	0.0	0.004	0	e21966c36ed40702525ce9e472b585f083727b85ca2e8246968642221ef8bce6
+S92	可选	引力核心卸载	core.gravity.release	s92/gravity/release1.ogg	suit	否	1.41	-16.051	-24.6	-24.6	0.0	0.008	0	54713bd80dabbe30df27a3cb96a008a3a8a34662a9e4fd83b93b63f190352034
+S92	可选	引力核心停机	core.gravity.offline	s92/gravity/offline1.ogg	suit	否	2.07	-17.414	-25.5	-25.5	0.0	0.005	0	777d7a9999d2ef49688e53763c21618f128bb304b0fed8b4bd965088efda0034
+S92	可选	引力核心重力锚定	core.gravity.anchor	s92/gravity/anchor1.ogg	suit	否	1.24	-14.965	-22.9	-22.9	0.0	0.011	0	e7f6858ebe6c6d27dc21e525d6e18d4c1cc3fe24dcdb84563320bab4f69b13ab
+S92	可选	引力核心急停	core.gravity.catch	s92/gravity/catch1.ogg	suit	否	1.76	-12.89	-21.5	-21.5	0.0	0.008	0	e4e3615ebe18fd80db2b371b39119b1422daf6b2bd03842155bfffa152123f23
+S92	可选	引力核心引力井展开	core.gravity.well	s92/gravity/well1.ogg	suit	否	2.35	-14.776	-23.1	-23.1	0.0	0.002	0	bc98ef8f423181cd060d2cce694ffc9c8660b64dc96262cdcd3ce1e6aa8c4d15
+S93	优先	锁舌识别音	tac.id.bolt	s93/identity/bolt1.ogg	radio	否	0.21533	-14.29	-25.5	-25.8	0.3	0.109	0	957b2001de1fbfc6223554889729ec3a93714df63b0d98e977d46f80d13bed69
+S93	优先	锁舌识别音	tac.id.bolt	s93/identity/bolt2.ogg	radio	否	0.218	-16.096	-25.8	-25.8	0.0	0.139	0	1dfece3a0bc105ddcd5d2e0953aab1daf46dd5b277a97015bc732d4236a1e800
+S93	优先	迅翼识别音	tac.id.swift	s93/identity/swift1.ogg	radio	否	0.19133	-15.898	-25.6	-26.1	0.5	0.107	0	a996e034bab6db9e3cc05d79bf0542911d8dc8a34a66aa51542abfb1e60d6842
+S93	优先	迅翼识别音	tac.id.swift	s93/identity/swift2.ogg	radio	否	0.19133	-16.549	-25.6	-26.2	0.6	0.111	0	7234d52776804e25eb0ebf211aaa68ddedf7392b402de5e027b159c7880ee323
+S93	优先	光环识别音	tac.id.halo	s93/identity/halo1.ogg	radio	否	0.272	-16.469	-25.0	-25.0	0.0	0.058	0	c13047de25d3049755cc5ffc477a11670b463793a31681a9b8f2c384d47f0ecf
+S93	优先	光环识别音	tac.id.halo	s93/identity/halo2.ogg	radio	否	0.272	-16.253	-24.9	-24.9	0.0	0.046	0	a1423721191dde25ce64baee68d869428ede8e0b616636fb6da9644a46157747
+S93	优先	重砧识别音	tac.id.anvil	s93/identity/anvil1.ogg	radio	否	0.25533	-16.172	-24.8	-25.1	0.3	0.112	0	82dc08c599dc8fe9a8fe179513bff9bb7303bb370884c438a1bc1f21a3d10460
+S93	优先	重砧识别音	tac.id.anvil	s93/identity/anvil2.ogg	radio	否	0.25533	-15.825	-24.8	-25.1	0.3	0.106	0	6ef212b7464c73069ad2fa6e2f2adbce62ffad390b0c8a91166deda6d735f945
+S93	优先	晶片识别音	tac.id.glass	s93/identity/glass1.ogg	radio	否	0.245	-16.589	-26.1	-26.1	0.0	0.139	0	17468d10b3c9175b43b5e0500c742478f04d95a5bfb3ef830a32790eec7f3579
+S93	优先	晶片识别音	tac.id.glass	s93/identity/glass2.ogg	radio	否	0.245	-16.922	-26.1	-26.5	0.4	0.113	0	2e33041c36d1fde5f8095098356664c9a8c0c270d5e0660396a1005aa2a21cc2
+S93	优先	簧片识别音	tac.id.reed	s93/identity/reed1.ogg	radio	否	0.21433	-16.493	-25.5	-26.0	0.5	0.105	0	7cd34dd7e042a72896179af3f7d4f9d0749a37f4df7411e66e0bbb1610568ce3
+S93	优先	簧片识别音	tac.id.reed	s93/identity/reed2.ogg	radio	否	0.21433	-16.925	-25.6	-26.1	0.5	0.107	0	f482a05488bdc0fd78053324ad1378b6e54055140adedfa9710ba64ca652fac9
+S93	优先	回波识别音	tac.id.echo	s93/identity/echo1.ogg	radio	否	0.288	-15.961	-25.9	-25.9	0.0	0.134	0	f92e7d9baa0d1e9fcd344c46d9bb938788782b05972c95d2ba5d37332ff4282d
+S93	优先	回波识别音	tac.id.echo	s93/identity/echo2.ogg	radio	否	0.288	-16.0	-25.9	-25.9	0.0	0.137	0	12e31464910240402222cbcd04ef667fff664431ee330162e2cc01ea8f2b2fc4
+S93	优先	虹膜识别音	tac.id.iris	s93/identity/iris1.ogg	radio	否	0.278	-16.801	-26.3	-26.3	0.0	0.086	0	f90c17505e414403cbec1572799173f4d1ebfac1579bf84d088893659660cfb3
+S93	优先	虹膜识别音	tac.id.iris	s93/identity/iris2.ogg	radio	否	0.278	-16.4	-26.3	-26.3	0.0	0.102	0	90f7112b596e67db427ec3029b365bcf4445bf6ffec252915a98dcbb86b0b3b5
+S93	可选	维修返航	tac.repair_rtb	s93/signal/repair_rtb1.ogg	radio	否	0.451	-15.111	-24.1	-24.1	0.0	0.056	0	6c9171e09baa5c9e646475be1e25254b51cc1ba76301e8d96164aeaf67e50809
+S93	可选	维修返航	tac.repair_rtb	s93/signal/repair_rtb2.ogg	radio	否	0.451	-14.973	-23.9	-23.9	0.0	0.054	0	83512d26cf5890e629515fb1c9906370f3024ab8549e8560cd1af4d749a71edd
+S93	可选	已拦截弹体	tac.intercept	s93/signal/intercept1.ogg	radio	否	0.17533	-15.737	-24.7	-24.9	0.2	0.111	0	547f9d49a29ee92513aa6fb0cc2e447fece8eb9ba786ea398f3f7b9274c41709
+S93	可选	已拦截弹体	tac.intercept	s93/signal/intercept2.ogg	radio	否	0.17533	-15.723	-24.6	-24.8	0.2	0.111	0	fe169861d0f5bed3ed2fdb2501e66167dabad47647b8b3e2401af7025f7ab5cb
+S93	可选	紧急着装	tac.rescue_suit	s93/signal/rescue_suit1.ogg	radio	否	0.399	-15.492	-24.7	-24.7	0.0	0.092	0	c09ae4228d9bb76133034db829557d5ece629ca81dd3201b8638e3d9b4d8a8b9
+S93	可选	紧急着装	tac.rescue_suit	s93/signal/rescue_suit2.ogg	radio	否	0.399	-15.435	-24.9	-24.9	0.0	0.095	0	eb75287487018496d3136291ca8590cfe30d43ce3f47f84f4f611fb2b840e1e6
+S93	可选	请求支援	tac.help	s93/signal/help1.ogg	radio	否	0.43533	-14.257	-23.2	-23.6	0.4	0.105	0	316eac7c18de088b355e69bf43a0edbb5cd7f908498bf1fc8a2ef9555dd45596
+S93	可选	请求支援	tac.help	s93/signal/help2.ogg	radio	否	0.43533	-14.671	-23.1	-23.5	0.4	0.107	0	b95501e6008d0c4d240e54a8168ef240ab837bdf93cf2895a27bc636ffb795be
+S93	可选	正在坠落	tac.down	s93/signal/down1.ogg	radio	否	0.457	-14.632	-24.7	-24.7	0.0	0.081	0	9ba2ba7782cd211010f4563db3ccdead1c471bea9166a60eb08f9c2fc3bbfd63
+S93	可选	正在坠落	tac.down	s93/signal/down2.ogg	radio	否	0.457	-14.461	-24.7	-24.7	0.0	0.089	0	13ff0f76da8ca119582ddf94ff52b91c2b79d05e6b4620f66b3a768a660e65b3
+S93	可选	僚机晋升	tac.rank_up	s93/signal/rank_up1.ogg	radio	否	0.406	-14.792	-26.1	-26.1	0.0	0.088	0	e3e556d34d7e91c8f3ab915e5e12d9ea91a10e5a06679c5beaf80e35673fa622
+S93	可选	僚机晋升	tac.rank_up	s93/signal/rank_up2.ogg	radio	否	0.406	-14.76	-25.9	-25.9	0.0	0.095	0	abd014aa8d00c9b5c3dfdbde6f1cd919930bafa017630859d3e575e36b517d41
+S93	可选	续航濒危	tac.critical	s93/signal/critical1.ogg	radio	否	0.40133	-14.181	-24.2	-24.2	0.0	0.111	0	0aadc51881118deae3f9d46d2e52154d839ac8aff73947843727213d32705817
+S93	可选	续航濒危	tac.critical	s93/signal/critical2.ogg	radio	否	0.40133	-14.149	-24.3	-24.2	-0.1	0.109	0	1e7e88fb3c2598401a5a9321fcf11f1dd31a8a12a9c28e5ade792b6e64007525
+S93	可选	武器电量耗尽，切换近战	tac.weapon_empty	s93/signal/weapon_empty1.ogg	radio	否	0.307	-15.487	-25.6	-25.6	0.0	0.078	0	8baf4c2f73b1528b19b288d7bff0b1220231eadbee55dfc65b17fa6b811f5ee0
+S93	可选	武器电量耗尽，切换近战	tac.weapon_empty	s93/signal/weapon_empty2.ogg	radio	否	0.307	-15.002	-25.7	-25.7	0.0	0.076	0	332fb9eb07efb017b04d6a08283aea166a58d279d666813793ddd5be24d585dd
+S93	可选	路径受阻	tac.blocked	s93/signal/blocked1.ogg	radio	否	0.256	-15.384	-25.7	-25.7	0.0	0.061	0	7bb09a3dedadcbaf9cca4ffdabf9de3cf3c8c7d87c0d85668e7c940a1ac720d3
+S93	可选	路径受阻	tac.blocked	s93/signal/blocked2.ogg	radio	否	0.256	-15.265	-26.0	-26.0	0.0	0.064	0	7706143988f8a4d68e9c69d27aef9481ad7a707d807c4b06fc44bece8da8b064
+S93	可选	目标丢失	tac.track_lost	s93/signal/track_lost1.ogg	radio	否	0.37	-14.702	-23.9	-23.9	0.0	0.129	0	d5f7ffc658223497a5e386372ad4e9d331d6d522af791b7eeae69303615d6cf7
+S93	可选	目标丢失	tac.track_lost	s93/signal/track_lost2.ogg	radio	否	0.37	-14.928	-23.8	-23.8	0.0	0.139	0	02b4bbf17888931883469b738bd69467e3fcd787a2a1999b936e65415ffda6ba
+S93	可选	护卫对象倒下	tac.ward_down	s93/signal/ward_down1.ogg	radio	否	0.505	-13.816	-23.5	-23.5	0.0	0.049	0	01158c3d0f3009835706467461d2c2a494f1b7e7dcd0c73506299c57c8fb671c
+S93	可选	护卫对象倒下	tac.ward_down	s93/signal/ward_down2.ogg	radio	否	0.505	-13.78	-23.6	-23.6	0.0	0.053	0	7b79d60be520a81eecef2158d6b2a955a19061b7f00c8489f3bb9d49b7cd45c9
+S93	可选	护卫对象失联	tac.ward_lost	s93/signal/ward_lost1.ogg	radio	否	0.44	-13.859	-24.9	-24.9	0.0	0.126	0	3f120d715b849152e91750dcb008fc3caba26719faabaaee99210f71eb2d11d5
+S93	可选	护卫对象失联	tac.ward_lost	s93/signal/ward_lost2.ogg	radio	否	0.43733	-14.022	-24.3	-24.3	0.0	0.110	0	6f49301a3232926a1c1941b14b2c691701cabbab5bd9136eaed5f7cc7302bf31
+S93	可选	已接住队友	tac.got_mate	s93/signal/got_mate1.ogg	radio	否	0.354	-15.687	-25.9	-25.9	0.0	0.056	0	0117e7f0913465b24ab14aa05183e675e5415cb45ed765d1e1a6236f78db322f
+S93	可选	已接住队友	tac.got_mate	s93/signal/got_mate2.ogg	radio	否	0.354	-15.522	-25.7	-25.7	0.0	0.051	0	f32e97895c1bfff0340caa5161c952e584f90b54371dc42c31def73827e747c4
+S93	可选	核心重启，正在返航	tac.awake	s93/signal/awake1.ogg	radio	否	0.515	-14.606	-23.1	-23.1	0.0	0.049	0	4445c5379a90715ec8ee5bceca96bd882f78d3ddfdcc7cf25fefb251b79e6c80
+S93	可选	核心重启，正在返航	tac.awake	s93/signal/awake2.ogg	radio	否	0.515	-14.675	-23.0	-23.0	0.0	0.051	0	64dd5b4e54e5c58611f7e93cabeb6da69a6b00a277d7e2e79f7bb404fde9f1f7
+S93	可选	正在向你分电	tac.feed_you	s93/signal/feed_you1.ogg	radio	否	0.395	-15.11	-24.9	-24.9	0.0	0.074	0	75dac8429931eea657e36690f905f8a7c276cad6194469ced82f83dfee236df3
+S93	可选	正在向你分电	tac.feed_you	s93/signal/feed_you2.ogg	radio	否	0.395	-14.906	-24.8	-24.8	0.0	0.093	0	a1d65c787705c43f398d79a5f1981be7838077a97be3799573e7711c344227f2
+S93	可选	普通通讯	wingman.radio	s93/fallback/radio1.ogg	radio	否	0.33821	-11.35	-21.1	-21.1	0.0	0.013	0	5af0baf4c2ecda281c6ee3b43db47d39be20a43bbdd6b4baee941d278063794c
+S93	可选	紧急通讯	wingman.radio_urgent	s93/fallback/radio_urgent1.ogg	radio	否	0.37521	-11.256	-20.4	-20.4	0.0	0.043	0	5ebf047aaf0963233a771059dbc3bec530f5250f61891166f2918a1151ebe195
+S94	可选	系统上线	tac.vo.sentinel.online	s94/vo/sentinel/online.ogg	radio	否	1.12	-7.2	-18.6	-18.6	0.0	0.111	0	0644d5023281451c3cb033e95ac3c7db65f39a1a9bf6de0ac36f429a516caf9c
+S94	可选	已就位	tac.vo.sentinel.ready	s94/vo/sentinel/ready.ogg	radio	否	1.06	-7.07	-18.1	-18.1	0.0	0.116	0	c8c7ed977b21707fe53380366cbf953e55094ea9682acc9dfcf1236793645a01
+S94	可选	目标锁定	tac.vo.sentinel.lock	s94/vo/sentinel/lock.ogg	radio	否	1.05	-8.191	-19.0	-19.0	0.0	0.080	0	0b7ab13ec262ac6fa7c973094aa1f962587260e2a4598034bce0c2d2cda49240
+S94	可选	目标丢失	tac.vo.sentinel.lost	s94/vo/sentinel/lost.ogg	radio	否	1.01	-7.13	-17.5	-17.5	0.0	0.085	0	2c00721e78bb89aeff0f8662273e568dec608887dfa281cdf187e335a8331033
+S94	可选	能源告急	tac.vo.sentinel.low	s94/vo/sentinel/low.ogg	radio	否	1.07	-7.461	-17.6	-17.6	0.0	0.073	0	f73d1f09e620dbe969f9b8d2d8c4ec66d692730ee2a86fcb0760770572b154da
+S94	可选	正在返航	tac.vo.sentinel.rtb	s94/vo/sentinel/rtb.ogg	radio	否	1.31	-5.839	-16.9	-16.9	0.0	0.100	0	c7b2be67fde5a7ee99fec97f14f15d41d60527cbcefa09c46850b59c372f58a9
+S94	旧版参考	已接住操作者	tac.vo.sentinel.safe	s94/vo/sentinel/safe.ogg	radio	否	1.19	-7.05	-17.3	-17.3	0.0	0.079	0	9c198b186cf9057d6af99e5ba6f80e01a49e60bd7c8165ca954520e5fe064fe5
+S94	可选	恢复编队	tac.vo.sentinel.formation	s94/vo/sentinel/formation.ogg	radio	否	1.17	-8.929	-18.7	-18.7	0.0	0.077	0	30c0d20a59dcd44190832d177c4786cf3cb57733a8e7eee7ce22d2df6ddfed82
+S94	可选	一号机，护卫中	tac.vo.sentinel.escort_one	s94/vo/sentinel/escort_one.ogg	radio	否	1.5	-5.937	-17.2	-17.2	0.0	0.099	0	2cc00f3cc1ce7d19dd5a5096505934bf0045252231a00d7b091fa0ee913321b0
+S94	可选	遭遇火力袭击	tac.vo.sentinel.incoming	s94/vo/sentinel/incoming.ogg	radio	否	1.1	-5.84	-15.3	-15.3	0.0	0.071	0	44c0359c205352cead7f92863a0f46ac73c6e65eeb2eb2326318739d003dc3a8
+S94	旧版参考	一号机，接替护卫	tac.vo.sentinel.relief_one	s94/vo/sentinel/relief_one.ogg	radio	否	1.46	-5.063	-16.1	-16.1	0.0	0.075	0	bf25360667304c5496b880cd4cf1cda913cd9fb4fbfa5886dc7a5cc7b522f5ea
+S94	旧版参考	操作者正在自由坠落	tac.vo.sentinel.falling	s94/vo/sentinel/falling.ogg	radio	否	1.63	-6.136	-16.3	-16.3	0.0	0.069	0	f3930684efda14281650c1f15ed260d866ad327b47993aa1153bb03dec9f5018
+S94	可选	已确认拦截	tac.vo.sentinel.intercept	s94/vo/sentinel/intercept.ogg	radio	否	1.23	-5.492	-17.1	-17.1	0.0	0.096	0	cb5babfc0a763a049423ad6e95d432df0f6d4b656025c5c51493c267f565170f
+S94	旧版参考	全员归队	tac.vo.sentinel.home	s94/vo/sentinel/home.ogg	radio	否	1.79	-5.957	-14.8	-14.8	0.0	0.043	0	4701d4df14ec1ffdb19f6241b14ee0b2842669990c1a5ae885567cc920763684
+S94	可选	请求支援	tac.vo.sentinel.help	s94/vo/sentinel/help.ogg	radio	否	1.14	-6.416	-17.8	-17.8	0.0	0.052	0	621087797c808689f31e1f5d39e3d6214aae5b4f0f762f0f05139aafa1945bce
+S94	可选	正在遭受损伤	tac.vo.sentinel.hit	s94/vo/sentinel/hit.ogg	radio	否	1.12	-6.781	-17.9	-18.3	0.4	0.104	0	62d7786a85b806c6f3f581509831f9881113a3211965eac099ec7979580f0a63
+S94	可选	需要维修	tac.vo.sentinel.repair	s94/vo/sentinel/repair.ogg	radio	否	1.14	-7.256	-17.5	-17.5	0.0	0.089	0	c547c2b1d28fef9da7371789dc436ecc0bac5f6dc367d1a1aaedc3f5e673da08
+S94	可选	武器电量耗尽	tac.vo.sentinel.empty	s94/vo/sentinel/empty.ogg	radio	否	1.08	-6.025	-18.0	-18.0	0.0	0.046	0	dbcb2db62a63110d5f8d23aad3ee6fd1b61f119b6be9521e744e83fb18224a25
+S94	可选	路径受阻	tac.vo.sentinel.blocked	s94/vo/sentinel/blocked.ogg	radio	否	1.11	-6.556	-17.6	-17.6	0.0	0.085	0	854d8e3f10a278f84e7f15bd5451811f5b3f17ea206b188bf5a2d1ae3a5178c6
+S94	可选	无法维持当前速度	tac.vo.sentinel.slow	s94/vo/sentinel/slow.ogg	radio	否	1.84	-6.786	-16.6	-16.6	0.0	0.085	0	98a0fb5a9ed1078045e1f1dfa987eb736e987e9ee68687c5c24b848460d27d98
+S94	可选	紧急着装	tac.vo.sentinel.equip	s94/vo/sentinel/equip.ogg	radio	否	1.7	-6.54	-16.0	-16.0	0.0	0.076	0	3a0faa8471bad89dd8d26512ed55c6c4350f2706bfb4022c8d865edda7ff13f2
+S94	可选	正在赶来	tac.vo.sentinel.inbound	s94/vo/sentinel/inbound.ogg	radio	否	0.73733	-6.481	-16.7	-17.4	0.7	0.114	0	5f92b6c6acb92235068a8f35c772482b7e37705ca2662a56ab6af5a14c431187
+S94	可选	目标已清除	tac.vo.sentinel.kill	s94/vo/sentinel/kill.ogg	radio	否	1.05	-5.551	-15.2	-15.2	0.0	0.053	0	398f39445b72c36e1b35418a7a090315d94cebba1b2eccbe9fce64da19e945b1
+S94	旧版参考	接替护卫	tac.vo.sentinel.escort	s94/vo/sentinel/escort.ogg	radio	否	1.35	-6.87	-17.5	-17.5	0.0	0.081	0	cf3458fd728a847498b2be56e0113e7d8cf5b391cfb817753fe15e44e079538b
+S94	可选	正在输送能源	tac.vo.sentinel.feed	s94/vo/sentinel/feed.ogg	radio	否	1.43	-5.644	-16.3	-16.3	0.0	0.115	0	e2212e7ee0bdd49eca9203fae23bb05f384164d97e62fd018ca2d6049b04fc53
+S94	可选	引力井已展开	tac.vo.sentinel.well	s94/vo/sentinel/well.ogg	radio	否	1.42	-6.5	-17.9	-17.9	0.0	0.054	0	1c1f2cf7a1ade5db2cde330c9896317e4aea5b1ec52428f57467575f50861bb1
+S94	可选	电弧放电	tac.vo.sentinel.arc	s94/vo/sentinel/arc.ogg	radio	否	1.02	-6.67	-17.0	-17.0	0.0	0.075	0	91398ef76b1753e9176df1ecdd299ab7d136721952d0136ab8e5394f778acc5d
+S94	可选	力场已开启	tac.vo.sentinel.field	s94/vo/sentinel/field.ogg	radio	否	1.00733	-7.782	-16.9	-16.7	-0.2	0.105	0	8014316c3b3f6d98e49a31cbef44433cde2fbc458b238d33f50891dc12999db0
+S94	可选	链路建立	tac.vo.sentinel.link	s94/vo/sentinel/link.ogg	radio	否	1.07	-5.924	-16.2	-16.2	0.0	0.093	0	27f378105f2dde159be2aca284a9c47ed96f1c51d3dc78076a6098cd5c4719d6
+S94	可选	信号减弱	tac.vo.sentinel.weak	s94/vo/sentinel/weak.ogg	radio	否	1.15	-7.509	-17.8	-17.8	0.0	0.072	0	c7cde47ded924d7bc8fd4b9389e2245b099e9c95188516e630307e09eb6ee5ba
+S94	可选	核心恢复运行	tac.vo.sentinel.awake	s94/vo/sentinel/awake.ogg	radio	否	1.06	-7.677	-17.3	-17.3	0.0	0.033	0	c4ace26450b350b3901cd4f8c82ad519687c147b44f62bd5756606b719311a9c
+S94	可选	返航维修	tac.vo.sentinel.maintenance	s94/vo/sentinel/maintenance.ogg	radio	否	1.55	-7.406	-17.6	-17.6	0.0	0.062	0	14612a081219abdd00dabe1cac10b44f7e8dfb85e9f557d9b2e44074160f1e72
+S94	可选	停靠完成	tac.vo.sentinel.dock	s94/vo/sentinel/dock.ogg	radio	否	1.08	-5.014	-15.5	-15.5	0.0	0.083	0	5c1dd9aa5bc7f315153146dbbf0e6af0ccdf9371476cdcf20d1e0f5e81e805c8
+S94	可选	系统上线	tac.vo.recon.online	s94/vo/recon/online.ogg	radio	否	1.09	-8.605	-17.8	-17.8	0.0	0.085	0	e2c770b128ffcf68e31c5f59b90ce2919a989e1cd929c9714aefaf006f6a7471
+S94	可选	已就位	tac.vo.recon.ready	s94/vo/recon/ready.ogg	radio	否	1.08	-8.333	-17.1	-17.1	0.0	0.077	0	95771c690a28c8ff6f194595c0d806ec31b1d718078d42bc22cc98b02c72b2ba
+S94	可选	目标锁定	tac.vo.recon.lock	s94/vo/recon/lock.ogg	radio	否	1.16	-7.4	-18.8	-18.8	0.0	0.106	0	72405af424276884d4f843628f2ee2103ae2ac99af9fc124a1abd743c37c9cba
+S94	可选	目标丢失	tac.vo.recon.lost	s94/vo/recon/lost.ogg	radio	否	1.13	-8.087	-18.2	-18.2	0.0	0.091	0	ff42934d481f07bd9f02f7eec560de0be6f611fce0e748f9981463102f491351
+S94	可选	能源告急	tac.vo.recon.low	s94/vo/recon/low.ogg	radio	否	1.14	-7.089	-17.2	-17.2	0.0	0.113	0	92559a0d7e7b2b8cbda78d224b80305e474c6108754e6d107513c693dd418941
+S94	可选	正在返航	tac.vo.recon.rtb	s94/vo/recon/rtb.ogg	radio	否	1.35	-7.035	-18.4	-18.4	0.0	0.123	0	6c92b0d15ec296e670c7aa5b5ad7c530fcc9b294bfa5020f6b6dff61d01c306c
+S94	旧版参考	已接住操作者	tac.vo.recon.safe	s94/vo/recon/safe.ogg	radio	否	1.11	-6.348	-15.9	-15.9	0.0	0.115	0	7edf9b6457c4f7169c0900af4dce77a4816330e00cf3ea014fec3f02dfc08261
+S94	可选	恢复编队	tac.vo.recon.formation	s94/vo/recon/formation.ogg	radio	否	1.18	-8.246	-17.0	-17.0	0.0	0.077	0	52d4ae01070021749dcbd6443b8c919e9e8e42c0c5b3aa24760fe798698cd2dc
+S94	可选	二号机，已就位	tac.vo.recon.ready_two	s94/vo/recon/ready_two.ogg	radio	否	1.41	-7.154	-17.1	-17.1	0.0	0.133	0	1f731df7e91781b0f00c5a306c3fb9af6d775832017980ef548a58382aebb46b
+S94	旧版参考	二号机，推进失效	tac.vo.recon.failure_two	s94/vo/recon/failure_two.ogg	radio	否	1.54	-8.687	-17.5	-17.5	0.0	0.095	0	46bc9d27e513dc2ddc6d4b0a7aa7c11c98672ea2b5786d1b77523b3d67531bb3
+S94	可选	二号机，飞控失效	tac.vo.recon.lost_two	s94/vo/recon/lost_two.ogg	radio	否	1.79	-7.047	-18.9	-18.9	0.0	0.137	0	fb891a54adc4fc2b387fd4e443249c5c92acff675d2a16137d0e007aa54b54dc
+S94	可选	二号机，核心上线	tac.vo.recon.awake_two	s94/vo/recon/awake_two.ogg	radio	否	1.47	-7.971	-16.7	-16.7	0.0	0.096	0	654d5c98db2f9d2dafca0a232be24bc36862c43e939522b756eb0adae61cfd80
+S94	可选	正在归队	tac.vo.recon.rejoin	s94/vo/recon/rejoin.ogg	radio	否	1.21	-7.959	-15.8	-15.8	0.0	0.083	0	ff3ab1be0715df38ad8717294a8ca076e7c692c9b1e66af017c47e5ade927c4f
+S94	可选	二号机，已停靠	tac.vo.recon.dock_two	s94/vo/recon/dock_two.ogg	radio	否	1.17	-6.605	-16.6	-16.6	0.0	0.098	0	8137e9a4552165012c83f6b699ca7a6fce39e664626d2a13952a179b02b05172
+S94	可选	请求支援	tac.vo.recon.help	s94/vo/recon/help.ogg	radio	否	1.11	-8.146	-16.7	-16.7	0.0	0.080	0	a00297ab828d3a98088e91a09d208c6327bed9dfe6cb800014ac0b2890a3a29b
+S94	可选	正在遭受损伤	tac.vo.recon.hit	s94/vo/recon/hit.ogg	radio	否	1.13	-6.613	-18.6	-18.5	-0.1	0.104	0	7d4e72a749c0caa12737aea5546a10a8424a9f5449d7a136be660e33fa140ae5
+S94	可选	需要维修	tac.vo.recon.repair	s94/vo/recon/repair.ogg	radio	否	1.16	-6.64	-16.4	-16.4	0.0	0.131	0	12e2ef77cc33aecada0b5adf9d79a8758435bbf7982924e7d52b0c96e54e35f4
+S94	可选	武器电量耗尽	tac.vo.recon.empty	s94/vo/recon/empty.ogg	radio	否	1.08	-6.256	-16.4	-16.4	0.0	0.070	0	9cbbefba63878709443bf47eb5ddb1d161c898718d336e8ccc17da10d4ff5ca2
+S94	可选	切换近战	tac.vo.recon.melee	s94/vo/recon/melee.ogg	radio	否	1.25	-7.389	-17.6	-17.6	0.0	0.089	0	d94bfcfbcea1abb21d1168d6a379cebf4e98f673ce4bab971fc52c3adabf51af
+S94	可选	路径受阻	tac.vo.recon.blocked	s94/vo/recon/blocked.ogg	radio	否	1.07	-8.622	-19.5	-19.5	0.0	0.079	0	af3e40d70dbd2ffaa109c1587f7df88fcf121d2c01c309f3ea0f20e2bb7b03dc
+S94	可选	无法维持当前速度	tac.vo.recon.slow	s94/vo/recon/slow.ogg	radio	否	1.83	-6.591	-16.5	-16.5	0.0	0.070	0	4f52a2345f2dc6489a64ed08e3069da9bb34ce15fc5ed57ba4521cd48e813278
+S94	可选	紧急着装	tac.vo.recon.equip	s94/vo/recon/equip.ogg	radio	否	1.62	-6.784	-14.8	-14.8	0.0	0.063	0	7e4a8c2c41952207e899d5559a862fdda43b63a146b0ea1a7f53bcb9f0c5a844
+S94	可选	正在赶来	tac.vo.recon.inbound	s94/vo/recon/inbound.ogg	radio	否	0.73	-7.728	-18.0	-18.0	0.0	0.108	0	11930fecae45cb4715374377e346f246466b0766e3b1a41e0b005a9876113f06
+S94	可选	目标已清除	tac.vo.recon.kill	s94/vo/recon/kill.ogg	radio	否	1.18	-6.545	-17.9	-17.9	0.0	0.116	0	b3d632bf2ef057ce8bf5dd701f9345ca1b3cfcd62c144e7438e410cea9b4774a
+S94	旧版参考	接替护卫	tac.vo.recon.escort	s94/vo/recon/escort.ogg	radio	否	1.24	-7.328	-18.0	-18.0	0.0	0.123	0	70d98fb97be630b0baf99ba0f11b9be96e08ab282e0d6b8449a6b9742b48e8ab
+S94	可选	正在输送能源	tac.vo.recon.feed	s94/vo/recon/feed.ogg	radio	否	1.41	-6.307	-15.5	-16.0	0.5	0.115	0	05620d9b86740b3c1f475bad6e38db99eea9c404a0beed3b60dbf75019df237c
+S94	可选	引力井已展开	tac.vo.recon.well	s94/vo/recon/well.ogg	radio	否	1.43	-6.149	-16.4	-16.4	0.0	0.108	0	1ad156df010e11ed6d0a17d70c806e100fbc71b138eadc668ab753e305f7b6e2
+S94	可选	电弧放电	tac.vo.recon.arc	s94/vo/recon/arc.ogg	radio	否	1.09	-5.889	-15.2	-15.2	0.0	0.132	0	427c2c83adb08cda4a903c02098d96c4407a026bec744433dbb8bd30dfa83f58
+S94	可选	力场已开启	tac.vo.recon.field	s94/vo/recon/field.ogg	radio	否	1.01	-7.919	-17.7	-17.9	0.2	0.105	0	56e9fd2edcfddd473b8e7cc04f0d38877c31ed915cafc27961f66de7d823a636
+S94	可选	链路建立	tac.vo.recon.link	s94/vo/recon/link.ogg	radio	否	1.16	-5.55	-16.5	-16.5	0.0	0.117	0	fdec95e0ae396974626d7b4abaa01b08f8ef2c6672b4da16b99183f42ccbcea8
+S94	可选	信号减弱	tac.vo.recon.weak	s94/vo/recon/weak.ogg	radio	否	1.13	-7.239	-18.6	-18.6	0.0	0.101	0	257a356badf9179caac888733554f1a3cbe15551301049fe90708b62da852e85
+S94	可选	核心恢复运行	tac.vo.recon.awake	s94/vo/recon/awake.ogg	radio	否	0.9	-7.25	-17.8	-17.8	0.0	0.064	0	03898e8d1d49bed38781940aa148357818d9d4021ef05e2cd903fa4abe19390d
+S94	可选	返航维修	tac.vo.recon.maintenance	s94/vo/recon/maintenance.ogg	radio	否	1.41	-7.402	-17.3	-17.3	0.0	0.136	0	90445dae89f969ec1581c4f10b20ae6675ab26a9f999181fe3232e2233ed9f4b
+S94	可选	停靠完成	tac.vo.recon.dock	s94/vo/recon/dock.ogg	radio	否	0.9	-6.07	-15.1	-15.1	0.0	0.106	0	96a7b1e1daad34b1ae04f1a87b2e62f18d7129d82e647c217205c3a98256a5d4
+S94	可选	系统上线	tac.vo.vector.online	s94/vo/vector/online.ogg	radio	否	1.18	-7.6	-17.2	-17.2	0.0	0.052	0	645305899e0ca4a12045f04070d908c3eff4abadd95ed2f0d79fbbb2f34b4d26
+S94	可选	已就位	tac.vo.vector.ready	s94/vo/vector/ready.ogg	radio	否	1.2	-8.397	-16.4	-16.4	0.0	0.068	0	d93a6b2fa4e44a5f7f16f0cd7562b30040b8424e4d05c55e790cadfe616f1872
+S94	可选	目标锁定	tac.vo.vector.lock	s94/vo/vector/lock.ogg	radio	否	1.13	-7.046	-19.0	-19.0	0.0	0.093	0	60ed735062fda2e366cdcd21434907e94426b85df762092bea9d8d6551cf8ec2
+S94	可选	目标丢失	tac.vo.vector.lost	s94/vo/vector/lost.ogg	radio	否	1.22	-7.157	-18.2	-18.2	0.0	0.090	0	893f96c63f7beb82a03f9d48ee948f091d95ef32faf4c794c3c9b9517e8408c2
+S94	可选	能源告急	tac.vo.vector.low	s94/vo/vector/low.ogg	radio	否	1.15	-7.201	-18.3	-18.3	0.0	0.064	0	a214eaa938292259baa96603a69afb9be629aa672ff2ea85e31f2043b4113763
+S94	可选	正在返航	tac.vo.vector.rtb	s94/vo/vector/rtb.ogg	radio	否	1.43	-8.293	-17.8	-17.8	0.0	0.060	0	c456fd3fb2fc9489d167ae331161a0d461661a2bd2b197f3a86f35d16481f140
+S94	旧版参考	已接住操作者	tac.vo.vector.safe	s94/vo/vector/safe.ogg	radio	否	1.18	-6.757	-18.1	-18.1	0.0	0.056	0	e85ac7185b81a1dceaa2adbd8815d65b6581476d53f6f468905eb7090b26a2df
+S94	可选	恢复编队	tac.vo.vector.formation	s94/vo/vector/formation.ogg	radio	否	1.26	-9.245	-18.6	-18.6	0.0	0.044	0	32a55aad090bce464041dc346ca782f379abda1dcb278588b3164665aa8a5953
+S94	可选	三号机，已就位	tac.vo.vector.ready_three	s94/vo/vector/ready_three.ogg	radio	否	1.47	-7.418	-16.3	-16.3	0.0	0.058	0	6126f6fe265a00f30e35ae981166e4fe302caecda281856e11e9c6ddd37289cd
+S94	可选	二号机，信号丢失	tac.vo.vector.lost_signal	s94/vo/vector/lost_signal.ogg	radio	否	1.92	-7.907	-17.4	-17.4	0.0	0.045	0	3c6767727587241f655be6250ff8cc6c67aaa5541224e7de135c663844d3a6d8
+S94	旧版参考	三号机，正在接应	tac.vo.vector.intercept_three	s94/vo/vector/intercept_three.ogg	radio	否	1.21	-7.555	-18.4	-18.4	0.0	0.069	0	dece74b15fe3d09403337b1f603c9586a321b19b69a06c297d67fb684c78a593
+S94	可选	已接住二号机	tac.vo.vector.caught_two	s94/vo/vector/caught_two.ogg	radio	否	1.23	-9.245	-17.4	-17.4	0.0	0.060	0	fe30343e7851af2502cde3ad17f64a40836bcbe89909ae86c835267a3f809bd5
+S94	可选	链路恢复	tac.vo.vector.restored	s94/vo/vector/restored.ogg	radio	否	1.18	-8.687	-17.5	-17.5	0.0	0.042	0	46a9adf169a7ab47a0093325eeabd6ca4dc8b77add74f526ad3bd217b2856e5e
+S94	旧版参考	编队已齐	tac.vo.vector.complete	s94/vo/vector/complete.ogg	radio	否	1.2	-5.698	-15.5	-15.5	0.0	0.052	0	9735e63e0698c7977a11b47a4c6e9f55148456fd450f6f58ada1ac2d018475ea
+S94	可选	请求支援	tac.vo.vector.help	s94/vo/vector/help.ogg	radio	否	1.14	-5.721	-17.5	-17.5	0.0	0.052	0	8da8951b79c0ef250f459fda39787f36067a4ab4908609d2d7f25112d4419c2a
+S94	可选	正在遭受损伤	tac.vo.vector.hit	s94/vo/vector/hit.ogg	radio	否	1.1	-8.568	-18.8	-18.8	0.0	0.058	0	f9bd4fd6c0d41e44503371f99ba8468097d6a20ec3f11ac03ed61e9f5469f70a
+S94	可选	需要维修	tac.vo.vector.repair	s94/vo/vector/repair.ogg	radio	否	1.19	-8.046	-18.3	-18.3	0.0	0.051	0	510b5ca809b1deafae3442568d224ac06b62205ee4d8f0588876aa29a93b875b
+S94	可选	武器电量耗尽	tac.vo.vector.empty	s94/vo/vector/empty.ogg	radio	否	1.06	-6.238	-15.8	-15.8	0.0	0.052	0	e74f03c911bc87921f17aef82fa1fb25f1f9d82aba2c639949e7a0b858e551d7
+S94	可选	切换近战	tac.vo.vector.melee	s94/vo/vector/melee.ogg	radio	否	1.37	-8.201	-16.8	-16.8	0.0	0.036	0	85fecf45fd37a7fe3daef6f95ed05565223c254a3ff885d5f2771cf974ed3230
+S94	可选	路径受阻	tac.vo.vector.blocked	s94/vo/vector/blocked.ogg	radio	否	1.12	-5.977	-17.5	-17.5	0.0	0.087	0	84ea533ec3a9bf5ad4f080ee9400880cf17c3da7ea371373d1f08bf61181e717
+S94	可选	无法维持当前速度	tac.vo.vector.slow	s94/vo/vector/slow.ogg	radio	否	1.94	-8.045	-17.7	-17.7	0.0	0.039	0	897307ee19c66d9723336fb1ff6fcfd9a9b82b65c1862b6f4a7391b5e97c238f
+S94	可选	紧急着装	tac.vo.vector.equip	s94/vo/vector/equip.ogg	radio	否	1.68	-8.377	-15.7	-15.7	0.0	0.033	0	a2871c12dc78eab73bbd2f0e7dd22ada14941976e89033a299a7fc3f6d20a949
+S94	可选	正在赶来	tac.vo.vector.inbound	s94/vo/vector/inbound.ogg	radio	否	0.91	-8.326	-17.5	-17.5	0.0	0.053	0	13a402656945fe227485d2877a91612f671e37d818815e78bd9935541943b07d
+S94	可选	目标已清除	tac.vo.vector.kill	s94/vo/vector/kill.ogg	radio	否	1.28	-6.888	-17.3	-17.3	0.0	0.067	0	f0b84a2a88e905629e19ece587f38bf0d0f52c041598ebc8ae2a6c3b8607e133
+S94	旧版参考	接替护卫	tac.vo.vector.escort	s94/vo/vector/escort.ogg	radio	否	1.42	-7.634	-17.0	-17.0	0.0	0.057	0	a6c782d442f4e5377741d6e54d5ca8e9b24e9e7704872d920f9e13eb9c8c4585
+S94	可选	正在输送能源	tac.vo.vector.feed	s94/vo/vector/feed.ogg	radio	否	1.49	-6.9	-16.2	-16.2	0.0	0.089	0	6a8947d56deb440b24b835a40cd3ebee777e8a9649d136f2c067fe49cf74b082
+S94	可选	引力井已展开	tac.vo.vector.well	s94/vo/vector/well.ogg	radio	否	1.44	-5.992	-15.4	-15.4	0.0	0.061	0	36ce0343db7ea8a912610cbf673d87fb053dfd8205ada4d93a73e89212fe65db
+S94	可选	电弧放电	tac.vo.vector.arc	s94/vo/vector/arc.ogg	radio	否	1.22	-7.063	-15.8	-15.8	0.0	0.090	0	39782e3fd6c23b3fb1f4b40b0b5b4cbf1dfa9f246fbcd7b8f228c56a0a8aa210
+S94	可选	力场已开启	tac.vo.vector.field	s94/vo/vector/field.ogg	radio	否	1.06	-7.166	-17.0	-17.0	0.0	0.089	0	9a2e0b218fe597823aa659d525884964592cc80865150d45f210fb61a82f92f5
+S94	可选	链路建立	tac.vo.vector.link	s94/vo/vector/link.ogg	radio	否	1.19	-6.336	-17.8	-17.8	0.0	0.076	0	51ac5a2c20c736917c253fe8dd0bbc8cdf5b3a8ab0e100fdffd220c32c036b4a
+S94	可选	信号减弱	tac.vo.vector.weak	s94/vo/vector/weak.ogg	radio	否	1.22	-9.28	-18.5	-18.5	0.0	0.049	0	b93a5240580721378371f6d7f6ea412135f639e3e06fa95f3fb71d5e000bc0cd
+S94	可选	核心恢复运行	tac.vo.vector.awake	s94/vo/vector/awake.ogg	radio	否	1.09	-7.384	-16.0	-16.0	0.0	0.041	0	2f0420decafeb40fb0102c886a59a3b6295f00310261afa9bfa46f8d8d098b21
+S94	可选	停靠完成	tac.vo.vector.dock	s94/vo/vector/dock.ogg	radio	否	1.18	-8.604	-17.8	-17.8	0.0	0.029	0	606b11274c90f528953f2c48978304acda593df304190df41c1a17eaa775beb4
+S94	可选	系统上线	tac.vo.bastion.online	s94/vo/bastion/online.ogg	radio	否	1.22	-7.321	-19.3	-19.3	0.0	0.035	0	b93bb1fc08c8ef6c8cae1eaa95adf279a553fd9db4371b480c5f13e9307a9016
+S94	可选	已就位	tac.vo.bastion.ready	s94/vo/bastion/ready.ogg	radio	否	1.08	-8.164	-18.0	-18.0	0.0	0.073	0	93ed808296881af2840d60f25321651a50815ff28c8f1bfd7225107bcd722394
+S94	可选	目标锁定	tac.vo.bastion.lock	s94/vo/bastion/lock.ogg	radio	否	1.19	-7.205	-19.5	-19.5	0.0	0.037	0	d3d72f90a283c86877f0c0e9d7ca25a8a9211cbced75b28be9d6b3e39efb92e9
+S94	可选	目标丢失	tac.vo.bastion.lost	s94/vo/bastion/lost.ogg	radio	否	1.13	-6.07	-17.1	-17.1	0.0	0.046	0	f72bc56f9bb3321492e62425aba0f88c404808b82718e456bb9a43cf9e3e1445
+S94	可选	能源告急	tac.vo.bastion.low	s94/vo/bastion/low.ogg	radio	否	1.22	-4.541	-17.0	-17.0	0.0	0.046	0	4da9e43a68c765771fcadf8d204f25a9023ff7dae57f8b2337271831b0c89fa6
+S94	可选	正在返航	tac.vo.bastion.rtb	s94/vo/bastion/rtb.ogg	radio	否	1.47	-7.262	-18.0	-18.0	0.0	0.077	0	7b0ad2242a002658cc62abecb0749694b52e6cff469f8e3bab9d4f7b58e0ea09
+S94	旧版参考	已接住操作者	tac.vo.bastion.safe	s94/vo/bastion/safe.ogg	radio	否	1.31	-6.134	-19.5	-19.5	0.0	0.057	0	329be60fa6a4d47f52fc929044d31365ec26dbf05acbd33c421f7d86f7be6a84
+S94	可选	恢复编队	tac.vo.bastion.formation	s94/vo/bastion/formation.ogg	radio	否	1.26	-7.605	-17.4	-17.4	0.0	0.055	0	5571bdea7249f3133474cf572e067326826b1003e97168de5807c8f0aa7def70
+S94	可选	四号机，已就位	tac.vo.bastion.ready_four	s94/vo/bastion/ready_four.ogg	radio	否	1.44	-5.451	-15.1	-15.1	0.0	0.054	0	a56aa5dba9b2476d10d05c675d933a06792fd2c71f350d10e7d8c8a5787ca28a
+S94	可选	重力锚定已开启	tac.vo.bastion.anchor	s94/vo/bastion/anchor.ogg	radio	否	1.5	-5.493	-16.4	-16.4	0.0	0.053	0	0af8de44978313258729d69b37937da33bd21cc11233303de84a6045753b278f
+S94	可选	四号机，保持阵位	tac.vo.bastion.hold_four	s94/vo/bastion/hold_four.ogg	radio	否	1.47	-5.177	-15.2	-15.2	0.0	0.052	0	4547ed24edb6739255822aaa487ba19e58dc2dcc3605fcb9b56c2579db537e93
+S94	可选	力场已展开	tac.vo.bastion.shield	s94/vo/bastion/shield.ogg	radio	否	1.38	-4.38	-17.9	-17.9	0.0	0.052	0	75860e15c902e6f840da2f6bb9fe2a64419bbff3383f2ac6d0bc4fc89a8af55d
+S94	可选	正在共享能源	tac.vo.bastion.transfer	s94/vo/bastion/transfer.ogg	radio	否	1.19	-6.087	-17.8	-17.8	0.0	0.108	0	76e7e21cd2a62c83a3c917a376599949182c5954860fd0fdcf779d42c188c2e1
+S94	可选	请求支援	tac.vo.bastion.help	s94/vo/bastion/help.ogg	radio	否	1.24	-6.976	-16.7	-16.7	0.0	0.050	0	a1c38c7b046230459b9470a50da4ec9d336898340cf00e823dc7720941901fdd
+S94	可选	正在遭受损伤	tac.vo.bastion.hit	s94/vo/bastion/hit.ogg	radio	否	1.2	-6.429	-17.2	-18.0	0.8	0.098	0	a4e98623f6dc4a48148a095021096e996e73b8331d851dae15914e371f7345b2
+S94	可选	需要维修	tac.vo.bastion.repair	s94/vo/bastion/repair.ogg	radio	否	1.3	-5.449	-17.7	-17.7	0.0	0.058	0	0c2cc0619fbfec6b185aaafe4d88a07b3fd3c8e0b1f1972cc581748921768427
+S94	可选	武器电量耗尽	tac.vo.bastion.empty	s94/vo/bastion/empty.ogg	radio	否	1.22	-5.084	-16.1	-16.1	0.0	0.026	0	ef81cbb5b2b3fa0a453d1900eec9f23a4d49897af47c4ad403e42bd92006fa22
+S94	可选	切换近战	tac.vo.bastion.melee	s94/vo/bastion/melee.ogg	radio	否	1.46	-6.131	-18.6	-18.6	0.0	0.043	0	73503af86958b6fac2929b7d9a9a9483bf301dd84ab78ca60f81dfc1b5bbd506
+S94	可选	路径受阻	tac.vo.bastion.blocked	s94/vo/bastion/blocked.ogg	radio	否	1.2	-7.013	-17.6	-17.6	0.0	0.039	0	0c6dc0602c82f71a5ef70e579b2bca2eda87afcc1b7647a796846c14adeee911
+S94	可选	无法维持当前速度	tac.vo.bastion.slow	s94/vo/bastion/slow.ogg	radio	否	1.93	-6.198	-18.4	-18.4	0.0	0.039	0	cc9e1a9d800eabff393c13f5d2df338d26d0a6d44db6d2dbc5ffc1a606a69c49
+S94	可选	紧急着装	tac.vo.bastion.equip	s94/vo/bastion/equip.ogg	radio	否	1.67	-6.652	-16.3	-16.3	0.0	0.051	0	82f97f127d1d816450e83e65a185ba624af4831d6069bfbac6855a537b9e03d9
+S94	可选	正在赶来	tac.vo.bastion.inbound	s94/vo/bastion/inbound.ogg	radio	否	1.14	-7.681	-16.7	-16.7	0.0	0.039	0	30ac2a56f512e3536c7f8146f5ac225f2fe332e07c2f12edea4bb18a5694e8f6
+S94	可选	目标已清除	tac.vo.bastion.kill	s94/vo/bastion/kill.ogg	radio	否	1.27	-4.064	-17.5	-17.5	0.0	0.047	0	fa7e9ba8429255f23186ebfd9c0ae7d4b74827ff9b96e34cf5b5de041b396aa8
+S94	可选	正在输送能源	tac.vo.bastion.feed	s94/vo/bastion/feed.ogg	radio	否	1.45	-6.351	-19.3	-19.3	0.0	0.027	0	b1290b0ef43a11863cb1d9bc260c280aacf883e13d091b384d33f7a71fd8b48f
+S94	可选	引力井已展开	tac.vo.bastion.well	s94/vo/bastion/well.ogg	radio	否	1.54	-6.928	-20.0	-20.0	0.0	0.015	0	8833bbd7f847900d154e4a1f3930d86f5c6891c702cf207cf28cc75faf102079
+S94	可选	电弧放电	tac.vo.bastion.arc	s94/vo/bastion/arc.ogg	radio	否	1.22	-4.885	-17.7	-17.7	0.0	0.057	0	f700101d2436e1cfa28c17e2698fe15f177c56fb09a8653aa0fcd4fb0d19a001
+S94	可选	力场已开启	tac.vo.bastion.field	s94/vo/bastion/field.ogg	radio	否	1.15	-7.148	-17.3	-17.3	0.0	0.029	0	205daf977ec8eda59d3f59a6188f74bd57de4132f9efb5d1cafa2cc5e4ead9df
+S94	可选	链路建立	tac.vo.bastion.link	s94/vo/bastion/link.ogg	radio	否	1.19	-8.06	-18.3	-18.3	0.0	0.035	0	c1f1333388701012da84637cbdab51c9f85fade51197e48836e6b10172bd3212
+S94	可选	信号减弱	tac.vo.bastion.weak	s94/vo/bastion/weak.ogg	radio	否	1.22	-6.603	-18.2	-18.2	0.0	0.019	0	6bdf758f1a965e07e26fa859df821759b37b8408e22f67fc010386d02b0305fb
+S94	可选	核心恢复运行	tac.vo.bastion.awake	s94/vo/bastion/awake.ogg	radio	否	1.1	-7.698	-17.9	-17.9	0.0	0.021	0	4d1a5945af93760011941cf9eddd0ccb0cded481c5b2a1d75bbcbc4e739482d2
+S94	可选	返航维修	tac.vo.bastion.maintenance	s94/vo/bastion/maintenance.ogg	radio	否	1.43	-7.218	-18.8	-18.8	0.0	0.021	0	13bd7f85deff6e92403f21bdc06760a3dc698b7c68dfecf217add2a3f4843195
+S94	可选	停靠完成	tac.vo.bastion.dock	s94/vo/bastion/dock.ogg	radio	否	1.14	-5.223	-16.8	-16.8	0.0	0.036	0	899899d88be19255498016c56fefa1fb514bcfd7ba3fdf0822bf55c7668225ab
+S94	优先	模拟对讲机 · 开启甲	tac.link.analog.open1	s94/link/analog/open1.ogg	radio	否	0.10533	-12.249	-31.5	-31.6	0.1	0.114	0	8231f6adcfd205411013fea9de165506065e66879332cb5f26a61dec2fecf7a6
+S94	优先	模拟对讲机 · 开启乙	tac.link.analog.open2	s94/link/analog/open2.ogg	radio	否	0.10533	-16.603	-31.4	-31.7	0.3	0.101	0	a29380d0bd78343cec722310c5068dfaf2defebdfefcfa4db27d99c32bb490bd
+S94	优先	模拟对讲机 · 关闭甲	tac.link.analog.close1	s94/link/analog/close1.ogg	radio	否	0.16633	-14.795	-29.2	-31.1	1.9	0.109	0	98e52477653ed3d25ff0e67bce8daf2448412673fd16d5ac3f0977d93b156d17
+S94	优先	模拟对讲机 · 关闭乙	tac.link.analog.close2	s94/link/analog/close2.ogg	radio	否	0.16633	-16.698	-29.8	-31.3	1.5	0.107	0	24a693c0cc1fbed8b9c5c27a11a542625f26e71e81d0c2c917abf1c8012f8120
+S94	优先	模拟对讲机 · 载波	tac.link.analog.carrier1	s94/link/analog/carrier1.ogg	radio	是	28.0	-19.302	-43.6	-31.2	-12.4	0.078	40	b910f0d81d0b717fa570ef7549f79c58884285acc5a690b519a6b0e1dbc69ae3
+S94	优先	数字战术通讯 · 开启甲	tac.link.digital.open1	s94/link/digital/open1.ogg	radio	否	0.08733	-15.277	-41.3	-31.1	-10.2	0.109	0	d97b398429470a46dcb02debb52962c9613f9aac408aadb92eed4b448bebfe41
+S94	优先	数字战术通讯 · 开启乙	tac.link.digital.open2	s94/link/digital/open2.ogg	radio	否	0.08733	-16.135	-41.2	-30.9	-10.3	0.115	0	bcb783c00dd963fcc978f7c543ba9428e92d9449c2bd7e977a16760445776fde
+S94	优先	数字战术通讯 · 关闭甲	tac.link.digital.close1	s94/link/digital/close1.ogg	radio	否	0.08333	-17.607	-41.2	-31.2	-10.0	0.113	0	2e852a5bd40343363e326419f51a46b37d02a34fae78cb863605e387bf32f5c0
+S94	优先	数字战术通讯 · 关闭乙	tac.link.digital.close2	s94/link/digital/close2.ogg	radio	否	0.08333	-19.493	-41.0	-31.2	-9.8	0.114	0	43f21e16a84ddde02a8e97b98fa6b02158e30efc80ccd2ae5d2ce845cd3d2ce1
+S94	优先	数字战术通讯 · 载波	tac.link.digital.carrier1	s94/link/digital/carrier1.ogg	radio	是	28.0	-19.716	-53.7	-31.2	-22.5	0.096	40	eebd85cd3f0cb7a1187cfd22a555c8aaf03dc9f794199a3510d9110a75f5a9f1
+S94	优先	量子数据链 · 开启甲	tac.link.quantum.open1	s94/link/quantum/open1.ogg	radio	否	0.08233	-17.083	-47.8	-30.7	-17.1	0.111	0	38a7b57c4751f4093baed736a56aaa62550018a42d6ea5d3885d51bacfea219d
+S94	优先	量子数据链 · 开启乙	tac.link.quantum.open2	s94/link/quantum/open2.ogg	radio	否	0.08233	-17.048	-48.1	-30.4	-17.7	0.118	0	235902c45192dc2d019723c5d4f239687cdde0953f806101d405bfb124d10756
+S94	优先	量子数据链 · 关闭甲	tac.link.quantum.close1	s94/link/quantum/close1.ogg	radio	否	0.11233	-16.739	-47.3	-30.9	-16.4	0.117	0	8a283f3066c5f6ff4d28a5c5656b5f9cee2370ada39cb054c269735dc24ec8a2
+S94	优先	量子数据链 · 关闭乙	tac.link.quantum.close2	s94/link/quantum/close2.ogg	radio	否	0.11233	-14.896	-47.3	-30.8	-16.5	0.109	0	5efa41a70b9fdd0dfc7b2d25e41a89f113c1e65d0acc3687df21e027c6195f02
+S94	优先	量子数据链 · 载波	tac.link.quantum.carrier1	s94/link/quantum/carrier1.ogg	radio	是	28.0	-19.533	-64.3	-31.2	-33.1	0.085	40	93e771ff1ddb4d148ba699f16a559693c36bedd5d8ae806ab64df22556a7b58e
+S94	优先	受损应急信道 · 开启甲	tac.link.damaged.open1	s94/link/damaged/open1.ogg	radio	否	0.15933	-19.637	-28.6	-30.8	2.2	0.111	0	f2b4e2489c64cb246a4b3c13a6f9ba3cb65a439dd724515281bbabb8a633b0c1
+S94	优先	受损应急信道 · 开启乙	tac.link.damaged.open2	s94/link/damaged/open2.ogg	radio	否	0.15933	-17.051	-28.8	-30.7	1.9	0.099	0	3604dcbce756725a2f6532362fef6edce00d9705239db9612c3e7209db976a35
+S94	优先	受损应急信道 · 关闭甲	tac.link.damaged.close1	s94/link/damaged/close1.ogg	radio	否	0.21433	-13.958	-28.3	-30.2	1.9	0.105	0	bbb0e66fafe5e5dbc6f74dfb6bf0be740bbc2f5989d85dbec08b6d4175e3c5da
+S94	优先	受损应急信道 · 关闭乙	tac.link.damaged.close2	s94/link/damaged/close2.ogg	radio	否	0.21433	-14.793	-29.3	-30.8	1.5	0.105	0	1af7258b9a3938572cd20ac5561fa3d9490428d7ad93df84128e9bba858b1589
+S94	优先	受损应急信道 · 载波	tac.link.damaged.carrier1	s94/link/damaged/carrier1.ogg	radio	是	28.0	-18.65	-39.6	-31.2	-8.4	0.076	40	c0d488e39f18ea15aafb6a9bd609ce95d1f18c6ae3e1f2367620a31fd71e9ca7
+S94	优先	信道断开	tac.link.lost	s94/link/lost.ogg	radio	否	0.51	-13.78	-24.6	-26.3	1.7	0.113	0	fe757a673282c06c4c5153d51204467e0eb058d3f937369289a66585f05931ae
+S94	优先	重新连接	tac.link.restored	s94/link/restored.ogg	radio	否	0.51	-12.938	-25.0	-26.6	1.6	0.117	0	d5838913a37604e48328b83e384770f958c5882c92a068ebfeb3907eb870a07e
+S95	同名备选	磁悬推进	wingman.drive	s95/drive1.ogg	复核已有映射	是	26.0	-16.498	-28.1	-28.1	0.0	0.008	40	90c282b4f1d55bb25950fba4aa339cc7a8b60903746099ab66443918da7152ce
+S95	同名备选	失去动力的坠落气流	wingman.fall	s95/fall1.ogg	复核已有映射	是	27.0	-14.65	-26.1	-26.1	0.0	0.033	40	279fb179a29ea1fea4bd45d8e6092078bf8743de1a29eeb6f0255f458055ae92
+S95	同名备选	牵引索受力	wingman.line	s95/line1.ogg	复核已有映射	是	25.0	-17.794	-29.1	-29.1	0.0	0.004	40	b67b967e6232528f77a1ecc5f1b51ba48629b0d854fc8e1d2eb4c88c27a48657
+S95	同名备选	机体间输电	wingman.charge	s95/charge1.ogg	复核已有映射	是	24.0	-18.846	-30.1	-30.1	0.0	0.024	40	36c9435f4e2def2a544ba2d5c110c5a743e46e0002b12614d6106bbb2d78a58a
+S95	同名备选	接住并锁扣	wingman.catch	s95/catch1.ogg	复核已有映射	否	0.74	-9.538	-18.0	-18.0	0.0	0.104	0	ad7a598ab78077e9ec246dd27784bc9544a91ea80e58bcd5fa57e02094f3c872
+S95	同名备选	核心二次点火	wingman.restart	s95/restart1.ogg	复核已有映射	否	1.53	-13.483	-20.9	-20.9	0.0	0.034	0	a96a8c144457a01db9cd66d5f7cc950a8ab1b875fe61427e6dd5a58da6714328
+S95	同名备选	部件失效	wingman.part_fails	s95/part_fails1.ogg	复核已有映射	否	0.67	-10.874	-19.2	-19.2	0.0	0.122	0	93464870ca48c825160d09f41e61c7d6500935e02eac2f032ae1a3bb256826a6
+S95	同名备选	部件失效	wingman.part_fails	s95/part_fails2.ogg	复核已有映射	否	0.67	-10.798	-18.6	-18.6	0.0	0.118	0	be3dfd99fc0885e1c4b7936083066e27b2d149e39801f1ac03e8853d0f2b0ca7
+S95	同名备选	部件失效	wingman.part_fails	s95/part_fails3.ogg	复核已有映射	否	0.67	-11.477	-20.5	-20.5	0.0	0.113	0	2a346e17f2d4ea201857c5aee850267e85de2678d6a0ccabcad403fae933fe8c
+S95	可选	外壳松动	wingman.wear.rattle	s95/wear/rattle1.ogg	持续层	是	24.0	-15.118	-34.2	-30.0	-4.2	0.084	40	7d86b2edafdbd927fb709bbe5813c19b8e184c7da3b59972eec9fd2831e2ade1
+S95	可选	推进轴承偏磨	wingman.wear.bearing	s95/wear/bearing1.ogg	持续层	是	26.0	-20.241	-32.1	-32.1	0.0	0.024	40	05dc950269ea3bdc25c8503f432cd242956dd37d90eb1de584901ceae20f7fad
+S95	可选	推进器失速	wingman.wear.stall	s95/wear/stall1.ogg	持续层	是	25.0	-17.12	-30.1	-30.1	0.0	0.008	40	eda159d510404f9c141ddc92e63261d3dd1979b93ed27e6bea21d24a53b77386
+S95	可选	核心供能不稳	wingman.wear.core	s95/wear/core1.ogg	持续层	是	27.0	-19.771	-32.1	-32.1	0.0	0.022	40	a172aaf9f3872a923d31340ab1b924fd5eed664484c8f7820d21f87ddac60378
+S95	可选	散热过载	wingman.wear.heat	s95/wear/heat1.ogg	持续层	是	24.0	-21.021	-32.2	-32.2	0.0	0.126	40	fa4c7c7e1747aa7274345edb9bb711611f96f93a63116382d0483955c1114e60
+S95	可选	推进阀卡滞	wingman.fault.thrust	s95/fault/thrust1.ogg	suit	否	0.84	-13.399	-21.0	-21.0	0.0	0.083	0	b9bb42be43b7dadcf45d9916611abb2ae73262a62c0e4934718f431be4e13865
+S95	可选	推进阀卡滞	wingman.fault.thrust	s95/fault/thrust2.ogg	suit	否	0.84	-13.573	-21.9	-21.9	0.0	0.079	0	ee7c91d11a3d33ca73209a47baf5834b56e90ec099bed03b9e5c5ba917fe4f96
+S95	可选	核心保护跳闸	wingman.fault.core	s95/fault/core1.ogg	suit	否	0.91	-11.956	-19.5	-19.5	0.0	0.066	0	0c061882029a73f30787f61a2e69852ba25ad2b63aaa068c2c80712e83afc33d
+S95	可选	传感器失焦	wingman.fault.eyes	s95/fault/eyes1.ogg	suit	否	0.62	-16.83	-24.6	-24.6	0.0	0.124	0	be6cd79f6b71347e4dacf2d71ad03016b3d61f65f7f9a21940c31eb3e7f4ec1e
+S95	可选	武器臂卡死	wingman.fault.arms	s95/fault/arms1.ogg	suit	否	0.73	-14.722	-22.2	-22.2	0.0	0.102	0	e025dcabf9d310da0e66fd7f68e585ee12d9e4301bb760f210409ba554ed018e
+S95	可选	编队链路中断	wingman.fault.link	s95/fault/link1.ogg	suit	否	0.55733	-14.899	-23.9	-24.1	0.2	0.114	0	aa5ddfde35e1e848adac7bdc845df921aa469ae466d8d412363edacb351de623
+S95	可选	刃击擦过装甲	wingman.hit.blade	s95/hit/blade1.ogg	suit	否	0.65733	-12.023	-21.9	-21.8	-0.1	0.107	0	3fe36ee0652109ca224674c9223c78abd4f808ecf340b89ddf3a00c332d7a772
+S95	可选	刃击擦过装甲	wingman.hit.blade	s95/hit/blade2.ogg	suit	否	0.65733	-12.15	-21.9	-21.6	-0.3	0.107	0	cbe3c540ad4c38629e4183678f9ccacc34579849e84155c6ea417311a7b43aa5
+S95	可选	弹体冲击	wingman.hit.shot	s95/hit/shot1.ogg	suit	否	0.47	-10.248	-18.5	-18.5	0.0	0.090	0	9455faaf591cbc0cafbeb87e65aa5f7f071dc19b9fb30d2e88a6622d52a36eed
+S95	可选	弹体冲击	wingman.hit.shot	s95/hit/shot2.ogg	suit	否	0.47	-10.784	-18.7	-18.7	0.0	0.091	0	f0536b480cd351ae07a086119a971cec375d7ce98d097caed98e3b9fb39938bc
+S95	可选	爆压冲击	wingman.hit.blast	s95/hit/blast1.ogg	suit	否	0.89	-8.616	-16.9	-16.9	0.0	0.027	0	20b1351d2b4a870beffc84cb7809418b25a876808dd4adc6f6c8ffc03a584fbd
+S95	可选	爆压冲击	wingman.hit.blast	s95/hit/blast2.ogg	suit	否	0.89	-9.719	-17.7	-17.7	0.0	0.033	0	fa3eb8ba725482c3074eed1c8089192525b5728fd1a801b5e569fe1df7be29eb
+S95	可选	高温灼蚀	wingman.hit.heat	s95/hit/heat1.ogg	suit	否	1.17	-15.858	-24.6	-25.0	0.4	0.112	0	efef93ee9f2bd0c2aed46e90002162e4ba9a51f04a465a3d9e59cdce6f26a5bf
+S95	可选	高温灼蚀	wingman.hit.heat	s95/hit/heat2.ogg	suit	否	1.17	-16.884	-24.8	-25.1	0.3	0.112	0	0c63fac705dc6b0487506c7a0471da24c031160f5a8f1b068bfce2a4eba7f3be
+S95	可选	电击击穿	wingman.hit.shock	s95/hit/shock1.ogg	suit	否	0.67733	-13.483	-22.6	-22.9	0.3	0.110	0	be953ef4b0e155c7095e23b9e8c4b07c81aa00ae8b67ada7c2c67378321d674e
+S95	可选	电击击穿	wingman.hit.shock	s95/hit/shock2.ogg	suit	否	0.67733	-13.49	-22.5	-23.0	0.5	0.112	0	fe2ad733f5a775b9107616c1b8eea83bfb904a61235f8f1e0c39d0b481e0c9fa
+S95	可选	牵引索解锁	wingman.rescue.release	s95/rescue/release1.ogg	rescue	否	0.77	-13.788	-22.1	-22.1	0.0	0.106	0	25c8ba0d7eab86c9e3c919df98a7d1fad46f0c6b0e930d1923e7d70d56b530ff
+S95	可选	机体触地	wingman.rescue.ground	s95/rescue/ground1.ogg	rescue	否	1.27	-9.404	-17.7	-17.7	0.0	0.045	0	cefb5ae7f24baac1aaf5789a09bb1f57f442d9cd00b17679a17693445e45dec0
+S95	可选	野外应急修补	wingman.rescue.patch	s95/rescue/patch1.ogg	rescue	否	1.39	-16.096	-23.5	-23.5	0.0	0.126	0	8a44a234dacbeede880a5c1e67ae50363942a0d90d2b3698febb909e7daa3378
+S95	可选	检修架固定	wingman.service.clamp	s95/service/clamp1.ogg	suit	否	0.89	-13.444	-22.7	-22.7	0.0	0.102	0	be5ab6e982af3d2287d533d0ebe30755c93795dc3053a6aebbec18971458e2c3
+S95	可选	护板拆卸	wingman.service.panel	s95/service/panel1.ogg	suit	否	0.91	-13.926	-22.6	-22.6	0.0	0.125	0	f767a5bfb510d85d37305633a33afb7ce239db40fdc382060e3c09d5dd860a2d
+S95	可选	取出损坏组件	wingman.service.extract	s95/service/extract1.ogg	suit	否	1.06	-15.583	-24.2	-24.2	0.0	0.089	0	30cbbf1430178509a9c3247bcd8fcf4c9a89dfd1acbf51800725f26666448c3d
+S95	可选	点焊修复	wingman.service.weld	s95/service/weld1.ogg	suit	否	1.54	-15.892	-25.8	-25.8	0.0	0.113	0	ad5b430bd3df336a7c2948cba11fea16d23e5d7828229fe6764bf1b8750a6e9e
+S95	可选	备件就位	wingman.service.fit	s95/service/fit1.ogg	suit	否	0.74	-13.25	-21.2	-21.2	0.0	0.130	0	0c16c4b5457ca05cd17e30ae1071f0334a8606b768b4b6fb2da5df5ab518a872
+S95	可选	伺服校准	wingman.service.test	s95/service/test1.ogg	suit	否	1.43	-17.162	-25.4	-25.4	0.0	0.081	0	88e8e9091d1b220f2cc472e3dc528465aa8fe1410af4616b70d1b8cda6cd51bd
+S95	可选	解除检修锁定	wingman.service.clear	s95/service/clear1.ogg	suit	否	1.13	-14.405	-23.6	-23.6	0.0	0.100	0	59c09330a9ce262906d97bd6bbe4b1da1bd912471373da2e464fef6cf72df0c0
+S95	可选	单机掠过气流	wingman.extra.pass	s95/extra/pass1.ogg	pass	否	1.92	-14.181	-22.1	-22.1	0.0	0.052	0	a07f8bc088640695860b30d8c567fff3237089382becf9548504f8196bccdbd0
+S95	可选	出库轨道推送	wingman.extra.rail	s95/extra/rail1.ogg	suit	否	1.53	-13.233	-21.8	-21.8	0.0	0.076	0	5f57ba51713389fd2bb39f4e1dfce0040f23f1d93fd699c82351355343d51197
+S95	可选	放哨转身伺服	wingman.extra.turn	s95/extra/turn1.ogg	suit	否	0.61	-20.236	-26.9	-26.9	0.0	0.079	0	903fae29b5470192324e834773f965532e728b08ab5afbb323338e1df5d6c37d
+S96	可选	电磁风暴底噪	acoustics.em.flux	s96/em/flux1.ogg	radio	是	26.0	-20.687	-33.2	-33.2	0.0	0.050	40	4098840b73cd0773c9f1072055cded9ae1f37d3cb423bd0eac065daee7ccb6ab
+S96	可选	弱场浮噪	acoustics.em.static	s96/em/static1.ogg	radio	是	24.0	-17.532	-36.3	-30.1	-6.2	0.100	40	de75d5331a37f15a7503571e83b3fdf930bd63395d677ad2db7b8e24fcbca1dd
+S96	可选	水流擦过胸甲	acoustics.dive.flow	s96/dive/flow1.ogg	持续层	是	27.0	-16.863	-29.1	-29.1	0.0	0.005	40	baf7b69fd60de4fd2ec9e7bc041277f5a59251ceba748b40d2ebc7b19db183a4
+S96	可选	面甲内循环风道	acoustics.suit.seal	s96/suit/seal1.ogg	持续层	是	25.0	-22.034	-33.1	-33.1	0.0	0.010	40	dd8f56318d37c3ac1b33cc726aa4e826791b01b206a585a3683d388235d855e4
+S96	可选	食甚相位起伏	acoustics.totality.field	s96/totality/field1.ogg	持续层	是	28.0	-17.724	-29.0	-29.0	0.0	0.003	40	512a39719c07b5a22af30d17b71afd5cc28828999baa69b24173737bd5a91071
+S96	可选	失联后的扫寻	acoustics.link.scan	s96/link/scan1.ogg	radio	是	24.0	-16.807	-34.1	-30.0	-4.1	0.035	40	31b8d6b63ba246ea7adbc4b9134a3a90a46491250077e3637e0eab0cd52add6d
+S96	可选	电弧擦过	acoustics.em.arc	s96/em/arc1.ogg	radio	否	0.58	-14.645	-22.2	-22.2	0.0	0.135	0	191f4441253f358d4f09c52fa98b06a1bcdd82ce6b94f183d3405a3a31168ac9
+S96	可选	脉冲过载	acoustics.em.burst	s96/em/burst1.ogg	radio	否	0.86	-14.395	-23.8	-23.8	0.0	0.135	0	80bc908457c63f847d7f8b06029017203f4acf9017f64bba455e2d6a1939bc6a
+S96	可选	帧错位	acoustics.link.smear	s96/link/smear1.ogg	radio	否	0.44	-19.465	-28.2	-28.2	0.0	0.071	0	b3c501cb5edbea3a453f647861af3003780e59711d6c7949f7718cfd03beee5e
+S96	可选	多径残响	acoustics.link.echo	s96/link/echo1.ogg	radio	否	0.64	-19.685	-29.5	-29.5	0.0	0.094	0	5ef7b5b1cbaaec21bddf2f391b0cc799418fcd9c79e95972956740e020123c69
+S96	可选	载波不稳	acoustics.link.weak	s96/link/weak1.ogg	radio	否	0.79	-19.294	-27.9	-27.9	0.0	0.077	0	bcba775cea347a8b4064154b42c6206c314e70665202410b5e87092e815f81ed
+S96	可选	载波消失	acoustics.link.drop	s96/link/drop1.ogg	radio	否	0.62	-16.79	-25.2	-25.2	0.0	0.084	0	986e68c5e5a0cc5f014af7f1966311be315b378688a8f8c7951eade87285fb84
+S96	可选	重新寻址	acoustics.link.retry	s96/link/retry1.ogg	radio	否	0.82	-18.998	-27.8	-27.8	0.0	0.083	0	e4b1aabbd7ac2791c9fc05e6ad12ffb595e2a94ba69dc04aa821dc3dfe7a583d
+S96	可选	重新同步	acoustics.link.return	s96/link/return1.ogg	radio	否	1.05	-15.801	-23.0	-23.0	0.0	0.078	0	8c598ed5aa3010b1e565645d5242707547605aa42a006243a2f4043215b52413
+S96	可选	紧急信道接管	acoustics.link.priority	s96/link/priority1.ogg	radio	否	0.34	-6.11	-15.3	-15.3	0.0	0.093	0	7547f019b708d0b8e146aca9b6d0df3c9dc2a88096d68f339ffd3a0326a95765
+S96	可选	没入水面	acoustics.dive.enter	s96/dive/enter1.ogg	场景待绑定	否	1.33	-12.2	-20.5	-20.5	0.0	0.073	0	91885b2f00ae0eb816638bef2274abc048edc970b72b90ee9ce1dab8c5d21c64
+S96	可选	水膜滑落	acoustics.dive.leave	s96/dive/leave1.ogg	场景待绑定	否	1.73	-15.118	-23.8	-23.8	0.0	0.105	0	2d73494e7a4ed565d6ab5caed1898733e3a0eb3999b264933d8f9406ee6c00d6
+S96	可选	胸甲传导冲击	acoustics.suit.impact	s96/suit/impact1.ogg	场景待绑定	否	0.87	-7.574	-14.8	-14.8	0.0	0.004	0	1ffa2371f24898f5fff58f22c226c3a67dcbd9174b9f90bcc0c3595f075e2040
+S96	可选	面甲压差平衡	acoustics.suit.pressure	s96/suit/pressure1.ogg	场景待绑定	否	1.13	-17.218	-24.5	-24.5	0.0	0.033	0	e9f96e42c36d476f46800cdf13fc32e5da72c66c980c1c157518b037dec75d7d
+S96	可选	隔墙结构传导	acoustics.wall.thud	s96/wall/thud1.ogg	场景待绑定	否	1.31	-9.58	-16.1	-16.1	0.0	0.002	0	b7bdb39e132696c17ce049d1726f8842093f08fe1aa3730985c8d6f14bc0b441
+S96	可选	井道金属余振	acoustics.wall.ring	s96/wall/ring1.ogg	场景待绑定	否	1.88	-14.939	-20.7	-20.7	0.0	0.013	0	09cddd4de90266d4e3fddfea2d09824ed6ce1ebfd9efd23c93dc4f18f45846ca
+S96	可选	食甚锁相	acoustics.totality.sync	s96/totality/sync1.ogg	场景待绑定	否	1.47	-14.597	-22.0	-22.0	0.0	0.007	0	4db6b2250d6d383f8da03b325457ec6ec4e6288eb0f42aeee3f7e9745f52c1e8
+S96	可选	食甚解锁	acoustics.totality.release	s96/totality/release1.ogg	场景待绑定	否	1.62	-15.182	-23.3	-23.3	0.0	0.007	0	0a12ef240d03dfd4b463b380a1f1e3de64b0c32aa3930a16a9ba41f72f415add
+S96	可选	失相碎裂	acoustics.totality.scatter	s96/totality/scatter1.ogg	场景待绑定	否	1.18	-12.051	-19.6	-19.6	0.0	0.008	0	f5975ff7014aa15f25ed8f47925a6ac5fd944cfbd77aec5a3c84d3b225e8bdb7
+S101	优先	能量护盾击穿	combat.shield_break	combat/shield_break1.ogg	suit_hit	否	0.79	-6.053	-16.2	-16.2	0.0	0.127	0	49991d4ad383ce3902c19d7752013eec826dc97d6d36e33f7bf9d38f6084a111
+S101	优先	能量护盾击穿	combat.shield_break	combat/shield_break2.ogg	suit_hit	否	0.92	-5.916	-16.2	-16.2	0.0	0.126	0	7f1242ab0a552950badd97b9926dc6f9ea2e6588acdcd87de00145be03a70cfd
+S101	优先	能量护盾击穿	combat.shield_break	combat/shield_break3.ogg	suit_hit	否	0.84	-6.274	-16.5	-16.5	0.0	0.118	0	546e225b65b6433ee2326c1f68eb7561609eda950e40cbf35fcf830af889f8c9
+S101	优先	动力近战命中	combat.melee.hit	combat/melee/hit1.ogg	hit	否	0.29	-5.62	-16.9	-16.9	0.0	0.048	0	b1855a9efcd286fadaa26d26bf6fd3a9109ca419dc4f9edb4dd96777ff820894
+S101	优先	动力近战命中	combat.melee.hit	combat/melee/hit2.ogg	hit	否	0.32	-5.921	-16.2	-16.2	0.0	0.059	0	0e0ffc9c6e43f2828cbfb0d3c917073f475ac370a3c14d5e50d5dff35b4b09a5
+S101	优先	动力近战命中	combat.melee.hit	combat/melee/hit3.ogg	hit	否	0.27	-6.103	-16.6	-16.6	0.0	0.035	0	173214d66e8e4f33276a2ab30830a25913a2c0d276559183e979eeabad01ae01
+S101	优先	动力近战命中	combat.melee.hit	combat/melee/hit4.ogg	hit	否	0.34	-5.795	-17.1	-17.1	0.0	0.039	0	d6952a3fde9a7528d07066f7b395bab9e53501e79f2ae339d8cd80264323df1b
+S101	优先	蓄力下砸	combat.melee.heavy	combat/melee/heavy1.ogg	gun_big	否	0.82	-5.794	-15.0	-15.0	0.0	0.016	0	7c7f0b2a6f0b45ba33f54763bd7d369c26f98dd3edf7d22c2d33925573646ecb
+S101	优先	蓄力下砸	combat.melee.heavy	combat/melee/heavy2.ogg	gun_big	否	0.96	-6.2	-16.0	-16.0	0.0	0.020	0	f24723fcd1495615a764cdf5ddf51deffc770a8237fab498a4bd0cb179baa0f7
+S101	优先	蓄力下砸	combat.melee.heavy	combat/melee/heavy3.ogg	gun_big	否	0.89	-6.432	-16.3	-16.3	0.0	0.018	0	e304ddb86642d335d3b31ca6b18c4e4a8684c6e1458fa2fdca75c65346e0db5b
+S101	优先	动力挥臂	combat.melee.swing	combat/melee/swing1.ogg	hit	否	0.25	-9.515	-20.4	-20.4	0.0	0.058	0	0e47ca79b47346a33abe97a69db86cfd99760f720057c2f08743516b99627bfa
+S101	优先	动力挥臂	combat.melee.swing	combat/melee/swing2.ogg	hit	否	0.25	-9.759	-20.4	-20.4	0.0	0.064	0	e27b4a501d619c1ae46ae49e18258b401982946c5bcdc46cfd44acdf52c9f9ae
+S101	优先	动力挥臂	combat.melee.swing	combat/melee/swing3.ogg	hit	否	0.25	-10.44	-20.8	-20.8	0.0	0.075	0	cfc45ce8a392c3048ac8ae2c24fc283b63af952cf3065caf67cfe85de5e21395
+S101	优先	动力挥臂	combat.melee.swing	combat/melee/swing4.ogg	hit	否	0.25	-10.692	-20.4	-20.4	0.0	0.062	0	e4a91325e62f74cf43336b7f29ec374857cf1005ea8d6b8f5e784ee3c8fd3d83
+S101	优先	小型爆炸	combat.blast.small	combat/blast/small1.ogg	hit	否	0.56	-5.653	-15.6	-15.6	0.0	0.066	0	3bba3dd1c0d62b8ea2b3ac212a7fb2fa28693a9581ec8bd054ef8e0f841b9c61
+S101	优先	小型爆炸	combat.blast.small	combat/blast/small2.ogg	hit	否	0.65	-6.173	-15.3	-15.3	0.0	0.055	0	452e48e8e7574f337c382e5fcfd4fc553411304ba3c918de5bcd59c1792a197f
+S101	优先	小型爆炸	combat.blast.small	combat/blast/small3.ogg	hit	否	0.73	-6.258	-15.3	-15.3	0.0	0.050	0	96f41b18c2701886824e795f301cea4bbc65e5ff88bb7972780315b0de913d02
+S101	优先	大型爆炸	combat.blast.large	combat/blast/large1.ogg	gun_big	否	1.22	-5.899	-14.8	-14.8	0.0	0.041	0	1dc80d091d7f0bd6abd86d1f39d83cacb36625892b52e2deb0599f49c1e70507
+S101	优先	大型爆炸	combat.blast.large	combat/blast/large2.ogg	gun_big	否	1.39	-5.835	-14.4	-14.4	0.0	0.040	0	91c68428c7dcdbfab4cef5981cdf3f86ddf055720b0ec90c130e027e5782c2cf
+S101	优先	大型爆炸	combat.blast.large	combat/blast/large3.ogg	gun_big	否	1.46	-6.113	-14.6	-14.6	0.0	0.037	0	d1cf73bab6388403e4941eebe392f7f9bda8766e37a0946179c593c158285fe8
+S101	优先	连携确认	combat.link.1	combat/link1.ogg	本地连携	否	0.3	-10.253	-19.7	-19.7	0.0	0.018	0	3d5418d40d133880e2dff5c4da783b3cb377b14712a7ae6c829e6f0089620e93
+S101	优先	连携确认	combat.link.2	combat/link2.ogg	本地连携	否	0.3	-10.11	-19.5	-19.5	0.0	0.017	0	c0c271770a3a57e66fe2b7618c17aad8e4368769fa393f3c8eddc9d37eeb7e1e
+S101	优先	连携确认	combat.link.3	combat/link3.ogg	本地连携	否	0.3	-11.479	-19.8	-19.8	0.0	0.028	0	a360b7e45ec69be7fe06473eda98120f5a1fc20d7bb84d043c7dc8b30960c9c3
+S101	优先	连携确认	combat.link.4	combat/link4.ogg	本地连携	否	0.3	-10.741	-19.6	-19.6	0.0	0.032	0	79159c970dd45244ccc2bc32857bcf9330c9fd1a8885a1e05f7e43c2200dceaa
+S101	优先	连携确认	combat.link.5	combat/link5.ogg	本地连携	否	0.3	-10.593	-19.8	-19.8	0.0	0.038	0	1b2db8fe41cabdd7c6727ed343e7cca3cc6586d83ddf8fd824aeebe1d7423b17
+S101	优先	展示架落座	armory.showcase.place	armory/showcase/place1.ogg	armour	否	0.4	-6.107	-18.5	-18.5	0.0	0.053	0	2547824824257d8e56108b6e65a24947e437ba294edc4c4f49859acc92445658
+S101	优先	展示架落座	armory.showcase.place	armory/showcase/place2.ogg	armour	否	0.4	-6.248	-19.6	-19.6	0.0	0.051	0	416c0b37d359c9b63cf97947be44b9b02bf6ec3d617891f82491d9e10ba905ea
+S101	优先	展示架解锁取回	armory.showcase.take	armory/showcase/take1.ogg	armour	否	0.4	-6.217	-17.8	-17.8	0.0	0.060	0	e7361ab49092ea555e49bbc9739da364dcf9d0b3afc61f390ca477184e441ad1
+S101	优先	展示架解锁取回	armory.showcase.take	armory/showcase/take2.ogg	armour	否	0.4	-6.934	-17.9	-17.9	0.0	0.064	0	4be4bbd10ee1e736a2c54b4b8e070f7c92daf97444810187aa399fbb265c8aa8
+S103	优先	高速入水	flight.water.enter	flight/water/enter1.ogg	landing	否	1.36	-9.144	-17.1	-17.1	0.0	0.063	0	b57e64f75d3cca51ab8c2af96755ec8d250b273edc44b1ed6bdd454ae9c86fab
+S103	优先	高速入水	flight.water.enter	flight/water/enter2.ogg	landing	否	1.51	-8.547	-16.7	-16.7	0.0	0.062	0	bec31d4898440b874ce1647029750f70623522ced4b88d6890ff2168155e7ad0
+S103	优先	高速入水	flight.water.enter	flight/water/enter3.ogg	landing	否	1.66	-9.785	-17.7	-17.7	0.0	0.056	0	0ce2fec1f34da4af83764f672d466019d964f7bd6c3e312a958f473b8e5cb491
+S103	优先	高速破水	flight.water.leave	flight/water/leave1.ogg	drive_push	否	1.57	-11.001	-19.5	-19.5	0.0	0.126	0	f789a67cb29a7b6106271778451e5cb37b47c32360e01c97950c99587506c596
+S103	优先	高速破水	flight.water.leave	flight/water/leave2.ogg	drive_push	否	1.73	-11.044	-19.0	-19.0	0.0	0.113	0	176e6b8edb807b60bf0a48aa62640c3b7d5ceacb6e0e068a64a5da2bac173285
+S103	优先	高速破水	flight.water.leave	flight/water/leave3.ogg	drive_push	否	1.89	-11.409	-19.1	-19.1	0.0	0.111	0	b074f6c0aef6350547b788f527f8ffa952bd30d4896319fc8aa18e887943718c
+S103	优先	推进器空化	flight.water.cavitation	flight/water/cavitation.ogg	持续层	是	28.0	-17.54	-30.1	-30.1	0.0	0.024	40	5d17ffa1d2830d36582ec9d92430c8bfc246f1bfba49eee1d0f7b8b8c574b6ed
+S103	优先	面甲内侧泄压	suit.own.cooling	suit/own/cooling1.ogg	驾驶者内部	否	1.15	-13.639	-23.1	-23.1	0.0	0.070	0	9a083dff3115d5dfa12be9c10844f95ec009c043130483779ba2e243771b7091
+S103	优先	面甲内侧泄压	suit.own.cooling	suit/own/cooling2.ogg	驾驶者内部	否	1.37	-13.115	-22.0	-22.0	0.0	0.081	0	48a0499a1f10e91e8722e41dc05e941f71bb354ec4e3f7f75f671f8358c1a5d5
+S103	优先	背甲冷却液循环	suit.own.circulation	suit/own/circulation.ogg	驾驶者内部	是	28.0	-19.258	-32.1	-32.1	0.0	0.015	40	c6720ca43aa6d6168132b35100137c05afe4219455bd4a4b98fb9d4f62218eab
+S103	优先	冷却阀回座	suit.own.valve	suit/own/valve.ogg	驾驶者内部	否	0.58	-14.33	-25.3	-25.3	0.0	0.058	0	fdc4a1f7bc81a260e9240e624899a40294479e687e39e5d55f3d90736399020c
+S103	优先	重型僚机满速推进	wingman.drive.heavy	wingman/drive/heavy.ogg	持续层	是	28.0	-14.434	-27.1	-27.1	0.0	0.007	40	8c4c4c010d4a1a9d101fee7af82b662cb8f02b760624cd43b7dfdfcba463149f
+S104	优先	一号机	tac.en.sentinel.one	tac/en/sentinel/one.ogg	radio	否	0.4761	-8.589	-17.8	-17.8	0.0	0.064	0	cd72280eaff140cf16d7b6edd8d1bce1eba2898f12bc260e15652503bb70acba
+S104	优先	二号机	tac.en.sentinel.two	tac/en/sentinel/two.ogg	radio	否	0.50283	-10.286	-19.0	-19.0	0.0	0.069	0	cf8169312ac0e6f6612f521972277b01857aff9cc2c4f9efd5a41fb5d426264a
+S104	优先	三号机	tac.en.sentinel.three	tac/en/sentinel/three.ogg	radio	否	0.47656	-9.605	-19.0	-19.0	0.0	0.110	0	2254d4992438a1044b99691cb075a509a92590d1c596680d958082f15fbb396c
+S104	优先	四号机	tac.en.sentinel.four	tac/en/sentinel/four.ogg	radio	否	0.46933	-10.151	-19.6	-19.6	0.0	0.023	0	f1a0bdc7c21bbbe5c701f8d8984728911b50b4fa6c89d3ed6fa3e387cb6669a9
+S104	优先	动力异常，正在脱离	tac.en.sentinel.break_drive	tac/en/sentinel/break_drive.ogg	radio	否	1.60983	-8.807	-17.8	-17.8	0.0	0.062	0	caffba741c20f7270217b803bca40acfe229de9f811797efdc62fcad86fe0ce8
+S104	优先	严重受损，正在脱离	tac.en.sentinel.break_off	tac/en/sentinel/break_off.ogg	radio	否	1.69677	-8.142	-17.7	-17.7	0.0	0.098	0	7f9ac5d66e62d68a7dda86208c093a9d01dfe9c338bf77630c35c3dd54a6e3cf
+S104	优先	已接替护卫	tac.en.sentinel.relief	tac/en/sentinel/relief.ogg	radio	否	1.40725	-9.027	-18.1	-18.1	0.0	0.118	0	68ee3a3bb7430bb7871faa62dccfe41f6b5bd4b71ac312cc29ccb6646dd63498
+S104	优先	接替一号机护卫	tac.en.sentinel.relief_1	tac/en/sentinel/relief_1.ogg	radio	否	1.00983	-8.225	-18.6	-18.6	0.0	0.079	0	c9a00e8420e13e1d4ca38f067dbe2d4d53ecec033eb624785245b4548cf66d6a
+S104	优先	接替二号机护卫	tac.en.sentinel.relief_2	tac/en/sentinel/relief_2.ogg	radio	否	1.07127	-8.968	-20.0	-20.0	0.0	0.100	0	a9b218accc6b065165f72e30d7b1e0b708c2f486187e83f99361bd4ad7af5401
+S104	优先	接替三号机护卫	tac.en.sentinel.relief_3	tac/en/sentinel/relief_3.ogg	radio	否	1.06896	-8.663	-19.6	-19.6	0.0	0.117	0	62a8bd65f7c5b6dc2a18066086d011f75dfbf363657532d60dc98c31c08e76e3
+S104	优先	接替四号机护卫	tac.en.sentinel.relief_4	tac/en/sentinel/relief_4.ogg	radio	否	1.10944	-8.549	-18.9	-18.9	0.0	0.121	0	353d4c8e3c3eb103b396791bdd37b173ca151e3fbe9fe798b81c638060f8e830
+S104	优先	检测到坠落，正在接应	tac.en.sentinel.rescuing	tac/en/sentinel/rescuing.ogg	radio	否	1.56721	-7.603	-17.2	-17.2	0.0	0.082	0	490ea12585062963ff0d21e29a749ec963a0ac3d3c9f801fcc65b8db8efbff45
+S104	优先	已接住操作者	tac.en.sentinel.caught	tac/en/sentinel/caught.ogg	radio	否	1.2099	-7.987	-17.3	-17.3	0.0	0.123	0	7dd935109677c23ca2d231cc1f68d1dd51698b20432845088ded497b5415bde1
+S104	优先	遭到击中，正在坠落	tac.en.sentinel.down	tac/en/sentinel/down.ogg	radio	否	1.16506	-8.331	-17.2	-17.2	0.0	0.076	0	1f3f97ad1304f063b51bf5e8cc88df88aeed9738ef3982b701f48f62638f1393
+S104	优先	已离库，前来增援	tac.en.sentinel.reinforce	tac/en/sentinel/reinforce.ogg	radio	否	1.49612	-7.706	-16.0	-16.0	0.0	0.103	0	e7aeea8e585773f50aa52ae6ec764d83cf1b2f0e70a967d9112c8259919ac778
+S104	优先	食甚结束	tac.en.suit.eclipse_over	tac/en/suit/eclipse_over.ogg	radio	否	0.9	-8.773	-18.4	-18.4	0.0	0.117	0	9eb830d67912f6052a1829640156ffe31f4def926eebdeeb4ab0bf7e768a689d
+S104	优先	食甚结束，进入失相阶段	tac.en.suit.eclipse_dark	tac/en/suit/eclipse_dark.ogg	radio	否	1.68	-8.016	-16.7	-16.7	0.0	0.113	0	b781c5c71f34f04670a8b9a109592330f28199dba51a3453a601590d14fe5f27
+S104	优先	全员归队	tac.en.suit.all_back	tac/en/suit/all_back.ogg	radio	否	1.57	-8.646	-16.0	-16.0	0.0	0.084	0	cdffa2d66e07a01ca90ffce60e7fffeb9de0901dba58efe5090a3fa693af8908
+S104	优先	一号机	tac.en.recon.one	tac/en/recon/one.ogg	radio	否	0.5	-8.83	-17.4	-17.4	0.0	0.075	0	2409f1b3ba5e6fcf770285897f6496ae44cfe352d65c55130f85cb082615859b
+S104	优先	二号机	tac.en.recon.two	tac/en/recon/two.ogg	radio	否	0.53	-11.621	-18.4	-18.4	0.0	0.035	0	b38e8e26e8159c08d57e7f3ade20cafa81a3120f0e8bc214b03794327a0b3219
+S104	优先	三号机	tac.en.recon.three	tac/en/recon/three.ogg	radio	否	0.46	-9.513	-18.2	-18.2	0.0	0.081	0	8d2dfe751e949a7d67b8552775777238c525bc9c375776cbdb4af85a51f7e376
+S104	优先	四号机	tac.en.recon.four	tac/en/recon/four.ogg	radio	否	0.56	-9.419	-19.2	-19.2	0.0	0.040	0	ef88efea521546095c82d78e3768077cf536f5bf6345897f2c98210a9f08ea64
+S104	优先	动力异常，正在脱离	tac.en.recon.break_drive	tac/en/recon/break_drive.ogg	radio	否	1.51	-8.146	-16.9	-16.9	0.0	0.107	0	fd1dc2dd2c90599704165fbceba3ca030337bceaeccbe63d2372490bbdc64eb5
+S104	优先	严重受损，正在脱离	tac.en.recon.break_off	tac/en/recon/break_off.ogg	radio	否	1.7	-8.384	-18.1	-18.1	0.0	0.101	0	f555f4e3e2ac3dba2f460b87accdcc42ecb850ffeee2290a27b7b62fbbf173d9
+S104	优先	已接替护卫	tac.en.recon.relief	tac/en/recon/relief.ogg	radio	否	1.51	-7.423	-18.2	-18.2	0.0	0.100	0	83afe2b935fd85c45f7c62156247ce59e98c7efb02aead8d0ebe2e843512b350
+S104	优先	接替一号机护卫	tac.en.recon.relief_1	tac/en/recon/relief_1.ogg	radio	否	1.15	-9.539	-19.4	-19.4	0.0	0.032	0	c0e126972827f10c76e9b222b4aeaaa4e9a74f33bffbbd69c3360478f902e59c
+S104	优先	接替二号机护卫	tac.en.recon.relief_2	tac/en/recon/relief_2.ogg	radio	否	1.12	-10.518	-17.8	-17.8	0.0	0.025	0	c767b20905342b6e66b27d5218f6077a81fcc020a5cdc7a8e99f4f1b86a2887d
+S104	优先	接替三号机护卫	tac.en.recon.relief_3	tac/en/recon/relief_3.ogg	radio	否	1.11	-10.029	-17.5	-17.5	0.0	0.027	0	7dc69b820afef3d028990b3fe29e2d9fce6b6e3b9927ebf4acbfceb2a321a631
+S104	优先	接替四号机护卫	tac.en.recon.relief_4	tac/en/recon/relief_4.ogg	radio	否	1.1	-10.598	-18.5	-18.5	0.0	0.047	0	6dd4ae85fd94ae04e498c80b6ada907c695ded391869bcb9ffd483226b83f4b8
+S104	优先	检测到坠落，正在接应	tac.en.recon.rescuing	tac/en/recon/rescuing.ogg	radio	否	1.6	-6.874	-17.7	-17.7	0.0	0.125	0	bb3ecaf66302aabc67211830c5f58fe300264e220310559e4ad3bef5f2fdab2d
+S104	优先	已接住操作者	tac.en.recon.caught	tac/en/recon/caught.ogg	radio	否	1.3	-7.762	-15.8	-15.8	0.0	0.122	0	74bc2d2ace36b6bd47679d39bd16faf443dc4c05fd2afa4517735f07ae89064e
+S104	优先	遭到击中，正在坠落	tac.en.recon.down	tac/en/recon/down.ogg	radio	否	1.29	-7.93	-16.4	-16.4	0.0	0.094	0	c5376b28ce512ca2f0fca9ec4818042a95b69958cab73691a665a0538c71c9b0
+S104	优先	已离库，前来增援	tac.en.recon.reinforce	tac/en/recon/reinforce.ogg	radio	否	1.47	-7.203	-16.9	-16.9	0.0	0.055	0	cf4d754d86a60d873a9a9ba8453f7265566977261e8d41352a94fa667c3693fb
+S104	优先	一号机	tac.en.vector.one	tac/en/vector/one.ogg	radio	否	0.55	-9.197	-18.0	-18.0	0.0	0.022	0	b79988e85cb0a3ca581a7675905a050bf7125e36646386171fa999ca68e2893a
+S104	优先	二号机	tac.en.vector.two	tac/en/vector/two.ogg	radio	否	0.53	-12.089	-18.7	-18.7	0.0	0.015	0	d428ddc0ae43b79222749de2b53737c168a9a31e1a0c119797ab97d26b703b7d
+S104	优先	三号机	tac.en.vector.three	tac/en/vector/three.ogg	radio	否	0.51	-11.245	-18.5	-18.5	0.0	0.019	0	a56eb5f33ec387a1048ecac1759da59208ae10c18951c82c2fa8e5c6427e0641
+S104	优先	四号机	tac.en.vector.four	tac/en/vector/four.ogg	radio	否	0.49	-10.76	-19.2	-19.2	0.0	0.021	0	fb6eff53cfc59965445396cd9bd31b3939e3bbd0e8005297881a34c9560d6c05
+S104	优先	动力异常，正在脱离	tac.en.vector.break_drive	tac/en/vector/break_drive.ogg	radio	否	1.48	-7.644	-17.3	-17.3	0.0	0.045	0	4297a97537cdcfc6039e64b676f6c9ab9d7370c1a250c03f2a943b0fcbb3ac5b
+S104	优先	严重受损，正在脱离	tac.en.vector.break_off	tac/en/vector/break_off.ogg	radio	否	1.53	-8.609	-19.3	-19.3	0.0	0.041	0	ed9465602f4184e3c978fdd01661fc4bc27cb120c697de2dad6f3bb17556c741
+S104	优先	已接替护卫	tac.en.vector.relief	tac/en/vector/relief.ogg	radio	否	1.17	-9.648	-19.1	-19.1	0.0	0.027	0	7d04d56397411929d41dc62bf3dbb05a7ac0d2b6aba91717bb72edb35dae2507
+S104	优先	接替一号机护卫	tac.en.vector.relief_1	tac/en/vector/relief_1.ogg	radio	否	1.06	-9.891	-19.0	-19.0	0.0	0.023	0	8b572d7ddf2acdf65e75ffcd9bee0b779d7956837eb4a011c53a3d8c0be3c92f
+S104	优先	接替二号机护卫	tac.en.vector.relief_2	tac/en/vector/relief_2.ogg	radio	否	1.1	-9.08	-18.3	-18.3	0.0	0.022	0	5c9014b2812cee2482fd25c005bd6bc4ac1bb11dd18e35a2dc140edba0387374
+S104	优先	接替三号机护卫	tac.en.vector.relief_3	tac/en/vector/relief_3.ogg	radio	否	1.11	-9.319	-18.0	-18.0	0.0	0.018	0	846155e54d697a9b4c20c3373796280492a31f7de5a1e5789be818bd34fd224c
+S104	优先	接替四号机护卫	tac.en.vector.relief_4	tac/en/vector/relief_4.ogg	radio	否	1.1	-9.056	-18.4	-18.4	0.0	0.021	0	fda6f9d44624d423a014c73e2a1b3b1eead0ca20f155b03eccb6c84013f41cbb
+S104	优先	检测到坠落，正在接应	tac.en.vector.rescuing	tac/en/vector/rescuing.ogg	radio	否	1.77	-9.26	-17.6	-17.6	0.0	0.026	0	ef8c2a2d49e55fa641b53a9386de674db139ba5478327b3e7c01632bc14f7a45
+S104	优先	已接住操作者	tac.en.vector.caught	tac/en/vector/caught.ogg	radio	否	1.35	-7.82	-17.1	-17.1	0.0	0.047	0	db6a3acb57b5e50f8a8919f738f949b79ce9ec68c78723205a1ecda7088f2096
+S104	优先	遭到击中，正在坠落	tac.en.vector.down	tac/en/vector/down.ogg	radio	否	1.32	-7.834	-16.7	-16.7	0.0	0.037	0	914bb4f17b1eb0b3ded072a430bcf0ce2c878d68d7910ded6fc21261b168e851
+S104	优先	已离库，前来增援	tac.en.vector.reinforce	tac/en/vector/reinforce.ogg	radio	否	1.58	-7.653	-17.1	-17.1	0.0	0.037	0	921d001f4da5a38e57334452eddd4ece87ae5bc4a8053490fe65dfaa5c1fbc65
+S104	优先	一号机	tac.en.bastion.one	tac/en/bastion/one.ogg	radio	否	0.54	-7.497	-18.7	-18.7	0.0	0.037	0	4fb0b765dd04719c14a28d21a551d5d6056196e6ff995c57fc02f523d4477e32
+S104	优先	二号机	tac.en.bastion.two	tac/en/bastion/two.ogg	radio	否	0.55	-8.215	-19.3	-19.3	0.0	0.043	0	95d1983a65dcbd2a6a9a16351f794763d0421340746a12ba1464a800c8307a08
+S104	优先	三号机	tac.en.bastion.three	tac/en/bastion/three.ogg	radio	否	0.56	-8.776	-18.6	-18.6	0.0	0.016	0	9049cff9b63f07d6355acefaac3cd9d180acc3ffa3583c24cce1f8efd25070ce
+S104	优先	四号机	tac.en.bastion.four	tac/en/bastion/four.ogg	radio	否	0.59	-7.774	-18.7	-18.7	0.0	0.021	0	86d2fef1aaf4e24d34c3829c7a576c1cc6a5acdc3fcd1899b33368fb3f2c7cbc
+S104	优先	动力异常，正在脱离	tac.en.bastion.break_drive	tac/en/bastion/break_drive.ogg	radio	否	1.69	-7.423	-18.2	-18.2	0.0	0.046	0	8037218f2c4223e58c43c2fc712bc0019456c8cd1612f9a4306c42585302acf0
+S104	优先	严重受损，正在脱离	tac.en.bastion.break_off	tac/en/bastion/break_off.ogg	radio	否	1.67	-7.015	-18.8	-18.8	0.0	0.047	0	ca7177e38e322e58b03853e101b49373881dca013ebbce67b972d0262b6bb2f4
+S104	优先	已接替护卫	tac.en.bastion.relief	tac/en/bastion/relief.ogg	radio	否	1.24	-8.915	-19.3	-19.3	0.0	0.037	0	445f957ffec994fe9f612d0f5c2bd5cfaa5abe75349307da89f24c7c7c769a12
+S104	优先	接替一号机护卫	tac.en.bastion.relief_1	tac/en/bastion/relief_1.ogg	radio	否	1.09	-8.658	-20.0	-20.0	0.0	0.020	0	0a5b791c58ef831487bb45b8bdbf6a16e174979936b7fec4e8eaa0c82880436a
+S104	优先	接替二号机护卫	tac.en.bastion.relief_2	tac/en/bastion/relief_2.ogg	radio	否	1.16	-9.599	-20.0	-20.0	0.0	0.022	0	c47b6d4a40e488dc4fca66f2b74a4043b70e295ec4e56a52cfe4f87f0e3e106f
+S104	优先	接替三号机护卫	tac.en.bastion.relief_3	tac/en/bastion/relief_3.ogg	radio	否	1.17	-8.839	-20.2	-20.2	0.0	0.016	0	bbd9168a7d028d526839f5e31e4f0cb10695740c154d196f9fee612df0107e18
+S104	优先	接替四号机护卫	tac.en.bastion.relief_4	tac/en/bastion/relief_4.ogg	radio	否	1.16	-9.134	-20.4	-20.4	0.0	0.015	0	f0220ec10a44b773e1e62002334159f37623bf3be91a64857bc44649fb3c0af1
+S104	优先	检测到坠落，正在接应	tac.en.bastion.rescuing	tac/en/bastion/rescuing.ogg	radio	否	1.52	-7.012	-16.4	-16.4	0.0	0.073	0	82a5e922e2fac8a0ee5036279138c1867bcba07c6bfb3f25c6101c4872ed16b6
+S104	优先	已接住操作者	tac.en.bastion.caught	tac/en/bastion/caught.ogg	radio	否	1.41	-7.415	-18.3	-18.3	0.0	0.050	0	9e9aeb75f0084d1147a47715183d5d538ea350c674c11119efd90eeb4ddc4cba
+S104	优先	遭到击中，正在坠落	tac.en.bastion.down	tac/en/bastion/down.ogg	radio	否	1.3	-7.635	-18.5	-18.5	0.0	0.064	0	74af9ff5101913ffb54041cc11961a67c7fbabf2aea3db28985ccab02af8df87
+S104	优先	已离库，前来增援	tac.en.bastion.reinforce	tac/en/bastion/reinforce.ogg	radio	否	1.49	-7.304	-18.0	-18.0	0.0	0.068	0	f4c41232e4cf314ad8fea07bc137f6cf6def0fd6b2eedf99eecf0f6c5128ad04

@@ -1,0 +1,1456 @@
+{
+  "wingman.plain.boot": {
+    "sounds": [
+      "mio_icif:s91/plain/boot1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.plain.boot"
+  },
+  "wingman.plain.servo": {
+    "sounds": [
+      "mio_icif:s91/plain/servo1",
+      "mio_icif:s91/plain/servo2"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.plain.servo"
+  },
+  "wingman.plain.lock": {
+    "sounds": [
+      "mio_icif:s91/plain/lock1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.plain.lock"
+  },
+  "wingman.plain.idle": {
+    "sounds": [
+      "mio_icif:s91/plain/idle1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.plain.idle"
+  },
+  "wingman.plain.cruise": {
+    "sounds": [
+      "mio_icif:s91/plain/cruise1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.plain.cruise"
+  },
+  "wingman.plain.boost": {
+    "sounds": [
+      "mio_icif:s91/plain/boost1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.plain.boost"
+  },
+  "wingman.plain.pass": {
+    "sounds": [
+      "mio_icif:s91/plain/pass1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.plain.pass"
+  },
+  "wingman.plain.brake": {
+    "sounds": [
+      "mio_icif:s91/plain/brake1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.plain.brake"
+  },
+  "wingman.plain.land": {
+    "sounds": [
+      "mio_icif:s91/plain/land1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.plain.land"
+  },
+  "wingman.plain.off": {
+    "sounds": [
+      "mio_icif:s91/plain/off1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.plain.off"
+  },
+  "wingman.nano.boot": {
+    "sounds": [
+      "mio_icif:s91/nano/boot1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.nano.boot"
+  },
+  "wingman.nano.servo": {
+    "sounds": [
+      "mio_icif:s91/nano/servo1",
+      "mio_icif:s91/nano/servo2"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.nano.servo"
+  },
+  "wingman.nano.lock": {
+    "sounds": [
+      "mio_icif:s91/nano/lock1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.nano.lock"
+  },
+  "wingman.nano.idle": {
+    "sounds": [
+      "mio_icif:s91/nano/idle1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.nano.idle"
+  },
+  "wingman.nano.cruise": {
+    "sounds": [
+      "mio_icif:s91/nano/cruise1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.nano.cruise"
+  },
+  "wingman.nano.boost": {
+    "sounds": [
+      "mio_icif:s91/nano/boost1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.nano.boost"
+  },
+  "wingman.nano.pass": {
+    "sounds": [
+      "mio_icif:s91/nano/pass1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.nano.pass"
+  },
+  "wingman.nano.brake": {
+    "sounds": [
+      "mio_icif:s91/nano/brake1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.nano.brake"
+  },
+  "wingman.nano.land": {
+    "sounds": [
+      "mio_icif:s91/nano/land1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.nano.land"
+  },
+  "wingman.nano.off": {
+    "sounds": [
+      "mio_icif:s91/nano/off1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.nano.off"
+  },
+  "wingman.quantum.boot": {
+    "sounds": [
+      "mio_icif:s91/quantum/boot1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.quantum.boot"
+  },
+  "wingman.quantum.servo": {
+    "sounds": [
+      "mio_icif:s91/quantum/servo1",
+      "mio_icif:s91/quantum/servo2"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.quantum.servo"
+  },
+  "wingman.quantum.lock": {
+    "sounds": [
+      "mio_icif:s91/quantum/lock1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.quantum.lock"
+  },
+  "wingman.quantum.idle": {
+    "sounds": [
+      "mio_icif:s91/quantum/idle1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.quantum.idle"
+  },
+  "wingman.quantum.cruise": {
+    "sounds": [
+      "mio_icif:s91/quantum/cruise1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.quantum.cruise"
+  },
+  "wingman.quantum.boost": {
+    "sounds": [
+      "mio_icif:s91/quantum/boost1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.quantum.boost"
+  },
+  "wingman.quantum.pass": {
+    "sounds": [
+      "mio_icif:s91/quantum/pass1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.quantum.pass"
+  },
+  "wingman.quantum.brake": {
+    "sounds": [
+      "mio_icif:s91/quantum/brake1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.quantum.brake"
+  },
+  "wingman.quantum.land": {
+    "sounds": [
+      "mio_icif:s91/quantum/land1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.quantum.land"
+  },
+  "wingman.quantum.off": {
+    "sounds": [
+      "mio_icif:s91/quantum/off1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.quantum.off"
+  },
+  "wingman.apex.boot": {
+    "sounds": [
+      "mio_icif:s91/apex/boot1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.apex.boot"
+  },
+  "wingman.apex.servo": {
+    "sounds": [
+      "mio_icif:s91/apex/servo1",
+      "mio_icif:s91/apex/servo2"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.apex.servo"
+  },
+  "wingman.apex.lock": {
+    "sounds": [
+      "mio_icif:s91/apex/lock1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.apex.lock"
+  },
+  "wingman.apex.idle": {
+    "sounds": [
+      "mio_icif:s91/apex/idle1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.apex.idle"
+  },
+  "wingman.apex.cruise": {
+    "sounds": [
+      "mio_icif:s91/apex/cruise1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.apex.cruise"
+  },
+  "wingman.apex.boost": {
+    "sounds": [
+      "mio_icif:s91/apex/boost1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.apex.boost"
+  },
+  "wingman.apex.pass": {
+    "sounds": [
+      "mio_icif:s91/apex/pass1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.apex.pass"
+  },
+  "wingman.apex.brake": {
+    "sounds": [
+      "mio_icif:s91/apex/brake1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.apex.brake"
+  },
+  "wingman.apex.land": {
+    "sounds": [
+      "mio_icif:s91/apex/land1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.apex.land"
+  },
+  "wingman.apex.off": {
+    "sounds": [
+      "mio_icif:s91/apex/off1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.apex.off"
+  },
+  "core.solar.online": {
+    "sounds": [
+      "mio_icif:s92/solar/online1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.solar.online"
+  },
+  "core.solar.idle": {
+    "sounds": [
+      "mio_icif:s92/solar/idle1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.solar.idle"
+  },
+  "core.solar.rise": {
+    "sounds": [
+      "mio_icif:s92/solar/rise1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.solar.rise"
+  },
+  "core.solar.active": {
+    "sounds": [
+      "mio_icif:s92/solar/active1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.solar.active"
+  },
+  "core.solar.peak": {
+    "sounds": [
+      "mio_icif:s92/solar/peak1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.solar.peak"
+  },
+  "core.solar.release": {
+    "sounds": [
+      "mio_icif:s92/solar/release1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.solar.release"
+  },
+  "core.solar.offline": {
+    "sounds": [
+      "mio_icif:s92/solar/offline1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.solar.offline"
+  },
+  "core.solar.sunlight": {
+    "sounds": [
+      "mio_icif:s92/solar/sunlight1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.solar.sunlight"
+  },
+  "core.solar.shade": {
+    "sounds": [
+      "mio_icif:s92/solar/shade1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.solar.shade"
+  },
+  "core.solar.transfer": {
+    "sounds": [
+      "mio_icif:s92/solar/transfer1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.solar.transfer"
+  },
+  "core.propulsion.online": {
+    "sounds": [
+      "mio_icif:s92/propulsion/online1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.propulsion.online"
+  },
+  "core.propulsion.idle": {
+    "sounds": [
+      "mio_icif:s92/propulsion/idle1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.propulsion.idle"
+  },
+  "core.propulsion.rise": {
+    "sounds": [
+      "mio_icif:s92/propulsion/rise1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.propulsion.rise"
+  },
+  "core.propulsion.active": {
+    "sounds": [
+      "mio_icif:s92/propulsion/active1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.propulsion.active"
+  },
+  "core.propulsion.peak": {
+    "sounds": [
+      "mio_icif:s92/propulsion/peak1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.propulsion.peak"
+  },
+  "core.propulsion.release": {
+    "sounds": [
+      "mio_icif:s92/propulsion/release1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.propulsion.release"
+  },
+  "core.propulsion.offline": {
+    "sounds": [
+      "mio_icif:s92/propulsion/offline1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.propulsion.offline"
+  },
+  "core.propulsion.vector": {
+    "sounds": [
+      "mio_icif:s92/propulsion/vector1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.propulsion.vector"
+  },
+  "core.propulsion.surge": {
+    "sounds": [
+      "mio_icif:s92/propulsion/surge1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.propulsion.surge"
+  },
+  "core.propulsion.arc": {
+    "sounds": [
+      "mio_icif:s92/propulsion/arc1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.propulsion.arc"
+  },
+  "core.gravity.online": {
+    "sounds": [
+      "mio_icif:s92/gravity/online1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.gravity.online"
+  },
+  "core.gravity.idle": {
+    "sounds": [
+      "mio_icif:s92/gravity/idle1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.gravity.idle"
+  },
+  "core.gravity.rise": {
+    "sounds": [
+      "mio_icif:s92/gravity/rise1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.gravity.rise"
+  },
+  "core.gravity.active": {
+    "sounds": [
+      "mio_icif:s92/gravity/active1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.gravity.active"
+  },
+  "core.gravity.peak": {
+    "sounds": [
+      "mio_icif:s92/gravity/peak1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.gravity.peak"
+  },
+  "core.gravity.release": {
+    "sounds": [
+      "mio_icif:s92/gravity/release1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.gravity.release"
+  },
+  "core.gravity.offline": {
+    "sounds": [
+      "mio_icif:s92/gravity/offline1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.gravity.offline"
+  },
+  "core.gravity.anchor": {
+    "sounds": [
+      "mio_icif:s92/gravity/anchor1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.gravity.anchor"
+  },
+  "core.gravity.catch": {
+    "sounds": [
+      "mio_icif:s92/gravity/catch1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.gravity.catch"
+  },
+  "core.gravity.well": {
+    "sounds": [
+      "mio_icif:s92/gravity/well1"
+    ],
+    "subtitle": "mio_icif.subtitle.core.gravity.well"
+  },
+  "tac.repair_rtb": {
+    "sounds": [
+      "mio_icif:s93/signal/repair_rtb1",
+      "mio_icif:s93/signal/repair_rtb2"
+    ],
+    "subtitle": "mio_icif.subtitle.tac.repair_rtb"
+  },
+  "tac.intercept": {
+    "sounds": [
+      "mio_icif:s93/signal/intercept1",
+      "mio_icif:s93/signal/intercept2"
+    ],
+    "subtitle": "mio_icif.subtitle.tac.intercept"
+  },
+  "tac.rescue_suit": {
+    "sounds": [
+      "mio_icif:s93/signal/rescue_suit1",
+      "mio_icif:s93/signal/rescue_suit2"
+    ],
+    "subtitle": "mio_icif.subtitle.tac.rescue_suit"
+  },
+  "tac.help": {
+    "sounds": [
+      "mio_icif:s93/signal/help1",
+      "mio_icif:s93/signal/help2"
+    ],
+    "subtitle": "mio_icif.subtitle.tac.help"
+  },
+  "tac.down": {
+    "sounds": [
+      "mio_icif:s93/signal/down1",
+      "mio_icif:s93/signal/down2"
+    ],
+    "subtitle": "mio_icif.subtitle.tac.down"
+  },
+  "tac.rank_up": {
+    "sounds": [
+      "mio_icif:s93/signal/rank_up1",
+      "mio_icif:s93/signal/rank_up2"
+    ],
+    "subtitle": "mio_icif.subtitle.tac.rank_up"
+  },
+  "tac.critical": {
+    "sounds": [
+      "mio_icif:s93/signal/critical1",
+      "mio_icif:s93/signal/critical2"
+    ],
+    "subtitle": "mio_icif.subtitle.tac.critical"
+  },
+  "tac.weapon_empty": {
+    "sounds": [
+      "mio_icif:s93/signal/weapon_empty1",
+      "mio_icif:s93/signal/weapon_empty2"
+    ],
+    "subtitle": "mio_icif.subtitle.tac.weapon_empty"
+  },
+  "tac.blocked": {
+    "sounds": [
+      "mio_icif:s93/signal/blocked1",
+      "mio_icif:s93/signal/blocked2"
+    ],
+    "subtitle": "mio_icif.subtitle.tac.blocked"
+  },
+  "tac.track_lost": {
+    "sounds": [
+      "mio_icif:s93/signal/track_lost1",
+      "mio_icif:s93/signal/track_lost2"
+    ],
+    "subtitle": "mio_icif.subtitle.tac.track_lost"
+  },
+  "tac.ward_down": {
+    "sounds": [
+      "mio_icif:s93/signal/ward_down1",
+      "mio_icif:s93/signal/ward_down2"
+    ],
+    "subtitle": "mio_icif.subtitle.tac.ward_down"
+  },
+  "tac.ward_lost": {
+    "sounds": [
+      "mio_icif:s93/signal/ward_lost1",
+      "mio_icif:s93/signal/ward_lost2"
+    ],
+    "subtitle": "mio_icif.subtitle.tac.ward_lost"
+  },
+  "tac.got_mate": {
+    "sounds": [
+      "mio_icif:s93/signal/got_mate1",
+      "mio_icif:s93/signal/got_mate2"
+    ],
+    "subtitle": "mio_icif.subtitle.tac.got_mate"
+  },
+  "tac.awake": {
+    "sounds": [
+      "mio_icif:s93/signal/awake1",
+      "mio_icif:s93/signal/awake2"
+    ],
+    "subtitle": "mio_icif.subtitle.tac.awake"
+  },
+  "tac.feed_you": {
+    "sounds": [
+      "mio_icif:s93/signal/feed_you1",
+      "mio_icif:s93/signal/feed_you2"
+    ],
+    "subtitle": "mio_icif.subtitle.tac.feed_you"
+  },
+  "wingman.radio": {
+    "sounds": [
+      "mio_icif:s93/fallback/radio1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.radio"
+  },
+  "wingman.radio_urgent": {
+    "sounds": [
+      "mio_icif:s93/fallback/radio_urgent1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.radio_urgent"
+  },
+  "tac.vo.sentinel.online": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/online"
+    ]
+  },
+  "tac.vo.sentinel.ready": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/ready"
+    ]
+  },
+  "tac.vo.sentinel.lock": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/lock"
+    ]
+  },
+  "tac.vo.sentinel.lost": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/lost"
+    ]
+  },
+  "tac.vo.sentinel.low": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/low"
+    ]
+  },
+  "tac.vo.sentinel.rtb": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/rtb"
+    ]
+  },
+  "tac.vo.sentinel.formation": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/formation"
+    ]
+  },
+  "tac.vo.sentinel.escort_one": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/escort_one"
+    ]
+  },
+  "tac.vo.sentinel.incoming": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/incoming"
+    ]
+  },
+  "tac.vo.sentinel.intercept": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/intercept"
+    ]
+  },
+  "tac.vo.sentinel.help": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/help"
+    ]
+  },
+  "tac.vo.sentinel.hit": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/hit"
+    ]
+  },
+  "tac.vo.sentinel.repair": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/repair"
+    ]
+  },
+  "tac.vo.sentinel.empty": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/empty"
+    ]
+  },
+  "tac.vo.sentinel.blocked": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/blocked"
+    ]
+  },
+  "tac.vo.sentinel.slow": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/slow"
+    ]
+  },
+  "tac.vo.sentinel.equip": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/equip"
+    ]
+  },
+  "tac.vo.sentinel.inbound": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/inbound"
+    ]
+  },
+  "tac.vo.sentinel.kill": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/kill"
+    ]
+  },
+  "tac.vo.sentinel.feed": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/feed"
+    ]
+  },
+  "tac.vo.sentinel.well": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/well"
+    ]
+  },
+  "tac.vo.sentinel.arc": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/arc"
+    ]
+  },
+  "tac.vo.sentinel.field": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/field"
+    ]
+  },
+  "tac.vo.sentinel.link": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/link"
+    ]
+  },
+  "tac.vo.sentinel.weak": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/weak"
+    ]
+  },
+  "tac.vo.sentinel.awake": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/awake"
+    ]
+  },
+  "tac.vo.sentinel.maintenance": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/maintenance"
+    ]
+  },
+  "tac.vo.sentinel.dock": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/dock"
+    ]
+  },
+  "tac.vo.recon.online": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/online"
+    ]
+  },
+  "tac.vo.recon.ready": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/ready"
+    ]
+  },
+  "tac.vo.recon.lock": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/lock"
+    ]
+  },
+  "tac.vo.recon.lost": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/lost"
+    ]
+  },
+  "tac.vo.recon.low": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/low"
+    ]
+  },
+  "tac.vo.recon.rtb": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/rtb"
+    ]
+  },
+  "tac.vo.recon.formation": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/formation"
+    ]
+  },
+  "tac.vo.recon.ready_two": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/ready_two"
+    ]
+  },
+  "tac.vo.recon.lost_two": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/lost_two"
+    ]
+  },
+  "tac.vo.recon.awake_two": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/awake_two"
+    ]
+  },
+  "tac.vo.recon.rejoin": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/rejoin"
+    ]
+  },
+  "tac.vo.recon.dock_two": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/dock_two"
+    ]
+  },
+  "tac.vo.recon.help": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/help"
+    ]
+  },
+  "tac.vo.recon.hit": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/hit"
+    ]
+  },
+  "tac.vo.recon.repair": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/repair"
+    ]
+  },
+  "tac.vo.recon.empty": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/empty"
+    ]
+  },
+  "tac.vo.recon.melee": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/melee"
+    ]
+  },
+  "tac.vo.recon.blocked": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/blocked"
+    ]
+  },
+  "tac.vo.recon.slow": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/slow"
+    ]
+  },
+  "tac.vo.recon.equip": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/equip"
+    ]
+  },
+  "tac.vo.recon.inbound": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/inbound"
+    ]
+  },
+  "tac.vo.recon.kill": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/kill"
+    ]
+  },
+  "tac.vo.recon.feed": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/feed"
+    ]
+  },
+  "tac.vo.recon.well": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/well"
+    ]
+  },
+  "tac.vo.recon.arc": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/arc"
+    ]
+  },
+  "tac.vo.recon.field": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/field"
+    ]
+  },
+  "tac.vo.recon.link": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/link"
+    ]
+  },
+  "tac.vo.recon.weak": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/weak"
+    ]
+  },
+  "tac.vo.recon.awake": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/awake"
+    ]
+  },
+  "tac.vo.recon.maintenance": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/maintenance"
+    ]
+  },
+  "tac.vo.recon.dock": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/dock"
+    ]
+  },
+  "tac.vo.vector.online": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/online"
+    ]
+  },
+  "tac.vo.vector.ready": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/ready"
+    ]
+  },
+  "tac.vo.vector.lock": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/lock"
+    ]
+  },
+  "tac.vo.vector.lost": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/lost"
+    ]
+  },
+  "tac.vo.vector.low": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/low"
+    ]
+  },
+  "tac.vo.vector.rtb": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/rtb"
+    ]
+  },
+  "tac.vo.vector.formation": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/formation"
+    ]
+  },
+  "tac.vo.vector.ready_three": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/ready_three"
+    ]
+  },
+  "tac.vo.vector.lost_signal": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/lost_signal"
+    ]
+  },
+  "tac.vo.vector.caught_two": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/caught_two"
+    ]
+  },
+  "tac.vo.vector.restored": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/restored"
+    ]
+  },
+  "tac.vo.vector.help": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/help"
+    ]
+  },
+  "tac.vo.vector.hit": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/hit"
+    ]
+  },
+  "tac.vo.vector.repair": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/repair"
+    ]
+  },
+  "tac.vo.vector.empty": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/empty"
+    ]
+  },
+  "tac.vo.vector.melee": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/melee"
+    ]
+  },
+  "tac.vo.vector.blocked": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/blocked"
+    ]
+  },
+  "tac.vo.vector.slow": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/slow"
+    ]
+  },
+  "tac.vo.vector.equip": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/equip"
+    ]
+  },
+  "tac.vo.vector.inbound": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/inbound"
+    ]
+  },
+  "tac.vo.vector.kill": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/kill"
+    ]
+  },
+  "tac.vo.vector.feed": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/feed"
+    ]
+  },
+  "tac.vo.vector.well": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/well"
+    ]
+  },
+  "tac.vo.vector.arc": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/arc"
+    ]
+  },
+  "tac.vo.vector.field": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/field"
+    ]
+  },
+  "tac.vo.vector.link": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/link"
+    ]
+  },
+  "tac.vo.vector.weak": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/weak"
+    ]
+  },
+  "tac.vo.vector.awake": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/awake"
+    ]
+  },
+  "tac.vo.vector.dock": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/dock"
+    ]
+  },
+  "tac.vo.bastion.online": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/online"
+    ]
+  },
+  "tac.vo.bastion.ready": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/ready"
+    ]
+  },
+  "tac.vo.bastion.lock": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/lock"
+    ]
+  },
+  "tac.vo.bastion.lost": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/lost"
+    ]
+  },
+  "tac.vo.bastion.low": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/low"
+    ]
+  },
+  "tac.vo.bastion.rtb": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/rtb"
+    ]
+  },
+  "tac.vo.bastion.formation": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/formation"
+    ]
+  },
+  "tac.vo.bastion.ready_four": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/ready_four"
+    ]
+  },
+  "tac.vo.bastion.anchor": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/anchor"
+    ]
+  },
+  "tac.vo.bastion.hold_four": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/hold_four"
+    ]
+  },
+  "tac.vo.bastion.shield": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/shield"
+    ]
+  },
+  "tac.vo.bastion.transfer": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/transfer"
+    ]
+  },
+  "tac.vo.bastion.help": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/help"
+    ]
+  },
+  "tac.vo.bastion.hit": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/hit"
+    ]
+  },
+  "tac.vo.bastion.repair": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/repair"
+    ]
+  },
+  "tac.vo.bastion.empty": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/empty"
+    ]
+  },
+  "tac.vo.bastion.melee": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/melee"
+    ]
+  },
+  "tac.vo.bastion.blocked": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/blocked"
+    ]
+  },
+  "tac.vo.bastion.slow": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/slow"
+    ]
+  },
+  "tac.vo.bastion.equip": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/equip"
+    ]
+  },
+  "tac.vo.bastion.inbound": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/inbound"
+    ]
+  },
+  "tac.vo.bastion.kill": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/kill"
+    ]
+  },
+  "tac.vo.bastion.feed": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/feed"
+    ]
+  },
+  "tac.vo.bastion.well": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/well"
+    ]
+  },
+  "tac.vo.bastion.arc": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/arc"
+    ]
+  },
+  "tac.vo.bastion.field": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/field"
+    ]
+  },
+  "tac.vo.bastion.link": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/link"
+    ]
+  },
+  "tac.vo.bastion.weak": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/weak"
+    ]
+  },
+  "tac.vo.bastion.awake": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/awake"
+    ]
+  },
+  "tac.vo.bastion.maintenance": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/maintenance"
+    ]
+  },
+  "tac.vo.bastion.dock": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/dock"
+    ]
+  },
+  "wingman.wear.rattle": {
+    "sounds": [
+      "mio_icif:s95/wear/rattle1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.wear.rattle"
+  },
+  "wingman.wear.bearing": {
+    "sounds": [
+      "mio_icif:s95/wear/bearing1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.wear.bearing"
+  },
+  "wingman.wear.stall": {
+    "sounds": [
+      "mio_icif:s95/wear/stall1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.wear.stall"
+  },
+  "wingman.wear.core": {
+    "sounds": [
+      "mio_icif:s95/wear/core1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.wear.core"
+  },
+  "wingman.wear.heat": {
+    "sounds": [
+      "mio_icif:s95/wear/heat1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.wear.heat"
+  },
+  "wingman.fault.thrust": {
+    "sounds": [
+      "mio_icif:s95/fault/thrust1",
+      "mio_icif:s95/fault/thrust2"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.fault.thrust"
+  },
+  "wingman.fault.core": {
+    "sounds": [
+      "mio_icif:s95/fault/core1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.fault.core"
+  },
+  "wingman.fault.eyes": {
+    "sounds": [
+      "mio_icif:s95/fault/eyes1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.fault.eyes"
+  },
+  "wingman.fault.arms": {
+    "sounds": [
+      "mio_icif:s95/fault/arms1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.fault.arms"
+  },
+  "wingman.fault.link": {
+    "sounds": [
+      "mio_icif:s95/fault/link1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.fault.link"
+  },
+  "wingman.hit.blade": {
+    "sounds": [
+      "mio_icif:s95/hit/blade1",
+      "mio_icif:s95/hit/blade2"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.hit.blade"
+  },
+  "wingman.hit.shot": {
+    "sounds": [
+      "mio_icif:s95/hit/shot1",
+      "mio_icif:s95/hit/shot2"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.hit.shot"
+  },
+  "wingman.hit.blast": {
+    "sounds": [
+      "mio_icif:s95/hit/blast1",
+      "mio_icif:s95/hit/blast2"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.hit.blast"
+  },
+  "wingman.hit.heat": {
+    "sounds": [
+      "mio_icif:s95/hit/heat1",
+      "mio_icif:s95/hit/heat2"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.hit.heat"
+  },
+  "wingman.hit.shock": {
+    "sounds": [
+      "mio_icif:s95/hit/shock1",
+      "mio_icif:s95/hit/shock2"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.hit.shock"
+  },
+  "wingman.rescue.release": {
+    "sounds": [
+      "mio_icif:s95/rescue/release1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.rescue.release"
+  },
+  "wingman.rescue.ground": {
+    "sounds": [
+      "mio_icif:s95/rescue/ground1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.rescue.ground"
+  },
+  "wingman.rescue.patch": {
+    "sounds": [
+      "mio_icif:s95/rescue/patch1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.rescue.patch"
+  },
+  "wingman.service.clamp": {
+    "sounds": [
+      "mio_icif:s95/service/clamp1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.service.clamp"
+  },
+  "wingman.service.panel": {
+    "sounds": [
+      "mio_icif:s95/service/panel1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.service.panel"
+  },
+  "wingman.service.extract": {
+    "sounds": [
+      "mio_icif:s95/service/extract1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.service.extract"
+  },
+  "wingman.service.weld": {
+    "sounds": [
+      "mio_icif:s95/service/weld1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.service.weld"
+  },
+  "wingman.service.fit": {
+    "sounds": [
+      "mio_icif:s95/service/fit1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.service.fit"
+  },
+  "wingman.service.test": {
+    "sounds": [
+      "mio_icif:s95/service/test1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.service.test"
+  },
+  "wingman.service.clear": {
+    "sounds": [
+      "mio_icif:s95/service/clear1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.service.clear"
+  },
+  "wingman.extra.pass": {
+    "sounds": [
+      "mio_icif:s95/extra/pass1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.extra.pass"
+  },
+  "wingman.extra.rail": {
+    "sounds": [
+      "mio_icif:s95/extra/rail1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.extra.rail"
+  },
+  "wingman.extra.turn": {
+    "sounds": [
+      "mio_icif:s95/extra/turn1"
+    ],
+    "subtitle": "mio_icif.subtitle.wingman.extra.turn"
+  },
+  "acoustics.em.flux": {
+    "sounds": [
+      "mio_icif:s96/em/flux1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.em.flux"
+  },
+  "acoustics.em.static": {
+    "sounds": [
+      "mio_icif:s96/em/static1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.em.static"
+  },
+  "acoustics.dive.flow": {
+    "sounds": [
+      "mio_icif:s96/dive/flow1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.dive.flow"
+  },
+  "acoustics.suit.seal": {
+    "sounds": [
+      "mio_icif:s96/suit/seal1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.suit.seal"
+  },
+  "acoustics.totality.field": {
+    "sounds": [
+      "mio_icif:s96/totality/field1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.totality.field"
+  },
+  "acoustics.link.scan": {
+    "sounds": [
+      "mio_icif:s96/link/scan1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.link.scan"
+  },
+  "acoustics.em.arc": {
+    "sounds": [
+      "mio_icif:s96/em/arc1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.em.arc"
+  },
+  "acoustics.em.burst": {
+    "sounds": [
+      "mio_icif:s96/em/burst1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.em.burst"
+  },
+  "acoustics.link.smear": {
+    "sounds": [
+      "mio_icif:s96/link/smear1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.link.smear"
+  },
+  "acoustics.link.echo": {
+    "sounds": [
+      "mio_icif:s96/link/echo1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.link.echo"
+  },
+  "acoustics.link.weak": {
+    "sounds": [
+      "mio_icif:s96/link/weak1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.link.weak"
+  },
+  "acoustics.link.drop": {
+    "sounds": [
+      "mio_icif:s96/link/drop1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.link.drop"
+  },
+  "acoustics.link.retry": {
+    "sounds": [
+      "mio_icif:s96/link/retry1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.link.retry"
+  },
+  "acoustics.link.return": {
+    "sounds": [
+      "mio_icif:s96/link/return1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.link.return"
+  },
+  "acoustics.link.priority": {
+    "sounds": [
+      "mio_icif:s96/link/priority1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.link.priority"
+  },
+  "acoustics.dive.enter": {
+    "sounds": [
+      "mio_icif:s96/dive/enter1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.dive.enter"
+  },
+  "acoustics.dive.leave": {
+    "sounds": [
+      "mio_icif:s96/dive/leave1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.dive.leave"
+  },
+  "acoustics.suit.impact": {
+    "sounds": [
+      "mio_icif:s96/suit/impact1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.suit.impact"
+  },
+  "acoustics.suit.pressure": {
+    "sounds": [
+      "mio_icif:s96/suit/pressure1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.suit.pressure"
+  },
+  "acoustics.wall.thud": {
+    "sounds": [
+      "mio_icif:s96/wall/thud1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.wall.thud"
+  },
+  "acoustics.wall.ring": {
+    "sounds": [
+      "mio_icif:s96/wall/ring1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.wall.ring"
+  },
+  "acoustics.totality.sync": {
+    "sounds": [
+      "mio_icif:s96/totality/sync1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.totality.sync"
+  },
+  "acoustics.totality.release": {
+    "sounds": [
+      "mio_icif:s96/totality/release1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.totality.release"
+  },
+  "acoustics.totality.scatter": {
+    "sounds": [
+      "mio_icif:s96/totality/scatter1"
+    ],
+    "subtitle": "mio_icif.subtitle.acoustics.totality.scatter"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "tac.vo.sentinel.safe": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/safe"
+    ]
+  },
+  "tac.vo.sentinel.relief_one": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/relief_one"
+    ]
+  },
+  "tac.vo.sentinel.falling": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/falling"
+    ]
+  },
+  "tac.vo.sentinel.home": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/home"
+    ]
+  },
+  "tac.vo.sentinel.escort": {
+    "sounds": [
+      "mio_icif:s94/vo/sentinel/escort"
+    ]
+  },
+  "tac.vo.recon.safe": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/safe"
+    ]
+  },
+  "tac.vo.recon.failure_two": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/failure_two"
+    ]
+  },
+  "tac.vo.recon.escort": {
+    "sounds": [
+      "mio_icif:s94/vo/recon/escort"
+    ]
+  },
+  "tac.vo.vector.safe": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/safe"
+    ]
+  },
+  "tac.vo.vector.intercept_three": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/intercept_three"
+    ]
+  },
+  "tac.vo.vector.complete": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/complete"
+    ]
+  },
+  "tac.vo.vector.escort": {
+    "sounds": [
+      "mio_icif:s94/vo/vector/escort"
+    ]
+  },
+  "tac.vo.bastion.safe": {
+    "sounds": [
+      "mio_icif:s94/vo/bastion/safe"
+    ]
+  }
+}

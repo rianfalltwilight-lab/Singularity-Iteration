@@ -1,0 +1,39 @@
+{
+  "wingman.drive": {
+    "sounds": [
+      "mio_icif:s95/drive1"
+    ]
+  },
+  "wingman.fall": {
+    "sounds": [
+      "mio_icif:s95/fall1"
+    ]
+  },
+  "wingman.line": {
+    "sounds": [
+      "mio_icif:s95/line1"
+    ]
+  },
+  "wingman.charge": {
+    "sounds": [
+      "mio_icif:s95/charge1"
+    ]
+  },
+  "wingman.catch": {
+    "sounds": [
+      "mio_icif:s95/catch1"
+    ]
+  },
+  "wingman.restart": {
+    "sounds": [
+      "mio_icif:s95/restart1"
+    ]
+  },
+  "wingman.part_fails": {
+    "sounds": [
+      "mio_icif:s95/part_fails1",
+      "mio_icif:s95/part_fails2",
+      "mio_icif:s95/part_fails3"
+    ]
+  }
+}
