@@ -16,7 +16,7 @@ sourceSets {
     main { compileClasspath += engine.output; runtimeClasspath += engine.output }
     lattice { compileClasspath += engine.output + main.output }
     lab { compileClasspath += engine.output; runtimeClasspath += engine.output }
-    test { compileClasspath += engine.output; runtimeClasspath += engine.output }
+    test { compileClasspath += engine.output + lab.output; runtimeClasspath += engine.output + lab.output }
 }
 
 repositories { mavenCentral() }
@@ -35,7 +35,7 @@ dependencies {
     testImplementation 'org.joml:joml:1.10.5'
     testImplementation platform('org.junit:junit-bom:5.10.2')
     testImplementation 'org.junit.jupiter:junit-jupiter'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.junit.platform:junit-platform-launcher'
     compileOnly files("libs/singularity-iteration-core-${si_core}.jar")
     latticeCompileOnly files("libs/singularity-iteration-core-${si_lattice}.jar")
 }
