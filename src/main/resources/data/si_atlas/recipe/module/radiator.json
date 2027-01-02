@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "si_atlas:beam"
+  },
+  "result": {
+    "id": "si_atlas:radiator",
+    "count": 16
+  }
+}

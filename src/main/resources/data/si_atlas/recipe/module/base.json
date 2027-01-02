@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "si_atlas:concrete"
+  },
+  "result": {
+    "id": "si_atlas:base",
+    "count": 16
+  }
+}

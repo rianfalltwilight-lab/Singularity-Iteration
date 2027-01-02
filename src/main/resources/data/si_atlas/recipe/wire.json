@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CCC",
+    "CAC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "A": {
+      "tag": "c:circuits/basic"
+    }
+  },
+  "result": {
+    "id": "si_atlas:wire",
+    "count": 4
+  }
+}

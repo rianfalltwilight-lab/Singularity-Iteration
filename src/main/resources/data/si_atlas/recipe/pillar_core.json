@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CEC",
+    "MHM",
+    "CEC"
+  ],
+  "key": {
+    "E": {
+      "tag": "c:circuits/elite"
+    },
+    "M": {
+      "item": "mio_icif:resource/item_motor"
+    },
+    "H": {
+      "item": "mio_icif:producer/block_machine_hull_advanced"
+    },
+    "C": {
+      "tag": "c:plates/carbon"
+    }
+  },
+  "result": {
+    "id": "si_atlas:pillar_core",
+    "count": 1
+  }
+}

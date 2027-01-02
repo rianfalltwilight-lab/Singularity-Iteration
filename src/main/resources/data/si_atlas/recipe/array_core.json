@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SAS",
+    "MHM",
+    "SAS"
+  ],
+  "key": {
+    "A": {
+      "tag": "c:circuits/advanced"
+    },
+    "M": {
+      "item": "mio_icif:resource/item_motor"
+    },
+    "H": {
+      "item": "mio_icif:producer/block_machine_hull_advanced"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "result": {
+    "id": "si_atlas:array_core",
+    "count": 1
+  }
+}

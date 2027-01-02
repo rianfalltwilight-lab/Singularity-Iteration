@@ -14,6 +14,8 @@ public final class Shop {
     public static final int TABLES = 6, FURNACES = 2, BATCH = 16, HEAT_BATCH = 64;
 
     public static final class Order { public final int id; public final Plan plan; final long[] begun, done; Order(int id, Plan plan) { this.id = id; this.plan = plan; begun = new long[plan.jobs().size()]; done = new long[begun.length]; }
+        /** How many of what was ordered are still to come. */
+        public long left() { long n = plan.count(); for (int i = 0; i < done.length; i++) { var r = plan.jobs().get(i).recipe(); if (r.makes().equals(plan.item())) n -= done[i] * r.count(); } return Math.max(1, n); }
         public double progress() { double a = 0, b = 0; for (int i = 0; i < done.length; i++) { var j = plan.jobs().get(i); double w = j.recipe().ticks(); a += done[i] * w; b += j.times() * w; } return b == 0 ? 1 : a / b; } public boolean finished() { for (int i = 0; i < done.length; i++) if (done[i] < plan.jobs().get(i).times()) return false; return true; } }
     public static final class Station { public final boolean heat; Order order; int job = -1; long times; double left, whole, eu; Map<String, Long> holds = Map.of(), gives = Map.of(); Station(boolean heat) { this.heat = heat; }
         public boolean busy() { return job >= 0; } public double progress() { return busy() ? 1 - left / whole : 0; } public String makes() { return busy() ? order.plan.jobs().get(job).recipe().makes() : ""; } public boolean blocked() { return busy() && left <= 0; } }

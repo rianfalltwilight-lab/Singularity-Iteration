@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "si_atlas:block/hull_0",
+    "particle": "si_atlas:block/hull_0"
+  }
+}

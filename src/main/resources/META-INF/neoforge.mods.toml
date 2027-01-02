@@ -1,0 +1,33 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "Apache-2.0"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "Singularity Iteration: Project ATLAS"
+description = '''
+Large machines built of whole blocks. They join, take shape, and unfold into moving machinery when they run.
+An addon for Singularity Iteration.
+'''
+
+[[dependencies.${mod_id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neo_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version}]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "mio_icif"
+type = "required"
+versionRange = "[${si_core},)"
+ordering = "AFTER"
+side = "BOTH"

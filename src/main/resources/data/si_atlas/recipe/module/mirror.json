@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "si_atlas:pane"
+  },
+  "result": {
+    "id": "si_atlas:mirror",
+    "count": 8
+  }
+}

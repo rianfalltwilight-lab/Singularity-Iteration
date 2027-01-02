@@ -1,0 +1,28 @@
+{
+  "values": [
+    "si_atlas:hull",
+    "si_atlas:frame",
+    "si_atlas:base",
+    "si_atlas:window",
+    "si_atlas:lamp",
+    "si_atlas:drive",
+    "si_atlas:coil",
+    "si_atlas:radiator",
+    "si_atlas:capture",
+    "si_atlas:emitter",
+    "si_atlas:mirror",
+    "si_atlas:mass",
+    "si_atlas:control",
+    "si_atlas:power",
+    "si_atlas:port",
+    "si_atlas:piston",
+    "si_atlas:array_core",
+    "si_atlas:combine_core",
+    "si_atlas:garden_core",
+    "si_atlas:pillar_core",
+    "si_atlas:prometheus_core",
+    "si_atlas:daedalus_core",
+    "si_atlas:helios_core",
+    "si_atlas:power_battery"
+  ]
+}

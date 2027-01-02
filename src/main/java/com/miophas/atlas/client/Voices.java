@@ -1,0 +1,57 @@
+// SPDX-License-Identifier: Apache-2.0
+package com.miophas.atlas.client;
+
+import com.miophas.atlas.world.CoreEntity;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.phys.Vec3;
+
+/** What a building sounds like. All sounds are those of the main mod; each follows one number of the plant, so a rotor that runs down is heard to run down. */
+final class Voices {
+    /** {@code low}, {@code high}: the pitch at rest and at full. */
+    private record Voice(String sound, String channel, float volume, float low, float high) { }
+    private static final Map<String, List<Voice>> ALL = Map.of(
+        "array", List.of(new Voice("machine.steam.rotor", "spin", 0.9f, 0.5f, 1.25f), new Voice("machine.power.winding", "level", 0.35f, 0.8f, 1)),
+        "combine", List.of(new Voice("machine.steam.rotor", "gas", 1.3f, 0.5f, 1.15f), new Voice("machine.steam.rotor", "steam", 0.9f, 0.5f, 0.9f), new Voice("machine.boiler.fire", "flame", 1, 0.8f, 1), new Voice("machine.power.alternator", "load", 0.6f, 0.9f, 1)),
+        "garden", List.of(new Voice("machine.steam.rotor", "spin", 1, 0.5f, 1.05f), new Voice("machine.boiler.water", "heat", 0.5f, 0.8f, 1)),
+        "pillar", List.of(new Voice("machine.power.winding", "lift", 1, 0.7f, 1), new Voice("machine.power.induction", "fall", 1, 0.7f, 1)),
+        "prometheus", List.of(new Voice("machine.drill.deep", "turn", 1.4f, 0.6f, 0.95f), new Voice("machine.drill.motor", "drive", 0.8f, 0.7f, 1), new Voice("machine.pump.motor", "pump", 0.6f, 0.7f, 0.9f)),
+        "daedalus", List.of(new Voice("machine.workshop.belt", "belt", 0.9f, 0.8f, 1), new Voice("machine.workshop.spindle", "busy0", 0.5f, 0.9f, 1.05f), new Voice("machine.workshop.plasma", "busy3", 0.5f, 0.9f, 1.05f)),
+        "helios", List.of(new Voice("machine.fusion.magnet", "field", 1.5f, 0.6f, 1), new Voice("machine.fusion.plasma", "radius", 2.5f, 0.5f, 0.8f), new Voice("machine.steam.rotor", "hall0", 1.2f, 0.5f, 1), new Voice("machine.power.transfer", "charge", 1.2f, 0.6f, 1.2f), new Voice("machine.reactor.pump", "basin", 0.8f, 0.7f, 0.9f)));
+
+    private final Scene scene; private final List<Loop> playing = new ArrayList<>(); private int clock; private byte way = -1; private String phase = ""; private long site = Long.MIN_VALUE; private float flash = 99;
+    Voices(Scene s) { scene = s; }
+    private static SoundEvent event(String name) { return BuiltInRegistries.SOUND_EVENT.getOptional(ResourceLocation.fromNamespaceAndPath("mio_icif", name)).orElse(null); }
+    /** The nearest place of the building to the listener: who stands in it hears it at full. */
+    private Vec3 near() { var p = Minecraft.getInstance().player; var b = scene.inner; if (p == null) return b.getCenter(); var e = p.getEyePosition(); return new Vec3(Math.clamp(e.x, b.minX, b.maxX), Math.clamp(e.y, b.minY, b.maxY), Math.clamp(e.z, b.minZ, b.maxZ)); }
+    private void once(String name, float volume, float pitch, Vec3 at) { var s = event(name); if (s != null) Minecraft.getInstance().getSoundManager().play(new SimpleSoundInstance(s, SoundSource.BLOCKS, volume, pitch, RandomSource.create(), at.x, at.y, at.z)); }
+
+    void tick() {
+        var p = scene.core.pulse; if (p == null) return; var mc = Minecraft.getInstance(); if (mc.player == null) return; boolean far = near().distanceToSqr(mc.player.getEyePosition()) > 64 * 64;
+        if (++clock % 10 == 0 && !far) for (var v : ALL.getOrDefault(scene.core.work.id(), List.of())) { if (scene.part(v.channel) < 0.02 || playing.stream().anyMatch(l -> l.voice == v && !l.isStopped())) continue; var s = event(v.sound); if (s == null) continue; var l = new Loop(s, v); playing.add(l); mc.getSoundManager().play(l); }
+        playing.removeIf(Loop::isStopped); if (far) return; if (way >= 0 && p.way() != way) { if (p.way() == 1) once("power.warm", 2, 0.8f, near()); if (p.way() == 3) once("power.fold", 2, 0.8f, near()); } way = p.way();
+        // locks that catch, one after the other, while the machine unfolds
+        if (p.way() == 2 && p.to() != 0 && clock % 14 == 0) once("armory.latch", 1.4f, 0.55f + 0.1f * (clock / 14 % 3), near());
+        float f = scene.value("flash"); if (f < flash - 20 && f < 3) once("progress.fusion_ignition", 6, 0.7f, near()); flash = f;
+        if (p.site() != site) { if (p.site() != Long.MIN_VALUE && clock % 3 == 0) once("blueprint.place", 0.5f, 0.9f + 0.2f * (float) Math.random(), scene.drone()); site = p.site(); }
+    }
+    void stop() { playing.forEach(Loop::end); playing.clear(); }
+
+    private final class Loop extends AbstractTickableSoundInstance {
+        final Voice voice; private float now;
+        Loop(SoundEvent s, Voice v) { super(s, SoundSource.BLOCKS, RandomSource.create()); voice = v; looping = true; delay = 0; attenuation = SoundInstance.Attenuation.LINEAR; volume = 0.001f; tick(); }
+        void end() { stop(); }
+        @Override public boolean canStartSilent() { return true; }
+        @Override public void tick() { float to = (float) scene.part(voice.channel); now += (to - now) * 0.15f; if (now < 0.01f && to < 0.01f || scene.closed()) { stop(); return; } volume = voice.volume * (0.25f + 0.75f * now) * Math.min(1, now * 8); pitch = voice.low + (voice.high - voice.low) * now; var at = near(); x = at.x; y = at.y; z = at.z; }
+    }
+}

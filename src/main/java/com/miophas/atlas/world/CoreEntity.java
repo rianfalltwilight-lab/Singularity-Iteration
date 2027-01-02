@@ -1,0 +1,228 @@
+// SPDX-License-Identifier: Apache-2.0
+package com.miophas.atlas.world;
+
+import com.miophas.atlas.Atlas;
+import com.miophas.atlas.engine.build.Job;
+import com.miophas.atlas.engine.geom.Kind;
+import com.miophas.atlas.engine.geom.LongMap;
+import com.miophas.atlas.engine.plan.Plan;
+import com.miophas.atlas.engine.plan.Planner;
+import com.miophas.atlas.engine.plant.FactoryPlant;
+import com.miophas.atlas.engine.plant.Plant;
+import com.miophas.atlas.engine.works.Work;
+import com.miophas.atlas.net.Net;
+import com.miophas.singularity_iteration.core.api.energy.facility.EnergyFacility;
+import com.miophas.singularity_iteration.core.api.energy.facility.FacilitySpec;
+import com.miophas.singularity_iteration.core.api.energy.facility.PortMode;
+import com.miophas.singularity_iteration.core.api.multiblock.mega.MegaPlan;
+import com.miophas.singularity_iteration.core.api.multiblock.mega.MegaSite;
+import com.miophas.singularity_iteration.core.prefab.facility.FacilityControllerBlockEntity;
+import com.miophas.singularity_iteration.core.prefab.state.StateIO;
+import com.mojang.authlib.GameProfile;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.items.IItemHandler;
+
+/**
+ * A building: its account, its site, its machine and its store. The engine does the thinking ({@link Plant}, {@link Job}); this class gives it
+ * the world and tells others about it. What can be seen of a running machine is a handful of numbers, sent a few times a second.
+ */
+public final class CoreEntity extends FacilityControllerBlockEntity implements MenuProvider {
+    /** Seconds in a tick. */
+    private static final double DT = 0.05;
+    /** How the blocks stand that make way for the machine. */
+    private enum Way { SHUT, OPENING, OPEN, SHUTTING }
+    /** Ticks between the word that a machine will open and the first block that makes way: by then its parts are in the picture. */
+    private static final int WAIT = 8;
+    private static final GameProfile NOBODY = new GameProfile(UUID.nameUUIDFromBytes("si_atlas:site".getBytes()), "[Atlas]");
+    private static final ResourceKey<net.minecraft.world.level.storage.loot.LootTable> ORE = ResourceKey.create(Registries.LOOT_TABLE, Atlas.id("deep_ore"));
+    public static final int TANK = 128_000;
+
+    public final Work work; private int layout; private Plans.Entry entry; private Plant plant; private Job job;
+    public final Store store; private final FluidTank fuel = new FluidTank(TANK, s -> Fuels.of(s) > 0) { @Override protected void onContentsChanged() { setChanged(); } }, water = new FluidTank(TANK, s -> s.is(net.minecraft.tags.FluidTags.WATER)) { @Override protected void onContentsChanged() { setChanged(); } };
+    private double open, heat, ore; private Way way = Way.SHUT, shown = Way.SHUT; private int cursor, clock, packet = -1; private boolean stands, sky = true, settled; private GameProfile owner = NOBODY; private CompoundTag savedJob; private final List<Map.Entry<String, Long>> savedOrders = new ArrayList<>();
+    private final ArrayList<BlockPos> leftovers = new ArrayList<>(); private String told = ""; private float[] sent = new float[0]; private double fed;
+
+    public CoreEntity(BlockPos p, BlockState s) {
+        super(Atlas.CORE_ENTITY.get(), p, s); work = ((CoreBlock) s.getBlock()).work; store = new Store(4_096, this::setChanged); take(0);
+    }
+    private void take(int l) { layout = Math.clamp(l, 0, work.layouts().size() - 1); entry = Plans.of(work, layout); plant = work.plant(layout); job = new Job(entry.sheet()); store.limit(spec().holds()); if (plant instanceof FactoryPlant f) f.store = store; }
+
+    public Plans.Entry entry() { return entry; } public int layout() { return layout; } public Plant plant() { return plant; } public Job job() { return job; } public Specs spec() { return Specs.of(work.id(), layout); } GameProfile owner() { return owner; } void owner(GameProfile p) { owner = p; setChanged(); }
+    Rotation turn() { return rotation(); }
+    /** From the drawing to the world. */
+    public BlockPos place(int x, int y, int z) { var h = entry.home(); return worldPosition.offset(new BlockPos(x - h.getX(), y - h.getY(), z - h.getZ()).rotate(rotation())); }
+    private BlockPos world(BlockPos seen) { return worldPosition.offset(seen.rotate(rotation())); }
+    boolean covers(BlockPos p) { var s = site(); if (s != null) return s.contains(p); return false; }
+    /** Whether its blocks may stand open now. */
+    boolean armed() { return way != Way.SHUT; }
+    IItemHandler goods() { return store; } IFluidHandler fluids() { return work.id().equals("helios") ? water : fuel; }
+    /** What the ports push out by themselves: ore from the drill. A factory keeps its goods until somebody takes them. */
+    boolean pushes() { return work.id().equals("prometheus"); } boolean product(String item) { return !item.startsWith(Atlas.ID + ":"); }
+
+    @Override protected FacilitySpec facilitySpec() { return FacilitySpec.of(Atlas.id(work.id()), Specs.SITE); }
+    @Override protected MegaPlan plan() { return entry.plan(); }
+
+    // ---- one tick
+    @Override protected void work(ServerLevel level, EnergyFacility facility, MegaSite site) {
+        clock++; var ground = new WorldGround(this, level);
+        if (savedJob != null) { job.load(read(savedJob)); savedJob = null; } if (!settled) { settled = true; cursor = 0; if (way == Way.OPEN) way = Way.OPENING; if (!savedOrders.isEmpty() && plant instanceof FactoryPlant f) { for (var o : savedOrders) { var p = plan(level, o.getKey(), o.getValue()); if (p.ready()) f.shop.add(p); } savedOrders.clear(); } }
+        boolean whole = site.isWorking(); if (clock % 20 == 1) { ports(level, facility); facility.setCapacity(whole ? spec().capacity() : Specs.SITE); sky = level.dimensionType().hasSkyLight() && level.canSeeSky(world(new BlockPos(0, entry.hi().getY() + 1, 0))); }
+        if (whole != stands) { stands = whole; if (getBlockState().getValue(CoreBlock.STANDS) != whole) level.setBlock(worldPosition, getBlockState().setValue(CoreBlock.STANDS, whole), Block.UPDATE_CLIENTS); setChanged(); }
+        // a machine that stands open is not built on; it folds first
+        if (!leftovers.isEmpty()) { for (int i = 0; i < 64 && !leftovers.isEmpty(); i++) { var p = leftovers.removeLast(); if (level.isLoaded(p) && level.getBlockState(p).getBlock() instanceof ModuleBlock) level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE); } setChanged(); }
+        else if (way == Way.SHUT) { var m = job.mode(); job.step(ground); if (m != Job.Mode.REST && m != Job.Mode.DONE) setChanged(); } else if (job.mode() == Job.Mode.REMOVE || job.mode() == Job.Mode.CLEAR) plant.order(false);
+        plant.step(new Here(level, facility, site)); unfold(level, whole); tell(level);
+        if (plant.opens() || open > 0) setChanged();
+    }
+    private void unfold(ServerLevel level, boolean whole) {
+        double most = work.unfold(layout); if (most <= 0) return; boolean want = plant.opens() && (whole || open > 0) && job.mode() != Job.Mode.REMOVE || plant.opens() && open > 0;
+        switch (way) {
+            case SHUT -> { if (want && whole) { way = Way.OPENING; cursor = -WAIT; } }
+            case OPENING -> { if (swing(level, true)) way = Way.OPEN; }
+            case OPEN -> { open = Math.clamp(open + (want ? DT : -DT), 0, most); if (!want && open <= 0) { way = Way.SHUTTING; cursor = 0; } }
+            case SHUTTING -> { if (swing(level, false)) way = Way.SHUT; }
+        }
+    }
+    /** Lets the blocks make way, or brings them back, some in each tick. True when all are done. */
+    private boolean swing(ServerLevel level, boolean to) { if (cursor < 0) { cursor++; return false; } for (int n = 0; n < 768 && cursor < entry.opens().size(); n++) swing(level, world(entry.opens().get(cursor++)), to); return cursor >= entry.opens().size(); }
+    private static void swing(ServerLevel level, BlockPos p, boolean to) { if (!level.isLoaded(p)) return; var s = level.getBlockState(p); if (s.getBlock() instanceof ModuleBlock && s.getValue(ModuleBlock.OPEN) != to) level.setBlock(p, s.setValue(ModuleBlock.OPEN, to), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE); }
+
+    /** Takes all energy ports that stand in the building or beside the core into the account, and sets them. */
+    private void ports(ServerLevel level, EnergyFacility f) {
+        var spec = spec(); long v = packet < 0 ? spec.packet() : voltage(packet); var mine = new ArrayList<PowerEntity>(); for (var p : Cores.ports(level)) if (!(p instanceof PistonEntity) && !p.isRemoved() && (covers(p.getBlockPos()) || p.getBlockPos().distManhattan(worldPosition) == 1)) mine.add(p);
+        for (var p : mine) {
+            var b = (PowerBlock) p.getBlockState().getBlock(); if (b.battery != spec.store()) { var s = Atlas.power(spec.store()).defaultBlockState().setValue(ModuleBlock.SIDE, p.getBlockState().getValue(ModuleBlock.SIDE)); level.setBlock(p.getBlockPos(), s, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE); continue; }
+            if (p.facility() != f) f.connect(p); int i = entry.powers().indexOf(p.getBlockPos().subtract(worldPosition).rotate(back())); boolean gives = spec.give() > 0, takes = spec.take() > 0;
+            var mode = !stands || i < 0 ? PortMode.IN : spec.store() ? PortMode.BOTH : gives && takes ? i % 3 == 0 ? PortMode.IN : PortMode.OUT : gives ? PortMode.OUT : PortMode.IN; p.set(mode, v, stands ? spec.give() : 0, stands ? Math.max(spec.take(), i < 0 ? Specs.SITE_TAKE : 0) : Specs.SITE_TAKE);
+        }
+    }
+    private Rotation back() { return switch (rotation()) { case CLOCKWISE_90 -> Rotation.COUNTERCLOCKWISE_90; case COUNTERCLOCKWISE_90 -> Rotation.CLOCKWISE_90; default -> rotation(); }; }
+    public static long voltage(int i) { return i >= 13 ? Integer.MAX_VALUE : 32L << 2 * i; }
+
+    /** What the machine finds around it. */
+    private final class Here implements com.miophas.atlas.engine.plant.Site {
+        final ServerLevel level; final EnergyFacility f; final MegaSite site;
+        Here(ServerLevel level, EnergyFacility f, MegaSite site) { this.level = level; this.f = f; this.site = site; }
+        @Override public long stored() { return f.stored(); } @Override public long capacity() { return f.capacity(); }
+        @Override public long consume(long eu) { return eu <= 0 ? 0 : f.consume(worldPosition, eu, false); } @Override public long generate(long eu) { return eu <= 0 ? 0 : f.generate(worldPosition, eu, false); }
+        @Override public long delivered() { return (long) f.lastTick().delivered(); } @Override public boolean wantsMore() { return f.wantsMore(); }
+        @Override public boolean zone(String id) { return site.isActive(id) && way != Way.SHUTTING; } @Override public boolean ready() { return open >= work.unfold(layout); }
+        @Override public double take(String s, double n) {
+            if (s.equals("water")) { heat += n; int mb = (int) Math.min(heat, water.getFluidAmount()); water.drain(mb, IFluidHandler.FluidAction.EXECUTE); double short_ = Math.max(0, heat - mb - 1); heat = Math.min(1, heat - mb); return Math.max(0, n - short_); }
+            if (!s.equals("fuel")) return 0; double worth = Fuels.of(fuel.getFluid()) * spec().fuel(); if (worth <= 0 && fed < n) { double got = fed; fed = 0; return got; }
+            if (fed < n) { int mb = Math.min(fuel.getFluidAmount(), (int) Math.ceil((n - fed) / worth)); fuel.drain(mb, IFluidHandler.FluidAction.EXECUTE); fed += mb * worth; } double got = Math.min(fed, n); fed -= got; return got;
+        }
+        @Override public double give(String s, double n) { ore += n; if (ore >= 1 && store.total() < store.limit()) { var table = level.getServer().reloadableRegistries().getLootTable(ORE); var with = new LootParams.Builder(level).create(LootContextParamSets.EMPTY); for (int i = 0; i < 64 && ore >= 1; i++, ore--) for (var t : table.getRandomItems(with)) store.add(Store.key(t.getItem()), t.getCount()); } double over = Math.max(0, ore - 64); ore = Math.min(ore, 64); return n - Math.min(n, over); }
+        @Override public float[] sun() { return CoreEntity.sun(level, quarters(), 1); }
+        @Override public double daylight() { return sky ? 1 - 0.85 * level.getRainLevel(1) : 0; }
+    }
+    public int quarters() { return CoreBlock.quarters(getBlockState().getValue(CoreBlock.FACING)); }
+    /** The way to the sun in the directions of the drawing. */
+    public static float[] sun(net.minecraft.world.level.Level l, int quarters, float part) { double a = l.getTimeOfDay(part) * 2 * Math.PI; float x = (float) -Math.sin(a), y = (float) Math.cos(a), z = 0; for (int i = 0; i < quarters; i++) { float t = x; x = z; z = -t; } return new float[]{x, y, z}; }
+
+    // ---- telling others
+    private void tell(ServerLevel level) {
+        boolean other = way != shown; if (clock % 4 != 0 && !other) return; shown = way; var v = new float[plant.channels().size()]; plant.read(v); boolean moved = v.length != sent.length || other || clock % 40 == 0; for (int i = 0; i < v.length && !moved; i++) moved = Math.abs(v[i] - sent[i]) > 1e-4f * Math.max(1, Math.abs(v[i])); boolean turning = way == Way.OPENING || way == Way.SHUTTING || way == Way.OPEN && open < work.unfold(layout); if (!moved && !turning && job.at() < 0) return;
+        sent = v; int at = job.at(); Net.near(level, worldPosition, new Net.Pulse(worldPosition, layout, (float) open, (byte) way.ordinal(), turning ? plant.opens() ? 1 : -1 : 0, zones(), v, at < 0 || job.paused() ? Long.MIN_VALUE : LongMap.key(entry.sheet().x[at], entry.sheet().y[at], entry.sheet().z[at])));
+    }
+    private int zones() { int m = 0, i = 0; var s = site(); if (s != null) for (var z : entry.drawing().zones) { if (s.isActive(z.id())) m |= 1 << i; i++; } return m; }
+    /** What the window shows. */
+    public CompoundTag report(ServerLevel level, int seenStore) {
+        var t = new CompoundTag(); var f = facility(); if (f == null) return t; var flow = f.average(); t.putLong("stored", f.stored()); t.putLong("capacity", f.capacity()); t.putDouble("made", flow.generated()); t.putDouble("used", flow.consumed()); t.putDouble("out", flow.delivered()); t.putDouble("in", flow.received());
+        t.putString("phase", plant.phase()); t.putString("holdup", plant.holdup()); t.putBoolean("run", plant.ordered()); t.putBoolean("whole", stands); t.putDouble("open", work.unfold(layout) > 0 ? open / work.unfold(layout) : 1); t.putInt("layout", layout); t.putLong("volt", packet < 0 ? spec().packet() : voltage(packet)); t.putInt("ports", f.ports().size());
+        if (spec().fuel() > 0) { t.putInt("tank", fuel.getFluidAmount()); t.putString("liquid", fuel.getFluid().isEmpty() ? "" : fuel.getFluid().getDescriptionId()); } if (work.id().equals("helios")) { t.putInt("tank", water.getFluidAmount()); t.putString("liquid", "block.minecraft.water"); }
+        t.putString("job", job.mode().name()); t.putBoolean("paused", job.paused()); t.putDouble("done", job.progress()); t.putString("why", job.why()); var w = job.where(); if (w != null) { var p = place(w[0], w[1], w[2]); t.putIntArray("where", new int[]{p.getX(), p.getY(), p.getZ()}); }
+        var s = job.survey(); if (s.complete) { t.putIntArray("survey", new int[]{s.free, s.right, s.soft, s.earth, s.foreign, s.away, s.denied}); } var zones = new ListTag(); int i = 0; var site = site(); for (var z : entry.drawing().zones) { var q = new CompoundTag(); q.putString("id", z.id()); q.putBoolean("optional", z.optional()); q.putBoolean("chosen", job.chosen(i++)); var r = site == null ? null : site.zone(z.id()); q.putDouble("good", r == null ? 0 : r.progress()); zones.add(q); } t.put("zones", zones);
+        var bill = new CompoundTag(); entry.sheet().bill(z -> job.chosen(entry.drawing().zone(z))).forEach((k, n) -> bill.putLong(k.indexOf(':') < 0 ? Atlas.ID + ":" + k : k, n)); t.put("bill", bill); t.putLong("limit", store.limit()); t.putLong("total", store.total()); t.putInt("store", store.version()); if (seenStore != store.version()) t.put("goods", store.save());
+        if (plant instanceof FactoryPlant q) { var l = new ListTag(); for (var o : q.shop.orders()) { var e = new CompoundTag(); e.putInt("id", o.id); e.putString("item", o.plan.item()); e.putLong("count", o.plan.count()); e.putDouble("done", o.progress()); l.add(e); } t.put("orders", l); var b = new ListTag(); for (var x : q.shop.stations) { var e = new CompoundTag(); e.putString("makes", x.makes()); e.putDouble("done", x.progress()); b.add(e); } t.put("stations", b); }
+        return t;
+    }
+    private Plan plan(ServerLevel level, String item, long n) { return new Planner(Books.of(level), 20_000).plan(item, n, new HashMap<>(store.all())); }
+
+    /** What a player asks for in the window. */
+    public void order(ServerPlayer who, Net.Order o) {
+        if (!(level instanceof ServerLevel l)) return; var m = job.mode(); boolean idle = way == Way.SHUT;
+        switch (o.what()) {
+            case "run" -> plant.order(o.number() > 0); case "trip" -> plant.trip();
+            case "look" -> job.look(); case "build" -> { if (!idle) plant.order(false); job.build(o.number() > 0); } case "pause" -> job.pause(!job.paused()); case "repair" -> { if (m == Job.Mode.DONE) job.repair(); else job.build(false); }
+            case "remove" -> { plant.order(false); job.remove(); } case "zone" -> { int z = (int) o.number(); if (z >= 0 && z < entry.sheet().sections.size()) job.choose(z, !job.chosen(z)); }
+            case "volt" -> { packet = Math.clamp((int) o.number(), 0, 13); if (facility() != null) ports(l, facility()); } case "layout" -> layout(who, l, (int) o.number());
+            case "take" -> { var i = Store.item(o.text()); int n = (int) Math.min(o.number(), Math.min(i.getDefaultMaxStackSize(), store.has(o.text()))); if (n > 0) { var s = new ItemStack(i, (int) store.remove(o.text(), n)); who.getInventory().add(s); if (!s.isEmpty()) store.add(o.text(), s.getCount()); } }
+            case "plan", "make" -> { if (plant instanceof FactoryPlant f) { long n = Math.clamp(o.number(), 1, 1_000_000); var p = plan(l, o.text(), n); var t = new CompoundTag(); t.putString("item", o.text()); t.putLong("count", n); t.putBoolean("ready", p.ready()); t.putBoolean("large", p.tooLarge()); t.putDouble("eu", p.eu()); t.putInt("steps", p.jobs().size()); var a = new CompoundTag(); p.missing().forEach(a::putLong); t.put("missing", a); var b = new CompoundTag(); p.takes().forEach(b::putLong); t.put("takes", b); if (o.what().equals("make") && p.ready() && f.shop.orders().size() < 32) { f.shop.add(p); t.putBoolean("begun", true); } Net.to(who, new Net.Report(worldPosition, "plan", t)); } }
+            case "cancel" -> { if (plant instanceof FactoryPlant f) f.shop.cancel((int) o.number(), store); }
+            default -> { }
+        }
+        setChanged();
+    }
+    /** Another size. What stands and fits stays; what the old one had and the new one has not is taken away, and its worth goes into the new one. */
+    private void layout(ServerPlayer who, ServerLevel l, int to) {
+        if (to == layout || to < 0 || to >= work.layouts().size()) return; var m = job.mode(); if (way != Way.SHUT || plant.opens() || m != Job.Mode.REST && m != Job.Mode.DONE) { who.displayClientMessage(Component.translatable("si_atlas.layout.busy"), true); return; }
+        if (!job.audit(new WorldGround(this, l))) { who.displayClientMessage(Component.translatable("si_atlas.layout.away"), true); return; }
+        var old = entry; var was = job.save(); var h = old.home(); var keep = new java.util.HashSet<BlockPos>(); var next = Plans.of(work, to); for (int i = 0; i < next.sheet().size(); i++) keep.add(new BlockPos(next.sheet().x[i], next.sheet().y[i], next.sheet().z[i]).subtract(next.home())); var paid = java.util.BitSet.valueOf(was.paid());
+        for (int i = paid.nextSetBit(0); i >= 0; i = paid.nextSetBit(i + 1)) { var p = new BlockPos(old.sheet().x[i], old.sheet().y[i], old.sheet().z[i]).subtract(h); if (!keep.contains(p)) leftovers.add(world(p)); }
+        take(to); job.load(was); if (was.mode().equals("REST")) job.look(); setChanged(); sent = new float[0];
+    }
+
+    public boolean whole() { return stands; } public double seconds() { return work.unfold(layout); } public double unfolded() { double m = seconds(); return m <= 0 ? stands ? 1 : 0 : open / m; } public void order(boolean on) { plant.order(on); setChanged(); }
+    /** All that moves, as one box in the world. */
+    public net.minecraft.world.phys.AABB moving() { return entry.opens().isEmpty() ? null : entry.opens().stream().map(p -> new net.minecraft.world.phys.AABB(world(p))).reduce(net.minecraft.world.phys.AABB::minmax).orElse(null); }
+
+    // ---- window, saving, leaving
+    public void show(Player who) { if (who instanceof ServerPlayer s) { s.openMenu(this, b -> b.writeBlockPos(worldPosition)); Net.to(s, new Net.Report(worldPosition, "all", report(s.serverLevel(), -1))); } }
+    @Override public Component getDisplayName() { return Component.translatable("si_atlas.name." + work.id()); }
+    @Override public AbstractContainerMenu createMenu(int id, Inventory inv, Player who) { return new CoreMenu(id, inv, this); }
+
+    private static CompoundTag write(Job.State s) { var t = new CompoundTag(); t.putString("mode", s.mode()); t.putBoolean("paused", s.paused()); t.putBoolean("earth", s.earth()); t.putInt("cells", s.cells()); t.putLongArray("paid", s.paid()); t.putLongArray("parts", s.parts()); t.putLongArray("chosen", s.chosen()); t.putLongArray("credit", s.credit()); t.putLongArray("spent", s.spent()); t.putIntArray("front", s.front()); return t; }
+    private static Job.State read(CompoundTag t) { return new Job.State(t.getString("mode").isEmpty() ? "REST" : t.getString("mode"), t.getBoolean("paused"), t.getBoolean("earth"), t.getInt("cells"), t.getLongArray("paid"), t.getLongArray("parts"), t.getLongArray("chosen"), t.getLongArray("credit"), t.getLongArray("spent"), t.getIntArray("front")); }
+    @Override protected void state(StateIO s) {
+        super.state(s); int l = s.io("layout", layout, StateIO.SYNC); if (s.loading() && l != layout) take(l); if (s.receiving() || s.sending()) return;
+        packet = s.io("volt", packet); open = s.io("open", open); way = s.io("way", way); ore = s.io("ore", ore); heat = s.io("water_due", heat); fed = s.io("fuel_due", fed); stands = s.io("stands", stands);
+        String name = s.opt("owner_name", owner.getName(), NOBODY.getName()); var id = s.opt("owner", owner.getId()); if (s.loading()) { owner = id == null || id.equals(NOBODY.getId()) ? NOBODY : new GameProfile(id, name); settled = false; }
+        s.part("plant", () -> { var t = new CompoundTag(); var m = new HashMap<String, Double>(); plant.save(m); m.forEach(t::putDouble); return t; }, t -> { var m = new HashMap<String, Double>(); for (var k : t.getAllKeys()) m.put(k, t.getDouble(k)); plant.load(m); });
+        s.part("job", () -> savedJob != null ? savedJob : write(job.save()), t -> savedJob = t); s.tank("fuel", fuel); s.tank("water", water);
+        // what lies on a work table goes into the saved store and its order begins again: nothing is lost and nothing is there twice
+        s.part("goods", () -> { var t = store.save(); if (plant instanceof FactoryPlant f) for (var h : f.shop.held()) h.forEach((k, n) -> t.putLong(k, t.getLong(k) + n)); return t; }, store::load);
+        s.part("orders", () -> { var t = new CompoundTag(); var a = new ListTag(); if (plant instanceof FactoryPlant f) for (var o : f.shop.orders()) { var e = new CompoundTag(); e.putString("item", o.plan.item()); e.putLong("n", o.left()); a.add(e); } for (var o : savedOrders) { var e = new CompoundTag(); e.putString("item", o.getKey()); e.putLong("n", o.getValue()); a.add(e); } t.put("all", a); return t; }, t -> { savedOrders.clear(); for (var e : t.getList("all", Tag.TAG_COMPOUND)) savedOrders.add(Map.entry(((CompoundTag) e).getString("item"), ((CompoundTag) e).getLong("n"))); });
+        s.part("left", () -> { var t = new CompoundTag(); t.putLongArray("all", leftovers.stream().mapToLong(BlockPos::asLong).toArray()); return t; }, t -> { leftovers.clear(); for (long p : t.getLongArray("all")) leftovers.add(BlockPos.of(p)); });
+    }
+    @Override public void onLoad() { super.onLoad(); if (level instanceof ServerLevel l) Cores.add(l, this); }
+    @Override public void setRemoved() { if (level instanceof ServerLevel l) Cores.remove(l, this); if (gone != null) gone.run(); super.setRemoved(); }
+    /** The core is taken away: the building closes, and the core keeps what was in its store, its tanks and its account. */
+    void leave(ServerLevel l) {
+        for (var p : entry.opens()) swing(l, world(p), false); way = Way.SHUT; open = 0; var s = new ItemStack(getBlockState().getBlock()); var all = saveWithoutMetadata(l.registryAccess()); var t = new CompoundTag(); for (var k : List.of("facility", "layout", "fuel", "water", "goods")) if (all.contains(k)) t.put(k, all.get(k));
+        var f = facility(); if (store.total() > 0 || !fuel.isEmpty() || !water.isEmpty() || f != null && f.stored() > 0) BlockItem.setBlockEntityData(s, getType(), t); Block.popResource(l, worldPosition, s);
+    }
+
+    // ---- on the other side: what the picture needs
+    public Net.Pulse pulse; public long pulsed; public Object scene; public Runnable gone;
+    public void hear(Net.Pulse p) { if (p.layout() != layout) { layout = p.layout(); entry = Plans.of(work, layout); } pulse = p; pulsed = level == null ? 0 : level.getGameTime(); if (Ticks.heard != null) Ticks.heard.accept(this); }
+    void clientTick() { if (Ticks.client != null) Ticks.client.accept(this); }
+    /** The client hangs its picture in here, so that no class of it is needed on a server. */
+    public static final class Ticks { public static java.util.function.Consumer<CoreEntity> client, heard; private Ticks() { } }
+}

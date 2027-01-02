@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CEC",
+    "THT",
+    "CEC"
+  ],
+  "key": {
+    "E": {
+      "tag": "c:circuits/elite"
+    },
+    "T": {
+      "item": "minecraft:crafting_table"
+    },
+    "H": {
+      "item": "mio_icif:producer/block_machine_hull_advanced"
+    },
+    "C": {
+      "tag": "c:plates/carbon"
+    }
+  },
+  "result": {
+    "id": "si_atlas:daedalus_core",
+    "count": 1
+  }
+}

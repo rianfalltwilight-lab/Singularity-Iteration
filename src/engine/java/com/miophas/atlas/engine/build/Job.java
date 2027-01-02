@@ -6,8 +6,8 @@ import java.util.*;
 
 /**
  * One building site. It looks at every cell before it does anything to it, so it can be stopped, damaged, unloaded or loaded
- * again at any moment and goes on from what is really there. What a cell costs is paid once: a repair costs no goods, and taking the
- * building down gives back exactly what was paid, no more and no less.
+ * again at any moment and goes on from what is really there. Nothing is made from nothing: a cell that is lost is paid for
+ * again, and taking the building down gives back what still stands, no more and no less.
  */
 public final class Job {
     public enum Mode { /** Nothing ordered. */ REST, /** Looks at the ground, changes nothing. */ SURVEY, /** Takes ground away where the building needs room. */ CLEAR, BUILD, /** Everything stands. */ DONE, /** Takes the building down, the last cell first. */ REMOVE }
@@ -48,7 +48,7 @@ public final class Job {
     }
     private void scan(Ground g) {
         for (int n = 0; n < LOOKS * 2; n++) { if (cursor >= sheet.size()) { survey.complete = true; go(front() > 0 ? Mode.DONE : Mode.REST); return; } int i = cursor++;
-            switch (g.look(sheet.x[i], sheet.y[i], sheet.z[i], sheet.what[i])) { case FREE -> survey.free++; case RIGHT, OURS -> survey.right++; case SOFT -> survey.soft++; case EARTH -> { survey.earth++; mark(i, 0); } case FOREIGN -> { survey.foreign++; mark(i, 1); } case AWAY -> survey.away++; case DENIED -> { survey.denied++; mark(i, 2); } } }
+            switch (g.look(sheet.x[i], sheet.y[i], sheet.z[i], sheet.what[i])) { case FREE -> survey.free++; case RIGHT, OURS, KEEP -> survey.right++; case SOFT -> survey.soft++; case EARTH -> { survey.earth++; mark(i, 0); } case FOREIGN -> { survey.foreign++; mark(i, 1); } case AWAY -> survey.away++; case DENIED -> { survey.denied++; mark(i, 2); } } }
     }
     private int front() { int n = 0; for (int f : front) n += f; return n; }
     private void mark(int i, int kind) { int n = 0; for (var m : survey.marks) if (m[3] == kind) n++; if (n < MARKS) survey.marks.add(new int[]{sheet.x[i], sheet.y[i], sheet.z[i], kind}); }
@@ -70,11 +70,15 @@ public final class Job {
             var s = sheet.sections.get(section); int i = cursor;
             if (!parts.get(section)) { String lacks = machines(g, s.parts(), true); if (lacks != null) { hold("goods:" + lacks, -1); return; } parts.set(section); }
             var l = g.look(sheet.x[i], sheet.y[i], sheet.z[i], sheet.what[i]); boolean mine = paid.get(i);
-            if (l == Look.RIGHT && mine) { next(i, s); continue; }
+            if (l == Look.RIGHT && mine || l == Look.KEEP) { next(i, s); continue; }
+            if (mine && l != Look.RIGHT && l != Look.AWAY && l != Look.DENIED) { paid.clear(i); mine = false; }   // it is gone: whoever took it has it, so the next one is paid for again
+            // it stands already, placed by hand or left from an older drawing: that one was paid for, and what was paid counts here
+            if (l == Look.RIGHT) { int k = sheet.good[i]; if (credit[k] >= sheet.amount[i]) { credit[k] -= sheet.amount[i]; paid.set(i); } next(i, s); continue; }
             if (l == Look.AWAY || l == Look.FOREIGN || l == Look.DENIED || l == Look.EARTH && !earth) { if (blocked++ == 0) { why = l.name().toLowerCase(Locale.ROOT); where = new int[]{sheet.x[i], sheet.y[i], sheet.z[i]}; } next(i, s); continue; }
             if (ready < 1) return;
             if (!mine) { int k = sheet.good[i], need = sheet.amount[i]; if (credit[k] < need) { if (!g.take(sheet.goods.get(k), 1)) { hold("goods:" + sheet.goods.get(k), i); return; } credit[k] += sheet.unit; } }
-            if (l != Look.RIGHT) { if (!g.pay((long) EU * sheet.amount[i])) { hold("power", i); return; } if (l == Look.EARTH && !g.clear(sheet.x[i], sheet.y[i], sheet.z[i]) || !g.place(sheet.x[i], sheet.y[i], sheet.z[i], sheet.what[i])) { if (blocked++ == 0) { why = "denied"; where = new int[]{sheet.x[i], sheet.y[i], sheet.z[i]}; } next(i, s); continue; } ready--; moved++; }
+            if (l == Look.OURS && !g.salvage(sheet.x[i], sheet.y[i], sheet.z[i])) { hold("full", i); return; }
+            { if (!g.pay((long) EU * sheet.amount[i])) { hold("power", i); return; } if (l == Look.EARTH && !g.clear(sheet.x[i], sheet.y[i], sheet.z[i]) || !g.place(sheet.x[i], sheet.y[i], sheet.z[i], sheet.what[i])) { if (blocked++ == 0) { why = "denied"; where = new int[]{sheet.x[i], sheet.y[i], sheet.z[i]}; } next(i, s); continue; } ready--; moved++; }
             if (!mine) { credit[sheet.good[i]] -= sheet.amount[i]; paid.set(i); } if (blocked == 0) { why = ""; where = null; } next(i, s);
         }
     }
@@ -93,14 +97,17 @@ public final class Job {
             if (section < 0) { if (blocked > 0) { var p = where; go(Mode.REMOVE); why = "away"; where = p; rest = 40; return; } if (!settle(g)) { section = 0; cursor = -1; hold("full", -1); return; } go(Mode.REST); return; }
             int i = cursor; var l = g.look(sheet.x[i], sheet.y[i], sheet.z[i], sheet.what[i]);
             if (l == Look.AWAY) { if (blocked++ == 0) { why = "away"; where = new int[]{sheet.x[i], sheet.y[i], sheet.z[i]}; } back(i); continue; }
-            boolean there = l == Look.RIGHT || l == Look.OURS; if (!there && !paid.get(i)) { back(i); continue; } if (ready < 1) return;
-            if (paid.get(i)) { int k = sheet.good[i]; if (credit[k] + sheet.amount[i] >= sheet.unit) { if (!g.give(sheet.goods.get(k), 1)) { hold("full", i); return; } credit[k] -= sheet.unit; } credit[k] += sheet.amount[i]; paid.clear(i); }
-            if (there) { g.clear(sheet.x[i], sheet.y[i], sheet.z[i]); ready--; } if (blocked == 0) { why = ""; where = null; } back(i);
+            boolean there = l == Look.RIGHT || l == Look.OURS; if (!there) { paid.clear(i); back(i); continue; } if (ready < 1) return;
+            boolean own = paid.get(i) && l == Look.RIGHT; if (own) { int k = sheet.good[i]; if (credit[k] + sheet.amount[i] >= sheet.unit) { if (!g.give(sheet.goods.get(k), 1)) { hold("full", i); return; } credit[k] -= sheet.unit; } credit[k] += sheet.amount[i]; paid.clear(i); }
+            if (there) { if (own) g.clear(sheet.x[i], sheet.y[i], sheet.z[i]); else if (!g.salvage(sheet.x[i], sheet.y[i], sheet.z[i])) { hold("full", i); return; } ready--; } if (blocked == 0) { why = ""; where = null; } back(i);
         }
     }
     private void back(int i) { cursor = i - 1; front[section] = Math.min(front[section], i - sheet.sections.get(section).from()); }
-    /** At the very end what was paid makes whole pieces again; a begun piece that was never used up comes back too. */
-    private boolean settle(Ground g) { for (int k = 0; k < credit.length; k++) while (credit[k] > 0) { if (!g.give(sheet.goods.get(k), 1)) return false; credit[k] = Math.max(0, credit[k] - sheet.unit); } return true; }
+    /** At the very end what was paid makes whole pieces again. What is left of a begun piece comes back as plain modules, {@link #PLAIN} of each good. */
+    private boolean settle(Ground g) { for (int k = 0; k < credit.length; k++) { while (credit[k] >= sheet.unit) { if (!g.give(sheet.goods.get(k), 1)) return false; credit[k] -= sheet.unit; } int n = (int) (credit[k] / 8); if (n > 0) { if (!g.give(PLAIN[k], n)) return false; credit[k] = 0; } } return true; }
+    private static final String[] PLAIN = {"hull", "frame", "base", "coil", "window"};
+    /** Before another drawing takes over: what is not there any more does not count as paid. False when a part cannot be seen now. */
+    public boolean audit(Ground g) { for (int i = paid.nextSetBit(0); i >= 0; i = paid.nextSetBit(i + 1)) { var l = g.look(sheet.x[i], sheet.y[i], sheet.z[i], sheet.what[i]); if (l == Look.AWAY) return false; if (l != Look.RIGHT) paid.clear(i); } return true; }
 
     // ---- saving
     public record State(String mode, boolean paused, boolean earth, int cells, long[] paid, long[] parts, long[] chosen, long[] credit, long[] spent, int[] front) { }

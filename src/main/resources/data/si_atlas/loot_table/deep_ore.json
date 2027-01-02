@@ -1,0 +1,92 @@
+{
+  "type": "minecraft:empty",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:deepslate_iron_ore",
+          "weight": 60
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:deepslate_copper_ore",
+          "weight": 48
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:deepslate_coal_ore",
+          "weight": 32
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:deepslate_redstone_ore",
+          "weight": 28
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:deepslate_gold_ore",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:deepslate_lapis_ore",
+          "weight": 16
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:deepslate_diamond_ore",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:deepslate_emerald_ore",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ores/tin",
+          "expand": true,
+          "weight": 20
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ores/lead",
+          "expand": true,
+          "weight": 12
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ores/silver",
+          "expand": true,
+          "weight": 6
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ores/uranium",
+          "expand": true,
+          "weight": 6
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ores/titanium",
+          "expand": true,
+          "weight": 5
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ores/niobium",
+          "expand": true,
+          "weight": 3
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "c:ores/iridium",
+          "expand": true,
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}

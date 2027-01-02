@@ -62,3 +62,6 @@ tasks.register('lab', JavaExec) {
     maxHeapSize = '3g'
     args((findProperty('do') ?: 'help').toString().split(' '))
 }
+
+// The class path of the mod for quick compiling without Gradle: ./gradlew -q modPath
+tasks.register('modPath') { def p = sourceSets.main.compileClasspath + sourceSets.lattice.compileClasspath; doLast { def f = file('out/mod.cp'); f.parentFile.mkdirs(); f.text = p.files.findAll { it.name.endsWith('.jar') }.join(':') } }

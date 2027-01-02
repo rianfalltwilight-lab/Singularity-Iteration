@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "IUI",
+    "TST",
+    "IUI"
+  ],
+  "key": {
+    "U": {
+      "tag": "c:circuits/ultimate"
+    },
+    "T": {
+      "item": "mio_icif:fusion/block_fusion_toroidal_coil"
+    },
+    "S": {
+      "item": "mio_icif:wiring/block_smes"
+    },
+    "I": {
+      "tag": "c:plates/iridium"
+    }
+  },
+  "result": {
+    "id": "si_atlas:helios_core",
+    "count": 1
+  }
+}

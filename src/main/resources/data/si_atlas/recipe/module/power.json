@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "si_atlas:wire"
+  },
+  "result": {
+    "id": "si_atlas:power",
+    "count": 8
+  }
+}

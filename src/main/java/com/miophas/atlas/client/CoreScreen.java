@@ -1,0 +1,142 @@
+// SPDX-License-Identifier: Apache-2.0
+package com.miophas.atlas.client;
+
+import com.miophas.atlas.Atlas;
+import com.miophas.atlas.engine.geom.Kind;
+import com.miophas.atlas.net.Net;
+import com.miophas.atlas.world.CoreEntity;
+import com.miophas.atlas.world.CoreMenu;
+import com.miophas.atlas.world.Plans;
+import com.miophas.atlas.world.Store;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.TreeSet;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+/** The window of a building: what it does, how its site gets on, what lies in its store and what it makes. The frame is that of the game; figures stand in sunk fields. */
+public final class CoreScreen extends AbstractContainerScreen<CoreMenu> {
+    private enum Page { RUN, SITE, STORE, MAKE }
+    private static final int INK = 0x404040, PALE = 0xE6E8EA, DIM = 0x9AA0A6, GOOD = 0x8FD19E, WARN = 0xF2B84B, BAD = 0xF07A5E, FIELD = 0xFF24272B, W = CoreMenu.WIDTH, TOP = 34, END = 142, ROWS = 4, COLS = 13;
+    private static Page page = Page.RUN; private CompoundTag seen = new CompoundTag(), plan = new CompoundTag(); private final Map<String, Long> goods = new LinkedHashMap<>(); private EditBox search, number; private String words = "", chosen = "", amount = "1"; private int scroll, sure; private List<String> found = List.of(); private static List<String> makes; private static Object from; private boolean earth; private String shape = "";
+    private final List<Runnable> tips = new ArrayList<>();
+
+    public CoreScreen(CoreMenu m, Inventory inv, Component title) { super(m, inv, title); imageWidth = W; imageHeight = CoreMenu.HEIGHT; titleLabelX = 8; titleLabelY = 6; inventoryLabelX = (W - 162) / 2; inventoryLabelY = CoreMenu.INVENTORY - 11; }
+    private CoreEntity core() { return menu.core; } private boolean factory() { return core() != null && core().work.id().equals("daedalus"); }
+    private void send(String what, long n, String text) { if (core() != null) PacketDistributor.sendToServer(new Net.Order(core().getBlockPos(), what, n, text)); }
+    private static Component t(String key, Object... with) { return Component.translatable("si_atlas." + key, with); }
+
+    /** A report came. */
+    static void hear(Net.Report r) { if (Minecraft.getInstance().screen instanceof CoreScreen s && s.core() != null && s.core().getBlockPos().equals(r.pos())) { if (r.what().equals("plan")) s.plan = r.tag(); else { s.seen = r.tag(); if (r.tag().contains("goods")) { s.goods.clear(); var g = r.tag().getCompound("goods"); g.getAllKeys().stream().sorted(Comparator.comparingLong((String k) -> -g.getLong(k))).forEach(k -> s.goods.put(k, g.getLong(k))); } var now = s.seen.getInt("layout") + "/" + s.seen.getString("job") + "/" + s.seen.getBoolean("paused") + "/" + s.seen.getBoolean("run") + "/" + s.seen.getLong("volt") + "/" + s.seen.getBoolean("whole"); if (!now.equals(s.shape)) { s.shape = now; s.rebuildWidgets(); } } } }
+
+    // ---- the buttons of each page
+    private Button button(int x, int y, int w, Component c, Runnable what) { return button(x, y, w, c, null, what); }
+    private Button button(int x, int y, int w, Component c, Component tip, Runnable what) { var b = Button.builder(c, q -> what.run()).bounds(leftPos + x, topPos + y, w, 16).build(); if (tip != null) b.setTooltip(Tooltip.create(tip)); return addRenderableWidget(b); }
+    @Override protected void init() {
+        super.init(); if (core() == null) return; if (page == Page.MAKE && !factory()) page = Page.RUN; int x = 8; for (var p : Page.values()) { if (p == Page.MAKE && !factory()) continue; var c = t("page." + p.name().toLowerCase(Locale.ROOT)); int w = Math.max(44, font.width(c) + 10); var b = button(x, 16, w, c, () -> { page = p; scroll = 0; sure = 0; rebuildWidgets(); }); b.active = p != page; x += w + 2; }
+        search = number = null; var mode = seen.getString("job"); boolean idle = mode.equals("REST") || mode.equals("DONE") || mode.isEmpty(), paused = seen.getBoolean("paused");
+        switch (page) {
+            case RUN -> { boolean on = seen.getBoolean("run"); var b = button(W - 78, END - 18, 70, t(on ? "button.stop" : "button.start"), () -> send("run", on ? 0 : 1, "")); b.active = on || seen.getBoolean("whole"); if (core().work.id().equals("helios")) button(W - 78, END - 36, 70, t("button.trip"), t("button.trip.tip"), () -> send("trip", 0, "")).active = on;
+                int i = tier(seen.getLong("volt")); button(106, END - 18, 14, Component.literal("<"), () -> send("volt", i - 1, "")).active = i > 0; button(160, END - 18, 14, Component.literal(">"), () -> send("volt", i + 1, "")).active = i < 13; }
+            case SITE -> {
+                int n = core().work.layouts().size(), l = seen.getInt("layout"); if (n > 1) { button(8, TOP, 14, Component.literal("<"), () -> send("layout", l - 1, "")).active = l > 0 && idle; button(84, TOP, 14, Component.literal(">"), () -> send("layout", l + 1, "")).active = l < n - 1 && idle; }
+                boolean out = Scenes.outlined(core().getBlockPos()); button(8, END - 18, 46, t(out ? "button.hide" : "button.show"), t("button.show.tip"), () -> { Scenes.outline(core(), !out); rebuildWidgets(); });
+                button(56, END - 18, 46, t("button.look"), t("button.look.tip"), () -> send("look", 0, "")).active = idle;
+                if (idle) { boolean done = mode.equals("DONE"); button(104, END - 18, 50, t(done ? "button.repair" : "button.build"), t(done ? "button.repair.tip" : "button.build.tip"), () -> send(done ? "repair" : "build", earth ? 1 : 0, "")); } else button(104, END - 18, 50, t(paused ? "button.go" : "button.pause"), () -> send("pause", 0, ""));
+                button(156, END - 18, 46, t("button.earth." + (earth ? "on" : "off")), t("button.earth.tip"), () -> { earth = !earth; rebuildWidgets(); }); button(204, END - 18, 44, sure > 0 ? t("button.sure").copy().withStyle(s -> s.withColor(BAD)) : t("button.remove"), t("button.remove.tip"), () -> { if (sure > 0) { sure = 0; send("remove", 0, ""); } else sure = 60; rebuildWidgets(); }).active = !mode.equals("REMOVE");
+                var z = seen.getList("zones", Tag.TAG_COMPOUND); for (int i = 0, row = 0; i < z.size() && row < 5; i++, row++) { var q = z.getCompound(i); if (!q.getBoolean("optional")) continue; int k = i; button(84, TOP + 20 + row * 13, 14, Component.literal(q.getBoolean("chosen") ? "x" : " "), t("button.zone.tip"), () -> send("zone", k, "")).setHeight(12); } }
+            case STORE -> search(8, 120);
+            case MAKE -> { search(8, 90); number = new EditBox(font, leftPos + 102, topPos + TOP, 44, 14, Component.empty()); number.setMaxLength(7); number.setValue(amount); number.setFilter(s -> s.chars().allMatch(Character::isDigit)); number.setResponder(s -> { amount = s; ask(); }); addRenderableWidget(number); button(150, TOP - 1, 46, t("button.make"), t("button.make.tip"), () -> { if (!chosen.isEmpty()) send("make", count(), chosen); }); }
+        }
+    }
+    private void search(int x, int w) { search = new EditBox(font, leftPos + x, topPos + TOP, w, 14, t("search")); search.setHint(t("search").copy().withColor(DIM)); search.setMaxLength(64); search.setValue(words); search.setResponder(s -> { words = s; scroll = 0; find(); }); addRenderableWidget(search); find(); }
+    private long count() { try { return Math.max(1, Long.parseLong(amount)); } catch (NumberFormatException e) { return 1; } } private void ask() { if (!chosen.isEmpty()) send("plan", count(), chosen); }
+    private static int tier(long v) { int i = 0; while (i < 13 && CoreEntity.voltage(i) < v) i++; return i; }
+    private boolean fits(String key) { if (words.isBlank()) return true; var w = words.toLowerCase(Locale.ROOT).trim(); return key.contains(w) || Store.item(key).getDescription().getString().toLowerCase(Locale.ROOT).contains(w); }
+    private void find() {
+        if (page != Page.MAKE) return; var mc = Minecraft.getInstance(); if (mc.level == null) return; var m = mc.level.getRecipeManager(); if (makes == null || from != m) { from = m; var all = new TreeSet<String>(); var access = mc.level.registryAccess(); m.getAllRecipesFor(RecipeType.CRAFTING).forEach(r -> { if (!r.value().isSpecial()) add(all, r.value().getResultItem(access)); }); m.getAllRecipesFor(RecipeType.SMELTING).forEach(r -> add(all, r.value().getResultItem(access))); makes = List.copyOf(all); } found = makes.stream().filter(this::fits).toList();
+    }
+    private static void add(TreeSet<String> all, ItemStack s) { if (!s.isEmpty() && s.isComponentsPatchEmpty()) all.add(Store.key(s.getItem())); }
+    @Override protected void containerTick() { if (sure > 0 && --sure == 0) rebuildWidgets(); if (page == Page.MAKE && !chosen.isEmpty() && minecraft != null && minecraft.level != null && minecraft.level.getGameTime() % 40 == 0) ask(); }
+
+    // ---- drawing
+    private void sunk(GuiGraphics g, int x, int y, int w, int h) { x += leftPos; y += topPos; g.fill(x - 1, y - 1, x + w, y + h, 0xFF373737); g.fill(x, y, x + w + 1, y + h + 1, 0xFFFFFFFF); g.fill(x, y, x + w, y + h, FIELD); }
+    private void text(GuiGraphics g, Component c, int x, int y, int colour) { g.drawString(font, c, leftPos + x, topPos + y, colour, false); } private void text(GuiGraphics g, String s, int x, int y, int colour) { g.drawString(font, s, leftPos + x, topPos + y, colour, false); }
+    private void right(GuiGraphics g, String s, int x, int y, int colour) { text(g, s, x - font.width(s), y, colour); }
+    private void bar(GuiGraphics g, int x, int y, int w, double part, int colour) { x += leftPos; y += topPos; g.fill(x, y, x + w, y + 3, 0xFF3A3F45); g.fill(x, y, x + (int) (w * Math.clamp(part, 0, 1)), y + 3, 0xFF000000 | colour); }
+    private void wrap(GuiGraphics g, Component c, int x, int y, int w, int colour, int lines) { for (var l : font.split(c, w)) { if (lines-- <= 0) return; g.drawString(font, l, leftPos + x, topPos + y, colour, false); y += 10; } }
+    static String brief(double n) { double a = Math.abs(n); if (a < 10_000) return String.format(Locale.ROOT, "%,d", (long) n); String[] u = {"k", "M", "G", "T", "P", "E"}; int i = -1; while (a >= 1000 && i < u.length - 1) { a /= 1000; n /= 1000; i++; } return String.format(Locale.ROOT, a < 10 ? "%.2f%s" : a < 100 ? "%.1f%s" : "%.0f%s", n, u[i]); }
+
+    @Override protected void renderBg(GuiGraphics g, float part, int mx, int my) {
+        int x = leftPos, y = topPos, h = imageHeight; g.fill(x + 2, y, x + W - 2, y + h, 0xFF000000); g.fill(x, y + 2, x + W, y + h - 2, 0xFF000000); g.fill(x + 1, y + 1, x + W - 1, y + h - 1, 0xFFC6C6C6); g.fill(x + 1, y + 1, x + W - 2, y + 3, 0xFFFFFFFF); g.fill(x + 1, y + 1, x + 3, y + h - 2, 0xFFFFFFFF); g.fill(x + W - 3, y + 2, x + W - 1, y + h - 1, 0xFF555555); g.fill(x + 2, y + h - 3, x + W - 1, y + h - 1, 0xFF555555);
+        for (var s : menu.slots) { int a = x + s.x, b = y + s.y; g.fill(a - 1, b - 1, a + 17, b + 17, 0xFF373737); g.fill(a, b, a + 17, b + 17, 0xFFFFFFFF); g.fill(a, b, a + 16, b + 16, 0xFF8B8B8B); } if (core() == null) return; tips.clear();
+        switch (page) { case RUN -> run(g, mx, my); case SITE -> site(g, mx, my); case STORE -> store(g, mx, my); case MAKE -> make(g, mx, my); }
+    }
+    private void run(GuiGraphics g, int mx, int my) {
+        sunk(g, 8, TOP, 92, END - TOP - 2); Figure.draw(g, core(), leftPos + 10, topPos + TOP + 2, 88, END - TOP - 6, scene()); sunk(g, 106, TOP, W - 114, END - TOP - 40); int l = 110, r = W - 12, y = TOP + 4; var phase = seen.getString("phase"); var id = core().work.id(); boolean whole = seen.getBoolean("whole");
+        text(g, whole ? t("phase." + id + "." + phase) : t("phase.unbuilt"), l, y, whole ? PALE : WARN); y += 11; var hold = seen.getString("holdup"); if (!hold.isEmpty()) { text(g, t("holdup." + hold), l, y, BAD); y += 11; } else if (seen.getDouble("open") > 0 && seen.getDouble("open") < 1) { bar(g, l, y + 2, r - l, seen.getDouble("open"), 0xC8D0D8); y += 11; }
+        double stored = seen.getLong("stored"), most = Math.max(1, seen.getLong("capacity")); text(g, t("stored"), l, y, DIM); right(g, brief(stored) + " / " + brief(most) + " EU", r, y, PALE); y += 10; bar(g, l, y, r - l, stored / most, 0xD98A3A); y += 6;
+        for (var k : List.of("made", "used", "out", "in")) { double v = seen.getDouble(k); if (v < 0.5 && (k.equals("in") || k.equals("used"))) continue; text(g, t("flow." + k), l, y, DIM); right(g, brief(v) + " EU/t", r, y, v > 0 ? PALE : DIM); y += 10; }
+        if (seen.contains("tank")) { text(g, seen.getString("liquid").isEmpty() ? t("tank.empty") : Component.translatable(seen.getString("liquid")), l, y, DIM); right(g, brief(seen.getInt("tank")) + " mB", r, y, seen.getInt("tank") > 0 ? PALE : BAD); }
+        text(g, t("voltage"), 106, END - 29, INK); var v = brief(seen.getLong("volt")) + " V"; text(g, v, 140 - font.width(v) / 2, END - 14, INK);
+    }
+    private Scene scene() { return Scenes.of(core()); }
+
+    /** One sentence: what to do next. */
+    private Component advice() {
+        var mode = seen.getString("job"); var why = seen.getString("why"); if (seen.getBoolean("paused")) return t("next.paused"); if (!leftEmpty()) return t("next.room");
+        if (mode.equals("BUILD") || mode.equals("CLEAR") || mode.equals("REMOVE")) { if (why.startsWith("goods:")) { var k = key(why.substring(6)); return t("next.goods", Store.item(k).getDescription(), lacks(k)); } if (why.equals("power") || why.equals("full")) return t("next." + why); if (!why.isEmpty()) return t("next.at." + why, where()); return t("next.now." + mode.toLowerCase(Locale.ROOT)); }
+        if (mode.equals("SURVEY")) return t("next.survey"); var s = seen.getIntArray("survey"); if (seen.getBoolean("whole")) return seen.getBoolean("run") ? t("next.runs") : t("next.start"); if (mode.equals("DONE")) return t("next.repair"); if (s.length < 7) return t("next.look"); if (s[4] > 0) return t("next.foreign", s[4]); if (s[6] > 0) return t("next.denied", s[6]); if (s[5] > 0) return t("next.away"); if (s[3] > 0 && !earth) return t("next.earth", s[3]); var b = seen.getCompound("bill"); for (var k : b.getAllKeys()) if (lacks(k) > 0) return t("next.goods", Store.item(k).getDescription(), lacks(k)); return t("next.build");
+    }
+    private boolean leftEmpty() { return seen.getLong("total") < Math.max(1, seen.getLong("limit")); } private static String key(String k) { return k.indexOf(':') < 0 ? Atlas.ID + ":" + k : k; } private long lacks(String k) { return Math.max(0, seen.getCompound("bill").getLong(k) - goods.getOrDefault(k, 0L)); }
+    private Component where() { var w = seen.getIntArray("where"); return Component.literal(w.length == 3 ? w[0] + " " + w[1] + " " + w[2] : ""); }
+    private void site(GuiGraphics g, int mx, int my) {
+        int n = core().work.layouts().size(); var name = n > 1 ? t("layout." + core().work.id() + "." + core().work.layouts().get(seen.getInt("layout"))) : t("layout.only"); text(g, name, n > 1 ? 53 - font.width(name) / 2 : 8, TOP + 4, INK);
+        var z = seen.getList("zones", Tag.TAG_COMPOUND); for (int i = 0; i < Math.min(5, z.size()); i++) { var q = z.getCompound(i); int y = TOP + 21 + i * 13; var id = q.getString("id"); int slash = id.indexOf('/'); text(g, slash < 0 ? t("zone." + id) : t("zone." + id.substring(0, slash), Integer.parseInt(id.substring(slash + 1)) + 1), 8, y, INK); bar(g, 8, y + 8, 72, q.getDouble("good"), q.getDouble("good") >= 1 ? 0x5FA36E : 0xD98A3A); }
+        sunk(g, 104, TOP, W - 112, 46); wrap(g, advice(), 107, TOP + 3, W - 118, PALE, 3); var mode = seen.getString("job"); if (!mode.isEmpty() && !mode.equals("REST")) { bar(g, 107, TOP + 39, W - 118, seen.getDouble("done"), 0xD98A3A); }
+        var gs = scene(); if (gs != null && gs.ghost.on) { var s = t("outline", gs.ghost.missing, gs.ghost.wrong); text(g, s, 107, TOP + 29, gs.ghost.wrong > 0 ? BAD : DIM); }
+        // what the site needs, and how much of it lies in the store
+        var b = seen.getCompound("bill"); int i = 0; for (var k : b.getAllKeys().stream().sorted(Comparator.comparingLong((String k) -> -b.getLong(k))).toList()) { if (i >= 8) break; int x = 104 + i % 8 * 18, y = TOP + 52; cell(g, k, goods.getOrDefault(k, 0L), x, y, mx, my, lacks(k) == 0 || seen.getBoolean("whole") ? GOOD : WARN, t("bill", String.format("%,d", goods.getOrDefault(k, 0L)), String.format("%,d", b.getLong(k)))); i++; }
+        text(g, t("bill.title"), 104, TOP + 74, INK);
+    }
+    private void cell(GuiGraphics g, String k, long n, int x, int y, int mx, int my, int colour, Component more) {
+        int a = leftPos + x, b = topPos + y; var s = new ItemStack(Store.item(k)); g.fill(a - 1, b - 1, a + 17, b + 17, 0xFF373737); g.fill(a, b, a + 17, b + 17, 0xFFFFFFFF); g.fill(a, b, a + 16, b + 16, 0xFF8B8B8B); g.renderItem(s, a, b); var c = n == 0 && colour != WARN ? "" : brief(n); if (!c.isEmpty()) { var p = g.pose(); p.pushPose(); p.translate(a + 16, b + 16, 200); p.scale(0.6f, 0.6f, 1); g.drawString(font, c, -font.width(c), -8, 0xFF000000 | colour, true); p.popPose(); }
+        if (mx >= a && my >= b && mx < a + 16 && my < b + 16) { renderSlotHighlight(g, a, b, 0); tips.add(() -> { var l = new ArrayList<>(getTooltipFromItem(Minecraft.getInstance(), s)); if (more != null) l.add(more.copy().withColor(DIM)); g.renderComponentTooltip(font, l, mx, my); }); }
+    }
+    private List<String> stored() { return goods.keySet().stream().filter(this::fits).toList(); }
+    private void store(GuiGraphics g, int mx, int my) { right(g, brief(seen.getLong("total")) + " / " + brief(seen.getLong("limit")), W - 10, TOP + 3, INK); var l = stored(); for (int i = 0; i < COLS * ROWS + COLS; i++) { int k = i + scroll * COLS; if (k >= l.size()) break; cell(g, l.get(k), goods.get(l.get(k)), 11 + i % COLS * 18, TOP + 19 + i / COLS * 18, mx, my, 0xFFFFFF, Component.literal(String.format("%,d", goods.get(l.get(k))))); } if (l.isEmpty()) wrap(g, t("store.empty"), 11, TOP + 24, W - 24, INK, 3); }
+    private void make(GuiGraphics g, int mx, int my) {
+        for (int i = 0; i < COLS * 2; i++) { int k = i + scroll * COLS; if (k >= found.size()) break; cell(g, found.get(k), goods.getOrDefault(found.get(k), 0L), 11 + i % COLS * 18, TOP + 18 + i / COLS * 18, mx, my, found.get(k).equals(chosen) ? WARN : 0xFFFFFF, null); if (found.get(k).equals(chosen)) g.renderOutline(leftPos + 10 + i % COLS * 18, topPos + TOP + 17 + i / COLS * 18, 18, 18, 0xFFD98A3A); }
+        sunk(g, 8, TOP + 56, 118, END - TOP - 58); sunk(g, 130, TOP + 56, W - 138, END - TOP - 58); int y = TOP + 59; if (chosen.isEmpty() || !plan.getString("item").equals(chosen)) wrap(g, t("make.choose"), 11, y, 112, DIM, 4); else { boolean ok = plan.getBoolean("ready"); text(g, plan.getBoolean("large") ? t("make.large") : t(plan.getBoolean("begun") ? "make.begun" : ok ? "make.ready" : "make.missing"), 11, y, ok ? GOOD : WARN); y += 11;
+            if (ok) { text(g, t("make.cost", brief(plan.getDouble("eu")), plan.getInt("steps")), 11, y, DIM); } var m = plan.getCompound(ok ? "takes" : "missing"); int i = 0; for (var k : m.getAllKeys()) { if (i >= 6) break; cell(g, k, m.getLong(k), 12 + i++ * 18, TOP + 84, mx, my, ok ? 0xFFFFFF : WARN, null); } }
+        var o = seen.getList("orders", Tag.TAG_COMPOUND); if (o.isEmpty()) wrap(g, t("make.none"), 133, TOP + 59, W - 144, DIM, 3); for (int i = 0; i < Math.min(4, o.size()); i++) { var q = o.getCompound(i); int a = TOP + 58 + i * 12; text(g, clip(Store.item(q.getString("item")).getDescription().getString(), 66), 133, a, PALE); right(g, brief(q.getLong("count")), W - 24, a, DIM); text(g, "x", W - 18, a, BAD); bar(g, 133, a + 8, W - 158, q.getDouble("done"), 0xD98A3A); }
+    }
+    private String clip(String s, int w) { return font.width(s) <= w ? s : font.plainSubstrByWidth(s, w - 6) + "…"; }
+    @Override public void render(GuiGraphics g, int mx, int my, float part) { super.render(g, mx, my, part); renderTooltip(g, mx, my); tips.forEach(Runnable::run); }
+
+    // ---- hands
+    private int at(double mx, double my, int top, int rows) { int x = (int) mx - leftPos - 11, y = (int) my - topPos - top; return x < 0 || y < 0 || x >= COLS * 18 || y >= rows * 18 ? -1 : x / 18 + (y / 18 + scroll) * COLS; }
+    @Override public boolean mouseClicked(double mx, double my, int b) {
+        if (page == Page.STORE) { int i = at(mx, my, TOP + 19, ROWS + 1); var l = stored(); if (i >= 0 && i < l.size()) { send("take", b == 1 ? 1 : 64, l.get(i)); return true; } }
+        if (page == Page.MAKE) { int i = at(mx, my, TOP + 18, 2); if (i >= 0 && i < found.size()) { chosen = found.get(i); plan = new CompoundTag(); ask(); return true; } var o = seen.getList("orders", Tag.TAG_COMPOUND); int k = ((int) my - topPos - TOP - 58) / 12; if (mx >= leftPos + W - 20 && mx < leftPos + W - 10 && my >= topPos + TOP + 58 && k < Math.min(4, o.size())) { send("cancel", o.getCompound(k).getInt("id"), ""); return true; } }
+        if (search != null && !search.isMouseOver(mx, my)) search.setFocused(false); return super.mouseClicked(mx, my, b);
+    }
+    @Override public boolean mouseScrolled(double mx, double my, double dx, double dy) { int n = page == Page.STORE ? stored().size() : page == Page.MAKE ? found.size() : 0, rows = page == Page.STORE ? ROWS + 1 : 2; scroll = Math.clamp(scroll - (int) Math.signum(dy), 0, Math.max(0, (n + COLS - 1) / COLS - rows)); return true; }
+    @Override public boolean keyPressed(int key, int scan, int mods) { for (AbstractWidget w : new AbstractWidget[]{search, number}) if (w != null && w.isFocused() && key != 256) { w.keyPressed(key, scan, mods); return true; } return super.keyPressed(key, scan, mods); }
+}
