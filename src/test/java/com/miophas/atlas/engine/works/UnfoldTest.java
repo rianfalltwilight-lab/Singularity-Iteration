@@ -62,4 +62,12 @@ class UnfoldTest {
     @Test void itGoesBackToTheSameBlocksFromAnywhere() { forAll((w, l) -> {
         var d = w.draw(l); Pose a = new Pose(d), b = new Pose(d); var r = new Random(4); double at = 0, end = w.unfold(l); int way = 1; for (int t = 0; t < 600; t++) { if (r.nextInt(40) == 0) way = -way; at = Math.clamp(at + way * 0.05, 0, end); w.pose(l, view(w, l, at), a); } for (; at > 0; at = Math.max(0, at - 0.05)) w.pose(l, view(w, l, at), a); w.pose(l, view(w, l, 0), a); w.pose(l, view(w, l, 0), b); a.solve(); b.solve();
         for (var j : d.joints) assertTrue(a.place(j.index()).equals(b.place(j.index()), 1e-6f), w.id() + ": " + j.id()); }); }
+
+    /** A capsule on its whole way, up and down: through the gate, between the coils, past the other one. */
+    @Test void capsulesMeetNothing() {
+        var w = Works.of("hermes"); var d = w.draw(0); var grid = d.grid(false); var v = view(w, 0, w.unfold(0)); java.util.function.BiConsumer<Double, Double> look = (a, b) -> { v.value[1] = (float) (double) a; v.value[4] = (float) (double) b; var p = new Pose(d); w.pose(0, v, p); var all = boxes(d, p).stream().filter(x -> !x.sleeve).toList();
+            for (var x : all) { if (!d.joints.get(x.joint).id().startsWith("pod") || x.half[0].length() < 0.01f) continue; for (int cx = (int) Math.floor(x.lo[0] + SLACK); cx < x.hi[0] - SLACK; cx++) for (int cy = (int) Math.floor(x.lo[1] + SLACK); cy < x.hi[1] - SLACK; cy++) for (int cz = (int) Math.floor(x.lo[2] + SLACK); cz < x.hi[2] - SLACK; cz++) if (grid.at(cx, cy, cz) >= 0) assertTrue(x.meets(Box.cell(cx, cy, cz)) <= 0, "capsules at " + a + " and " + b + ": a block at " + cx + " " + cy + " " + cz);
+                for (var y : all) if (y.joint != x.joint && y.half[0].length() > 0.01f) assertTrue(x.meets(y) <= 0, "capsules at " + a + " and " + b + ": " + d.joints.get(y.joint).id()); } };
+        for (double q = 0; q <= 1; q += 0.02) { look.accept(1 + q, 0.0); look.accept(2 + q, 0.0); look.accept(3.0, q); look.accept(1 - q, -1.0); look.accept(0.0, -1 - q); look.accept(0.0, -2 - q); }
+    }
 }

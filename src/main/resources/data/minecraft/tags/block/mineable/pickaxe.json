@@ -24,6 +24,9 @@
     "si_atlas:daedalus_core",
     "si_atlas:hyperion_core",
     "si_atlas:helios_core",
+    "si_atlas:vulcan_core",
+    "si_atlas:hermes_core",
+    "si_atlas:tethys_core",
     "si_atlas:power_battery"
   ]
 }

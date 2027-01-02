@@ -24,4 +24,10 @@ public interface Site {
     /** The way to the sun (x east, y up) and how much of its light arrives, 0 to 1. */
     default float[] sun() { return new float[]{0, 1, 0}; }
     default double daylight() { return 1; }
+    /** The network of a freight station; null for everything else. */
+    default Freight freight() { return null; }
+    /** EU a tick that rain and a river bring into a high basin. */
+    default double inflow() { return 0; }
+    /** How hot the rock is under this place: 1 is plain ground, more with lava under it. */
+    default double ground() { return 1; }
 }

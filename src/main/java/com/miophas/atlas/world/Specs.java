@@ -24,6 +24,9 @@ public record Specs(long capacity, long give, long take, long packet, boolean st
             case "prometheus" -> new Specs(100_000_000, 0, 131_072, 8_192, false, 0, 262_144);
             case "daedalus" -> new Specs(100_000_000, 0, 2_097_152, 8_192, false, 0, 4_194_304);
             case "hyperion" -> new Specs(200_000_000, 0, 2_097_152, 32_768, false, 0, 65_536);
+            case "vulcan" -> new Specs(20_000_000, 131_072, 0, 8_192, false, 0, 4_096);
+            case "hermes" -> new Specs(20_000_000, 0, 262_144, 8_192, false, 0, 1_048_576);
+            case "tethys" -> new Specs(100_000_000_000L, 1_048_576, 1_048_576, 8_192, true, 0, 16_384);
             case "helios" -> new Specs(1_000_000_000_000L, 268_435_456, 268_435_456, 2_097_152, false, 0, 65_536);
             default -> new Specs(SITE, 0, SITE_TAKE, 2_048, false, 0, 4_096);
         };
@@ -31,7 +34,7 @@ public record Specs(long capacity, long give, long take, long packet, boolean st
     /** Machines of the main mod that are set into a section when its building begins. They come back when it is taken down. */
     public static Map<String, Integer> parts(String work, String zone) {
         return switch (work + "/" + zone) {
-            case "combine/core", "garden/core", "prometheus/core" -> Map.of(HULL, 4); case "daedalus/core" -> Map.of(HULL, 8);
+            case "combine/core", "garden/core", "prometheus/core", "vulcan/core", "tethys/core" -> Map.of(HULL, 4); case "daedalus/core", "hermes/core" -> Map.of(HULL, 8);
             case "hyperion/core" -> Map.of(HULL, 8, "mio_icif:fusion/block_fusion_toroidal_coil", 8, "mio_icif:wiring/cable/block_superconducting_cable", 64);
             case "helios/core" -> Map.of("mio_icif:fusion/block_fusion_toroidal_coil", 16, "mio_icif:wiring/block_smes", 4); case "helios/arms" -> Map.of("mio_icif:wiring/cable/block_superconducting_cable", 64);
             default -> zone.startsWith("hall") ? Map.of(HULL, 8) : Map.of();

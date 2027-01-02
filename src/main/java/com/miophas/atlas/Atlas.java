@@ -82,7 +82,7 @@ public final class Atlas {
         // the lattice view came with 0.1.11.482; an older main mod simply has none
         try { Class.forName("com.miophas.singularity_iteration.core.api.lattice.LatticeRegistry", false, getClass().getClassLoader()); Class.forName("com.miophas.atlas.lattice.Sight").getMethod("begin").invoke(null); }
         catch (ClassNotFoundException e) { com.mojang.logging.LogUtils.getLogger().debug("No lattice view in this version of the main mod"); } catch (ReflectiveOperationException | LinkageError e) { com.mojang.logging.LogUtils.getLogger().warn("The lattice view could not be told about Atlas", e); }
-        BLOCKS.register(bus); ITEMS.register(bus); ENTITIES.register(bus); MENUS.register(bus); TABS.register(bus); RECIPES.register(bus); READERS.register(bus); bus.addListener(Net::register);
+        BLOCKS.register(bus); ITEMS.register(bus); ENTITIES.register(bus); MENUS.register(bus); TABS.register(bus); RECIPES.register(bus); READERS.register(bus); bus.addListener(Net::register); com.miophas.atlas.world.Cores.begin();
         bus.addListener((RegisterCapabilitiesEvent e) -> {
             CoreCapabilityRegistration.registerComponent(e, POWER_ENTITY.get()); CoreCapabilityRegistration.registerComponent(e, PISTON_ENTITY.get());
             e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PISTON_ENTITY.get(), (t, side) -> t.slot); e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CORE_ENTITY.get(), (t, side) -> t.store);

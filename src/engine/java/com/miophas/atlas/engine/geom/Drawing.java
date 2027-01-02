@@ -28,7 +28,7 @@ public final class Drawing {
     /** Many of the same: {@code quads} stand in the frame of {@code joint}, and that frame once at each place. {@code aimed}: turned about the joint {@code pivot} towards the point {@code t} and the sun. */
     public record Swarm(String id, int zone, Quads quads, float[] places, float tx, float ty, float tz, int joint, int pivot, boolean aimed) { public int size() { return places.length / 3; } }
 
-    /** A space that must be free of ground. */
+    /** A space that must be free of ground, both ends included. What lies under y = 0 is dug out, so a shaft has a room of its own. */
     public record Room(int x0, int y0, int z0, int x1, int y1, int z1) { }
 
     public final List<Zone> zones; public final List<Joint> joints; public final List<Spot> spots; public final List<Room> rooms; public final List<Swarm> swarms;

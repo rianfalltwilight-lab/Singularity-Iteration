@@ -20,6 +20,9 @@ final class Bench implements Site {
     @Override public boolean zone(String id) { return !missing.contains(id); }
     @Override public double take(String s, double n) { return n; }
     @Override public double give(String s, double n) { return n; }
+    /** A station that first sends and then receives, in turn. */
+    private boolean turn; private int since; private final com.miophas.atlas.engine.plant.Freight freight = new com.miophas.atlas.engine.plant.Freight() { @Override public double price() { return turn ? 0 : 1e6; } @Override public void launched() { turn = true; } @Override public boolean arriving() { return turn && ++since > 30; } @Override public double landed() { turn = false; since = 0; return 3e5; } @Override public boolean sky() { return true; } };
+    @Override public com.miophas.atlas.engine.plant.Freight freight() { return freight; }
     @Override public float[] sun() { return sun; }
     @Override public double daylight() { return light; }
 }

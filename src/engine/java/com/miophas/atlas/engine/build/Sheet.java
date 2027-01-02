@@ -28,7 +28,7 @@ public final class Sheet {
         for (var zone : d.zones) { int from = at; var c = zone.cells();
             for (int i = 0; i < c.size(); i++) { if (c.x[i] == skipX && c.y[i] == skipY && c.z[i] == skipZ) continue; x[at] = (short) c.x[i]; y[at] = (short) c.y[i]; z[at] = (short) c.z[i]; what[at] = what(c.kind[i], c.form[i]); good[at] = (byte) c.kind(i).good.ordinal(); amount[at++] = (short) c.kind(i).amount(); }
             sections.add(new Section(zone.id(), from, at, zone.needs(), zone.optional(), parts.apply(zone.id()))); }
-        var rooms = new ArrayList<Box>(); for (var r : d.rooms) rooms.add(new Box(r.x0(), r.y0(), r.z0(), r.x1(), r.y1(), r.z1()));
+        var rooms = new ArrayList<Box>(); for (var r : d.rooms) rooms.add(new Box(r.x0(), r.y0(), r.z0(), r.x1() + 1, r.y1() + 1, r.z1() + 1));
         return new Sheet(sections, rooms, Arrays.copyOf(x, at), Arrays.copyOf(y, at), Arrays.copyOf(z, at), Arrays.copyOf(what, at), Arrays.copyOf(good, at), Arrays.copyOf(amount, at), Arrays.stream(Good.values()).map(Good::id).toList(), Good.UNIT);
     }
 

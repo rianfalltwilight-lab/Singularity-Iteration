@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CAC",
+    "RHR",
+    "CMC"
+  ],
+  "key": {
+    "A": {
+      "tag": "c:circuits/advanced"
+    },
+    "M": {
+      "item": "mio_icif:resource/item_motor"
+    },
+    "H": {
+      "item": "mio_icif:producer/block_machine_hull_advanced"
+    },
+    "C": {
+      "tag": "c:plates/carbon"
+    },
+    "R": {
+      "item": "minecraft:powered_rail"
+    }
+  },
+  "result": {
+    "id": "si_atlas:hermes_core",
+    "count": 1
+  }
+}

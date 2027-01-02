@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CAC",
+    "GHM",
+    "DAD"
+  ],
+  "key": {
+    "A": {
+      "tag": "c:circuits/advanced"
+    },
+    "M": {
+      "item": "mio_icif:resource/item_motor"
+    },
+    "H": {
+      "item": "mio_icif:producer/block_machine_hull_advanced"
+    },
+    "C": {
+      "tag": "c:plates/carbon"
+    },
+    "G": {
+      "item": "minecraft:magma_block"
+    },
+    "D": {
+      "item": "mio_icif:resource/item_drill_bit"
+    }
+  },
+  "result": {
+    "id": "si_atlas:vulcan_core",
+    "count": 1
+  }
+}

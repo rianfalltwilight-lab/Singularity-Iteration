@@ -25,6 +25,8 @@ public final class Store implements IItemHandler, Shop.Store {
     public String key(int slot) { return slot < keys.size() ? keys.get(slot) : ""; }
 
     public long add(String key, long n) { long in = Math.clamp(limit - total, 0, n); if (in > 0) { if (all.merge(key, in, Long::sum) == in) keys.add(key); total += in; touch(); } return in; }
+    /** Takes all of it, also beyond the limit: for goods that have no other place to be. */
+    public void force(String key, long n) { if (n <= 0) return; if (all.merge(key, n, Long::sum) == n) keys.add(key); total += n; touch(); }
     public long remove(String key, long n) { long had = all.getOrDefault(key, 0L), out = Math.min(had, n); if (out > 0) { if (out == had) { all.remove(key); keys.remove(key); } else all.put(key, had - out); total -= out; touch(); } return out; }
     private void touch() { version++; changed.run(); }
 

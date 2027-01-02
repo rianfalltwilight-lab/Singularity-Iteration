@@ -28,6 +28,9 @@ piston|自由活塞发电机|Free-piston generator|フリーピストン発電�
 array_core|驱动阵列核心|Drive array core|駆動アレイの中枢|Ядро приводной батареи
 combine_core|联合循环电站核心|Combined cycle core|複合発電所の中枢|Ядро парогазовой станции
 garden_core|葵园核心|Sunflower field core|ひまわり園の中枢|Ядро солнечного поля
+vulcan_core|伏尔甘地热电站核心|VULCAN geothermal core|ウルカヌス地熱発電所の中枢|Ядро геотермальной станции «Вулкан»
+tethys_core|忒堤斯抽水蓄能核心|TETHYS pumped storage core|テテュス揚水発電所の中枢|Ядро ГАЭС «Тефида»
+hermes_core|赫尔墨斯货运站核心|HERMES freight core|ヘルメス貨物駅の中枢|Ядро грузовой станции «Гермес»
 pillar_core|擎天柱核心|Gravity tower core|重力塔の中枢|Ядро гравитационной башни
 prometheus_core|普罗米修斯深钻核心|PROMETHEUS drill core|プロメテウス深掘機の中枢|Ядро буровой «Прометей»
 hyperion_core|许珀里翁加速器核心|HYPERION accelerator core|ヒュペリオン加速器の中枢|Ядро ускорителя «Гиперион»
@@ -39,6 +42,9 @@ name.piston|自由活塞发电机|Free-piston generator|フリーピストン発
 name.array|驱动阵列|Drive array|駆動アレイ|Приводная батарея
 name.combine|联合循环电站|Combined cycle plant|複合発電所|Парогазовая станция
 name.garden|葵园|Sunflower field|ひまわり園|Солнечное поле
+name.vulcan|伏尔甘地热电站|VULCAN geothermal plant|ウルカヌス地熱発電所|Геотермальная станция «Вулкан»
+name.tethys|忒堤斯抽水蓄能电站|TETHYS pumped storage|テテュス揚水発電所|ГАЭС «Тефида»
+name.hermes|赫尔墨斯货运站|HERMES freight station|ヘルメス貨物駅|Грузовая станция «Гермес»
 name.pillar|擎天柱|Gravity tower|重力塔|Гравитационная башня
 name.prometheus|普罗米修斯深层钻机|PROMETHEUS deep drill|プロメテウス深掘機|Глубинная буровая «Прометей»
 name.hyperion|许珀里翁粒子加速器|HYPERION accelerator|ヒュペリオン粒子加速器|Ускоритель «Гиперион»
@@ -47,6 +53,9 @@ name.helios|赫利俄斯人造恒星|HELIOS artificial star|ヘリオス人工�
 work.array|一排飞轮。把电变成转动存起来，要用时马上还回来。|A row of flywheels. It stores energy as rotation and gives it back at once.|フライホイールの列。電力を回転として蓄え、すぐに返す。|Ряд маховиков. Запасает энергию вращением и сразу отдаёт её.
 work.combine|燃气轮机在前，余热再推动汽轮机。同样的燃料能多发一倍的电。以后可以再加一条燃机线。|A gas turbine first, then a steam turbine on its waste heat. It makes twice the energy from the same fuel.|ガスタービンの排熱で蒸気タービンも回す。同じ燃料で二倍の電力。|Газовая турбина, а на её тепле паровая. Вдвое больше энергии из того же топлива.
 work.garden|镜子跟着太阳转，把光送到塔顶。白天存下的热，夜里继续发电。|Mirrors follow the sun and send its light to the tower. Heat from the day makes energy at night.|鏡が太陽を追い、光を塔の頂へ送る。昼の熱で夜も発電する。|Зеркала следят за солнцем и шлют свет на башню. Дневное тепло даёт энергию ночью.
+work.vulcan|从很深的热岩里取热发电，不烧燃料，日夜不停。抽得太快岩石会变凉，要等它慢慢热回来。底下岩浆越多越好。|It takes heat from deep rock and burns no fuel. Rock that gives too much cools and needs time. Lava below makes it better.|深い熱い岩から熱を取って発電する。燃料は不要。取りすぎると岩が冷え、回復に時間がかかる。下に溶岩が多いほど良い。|Берёт тепло глубоких пород и не жжёт топлива. Если брать слишком быстро, порода остывает и греется медленно. Чем больше лавы внизу, тем лучше.
+work.tethys|把水抽到高处存电，放下来发电。水面多高就存了多少。雨水和山上的溪流会白白送电。|It pumps water up to store energy and lets it down to give energy back. The level shows the charge. Rain and brooks add energy for nothing.|水を汲み上げて蓄電し、落として発電する。水位が蓄電量を示す。雨と沢の水は無料の電力になる。|Качает воду наверх, запасая энергию, и спускает, отдавая её. Уровень воды показывает запас. Дождь и ручьи дают энергию даром.
+work.hermes|用电磁线圈把货舱射上天，由另一座站接住。写明想要什么，有余货的站会自己送来。|Coils throw a capsule into the sky and another station catches it. Say what you want; stations with goods to spare send it.|コイルで貨物カプセルを空へ打ち上げ、別の駅が受け止める。欲しい物を書けば、余っている駅が送ってくる。|Катушки бросают капсулу в небо, а другая станция ловит её. Укажите, что нужно: станции с излишком пришлют сами.
 work.pillar|把很重的配重提上去存电，放下来发电。存多久都不会漏。|It lifts a great mass to store energy and lowers it to give energy back. Nothing leaks.|重い錘を持ち上げて蓄電し、下ろして発電する。漏れはない。|Поднимает огромный груз, запасая энергию, и опускает, отдавая её. Без потерь при хранении.
 work.prometheus|向很深的地方钻，不挖坏地面。用电把矿石送上来。|It drills very deep and leaves the ground whole. It uses energy and brings up ore.|地表を壊さずに深く掘る。電力を使い、鉱石を上げる。|Бурит очень глубоко, не разрушая поверхность. Тратит энергию, поднимает руду.
 work.hyperion|把粒子加速到很高的能量，再打到靶上。靶里的原子核会变成另一种元素。|It speeds up particles and lets them hit a target. The nuclei in the target become another element.|粒子を加速して標的に当てる。標的の原子核は別の元素になる。|Разгоняет частицы и бьёт ими по мишени. Ядра мишени становятся другим элементом.
@@ -84,6 +93,7 @@ page.run|概况|Status|概況|Обзор
 page.site|施工|Site|施工|Стройка
 page.store|仓储|Store|倉庫|Склад
 page.make|制造|Make|製造|Заказы
+page.want|货运|Freight|貨物|Грузы
 button.start|启动|Start|起動|Пуск
 button.stop|停机|Stop|停止|Стоп
 button.trip|紧急熄灭|Trip|緊急消火|Аварийно
@@ -108,6 +118,8 @@ button.remove.tip|拆掉建筑，材料全部退回仓储|Takes the building dow
 button.zone.tip|选择要不要建这个分区|Choose whether to build this section|この区画を建てるか選ぶ|Выберите, строить ли эту секцию
 button.make|下单|Order|注文|Заказать
 button.make.tip|材料够就开始制造|Starts when all goods are there|資材が足りれば製造を始める|Начнёт, если материалов хватает
+button.want|想要|Want|要求|Нужно
+button.want.tip|这座站里至少要有这么多。别的站会一直补到这个数。|This station shall have so many. The others keep it at that number.|この駅に置いておきたい数。他の駅が補充し続ける。|Сколько должно быть на этой станции. Другие будут пополнять запас.
 search|搜索|Search|検索|Поиск
 phase.unbuilt|还没建好|Not yet whole|未完成|Ещё не построено
 phase.array.rest|已收拢|Folded|格納中|Сложен
@@ -125,6 +137,24 @@ phase.garden.aim|镜子正在对准太阳|Mirrors turn to the sun|鏡を太陽�
 phase.garden.track|追日发电|Follows the sun|太陽を追尾|Следит за солнцем
 phase.garden.store|用存下的热发电|Runs on stored heat|蓄熱で発電|Работает на запасе тепла
 phase.garden.night|夜间待机|Waits for the sun|夜間待機|Ждёт солнца
+phase.vulcan.rest|停机|At rest|停止|Стоит
+phase.vulcan.warm|暖机升速|Warms up|暖機中|Прогревается
+phase.vulcan.run|地热发电|Runs on the heat of the rock|地熱で発電|Работает на тепле недр
+phase.vulcan.cool|减速停机|Slows down|減速中|Останавливается
+phase.tethys.hold|水位不变|The water stands still|水位は一定|Уровень не меняется
+phase.tethys.lift|抽水蓄能|Pumps water up|揚水中|Качает воду вверх
+phase.tethys.fall|放水发电|Lets water down|放水して発電|Спускает воду
+phase.tethys.rain|天然来水|Water comes in by itself|自然の流入|Вода прибывает сама
+phase.hermes.rest|停机|At rest|停止|Стоит
+phase.hermes.idle|等待货物|Waits for goods|貨物待ち|Ждёт груза
+phase.hermes.load|货舱进塔|The capsule rolls in|カプセルを塔へ|Капсула въезжает
+phase.hermes.charge|线圈充电|The coils charge|コイルを充電|Катушки заряжаются
+phase.hermes.launch|发射|Launch|発射|Запуск
+phase.hermes.reload|换上备用舱|The next capsule comes up|次のカプセルを準備|Подаётся новая капсула
+phase.hermes.clear|腾出位置|Makes room|場所を空ける|Освобождает место
+phase.hermes.catch|接住货舱|Catches a capsule|カプセルを受け止める|Ловит капсулу
+phase.hermes.dock|货舱入库|The capsule rolls home|カプセルを入庫|Капсула въезжает в зал
+phase.hermes.unload|取消发射|Called off|発射中止|Запуск отменён
 phase.pillar.hold|配重锁定|Mass locked|錘を固定|Груз зафиксирован
 phase.pillar.lift|提升配重|Lifts the mass|錘を上げている|Поднимает груз
 phase.pillar.fall|配重下降发电|Lowers the mass|錘を下ろして発電|Опускает груз
@@ -156,6 +186,12 @@ holdup.water|冷却水不够|Not enough water|冷却水不足|Не хватае�
 holdup.water.hint|从货物端口送入水|Send water in through a goods port|物資ポートから水を入れる|Подайте воду через грузовой порт
 holdup.target|没有可用的靶材|No target|標的がない|Нет мишени
 holdup.target.hint|把靶材送进货物端口，例如铅锭|Send a target in through a goods port, for example lead ingots|物資ポートから標的を入れる（例：鉛インゴット）|Подайте мишень через грузовой порт, например свинцовые слитки
+holdup.rock|岩石变凉了|The rock has cooled|岩が冷えた|Порода остыла
+holdup.rock.hint|少用一些电，让岩石慢慢热回来|Use less energy for a while; the rock warms up again|使用を減らすと岩は再び温まる|Берите меньше энергии, и порода снова нагреется
+holdup.ground|地下没有热量|No heat below|地下に熱がない|Внизу нет тепла
+holdup.ground.hint|换一个底下有岩浆的地方|Build where there is lava below|下に溶岩のある場所に建てる|Стройте там, где внизу есть лава
+holdup.sky|塔顶上方被挡住了|The sky over the tower is blocked|塔の上空が塞がっている|Небо над башней закрыто
+holdup.sky.hint|拆掉塔口正上方的方块|Take away the blocks right above the tower|塔の真上のブロックを取り除く|Уберите блоки прямо над башней
 phase.hyperion.rest|停机|At rest|停止|Стоит
 phase.hyperion.cool|磁体降温|Magnets cool down|磁石を冷却|Магниты охлаждаются
 phase.hyperion.fill|注入粒子|Lets particles in|粒子を入射|Впуск частиц
@@ -227,6 +263,18 @@ make.ready|材料齐全|All goods are there|資材は揃っている|Всё ес
 make.missing|还缺这些|Still missing|不足している物|Не хватает
 make.cost|%s EU · %s 道工序|%s EU · %s steps|%s EU · %s 工程|%s EU · шагов: %s
 make.none|没有订单|No orders|注文なし|Заказов нет
+want.none|还没写想要什么。这座站会把多余的货送给别的站。|Nothing is wanted here. This station sends what it has to spare.|要求はまだない。余った物は他の駅へ送る。|Здесь ничего не нужно. Станция отправляет свои излишки.
+want.choose|点一种货物，填数量，再按“想要”。|Choose an item, type a number and press "Want".|品物を選び、数を入れて「要求」を押す。|Выберите предмет, введите число и нажмите «Нужно».
+want.alone|附近没有你的第二座货运站。再建一座并启动它。|No second station of yours is loaded. Build one more and start it.|読み込まれた駅が他にない。もう一つ建てて起動する。|Второй вашей станции нет поблизости. Постройте и запустите ещё одну.
+want.net|%s 座站|Stations: %s|駅 %s|Станций: %s
+want.air|空中：%s 舱|In the air: %s|飛行中：%s|В полёте: %s
+want.sends|准备发出|Ready to send|発送準備|К отправке
+want.here|这里有 %s|Here: %s|ここに %s|Здесь: %s
+want.there|别处多 %s|Elsewhere: %s|他に余り %s|У других: %s
+want.spare|别的站多出 %s 个|%s to spare elsewhere|他の駅の余り %s|Излишек у других: %s
+rock.heat|岩石余热|Rock heat|岩の熱|Тепло пород
+rock.ground|岩石余热和这里的地温。地温越高，发的电越多。|Heat left in the rock, and how hot the ground is here. Hotter ground gives more energy.|岩に残る熱と、この場所の地温。地温が高いほど発電量が多い。|Тепло породы и то, насколько горячи здесь недра. Чем горячее, тем больше энергии.
+water.brook|雨水和溪流|Rain and brooks|雨と沢|Дождь и ручьи
 sight.phase|阶段|Phase|段階|Этап
 sight.open|展开|Unfolded|展開|Раскрытие
 sight.moves|机械正在移动|Machinery moves|機械が動いている|Механизм движется

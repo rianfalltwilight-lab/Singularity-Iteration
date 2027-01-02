@@ -9,7 +9,7 @@ import java.util.Set;
 public class Yard implements Site {
     public double stored, capacity, demand, feed; public long given, takenIn; public double delivered; public boolean more;
     public final Map<String, Double> tanks = new HashMap<>(), made = new HashMap<>(); public final Set<String> missing = new HashSet<>();
-    public double generated, consumed, sent, received; public float[] sun = {0, 1, 0}; public double light = 1;
+    public double generated, consumed, sent, received; public float[] sun = {0, 1, 0}; public double light = 1, ground = 1;
     public Yard(double stored, double capacity) { this.stored = stored; this.capacity = capacity; }
     /** What happens outside in one tick. */
     public void outside() { double in = Math.min(feed, capacity - stored); stored += in; received += in; delivered = Math.min(demand, stored); more = delivered < demand; stored -= delivered; sent += delivered; }
@@ -24,4 +24,5 @@ public class Yard implements Site {
     @Override public double give(String s, double n) { made.merge(s, n, Double::sum); return n; }
     @Override public float[] sun() { return sun; }
     @Override public double daylight() { return light; }
+    @Override public double ground() { return ground; }
 }

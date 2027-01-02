@@ -180,7 +180,16 @@ def machine():
     for y in range(0, 32, 4): p.box(0, y, 31, y, 'f4f0e6').box(0, y + 1, 31, y + 2, 'e2dccf').box(0, y + 3, 31, y + 3, 'a59d8e')
     p.save('ceramic')
     p = Pic(c='b0b8bf', seed=71).metal(0, 0, 31, 31, 'b9c1c8', 3, True, 30, -50).edge(3, 3, 28, 28, '8b949d', 'dfe4e8').box(13, 0, 18, 31, '59636e').box(14, 13, 17, 18, AMBER).save('crate')
+def water():
+    """Deep water from above: long waves that meet themselves at every edge, three tones and a few bright crests."""
+    import math
+    p = Pic(c='2f6f9e', seed=80)
+    for y in range(32):
+        for x in range(32):
+            u, v = 2 * math.pi * x / 32, 2 * math.pi * y / 32; h = math.sin(2 * v + 1.3 * math.sin(u)) + 0.6 * math.sin(u - 3 * v + 0.8 * math.sin(2 * u)) + 0.35 * math.sin(3 * u + 2 * v)
+            p.dot(x, y, '5b9fc6' if h > 1.45 else '3d80ad' if h > 0.55 else '316f9c' if h > -0.6 else '285f8a')
+    p.noise(1).save('water')
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    for f in (rims, hull, frame, base, glass, drive, coil, others, machine): f()
+    for f in (rims, hull, frame, base, glass, drive, coil, others, machine, water): f()
     print(len([f for f in os.listdir(OUT) if f.endswith('.png')]), 'textures')

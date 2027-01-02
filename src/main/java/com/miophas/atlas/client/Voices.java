@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
 final class Voices {
     /** {@code low}, {@code high}: the pitch at rest and at full. */
     private record Voice(String sound, String channel, float volume, float low, float high) { }
-    private static final Map<String, List<Voice>> ALL = Map.of(
+    private static final Map<String, List<Voice>> ALL = new java.util.HashMap<>(Map.of(
         "array", List.of(new Voice("machine.steam.rotor", "spin", 0.9f, 0.5f, 1.25f), new Voice("machine.power.winding", "level", 0.35f, 0.8f, 1)),
         "combine", List.of(new Voice("machine.steam.rotor", "gas", 1.3f, 0.5f, 1.15f), new Voice("machine.steam.rotor", "steam", 0.9f, 0.5f, 0.9f), new Voice("machine.steam.rotor", "gas2", 1.3f, 0.5f, 1.12f), new Voice("machine.boiler.fire", "flame", 1, 0.8f, 1), new Voice("machine.power.alternator", "load", 0.6f, 0.9f, 1)),
         "garden", List.of(new Voice("machine.steam.rotor", "spin", 1, 0.5f, 1.05f), new Voice("machine.boiler.water", "heat", 0.5f, 0.8f, 1)),
@@ -28,7 +28,12 @@ final class Voices {
         "prometheus", List.of(new Voice("machine.drill.deep", "turn", 1.4f, 0.6f, 0.95f), new Voice("machine.drill.motor", "drive", 0.8f, 0.7f, 1), new Voice("machine.pump.motor", "pump", 0.6f, 0.7f, 0.9f)),
         "daedalus", List.of(new Voice("machine.workshop.belt", "belt", 0.9f, 0.8f, 1), new Voice("machine.workshop.spindle", "busy0", 0.5f, 0.9f, 1.05f), new Voice("machine.workshop.plasma", "busy3", 0.5f, 0.9f, 1.05f)),
         "hyperion", List.of(new Voice("machine.fusion.magnet", "field", 1.3f, 0.7f, 1.25f), new Voice("machine.power.transfer", "power", 0.9f, 0.7f, 1.1f), new Voice("machine.steam.rotor", "wheel", 0.5f, 0.5f, 0.8f), new Voice("machine.reactor.pump", "heat", 0.6f, 0.7f, 0.9f)),
-        "helios", List.of(new Voice("machine.fusion.magnet", "field", 1.5f, 0.6f, 1), new Voice("machine.fusion.plasma", "radius", 2.5f, 0.5f, 0.8f), new Voice("machine.steam.rotor", "hall0", 1.2f, 0.5f, 1), new Voice("machine.power.transfer", "charge", 1.2f, 0.6f, 1.2f), new Voice("machine.reactor.pump", "basin", 0.8f, 0.7f, 0.9f)));
+        "helios", List.of(new Voice("machine.fusion.magnet", "field", 1.5f, 0.6f, 1), new Voice("machine.fusion.plasma", "radius", 2.5f, 0.5f, 0.8f), new Voice("machine.steam.rotor", "hall0", 1.2f, 0.5f, 1), new Voice("machine.power.transfer", "charge", 1.2f, 0.6f, 1.2f), new Voice("machine.reactor.pump", "basin", 0.8f, 0.7f, 0.9f))));
+    static {
+        ALL.put("vulcan", List.of(new Voice("machine.steam.rotor", "spin", 1, 0.5f, 1), new Voice("machine.boiler.water", "flow", 0.8f, 0.6f, 0.9f), new Voice("machine.reactor.pump", "fan", 0.5f, 0.6f, 0.8f)));
+        ALL.put("hermes", List.of(new Voice("machine.fusion.magnet", "field", 1.3f, 0.7f, 1.35f), new Voice("machine.workshop.belt", "move", 0.9f, 0.7f, 0.9f), new Voice("machine.steam.rotor", "wheel", 0.5f, 0.5f, 0.9f)));
+        ALL.put("tethys", List.of(new Voice("machine.pump.motor", "lift", 1, 0.6f, 0.9f), new Voice("machine.steam.rotor", "fall", 1, 0.5f, 0.8f), new Voice("machine.power.water", "low", 0.5f, 0.8f, 0.8f)));
+    }
 
     private final Scene scene; private final List<Loop> playing = new ArrayList<>(); private int clock; private byte way = -1; private String phase = ""; private long site = Long.MIN_VALUE; private float flash = Float.NaN;
     Voices(Scene s) { scene = s; }
@@ -43,9 +48,16 @@ final class Voices {
         float f = scene.sent("flash"); if (f < flash - 20 && f < 3) once("progress.fusion_ignition", 6, 0.7f, near()); flash = f; boolean far = near().distanceToSqr(mc.player.getEyePosition()) > 64 * 64;
         if (++clock % 10 == 0 && !far) for (var v : ALL.getOrDefault(scene.core.work.id(), List.of())) { if (scene.part(v.channel) < 0.02 || playing.stream().anyMatch(l -> l.voice == v && !l.isStopped())) continue; var s = event(v.sound); if (s == null) continue; var l = new Loop(s, v); playing.add(l); mc.getSoundManager().play(l); }
         playing.removeIf(Loop::isStopped); if (far) return; if (way >= 0 && p.way() != way) { if (p.way() == 1) once("power.warm", 2, 0.8f, near()); if (p.way() == 3) once("power.fold", 2, 0.8f, near()); } way = p.way();
-        // locks that catch, one after the other, while the machine unfolds
+        // a capsule leaves
+        if (scene.core.work.id().equals("hermes")) { int s = (int) scene.sent("phase"); if (s == 4 && state == 3) once("armory.launch", 3, 0.6f, near()); state = s; }
+        steam(mc.level); // locks that catch, one after the other, while the machine unfolds
         if (p.way() == 2 && p.to() != 0 && clock % 14 == 0) once("armory.latch", 1.4f, 0.55f + 0.1f * (clock / 14 % 3), near());
         if (p.site() != site) { if (p.site() != Long.MIN_VALUE && clock % 3 == 0) once("blueprint.place", 0.5f, 0.9f + 0.2f * (float) Math.random(), scene.drone()); site = p.site(); }
+    }
+    private int state; private final java.util.Random chance = new java.util.Random();
+    /** White steam out of a cooling tower, as much as the machine makes. */
+    private void steam(net.minecraft.client.multiplayer.ClientLevel l) {
+        double much = scene.part("steam"); if (l == null || much < 0.05 || !scene.core.work.id().equals("vulcan")) return; for (var q : scene.entry.drawing().spots) if (q.kind().equals("steam")) for (int i = 0; i < 2; i++) if (chance.nextDouble() < much) { var at = scene.turn.transformPosition(q.x() + (chance.nextFloat() - 0.5f) * 6, q.y(), q.z() + (chance.nextFloat() - 0.5f) * 6, new org.joml.Vector3f()); var o = scene.core.getBlockPos(); l.addAlwaysVisibleParticle(net.minecraft.core.particles.ParticleTypes.CLOUD, true, o.getX() + at.x, o.getY() + at.y, o.getZ() + at.z, 0.02, 0.25 + 0.15 * chance.nextDouble(), 0); }
     }
     void stop() { playing.forEach(Loop::end); playing.clear(); }
 

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "si_atlas:block/tethys_core"
+    }
+  }
+}

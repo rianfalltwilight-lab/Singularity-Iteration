@@ -70,4 +70,19 @@ class PlantsTest {
         for (var w : Works.ALL) for (int l = 0; l < w.layouts().size(); l++) { var r = new Random(5); var y = new Yard(5e9, 1e10); y.tanks.put("fuel", 1e15); y.feed = 1e7; var p = w.plant(l); p.order(true);
             for (int t = 0; t < 2000; t++) { y.outside(); p.step(y); if (r.nextInt(80) == 0) { var m = new HashMap<String, Double>(); p.save(m); var q = w.plant(l); q.load(m); var m2 = new HashMap<String, Double>(); q.save(m2); for (var e : m.entrySet()) assertEquals(e.getValue(), m2.get(e.getKey()), 1e-9 * Math.abs(e.getValue()) + 1e-9, w.id() + "." + e.getKey()); p = q; } float[] o = new float[p.channels().size()]; p.read(o); for (int i = 0; i < o.length; i++) assertTrue(o[i] >= 0 && o[i] <= p.channels().get(i).most() * 1.0001, w.id() + " " + p.channels().get(i) + " " + o[i]); } }
     }
+
+    /** The rock gives four times as much for some minutes, then what comes up from below and no more; left alone it gets hot again. */
+    @Test void rockHasItsOwnPace() {
+        var p = new GeoPlant(); var y = new Yard(1e6, 2e7); y.demand = 1e9; p.order(true); double first = 0, most = 0, last = 0; for (int t = 0; t < 20 * 7200; t++) { double was = y.generated; p.step(y); double made = y.generated - was; most = Math.max(most, made); if (first == 0 && made > 0) first = t / 20.0; if (t >= 20 * 6600) last += made / 12000; y.outside(); }
+        System.out.printf("rock: first power after %.0f s, most %.0f, for ever %.0f EU/t at %.0f %% of its heat%n", first, most, last, p.rock() * 100); assertEquals(GeoPlant.STEADY, last, GeoPlant.STEADY * 0.03); assertTrue(most > 2.5 * last); assertEquals("rock", p.holdup()); var sum = p.sums(); assertTrue(sum[1] < 0.16 * sum[0] && sum[1] > 0.06 * sum[0], "made " + sum[1] + " of " + sum[0]);
+        y.demand = 0; y.stored = y.capacity; p.order(false); for (int t = 0; t < 20 * 3600; t++) p.step(y); assertTrue(p.rock() > 0.95); assertFalse(p.opens());
+        // over lava it is worth twice as much, and it follows a small demand without wasting heat
+        var q = new GeoPlant(); var z = new Yard(1e7, 2e7); z.ground = 2; z.demand = 8_000; q.order(true); for (int t = 0; t < 20 * 3600; t++) { q.step(z); z.outside(); } assertFalse(z.more); assertTrue(q.rock() > 0.9, "rock " + q.rock()); assertTrue(z.stored > 0.6 * z.capacity);
+    }
+
+    /** The water stands as high as the account says, rain is energy for nothing, and both basins are empty before the gates close. */
+    @Test void waterStandsAsHighAsTheAccount() {
+        var rain = new double[1]; var s = new Yard(0, 1e9) { @Override public double inflow() { return rain[0]; } }; var p = new PumpPlant(); for (int t = 0; t < 400; t++) p.step(s); assertEquals(0, p.level(), 1e-9); rain[0] = 8_192; for (int t = 0; t < 2_000; t++) p.step(s); assertEquals(8_192.0 * 2_000, s.stored(), 1, "all the rain is in the account"); assertEquals("rain", p.phase());
+        rain[0] = 0; s.stored = 5e8; double was = p.level(); for (int t = 0; t < 1_200; t++) { p.step(s); assertTrue(Math.abs(p.level() - was) < 0.0027, "the water jumps"); was = p.level(); } assertEquals(0.5, p.level(), 1e-3); p.order(false); assertTrue(p.opens()); int t = 0; for (; p.opens() && t < 4_000; t++) p.step(s); assertEquals(0, p.level(), 1e-3); assertTrue(t < 1_200, "it closes after " + t + " ticks");
+    }
 }
