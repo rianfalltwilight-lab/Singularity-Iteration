@@ -14,7 +14,7 @@ ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12p
 table{border-collapse:collapse;width:100%;margin-top:14px}td,th{border-top:1px solid var(--line);padding:10px 12px 10px 0;text-align:left;vertical-align:top}th{font-weight:500;color:var(--soft)}
 b{font-weight:500;color:var(--cu)}a{color:var(--cu);display:inline-block;padding:6px 0}
 </style></head><body>
-<section class="band dark"><div class="in"><h1>擎天计划阶段预览</h1><p>单体是方块，成型后才有形态，运行后才有动作。这里是八座建筑。<a href="try.html">打开交互页，自己转着看</a>。</p>
+<section class="band dark"><div class="in"><h1>擎天计划阶段预览</h1><p>单体是方块，成型后才有形态，运行后才有动作。这里是十一座建筑，最新加的三座在中间。<a href="try.html">打开交互页，自己转着看</a>。</p>
 <video id="star" src="helios.mp4" poster="hday.jpg" controls muted playsinline preload="metadata"></video>
 <ol id="sk"></ol>
 <p style="margin-top:22px;color:var(--soft)">全部画面来自独立实验室：几何、贴图、时间轴和运行模型就是模组要用的那一套，代码也已经接进模组，但<b>还没有在 Minecraft 里运行过</b>。影片有剪接，并压缩了部分等待时间。</p></div></section>
@@ -45,15 +45,23 @@ b{font-weight:500;color:var(--cu)}a{color:var(--cu);display:inline-block;padding
 <video src="daedalus.mp4" controls muted playsinline preload="metadata" poster="d2.jpg"></video>
 <div class="g"><figure class="w"><img src="k2.jpg" alt="制造中心剖面" loading="lazy"><figcaption>剖面：行车、两座炉子、六个工位和货架</figcaption></figure></div></div></section>
 
-<section class="band"><div class="in"><h2>葵园、擎天柱、深层钻机</h2>
+<section class="band"><div class="in"><h2>货运站</h2><p>塔分三级，平时收在一起，启动后像望远镜一样升起。货舱从大厅滑到塔底，被线圈射上天；另一座站用同样的线圈接住。你只写“这里要有多少”，有余货的站会自己送来。</p>
+<video src="hermes.mp4" controls muted playsinline preload="metadata" poster="he1.jpg"></video>
+<div class="g"><figure><img src="he0.jpg" alt="货运站停机" loading="lazy"><figcaption>停机：塔收拢</figcaption></figure><figure><img src="he1.jpg" alt="货运站运行" loading="lazy"><figcaption>运行：三级塔升到 41 格高</figcaption></figure></div></div></section>
+<section class="band dark"><div class="in"><h2>抽水蓄能电站</h2><p>水面多高，就存了多少电，从四面的玻璃缝也能看出来。下雨，或者旁边的山比水库高，水会自己流进来，白送电。水面是画出来的，不是游戏里的流体。</p>
+<div class="g"><figure class="w"><img src="te1.jpg" alt="抽水蓄能电站正面" loading="lazy"><figcaption>正面：两道闸门提起，下面是低处的水池</figcaption></figure><figure class="w"><img src="te2.jpg" alt="水库俯瞰" loading="lazy"><figcaption>高处的水库</figcaption></figure></div></div></section>
+<section class="band"><div class="in"><h2>地热电站</h2><p>不烧燃料，日夜发电。短时间能给到四倍功率，之后岩石变凉，要等它慢慢热回来。底下岩浆越多，发的电越多。</p>
+<div class="g"><figure class="w"><img src="vu1.jpg" alt="地热电站" loading="lazy"><figcaption>龙门架、分离塔、汽轮机和阶梯形冷却塔</figcaption></figure><figure class="w"><img src="vu2.jpg" alt="地热竖井" loading="lazy"><figcaption>井盖像风车一样滑开，桅杆降进竖井</figcaption></figure></div></div></section>
+<section class="band dark"><div class="in"><h2>葵园、擎天柱、深层钻机</h2>
 <div class="g"><figure class="w"><img src="g1.jpg" alt="葵园" loading="lazy"><figcaption>葵园：每面镜子都按太阳位置对准塔顶</figcaption></figure><figure><img src="p1.jpg" alt="擎天柱" loading="lazy"><figcaption>擎天柱：用电把重物升上去，放下来再发电。远看高度就知道还剩多少</figcaption></figure><figure><img src="r1.jpg" alt="深层钻机" loading="lazy"><figcaption>深层钻机：钻杆一节一节接上去，不挖坏地面</figcaption></figure></div></div></section>
 
-<section class="band dark"><div class="in"><h2>现在到哪一步</h2><table><tr><th>内容</th><th>状态</th></tr>
-<tr><td>八座建筑和一台小发电机的外形、动作、运行模型</td><td>已完成。离线检查通过：活动部件不穿插，随时中断都能收回原样，能量账目守恒</td></tr>
+<section class="band"><div class="in"><h2>现在到哪一步</h2><table><tr><th>内容</th><th>状态</th></tr>
+<tr><td>十一座建筑和一台小发电机的外形、动作、运行模型</td><td>已完成。离线检查通过：活动部件不穿插，随时中断都能收回原样，能量账目守恒</td></tr>
 <tr><td>方块、界面、配方、四种语言、联机同步、自动施工</td><td>已写进模组，能编译，也检查过两遍代码。没有在游戏里试过</td></tr>
 <tr><td>声音</td><td>借用本体已有的声音，还没有在游戏里听过</td></tr>
 <tr><td>游戏内的画面、手感和帧率</td><td>未验证</td></tr>
-<tr><td>水力、抽水蓄能、地热、海洋、物流、防御指挥</td><td>还没开始</td></tr></table></div></section>
+<tr><td>跨站货运的存档</td><td>离线模拟了 2,195 次断电，货物没有丢失，也没有变多。没有在游戏里试过</td></tr>
+<tr><td>水力、海洋、储能阵列、变电站、防御指挥</td><td>还没开始</td></tr></table></div></section>
 <script>{
 const v=document.getElementById('star'),L=[[0,'唤醒','飞轮和涡轮展开'],[5,'部署','发射头推近，遮板打开'],[9,'注气','探针升起，气体聚拢'],[12,'压缩与点火','先压到四成，再点燃'],[17,'升功率','恒星逐渐长大'],[22,'稳定运行','表面翻涌'],[28,'熄火','缩小，变红，消散']];
 document.getElementById('sk').innerHTML=L.map(x=>`<li><button type="button" data-t="${x[0]}">${x[1]}<small>${x[2]}</small></button></li>`).join('');
