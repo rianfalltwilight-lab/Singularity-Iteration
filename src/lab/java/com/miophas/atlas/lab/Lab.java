@@ -18,7 +18,7 @@ public final class Lab {
         switch (a.length == 0 ? "" : a[0]) {
             case "export" -> export(work(a[1]), Integer.parseInt(a[2]), Path.of(a[3]), a.length > 4 ? Double.parseDouble(a[4]) : 1);
             case "steps" -> { int n = Integer.parseInt(a[4]); for (int i = 1; i <= n; i++) export(work(a[1]), Integer.parseInt(a[2]), Path.of(a[3] + "_" + i), (double) i / n); }
-            case "run" -> run(work(a[1]), Integer.parseInt(a[2]), a[3], Double.parseDouble(a[4]), Path.of(a[5]), a.length > 6 ? new double[]{Double.parseDouble(a[6]), Double.parseDouble(a[7]), Double.parseDouble(a[8])} : null);
+            case "run" -> run(work(a[1]), Integer.parseInt(a[2]), a[3], Double.parseDouble(a[4]), Path.of(a[5]), a.length > 6 ? a[6] : null);
             default -> { System.err.println("export WORK LAYOUT OUT [PART] | steps WORK LAYOUT OUT N | run WORK LAYOUT SCRIPT SECONDS OUT"); System.exit(2); }
         }
     }
@@ -46,17 +46,17 @@ public final class Lab {
         Files.writeString(Path.of(file + ".json"), j); out.flip(); try (var c = Files.newByteChannel(Path.of(file + ".mesh"), StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE)) { c.write(out); } System.out.printf("%s: %d blocks, %d faces standing, %d moving in %d parts, %d make way, unfolds in %.1f s%n", file.getFileName(), total, quads, parts, d.joints.size(), d.opens.size(), w.unfold(layout));
     }
 
-    /** The star for a stretch of the run: FROM TO (seconds) and pictures for each second. Each block: middle in 1/256, edge in 1/4096, colour. */
-    private static void star(Work w, ByteBuffer b, int ticks, int nc, int nj, Path file, double[] span) throws IOException {
-        int n = (int) Math.round((span[1] - span[0]) * span[2]) + 1, row = 12 + 2 * nc + 12 * nj; var s = new com.miophas.atlas.engine.star.Star(); var head = ByteBuffer.allocate(16 + 8 * n).order(ByteOrder.LITTLE_ENDIAN); head.putInt(n).putFloat((float) span[0]).putFloat((float) span[2]).putInt(0); int at = 0, most = 0; long nanos = 0;
-        try (var c = Files.newByteChannel(Path.of(file + ".star"), StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE)) { c.write(ByteBuffer.allocate(head.capacity()));
-            for (int i = 0; i < n; i++) { double t = span[0] + i / span[2], x = Math.clamp(t * 20, 0, ticks - 1.001); int k = (int) x; float u = (float) (x - k); java.util.function.IntUnaryOperator o = q -> 16 + 4 * (k * row + 12 + q); float[] v = new float[13]; for (int q = 0; q < 13; q++) v[q] = b.getFloat(o.applyAsInt(q)) * (1 - u) + b.getFloat(o.applyAsInt(q) + 4 * row) * u;
-                long from = System.nanoTime(); s.build(new com.miophas.atlas.engine.star.Star.State(v[3] * Helios.RADIUS, v[4], v[5], v[10], t, v[11]), 0.5f); nanos += System.nanoTime() - from; var d = ByteBuffer.allocate(s.count * 12).order(ByteOrder.LITTLE_ENDIAN); for (int q = 0; q < s.count; q++) d.putShort((short) (s.x[q] * 256)).putShort((short) (s.y[q] * 256)).putShort((short) (s.z[q] * 256)).putShort((short) Math.min(32767, s.size[q] * 4096)).put((byte) (s.colour[q] >> 16)).put((byte) (s.colour[q] >> 8)).put((byte) s.colour[q]).put((byte) 255); d.flip(); c.write(d); head.putInt(at).putInt(s.count); at += s.count; most = Math.max(most, s.count); }
-            head.flip(); c.position(0); c.write(head); } System.out.printf("%s: %d stars, at most %d blocks, %.1f ms each%n", file.getFileName(), n, most, nanos / 1e6 / n);
+    /** The star for stretches of the run, {@code FROM:TO:HZ,...}: the list of moments, and a file for each. A block: middle in 1/256, edge in 1/4096, colour. */
+    private static void star(Work w, ByteBuffer b, int ticks, int nc, int nj, Path file, String spans) throws IOException {
+        var at = new ArrayList<Double>(); for (var e : spans.split(",")) { var q = e.split(":"); double from = Double.parseDouble(q[0]), to = Double.parseDouble(q[1]), hz = Double.parseDouble(q[2]); for (int i = 0; i <= (to - from) * hz; i++) at.add(from + i / hz); }
+        int n = at.size(), row = 12 + 2 * nc + 12 * nj; var s = new com.miophas.atlas.engine.star.Star(); var head = ByteBuffer.allocate(4 * n).order(ByteOrder.LITTLE_ENDIAN); int most = 0; long nanos = 0; var dir = Path.of(file + ".stars"); Files.createDirectories(dir);
+        for (int i = 0; i < n; i++) { double t = at.get(i), x = Math.clamp(t * 20, 0, ticks - 1.001); int k = (int) x; float u = (float) (x - k); java.util.function.IntUnaryOperator o = q -> 16 + 4 * (k * row + 12 + q); float[] v = new float[13]; for (int q = 0; q < 13; q++) v[q] = b.getFloat(o.applyAsInt(q)) * (1 - u) + b.getFloat(o.applyAsInt(q) + 4 * row) * u;
+            long from = System.nanoTime(); s.build(new com.miophas.atlas.engine.star.Star.State(v[3] * Helios.RADIUS, v[4], v[5], v[10], t, v[11]), 0.5f); nanos += System.nanoTime() - from; var d = ByteBuffer.allocate(s.count * 12).order(ByteOrder.LITTLE_ENDIAN); for (int q = 0; q < s.count; q++) d.putShort((short) (s.x[q] * 256)).putShort((short) (s.y[q] * 256)).putShort((short) (s.z[q] * 256)).putShort((short) Math.min(32767, s.size[q] * 4096)).put((byte) (s.colour[q] >> 16)).put((byte) (s.colour[q] >> 8)).put((byte) s.colour[q]).put((byte) 255); Files.write(dir.resolve("" + i), d.array()); head.putFloat((float) t); most = Math.max(most, s.count); }
+        Files.write(Path.of(file + ".star"), head.array()); System.out.printf("%s: %d stars, at most %d blocks, %.1f ms each%n", file.getFileName(), n, most, nanos / 1e6 / n);
     }
 
     /** Each tick: how far it is open, the lamp groups, the channels and their angles, twelve numbers for each part. */
-    private static void run(Work w, int layout, String script, double seconds, Path file, double[] star) throws IOException {
+    private static void run(Work w, int layout, String script, double seconds, Path file, String star) throws IOException {
         var plant = w.plant(layout); var yard = new Bench(); var d = w.draw(layout); var pose = new Pose(d); int ticks = (int) (seconds * 20), nc = plant == null ? 0 : plant.channels().size(), nj = d.joints.size(); var view = new Work.View(nc); var b = ByteBuffer.allocate(16 + ticks * 4 * (12 + 2 * nc + 12 * nj)).order(ByteOrder.LITTLE_ENDIAN); b.putInt(ticks).putInt(nc).putInt(nj).putInt(0); float[] m = new float[16];
         if (plant instanceof com.miophas.atlas.engine.plant.FactoryPlant f) { var g = new Goods(); for (var i : new String[]{"iron_ore", "copper_ore", "redstone", "log"}) g.all.put(i, 100_000L); f.store = g; f.shop.add(new com.miophas.atlas.engine.plan.Planner(Goods::making, 10_000).plan("machine", 400, g.all())); }
         var acts = Script.of(script, plant, yard); String last = ""; double full = w.unfold(layout);

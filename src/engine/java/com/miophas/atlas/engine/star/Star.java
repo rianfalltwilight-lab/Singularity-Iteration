@@ -47,11 +47,18 @@ public final class Star {
     /** Builds the star for one moment out of blocks of {@code h} blocks. */
     public void build(State s, float h) {
         count = 0; float r = s.radius; if (r < 0.05f) { wind(s, h); return; } surface(s);
-        float top = r * 1.16f, low = r * 0.84f - 2 * h; int n = (int) Math.ceil(top / h); double temp = s.temp; float shock = s.flash < 2.5f ? r * (1 + 2.4f * s.flash) : -99;
+        float top = r * 1.16f, low = r * 0.84f - 2 * h; int n = (int) Math.ceil(top / h); double temp = s.temp; float whole = Math.clamp((s.temp - 0.12f) / 0.45f, 0, 1); if (whole < 1) cloud(s, h, 1 - whole); if (whole <= 0) return; float shock = s.flash < 2.5f ? r * (1 + 2.4f * s.flash) : -99;
         for (int k = -n; k < n; k++) for (int j = -n; j < n; j++) { float py = (j + 0.5f) * h, pz = (k + 0.5f) * h, d = py * py + pz * pz; if (d > top * top) continue; for (int i = -n; i < n; i++) { float px = (i + 0.5f) * h, e = d + px * px; if (e > top * top || e < low * low) continue; float l = (float) Math.sqrt(e); int q = cell(px, py, pz); float deep = (r * (1 + high[q]) - l) / h + 0.5f; if (deep < 0.06f || deep > 2.1f) continue;
             // the block at the very top is still growing, and it cools while it does
-            float edge = Math.min(1, deep); put(px, py, pz, h * (0.25f + 0.75f * edge), ramp(temp * (warm[q] * 0.98 + (edge < 1 ? -0.05 : 0.03)) + (s.flash < 2 ? 0.5 * (2 - s.flash) : 0))); } }
+            float edge = Math.min(1, deep); if (whole < 1) { edge *= Math.clamp(whole * 2.4f - 1.4f * hash(i, j, k), 0, 1); if (edge < 0.05f) continue; }
+            put(px, py, pz, h * (0.25f + 0.75f * edge), ramp(temp * (warm[q] * 0.98 + (edge < 1 ? -0.05 : 0.03)) + (s.flash < 2 ? 0.5 * (2 - s.flash) : 0))); } }
         loops(s, h); wind(s, h); if (shock > 0) shell(s, h, shock);
+    }
+    private static final int[] GAS = {0x3b2f8f, 0x5a48c8, 0x8a6cf0, 0xb592ff, 0xe0c4ff};
+    /** Cold gas is no body yet: loose blocks that circle the middle on shells, glow faintly where the light of the emitters strikes them, and draw together while they are pressed. */
+    private void cloud(State s, float h, float much) {
+        int n = (int) (5200 * Math.min(1, s.gas * 3) * much); double t = s.clock; for (int k = 0; k < n; k++) { float b = 1 - 2 * hash(k, 3, 11), a = 6.2832f * hash(k, 5, 2), c = (float) Math.sqrt(1 - b * b), deep = (float) Math.cbrt(hash(k, 9, 4)); double turn = a + t * (0.5 + 0.9 * (1 - deep)) * (1 + 1.5 * s.temp), far = s.radius * (0.25 + 0.78 * deep) * (1 + 0.05 * Math.sin(t * 1.7 + k)), lift = 0.06 * Math.sin(t * 0.9 + k * 0.7);
+            float x = (float) (Math.cos(turn) * c * far), y = (float) ((b + lift) * far), z = (float) (Math.sin(turn) * c * far), ray = Math.max(Math.abs(x) < Math.abs(z) ? 1 - Math.abs(x) / 2.5f : 1 - Math.abs(z) / 2.5f, 0); double lit = 0.25 + 0.35 * hash(k, (int) (t * 3), 6) + 0.5 * ray + 1.2 * s.temp; put(x, y, z, h * (0.35f + 0.75f * hash(k, 1, 8)), GAS[Math.clamp((int) (lit * 4), 0, 4)]); }
     }
     /** Blocks that fly along the field from one spot to the other. */
     private void loops(State s, float h) {

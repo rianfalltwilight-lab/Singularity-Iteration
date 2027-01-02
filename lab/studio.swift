@@ -54,14 +54,20 @@ final class Log: NSObject, WKScriptMessageHandler {
 
     func ask(_ code: String, _ args: [String: Any] = [:]) async throws -> Any? { try await web.callAsyncJavaScript(code, arguments: args, in: nil, contentWorld: .page) }
 
-    func picture(_ spec: Any) async throws -> Data {
+    func boot() async throws {
+        await open(a[2])
+        _ = try await ask("try { await import(new URL('studio.js', location.href).href); } catch (x) { throw new Error(x.message + ' ' + (x.stack || '').split('\\n')[0]); } return await window.ready")
+    }
+
+    /// A page that has shown hundreds of large pictures may be ended by the system for its memory: then a fresh one goes on with the same picture.
+    func picture(_ spec: Any) async throws -> Data { do { return try await shot(spec) } catch { print("page opened again"); fflush(stdout); try await boot(); return try await shot(spec) } }
+    func shot(_ spec: Any) async throws -> Data {
         guard let s = try await ask("return await window.shoot(spec)", ["spec": spec]) as? String, let c = s.firstIndex(of: ","), let d = Data(base64Encoded: String(s[s.index(after: c)...])) else { throw NSError(domain: "no picture", code: 1) }
         return d
     }
 
     func run() async throws {
-        await open(a[2])
-        _ = try await ask("try { await import(new URL('studio.js', location.href).href); } catch (x) { throw new Error(x.message + ' ' + (x.stack || '').split('\\n')[0]); } return await window.ready")
+        try await boot()
         switch a[3] {
         case "eval": print(try await ask(a[4]) ?? "nil")
         case "still":

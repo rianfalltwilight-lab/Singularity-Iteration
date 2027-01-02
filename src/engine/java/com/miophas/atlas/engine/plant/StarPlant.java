@@ -88,7 +88,7 @@ public final class StarPlant implements Plant {
             case CLOSE -> { if (!run) go(Phase.OPEN); else if (closed) go(Phase.LOCK); }
             case LOCK -> { if (!run) go(Phase.OPEN); lock = (int) (time * pace / 1.1) + 1; if (coherence() > 0.985) go(Phase.SEED); }
             case SEED -> { lock = 9; if (!run) go(Phase.DUMP); else if (gas >= SEED * 0.995) go(Phase.SQUEEZE); }
-            case SQUEEZE -> { lock = 9; if (!run || charge() < 0.02 && temperature() < 0.8) go(Phase.DUMP); else if (temperature() > 0.96) { go(Phase.IGNITE); flash = 0; } }
+            case SQUEEZE -> { lock = 9; if (!run || charge() < 0.02 && temperature() < 0.8) go(Phase.DUMP); else if (temperature() > 0.96 && radius < 0.42) { go(Phase.IGNITE); flash = 0; } }
             case IGNITE -> { lock = 9; if (time > 3) go(Phase.RISE); }
             case RISE -> { lock = 9; lit = true; if (!run) go(Phase.COOL); else if (time > 24) go(Phase.RUN); }
             case RUN -> { lock = 9; if (!run || gas < 0.2) go(Phase.COOL); }
@@ -133,7 +133,7 @@ public final class StarPlant implements Plant {
         // ---- the gas, in four small steps
         for (int k = 0; k < 4; k++) {
             double x = temperature(), push = 0;
-            if (phase == Phase.SQUEEZE) { push = Math.min(wheels.stored(), FUSION * 0.9 / 4 * Math.min(1, time / 2)); wheels.add(-push); heat += push; }
+            if (phase == Phase.SQUEEZE) { push = Math.min(wheels.stored(), FUSION * 0.9 / 4 * Math.clamp((0.86 - radius) / 0.4, 0.04, 1)); wheels.add(-push); heat += push; } // the field presses first; the pulse grows as the gas gets small enough to hold its heat
             double fusion = phase == Phase.DUMP ? 0 : FUSION / 4 * gas * gas * burn(Math.min(x, 1.6)) * mirror;
             double leak = heat / 20 / 4 * Math.max(0.2, 1 + 3 * (x - 1)) / Math.max(0.05, mirror);
             leak = Math.min(heat + fusion, phase == Phase.DUMP ? Math.max(leak, heat * 0.06) : leak);
@@ -150,6 +150,7 @@ public final class StarPlant implements Plant {
             basin -= take; double work = take * TURBINES; spilled += take - work;
             h.add(work); double over = h.stored() - 4e8; // the generator takes all that would make it run faster than its rated speed
             if (over > 0) { h.add(-over); turbines += over; }
+            if (phase == Phase.REST && !run) turbines -= h.add(-Math.min(h.stored(), 2.5e6)); // asked to stand still: the generator brakes, and what was in the rotor is sold
             lost += h.coast();
         }
         double away = Math.min(basin, basin * (basin > BASIN * 0.5 ? 0.012 : 0.0009)); basin -= away; spilled += away;   // the cooling towers
@@ -164,7 +165,7 @@ public final class StarPlant implements Plant {
         if (phase == Phase.IGNITE || phase == Phase.SQUEEZE) want = SEED;
         // ---- the size that is seen: pressure against the mirror, with the inertia of the gas: it breathes after the ignition
         double even = gas < 1e-4 ? 0 : switch (phase) {
-            case SEED -> 0.95; case SQUEEZE -> Math.max(0.16, 0.95 - 0.79 * smooth(time / 7)); case DUMP -> 1.15;
+            case SEED -> 0.95; case SQUEEZE -> Math.max(0.16, 0.95 - 0.79 * smooth(time / 3.6)); case DUMP -> 1.15;
             default -> Math.cbrt(Math.max(0.004, heat / HEAT));
         };
         double stiff = phase == Phase.SEED ? 1.2 : phase == Phase.DUMP ? 1.6 : 3.4, damp = phase == Phase.SQUEEZE || phase == Phase.SEED ? 1 : 0.34;
