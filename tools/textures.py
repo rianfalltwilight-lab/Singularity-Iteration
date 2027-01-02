@@ -189,6 +189,10 @@ def water():
             u, v = 2 * math.pi * x / 32, 2 * math.pi * y / 32; h = math.sin(2 * v + 1.3 * math.sin(u)) + 0.6 * math.sin(u - 3 * v + 0.8 * math.sin(2 * u)) + 0.35 * math.sin(3 * u + 2 * v)
             p.dot(x, y, '5b9fc6' if h > 1.45 else '3d80ad' if h > 0.55 else '316f9c' if h > -0.6 else '285f8a')
     p.noise(1).save('water')
+    # foam: white, with a breath of blue and soft lumps
+    p = Pic(c='e6eff3', seed=81)
+    for i in range(30): x, y = p.r.randrange(32), p.r.randrange(32); p.box(x, y, x + 1 + p.r.randrange(4), y + p.r.randrange(3), p.r.choice(('f6fafb', 'd9e7ed', 'f0f6f8', 'c9dde6')))
+    p.noise(1).save('foam')
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     for f in (rims, hull, frame, base, glass, drive, coil, others, machine, water): f()

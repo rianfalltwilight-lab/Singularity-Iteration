@@ -30,6 +30,12 @@ final class Bench implements Site {
     /** A station that first sends and then receives, in turn. */
     private boolean turn; private int since; private final com.miophas.atlas.engine.plant.Freight freight = new com.miophas.atlas.engine.plant.Freight() { @Override public double price() { return turn ? 0 : 1e6; } @Override public void launched() { turn = true; } @Override public boolean arriving() { return turn && ++since > 30; } @Override public double landed() { turn = false; since = 0; return 3e5; } @Override public boolean sky() { return true; } };
     @Override public com.miophas.atlas.engine.plant.Freight freight() { return freight; }
+    /** Water: what runs into a dam, the height and the length of the tunnel for a power house, the seconds of a tide and the waves. */
+    double drawn, stream = 14, height = 96, way = 40, tide = 0, strength = 1, waves = 0.35, pool = 6_000; private int clock;
+    void water() { clock++; pool = Math.min(11_825, pool + stream * 0.05); }
+    private final com.miophas.atlas.engine.plant.River river = new com.miophas.atlas.engine.plant.River() { @Override public long id() { return 7; } @Override public double height() { return height; } @Override public double way() { return way; } @Override public double draw(double n) { double g = Math.min(n, pool); pool -= g; return g; } };
+    @Override public com.miophas.atlas.engine.plant.River river() { return river; } @Override public double stream() { return stream; } @Override public double waves() { return waves; }
+    @Override public double tide() { return strength * Math.cbrt(3 * Math.PI / 4) * (tide > 0 ? Math.sin(2 * Math.PI * clock / 20.0 / tide + 0.5) : 1); }
     @Override public float[] sun() { return sun; }
     @Override public double daylight() { return light; }
 }

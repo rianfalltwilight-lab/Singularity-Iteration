@@ -33,17 +33,19 @@ public final class Rotor {
     public void blocks(Pen p) { for (int a = -2; a <= 2; a++) for (int b = -2; b <= 2; b++) { if (ring(a, b, 2)) { if (cover) { var q = at(a, b, 0); p.set(Kind.HULL, 0, q[0], q[1], q[2]); } } else for (int c = 0; c < depth; c++) { var q = at(a, b, c); p.set(Kind.DRIVE, side, q[0], q[1], q[2]); } } }
 
     /** The parts, cut out of the blocks that have been drawn before. */
-    public void parts(Drawing.Builder b, String zone) {
+    public void parts(Drawing.Builder b, String zone) { parts(b, zone, null); }
+    /** The same on a carriage: a part that is drawn in the frame of the building. */
+    public void parts(Drawing.Builder b, String zone, String parent) {
         var grid = b.sofar(); var skin = new Skin(grid); double ox = x + 0.5 + rz[0] * 0.5, oy = y + 0.5 + rz[1] * 0.5, oz = z + 0.5 + rz[2] * 0.5; var rest = new Matrix4f().translation((float) ox, (float) oy, (float) oz);
         for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) for (int c = 0; c < depth; c++) if (!ring(i, j, 2) || cover && c == 0) { var q = at(i, j, c); b.opens(q[0], q[1], q[2], q[0], q[1], q[2]); }
-        b.joint(id, null, zone, rest, c -> { });
+        b.joint(id, parent, zone, rest, c -> { });
         for (int l = 0; l < depth * LAYERS; l++) { int layer = l; double a = 16.0 * (l % LAYERS) / LAYERS, e = a + 16.0 / LAYERS, z1 = l * 16.0 / LAYERS + (l == 0 ? 2 : 0.7), z2 = l * 16.0 / LAYERS + 2.9;
             b.joint(id + "/l" + l, id, zone, new Matrix4f(), c -> { slab(c.skin("steel_dark"), skin, grid, at(0, 0, layer / LAYERS), a, e, ox, oy, oz); c.skin("steel").sleeve(true).with(turn, () -> c.around(8, () -> c.px(6, -1, -z2, 22, 1, -z1))).sleeve(false); });
             for (int i = 0; i < 8; i++) { int ax = step(i, false), ay = step(i, true), q = i; b.joint(id + "/a" + l + "/" + i, id + "/l" + l, zone, new Matrix4f(), c -> slab(c.skin(layer != 0 && (layer & 1) == 0 ? "silver" : "steel"), skin, grid, at(ax, ay, layer / LAYERS), a, e, ox, oy, oz));
                 // the tips that come out last: magnets in copper, the first row with an amber edge
                 b.joint(id + "/m" + l + "/" + i, id + "/a" + l + "/" + i, zone, new Matrix4f(), c -> c.sleeve(true).with(new Matrix4f(turn).translate(ax, ay, 0).rotateZ((float) (Math.PI / 2 * (q / 2 - 1))), () -> c.skin("copper").px(-5, 2, -z2, 5, 6.1, -z1).skin(layer == 0 ? "amber" : "steel_dark").px(-5, 6.1, -z2, 5, 6.9, -z1))); } }
-        if (cover) for (int s = 0; s < 4; s++) { int quarter = s; var q = new Matrix4f(turn).rotateZ((float) (-Math.PI / 2 * s)); b.joint(id + "/rail" + s, null, zone, rest, c -> c.skin("steel").sleeve(true).with(q, () -> { for (int u : new int[]{-28, 12}) c.px(u - 2, 46, -15.5, u + 2, 50, -2.8); }));
-            b.joint(id + "/beam" + s, null, zone, rest, c -> { c.skin("silver"); for (int u = -2; u < 2; u++) { int[] k = around(u, 2, quarter), w = at(k[0], k[1], 0); c.carve(skin, grid, w[0], w[1], w[2], ox, oy, oz); } });
+        if (cover) for (int s = 0; s < 4; s++) { int quarter = s; var q = new Matrix4f(turn).rotateZ((float) (-Math.PI / 2 * s)); b.joint(id + "/rail" + s, parent, zone, rest, c -> c.skin("steel").sleeve(true).with(q, () -> { for (int u : new int[]{-28, 12}) c.px(u - 2, 46, -15.5, u + 2, 50, -2.8); }));
+            b.joint(id + "/beam" + s, parent, zone, rest, c -> { c.skin("silver"); for (int u = -2; u < 2; u++) { int[] k = around(u, 2, quarter), w = at(k[0], k[1], 0); c.carve(skin, grid, w[0], w[1], w[2], ox, oy, oz); } });
             b.joint(id + "/pin" + s, id + "/beam" + s, zone, new Matrix4f(), c -> c.skin("steel", "amber").sleeve(true).with(q, () -> { for (int u : new int[]{-28, 12}) c.px(u - 1.5, 34, -14, u + 1.5, 37, -1); })); }
     }
     /** A slice of a block between two depths. */

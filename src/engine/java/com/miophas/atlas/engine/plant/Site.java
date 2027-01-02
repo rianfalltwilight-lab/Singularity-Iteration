@@ -30,6 +30,15 @@ public interface Site {
     default Feeders feeders() { return null; }
     /** EU a tick that rain and a river bring into a high basin. */
     default double inflow() { return 0; }
+    /** Cubic metres a second that the country around brings into a basin in the hills. */
+    default double stream() { return 0; }
+    /** The dam above a power house; null or a number of 0: there is none. */
+    default River river() { return null; }
+    /** How fast the tide runs: the mean of the cube of it is 1, more than 0 is flood and less is ebb. */
+    default double tide() { return 0; }
+    /** Height of the waves, 0 to 1, and how much of the space for the wheels is really sea. */
+    default double waves() { return 0; }
+    default double sea() { return 1; }
     /** How hot the rock is under this place: 1 is plain ground, more with lava under it. */
     default double ground() { return 1; }
 }

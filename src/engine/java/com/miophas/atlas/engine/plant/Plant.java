@@ -24,6 +24,8 @@ public interface Plant {
     void load(Map<String, Double> in);
     /** Whether energy may pass through this port of the building now. */
     default boolean gate(int port) { return true; }
+    /** Whether its ports, that else give, have to bring energy in now. */
+    default boolean hungry() { return false; }
     /** EU made in the last tick. */
     default double output() { return 0; }
     /** One word for what it does now, a key of the language file. */
