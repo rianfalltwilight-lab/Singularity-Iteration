@@ -65,4 +65,9 @@ class DispatchTest {
         var book = new Ledger(); var a = new Shop(); var b = new Shop(); a.post = book.settle("a", "me", 0, 0, 0, a); b.post = book.settle("b", "me", 1, 0, 0, b); book.launch(a.post, "b", "iron", 7, 50); book.retire("b"); book.step(); assertEquals("a", book.flights.getFirst().to);
         book.retire("a"); for (int i = 0; i < 300; i++) book.step(); assertNull(book.above("b")); assertEquals(1, book.flights.size()); book.settle("c", "you", 2, 0, 0, new Shop()); book.step(); assertEquals("a", book.flights.getFirst().to, "never to somebody else"); book.settle("d", "me", 3, 0, 0, new Shop()); book.step(); assertEquals("d", book.flights.getFirst().to);
     }
+    /** The power fails before a new station was ever on disk with its name: its place tells who it is, and what it has sent is taken off its shelves. */
+    @Test void aNewStationIsKnownByItsPlace() {
+        var book = new Ledger(); var a = new Shop(); a.has.put("iron", 100L); a.post = book.settle("a", "me", 42, 0, 0, a); book.settle("b", "me", 43, 0, 0, new Shop()); a.take("iron", 60); book.launch(a.post, "b", "iron", 60, 50);
+        var old = new Shop(); old.has.put("iron", 100L); var id = book.known(42); assertEquals("a", id); old.post = book.settle(id, "me", 42, 0, 0, old); assertEquals(40L, old.has.get("iron")); assertEquals(1, old.post.sent); book.retire("a"); assertNull(book.known(42));
+    }
 }

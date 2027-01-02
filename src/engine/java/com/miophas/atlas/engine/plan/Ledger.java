@@ -33,6 +33,8 @@ public final class Ledger {
         var p = posts.computeIfAbsent(id, k -> new Post(id, owner, at)); p.owner = owner; p.at = at; p.gone = -1;
         for (var m : moves) if (m.station.equals(id) && m.number > (m.out ? sent : got)) { if (m.out) shelf.take(m.item, m.count); else shelf.put(m.item, m.count); } p.sent = Math.max(p.sent, sent); p.got = Math.max(p.got, got); return p;
     }
+    /** The name under which a station at this place is known, or null. A station that was never on disk with its name finds it again here. */
+    public String known(long at) { for (var p : posts.values()) if (p.gone < 0 && p.at == at) return p.id; return null; }
     /** The goods have left the shelves of {@code p}. */
     public void launch(Post p, String to, String item, long count, int ticks) { flights.add(new Flight(p.id, ++p.sent, p.owner, to, item, count, ticks)); note(new Move(p.id, true, p.sent, item, count)); }
     /** The goods lie on the shelves of {@code p}. */

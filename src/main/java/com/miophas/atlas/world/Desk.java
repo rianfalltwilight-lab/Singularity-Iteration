@@ -32,7 +32,7 @@ public final class Desk implements Freight, Ledger.Shelf {
 
     /** Once after loading, before anything else, and then a look at the sky now and then. */
     void tick(ServerLevel l) {
-        if (net == null) { var n = Freights.of(l); var other = n.desks.get(id); if (id.isEmpty() || other != null && other != this && !other.core.isRemoved()) { id = UUID.randomUUID().toString(); sent = got = 0; } net = n; post = n.book.settle(id, owner(), at().asLong(), sent, got, this); sent = post.sent; got = post.got; n.desks.put(id, this); n.touch(); core.setChanged(); }
+        if (net == null) { var n = Freights.of(l); if (id.isEmpty()) { var k = n.book.known(at().asLong()); if (k != null && !n.desks.containsKey(k)) { id = k; sent = got = 0; } } var other = n.desks.get(id); if (id.isEmpty() || other != null && other != this && !other.core.isRemoved()) { id = UUID.randomUUID().toString(); sent = got = 0; } net = n; post = n.book.settle(id, owner(), at().asLong(), sent, got, this); sent = post.sent; got = post.got; n.desks.put(id, this); n.touch(); core.setChanged(); }
         if (look % 20 == 0) { var p = core.place(0, 15, 0); sky = l.getHeight(Heightmap.Types.MOTION_BLOCKING, p.getX(), p.getZ()) <= p.getY() + 1; post.owner = owner(); } look++;
     }
     void left() { if (net != null) net.desks.remove(id, this); net = null; }
