@@ -13,6 +13,8 @@ public interface Plant {
     boolean ordered();
     /** Stops at once and safely. */
     default void trip() { order(false); }
+    /** Whether the machine must stand unfolded: from the order to start until the last wheel stands still. */
+    default boolean opens() { return ordered() || !phase().equals("rest"); }
     /** The numbers that others see, always in the same order. */
     List<Channel> channels();
     /** Writes the numbers of {@link #channels}. */

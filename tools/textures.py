@@ -1,144 +1,179 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Paints the block textures of ATLAS, 32 x 32 each. Everything here is drawn by this file; nothing is taken from elsewhere.
-Silver is the riveted hull of Singularity Iteration (white 241), graphite is what carries, colour stands only for a medium or for something that moves."""
-import os, random, sys
+"""Paints every block texture of ATLAS, 32 x 32 each. All of it is drawn here; nothing is taken from elsewhere.
+A module is a field and a rim: the rim is only drawn at open edges, so a wall becomes one surface (engine/geom/Skin.java).
+Silver closes, graphite carries, copper conducts, gold looks at heat, amber marks the edge of what moves. Nothing else has a colour."""
+import os, random
 from PIL import Image
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src/main/resources/assets/si_atlas/textures/block')
 S = 32
-def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
-def add(c, d): return tuple(max(0, min(255, int(v + d))) for v in c)
-def mix(a, b, t): return tuple(int(x + (y - x) * t) for x, y in zip(a, b))
+def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) if isinstance(h, str) else tuple(h[:3])
+def add(c, d): return tuple(max(0, min(255, int(round(v + d)))) for v in rgb(c))
+def mix(a, b, t): return tuple(int(x + (y - x) * t) for x, y in zip(rgb(a), rgb(b)))
 class Pic:
     def __init__(s, w=S, h=S, c='808080', seed=1): s.w, s.h, s.r = w, h, random.Random(seed); s.im = Image.new('RGBA', (w, h), rgb(c) + (255,)); s.p = s.im.load()
+    def dot(s, x, y, c, a=255):
+        if 0 <= x < s.w and 0 <= y < s.h: s.p[x, y] = rgb(c) + (a,)
     def box(s, x0, y0, x1, y1, c, a=255):
-        c = rgb(c) if isinstance(c, str) else c
         for y in range(max(0, y0), min(s.h, y1 + 1)):
-            for x in range(max(0, x0), min(s.w, x1 + 1)): s.p[x, y] = c + (a,)
+            for x in range(max(0, x0), min(s.w, x1 + 1)): s.p[x, y] = rgb(c) + (a,)
         return s
-    def edge(s, x0, y0, x1, y1, c): return s.box(x0, y0, x1, y0, c).box(x0, y1, x1, y1, c).box(x0, y0, x0, y1, c).box(x1, y0, x1, y1, c)
-    def plate(s, x0, y0, x1, y1, c, up=10, down=-26, grain=4, brushed=True):
-        """A plate of metal: light from above, a bright upper edge, a dark lower one, and the run of the rolling."""
-        c = rgb(c) if isinstance(c, str) else c; n = y1 - y0 or 1
+    def edge(s, x0, y0, x1, y1, lit, dark=None): dark = dark or lit; return s.box(x0, y1, x1, y1, dark).box(x1, y0, x1, y1, dark).box(x0, y0, x1 - 1, y0, lit).box(x0, y0, x0, y1 - 1, lit)
+    def metal(s, x0, y0, x1, y1, c, grain=3, bevel=True, up=14, down=-30):
+        """Rolled sheet: short runs of slightly different tone, and light on the upper and left edge."""
         for y in range(y0, y1 + 1):
-            row = s.r.uniform(-grain, grain) if brushed else 0
-            for x in range(x0, x1 + 1):
-                if (x - x0) % 7 == 0: row = s.r.uniform(-grain, grain) if brushed else 0
-                s.p[x % s.w, y % s.h] = add(c, 5 - 9 * (y - y0) / n + row) + (255,)
-        s.box(x0, y0, x1, y0, add(c, up)).box(x0, y0, x0, y1, add(c, up // 2)).box(x0, y1, x1, y1, add(c, down)).box(x1, y0, x1, y1, add(c, down * 2 // 3)); return s
-    def grain(s, n):
-        for y in range(s.h):
-            for x in range(s.w): c = s.p[x, y]; s.p[x, y] = add(c[:3], s.r.uniform(-n, n)) + (c[3],)
+            x, v = x0, 0
+            while x <= x1:
+                n, v = s.r.randrange(5, 14), s.r.choice((-1, 0, 0, 1)) * grain
+                for k in range(x, min(x1 + 1, x + n)): s.dot(k, y, add(c, v))
+                x += n
+        if bevel: s.edge(x0, y0, x1, y1, add(c, up), add(c, down))
         return s
-    def rivet(s, x, y, c): c = rgb(c) if isinstance(c, str) else c; return s.box(x, y, x + 1, y + 1, add(c, -34)).box(x, y, x, y, add(c, 12))
+    def well(s, x0, y0, x1, y1, c): s.box(x0, y0, x1, y1, c); return s.edge(x0, y0, x1, y1, add(c, -14), add(c, 26))
+    def bolt(s, x, y, c): return s.box(x, y, x + 1, y + 1, add(c, -46)).box(x, y, x, y, add(c, 22))
+    def noise(s, n):
+        for y in range(s.h):
+            for x in range(s.w): c = s.p[x, y]; s.p[x, y] = add(c, s.r.randint(-n, n)) + (c[3],)
+        return s
     def save(s, name): s.im.save(os.path.join(OUT, name + '.png')); return s
-    def quarters(s, name):
-        for i in range(4): s.im.crop((S * (i % 2), S * (i // 2), S * (i % 2) + S, S * (i // 2) + S)).save(os.path.join(OUT, f'{name}_{i}.png'))
-SILVER, DARK, SEAM, COPPER, STEEL, AMBER, CYAN = 'e9ecef', '2b3036', '8d959e', 'd07a46', 'a9b2bb', 'f2b632', '66e0ff'
-def main():
+    def split(s, name, n):
+        for i in range(n * n): s.im.crop((S * (i % n), S * (i // n), S * (i % n) + S, S * (i // n) + S)).save(os.path.join(OUT, f'{name}_{i}.png'))
+SILVER, GRAPH, DEEP, STEEL, COPPER, GOLD, AMBER, CYAN = 'e4e8eb', '3a4149', '171a1e', 'a7b0b8', 'c9733f', 'd8a63f', 'f0b030', '5fd0ee'
+def rims():
+    for name, tones in (('rim_hull', ('fafbfc', 'dde2e6', 'b3bbc3')), ('rim_hull_lo', ('8b949d', 'c8ced4', 'eef1f3')), ('rim_dark', ('77818b', '59626c', '4b535c', '454d56', '3a4149', '23272c')), ('rim_dark_lo', ('1b1f23', '2e343a', '3a4149', '434b54', '4b535c', '5c656f'))):
+        p = Pic(c=tones[-1], seed=2)
+        for x in range(32): p.box(x, 0, x, 31, tones[min(x, len(tones) - 1)])
+        p.save(name)
+    Pic(c='98a1aa').save('seam'); Pic(c='f8fafb').save('seam_hi'); Pic(c='4a525b').save('joint')
+    Pic(c='a2abb4').box(0, 0, 15, 15, 'fbfcfd').save('rivet')
+def hull():
+    p = Pic(64, 64, SILVER, 3).metal(0, 0, 63, 63, SILVER, 2, False); p.split('hull', 2)
+    p = Pic(c=SILVER, seed=4).metal(0, 0, 31, 31, SILVER, 2, False).edge(4, 6, 27, 25, 'a9b2ba', 'f6f8f9').edge(5, 7, 26, 24, 'f6f8f9', 'b9c1c8')
+    for x in (7, 23):
+        for y in (9, 21): p.bolt(x, y, SILVER)
+    p.box(13, 14, 18, 17, '59626c').box(13, 14, 18, 14, '30363d').save('hull_hatch')
+    p = Pic(c=SILVER, seed=5).metal(0, 0, 31, 31, SILVER, 2, False).well(4, 7, 27, 24, '2a2f35')
+    for y in range(9, 24, 3): p.box(6, y, 25, y, 'c3cad0').box(6, y + 1, 25, y + 1, '6b747e')
+    p.save('hull_grille')
+def frame():
+    p = Pic(c=GRAPH, seed=7).metal(0, 0, 31, 31, '30363d', 2, False)
+    p.box(11, 5, 20, 26, DEEP).edge(10, 4, 21, 27, '22272c', '4b545e').box(9, 5, 9, 26, '262b30').box(22, 5, 22, 26, '4b545e').box(11, 15, 20, 16, '3a4149').box(11, 15, 20, 15, '4b545e')
+    p.save('frame_web')
+    p = Pic(c=GRAPH, seed=8).metal(0, 0, 31, 31, '434b54', 3, False).edge(5, 5, 26, 26, '59636e', '22272c').well(12, 12, 19, 19, '23282d').box(14, 14, 17, 17, '6b7580').box(14, 14, 16, 14, '98a2ac')
+    for x in (7, 23):
+        for y in (7, 23): p.bolt(x, y, '4b545e')
+    p.save('frame_node')
+    p = Pic(c=GRAPH, seed=9).metal(0, 0, 31, 31, '3d454d', 3, False).edge(7, 7, 24, 24, '4f5963', '24292e').save('frame_plate')
+def base():
+    p = Pic(64, 64, '8b949c', 10).metal(0, 0, 63, 63, '89929a', 2, False)
+    for j in range(8):
+        for i in range(8):
+            x, y = i * 8 + 1, j * 8 + 1
+            for k in range(5): a, b = (x + k, y + k) if (i + j) % 2 else (x + 5 - k, y + k); p.dot(a, b, 'aeb7be'); p.dot(a, b + 1, '656e77')
+    p.split('base', 2)
+    p = Pic(c='a3a6a6', seed=11).noise(5)
+    for _ in range(26): x, y = p.r.randrange(32), p.r.randrange(32); p.box(x, y, x + p.r.randrange(3), y, add('a3a6a6', p.r.choice((-13, -8, 9))))
+    p.box(0, 31, 31, 31, '7c8081').box(0, 20, 31, 20, '8c9091').box(0, 21, 31, 21, 'b2b5b5').save('base_side')
+def glass():
+    p = Pic(c='000000', seed=12)
+    for y in range(32):
+        for x in range(32): k = (x + y) % 32; p.p[x, y] = rgb('41586a' if 9 < k < 13 or k == 15 else '2c3f4e') + (118 if 9 < k < 13 or k == 15 else 104,)
+    p.save('window')
+    p = Pic(c='fff6e0', seed=13).box(0, 0, 31, 31, 'fff4da')
+    for k in range(0, 32, 8): p.box(k, 0, k, 31, 'ffe9bd').box(0, k, 31, k, 'ffe9bd')
+    p.save('lamp')
+def socket(p, cx, cy, r):
+    """A square shaft in a square bearing, stepped corners: {r} is half its width."""
+    def oct(k, c, cut):
+        for y in range(-k, k):
+            for x in range(-k, k):
+                if (abs(x + .5) + abs(y + .5)) < 2 * k - cut: p.dot(cx + x, cy + y, c)
+    oct(r, '20252a', r * .55); oct(r - 1, '8d97a1', r * .55); oct(r - 2, '707a84', r * .5); oct(int(r * .72), '262b30', r * .35); oct(int(r * .72) - 1, '1a1e22', r * .35)
+    k = max(3, int(r * .42)); p.metal(cx - k, cy - k, cx + k - 1, cy + k - 1, 'b3bcc4', 3); q = max(1, k // 2); p.box(cx - q, cy - q, cx + q - 1, cy + q - 1, '3a4149').box(cx - q, cy - q, cx + q - 1, cy - q, '1f2429')
+def drive():
+    p = Pic(c='30363d', seed=20).metal(0, 0, 31, 31, '343b42', 2, False); socket(p, 16, 16, 11)
+    for x, y in ((5, 5), (25, 5), (5, 25), (25, 25)): p.bolt(x, y, '59636e')
+    p.box(15, 3, 16, 4, AMBER).box(15, 27, 16, 28, AMBER).box(3, 15, 4, 16, AMBER).box(27, 15, 28, 16, AMBER).save('drive')
+    p = Pic(c='30363d', seed=21).metal(0, 0, 31, 31, '3d454d', 2, False)
+    for x in (6, 14, 22): p.well(x, 7, x + 4, 24, '1b1f24').box(x + 1, 14, x + 3, 17, '7b858f')
+    p.save('drive_side')
+    for n, name in ((2, 'drive2'), (3, 'drive3')):
+        w = 32 * n; p = Pic(w, w, '30363d', 22 + n).metal(0, 0, w - 1, w - 1, '343b42', 2, False); c = w // 2; socket(p, c, c, int(w * .42))
+        for i in range(4): # jaws that hold the ring
+            for s in (-1, 1):
+                t = int(w * .17) * s
+                for k in range(3, 9): a, b = c + t, k; x, y = ((a, b), (w - 1 - b, a), (w - 1 - a, w - 1 - b), (b, w - 1 - a))[i]; (p.box(x - 2, y, x + 2, y, 'a7b0b8' if k < 8 else '59636e') if i % 2 == 0 else p.box(x, y - 2, x, y + 2, 'a7b0b8' if k < 8 else '59636e'))
+            a, b = c, 4; x, y = ((a, b), (w - 1 - b, a), (w - 1 - a, w - 1 - b), (b, w - 1 - a))[i]; p.box(x - 1, y - 1, x, y, AMBER)
+        for x in (5, w - 7):
+            for y in (5, w - 7): p.bolt(x, y, '59636e').edge(x - 2, y - 2, x + 3, y + 3, '4b545e', '23282d')
+        p.split(name, n)
+def coil():
+    def strand(p, k, o, vertical=True):
+        for i, c in enumerate(('e9a271', 'd27c46', 'b9663a', '7c4326')): p.box(k + i, o, k + i, 31, c)
+    p = Pic(c='7c4326', seed=30)
+    for k in range(0, 32, 4): strand(p, k, 0)
+    p.noise(3).save('coil'); q = Pic(c='30363d', seed=31); q.im.paste(p.im); q.p = q.im.load(); q.metal(0, 9, 31, 22, '59636e', 3).box(0, 8, 31, 8, '5b3119').bolt(4, 15, '77818b').bolt(26, 15, '77818b').box(13, 13, 18, 18, '30363d').save('coil_clamp')
+    p = Pic(c='7c4326', seed=32)
+    for k in range(0, 32, 4):
+        for i, c in enumerate(('e9a271', 'd27c46', 'b9663a', '7c4326')): p.box(k + i, k + i, 31, k + i, c).box(k + i, k + i, k + i, 31, c)
+    p.noise(3).save('coil_turn')
+    p = Pic(c='30363d', seed=33).metal(0, 0, 31, 31, '3d454d', 2, False)
+    for k in range(3, 14, 3): p.edge(k, k, 31 - k, 31 - k, 'e0935e', '9a552f').edge(k + 1, k + 1, 30 - k, 30 - k, 'b9663a', '7c4326')
+    p.box(15, 15, 16, 16, DEEP).save('coil_node')
+def others():
+    p = Pic(c=DEEP, seed=40)
+    for x in range(0, 32, 4): p.box(x, 0, x, 31, 'c4ccd3').box(x + 1, 0, x + 1, 31, '8b959e').box(x + 2, 0, x + 3, 31, '14171b')
+    p.box(0, 15, 31, 16, '59636e').box(0, 14, 31, 14, '77818b').noise(2).save('radiator')
+    p = Pic(64, 64, '5b4012', 41)
+    for j in range(4):
+        for i in range(4): x, y = i * 16, j * 16; p.metal(x, y, x + 15, y + 15, GOLD if (i + j) % 2 else 'cf9c38', 4, True, 32, -62).edge(x + 4, y + 4, x + 11, y + 11, 'a97c24', 'f0c662')
+    p.split('capture', 2)
+    for n, name in ((1, 'emitter'), (3, 'emitter3')):
+        w = 32 * n; p = Pic(w, w, '30363d', 42 + n).metal(0, 0, w - 1, w - 1, '343b42', 2, False); k = 3 * n
+        for c, t in (('a7b0b8', n), ('1b1f24', n), (COPPER, n + 1), ('1b1f24', n), ('59636e', n)):
+            for _ in range(t): p.edge(k, k, w - 1 - k, w - 1 - k, c, add(c, -36)); k += 1
+        p.box(k, k, w - 1 - k, w - 1 - k, '0d2029'); m = (w - 2 * k) // 4; p.box(k + m, k + m, w - 1 - k - m, w - 1 - k - m, '1a5264').box(k + m + 1, k + m + 1, w - 2 - k - m, w - 2 - k - m, '3a9fbd').box(k + m + 1, k + m + 1, k + m + n, k + m + n, 'd5f6ff')
+        p.save(name) if n == 1 else p.split(name, n)
+    p = Pic(c='30363d', seed=46).metal(0, 0, 31, 31, '3d454d', 2, False).box(0, 12, 31, 19, COPPER).box(0, 12, 31, 12, 'e9a271').box(0, 19, 31, 19, '7c4326').box(0, 15, 31, 16, '8a4d2b').save('emitter_side')
+    p = Pic(c='9fc0da', seed=47)
+    for y in range(32):
+        for x in range(32): p.dot(x, y, mix('7ba3c4', 'dcebf5', min(1, max(0, (x + 31 - y) / 62))))
+    p.box(15, 0, 16, 31, '59636e').box(0, 15, 31, 16, '59636e').save('mirror')
+    for y in range(32):
+        for x in range(32): p.dot(x, y, mix('7ba3c4', 'dcebf5', min(1, max(0, (x + 31 - y) / 62))))
+    p.edge(0, 0, 31, 31, 'eef5fa', '59636e').save('mirror_face')
+    p = Pic(c=SILVER, seed=48).metal(0, 0, 31, 31, SILVER, 2, True).box(0, 9, 31, 9, '98a1aa').box(0, 10, 31, 10, 'f8fafb').box(0, 20, 31, 20, '98a1aa').box(0, 21, 31, 21, 'f8fafb')
+    for y in (4, 14, 25): p.box(3, y, 5, y + 1, '59636e').box(26, y, 28, y + 1, '59636e')
+    p.save('mirror_side')
+    p = Pic(64, 64, '4b4f58', 49)
+    for j in range(4):
+        for i in range(2): x = i * 32 + (16 if j % 2 else 0); [p.metal(a, j * 16, a + 31, j * 16 + 15, '5d626d', 3, True, 20, -28) for a in (x, x - 64)]
+    p.split('mass', 2)
+    def front(name, seed, f): p = Pic(c='1b1f24', seed=seed).metal(0, 0, 31, 31, '23282d', 1, False); f(p); p.save(name)
+    def control(p):
+        for y, w, c in ((7, 13, '8fe0b0'), (9, 9, '4aa9c6'), (11, 16, '4aa9c6'), (13, 7, '8fe0b0')): p.box(7, y, 6 + w, y, c)
+        for i, h in enumerate((3, 5, 4, 7, 6, 8)): p.box(7 + 3 * i, 25 - h, 8 + 3 * i, 25, AMBER if i == 5 else '4aa9c6')
+        p.box(6, 16, 25, 16, '3a4149')
+    front('control', 50, control)
+    def power(p):
+        for k, c in ((6, COPPER), (7, 'e9a271'), (8, '7c4326')): p.edge(k, k, 31 - k, 31 - k, c)
+        p.metal(11, 11, 20, 20, COPPER, 3, True, 40, -50).box(15, 11, 16, 20, '7c4326').box(11, 15, 20, 16, '7c4326')
+    front('power', 51, power)
+    front('port', 52, lambda p: p.metal(7, 7, 24, 24, STEEL, 3).well(10, 10, 21, 21, '14171b').box(11, 15, 20, 16, '59636e').box(15, 11, 16, 20, '59636e'))
+def machine():
+    Pic(c=STEEL, seed=60).metal(0, 0, 31, 31, STEEL, 4, True, 26, -34).save('steel'); Pic(c='59636e', seed=61).metal(0, 0, 31, 31, '59636e', 3, True, 18, -24).save('steel_dark'); Pic(c=GRAPH, seed=62).metal(0, 0, 31, 31, '363d45', 2, True, 16, -16).save('graphite')
+    Pic(c=SILVER, seed=63).metal(0, 0, 31, 31, SILVER, 2, True, 12, -40).save('silver'); Pic(c=AMBER, seed=64).metal(0, 0, 31, 31, AMBER, 4, True, 18, -50).save('amber'); Pic(c=COPPER, seed=65).metal(0, 0, 31, 31, COPPER, 5, True, 34, -46).save('copper')
+    p = Pic(c='c5cdd4', seed=66)
+    for x in range(32): p.box(x, 0, x, 31, mix('e8edf1', '8b959e', x / 31))
+    p.noise(2).box(0, 0, 1, 31, 'f8fafb').save('blade')
+    p = Pic(c='22262b', seed=67).metal(0, 0, 31, 31, '24292e', 2, False)
+    for y in range(3, 32, 8): p.box(0, y, 31, y, '3a4149')
+    p.save('belt'); Pic(c='ffffff').save('light'); Pic(c=GOLD, seed=68).metal(0, 0, 31, 31, GOLD, 5, True, 30, -60).save('gold'); Pic(c='2a2f35', seed=69).metal(0, 0, 31, 31, '262b30', 2, False).save('dark')
+    p = Pic(c='a3a6a6', seed=70)
+    for y in range(0, 32, 4): p.box(0, y, 31, y, 'f4f0e6').box(0, y + 1, 31, y + 2, 'e2dccf').box(0, y + 3, 31, y + 3, 'a59d8e')
+    p.save('ceramic')
+    p = Pic(c='b0b8bf', seed=71).metal(0, 0, 31, 31, 'b9c1c8', 3, True, 30, -50).edge(3, 3, 28, 28, '8b949d', 'dfe4e8').box(13, 0, 18, 31, '59636e').box(14, 13, 17, 18, AMBER).save('crate')
+if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    p = Pic(64, 64, SEAM, 3); p.plate(1, 1, 62, 62, SILVER); p.edge(5, 5, 58, 58, 'd3d8dd')
-    for x in (8, 54):
-        for y in (8, 54): p.rivet(x, y, SILVER)
-    for x in (30, ): p.rivet(x, 8, SILVER).rivet(x, 54, SILVER)
-    p.quarters('hull')
-    p = Pic(64, 64, '15181c', 4); p.plate(1, 1, 62, 30, DARK, 14, -14, 3).plate(1, 33, 30, 62, DARK, 14, -14, 3).plate(33, 33, 62, 62, DARK, 14, -14, 3)
-    for x, y in ((4, 4), (58, 4), (4, 26), (58, 26), (4, 36), (58, 58), (4, 58), (58, 36)): p.rivet(x, y, '444b54')
-    p.quarters('graphite')
-    p = Pic(64, 64, '9da1a3', 5); p.grain(7)
-    for _ in range(90): x, y = p.r.randrange(64), p.r.randrange(64); p.box(x, y, x + p.r.randrange(2), y, add(rgb('9da1a3'), p.r.choice((-16, -10, 10))))
-    p.box(0, 0, 63, 0, 'b6babb').box(0, 63, 63, 63, '7d8183').box(63, 0, 63, 63, '84888a').box(0, 0, 0, 63, 'b0b4b5'); p.box(14, 14, 15, 15, '74787a').box(48, 48, 49, 49, '74787a').box(48, 14, 49, 15, '74787a').box(14, 48, 15, 49, '74787a'); p.quarters('concrete')
-    p = Pic(64, 64, '59616a', 6); p.plate(0, 0, 63, 63, '6b747d', 12, -22, 2)
-    for y in range(8):
-        for x in range(8):
-            a, b = x * 8 + 2, y * 8 + 2
-            for k in range(4): q = (a + k, b + k) if (x + y) % 2 else (a + 3 - k, b + k); p.box(q[0], q[1], q[0], q[1], '97a1aa'); p.box(q[0], q[1] + 1, q[0], q[1] + 1, '4b535b')
-    p.quarters('deck')
-    p = Pic(c='1d2126', seed=7); p.plate(0, 0, 7, 31, '3a4149', 16, -10, 3).plate(24, 0, 31, 31, '3a4149', 16, -10, 3).box(8, 0, 23, 31, '20252a').box(8, 0, 9, 31, '14171b').box(22, 0, 23, 31, '2c3238')
-    for y in (5, 21): p.rivet(3, y, '4f5862').rivet(27, y, '4f5862'); p.box(13, y - 1, 18, y + 4, '14171b').box(13, y + 5, 18, y + 5, '343b42')
-    p.save('beam_side'); p = Pic(c='2a2f35', seed=8); p.plate(0, 0, 31, 31, '363d45', 16, -16, 3).edge(6, 6, 25, 25, '1a1e22').box(7, 7, 24, 24, '2c3238').rivet(2, 2, '4f5862').rivet(28, 2, '4f5862').rivet(2, 28, '4f5862').rivet(28, 28, '4f5862').save('beam_end')
-    p = Pic(c='7a3f22', seed=9)
-    for y in range(0, 32, 4): p.box(0, y, 31, y, 'f0a878').box(0, y + 1, 31, y + 2, COPPER).box(0, y + 3, 31, y + 3, '8a4828')
-    p.grain(5); p.box(0, 0, 1, 31, '33383f').box(30, 0, 31, 31, '33383f').box(15, 0, 16, 31, '3a4047').save('coil_side')
-    p = Pic(c='2a2f35', seed=10); p.plate(0, 0, 31, 31, '363d45', 16, -16, 3)
-    for k in range(4, 13, 2): p.edge(k, k, 31 - k, 31 - k, COPPER if k % 4 == 0 else '8a4828')
-    p.box(13, 13, 18, 18, '1a1e22').save('coil_end')
-    p = Pic(c=SILVER, seed=11); p.plate(0, 0, 31, 31, 'd9dee2', 8, -20, 3).box(0, 0, 31, 3, 'aab2ba').box(0, 4, 31, 4, '79828a').box(0, 28, 31, 31, 'aab2ba').box(0, 27, 31, 27, 'eef1f3').box(4, 5, 7, 26, 'f4f6f8').box(24, 5, 27, 26, 'b9c0c7').save('pipe_side')
-    p = Pic(c='aab2ba', seed=12); p.plate(0, 0, 31, 31, 'aab2ba').edge(6, 6, 25, 25, '79828a').box(7, 7, 24, 24, '3a4149')
-    for x in (4, 26):
-        for y in (4, 26): p.rivet(x, y, 'c4ccd3')
-    p.save('pipe_end')
-    p = Pic(c='4a525b', seed=13); p.plate(0, 0, 31, 31, '4f5862', 20, -18, 5).save('fin_side'); p.save('fin_end')
-    p = Pic(c=SEAM, seed=14); p.plate(0, 0, 31, 31, SILVER).box(3, 3, 28, 28, '1b1f24')
-    for y in range(4, 28, 4): p.box(4, y, 27, y + 1, 'c9cfd5').box(4, y + 2, 27, y + 2, '7c858e')
-    p.save('vent')
-    p = Pic(c='000000', seed=15); p.box(0, 0, 31, 31, '4d6678', 96).edge(0, 0, 31, 31, '39414a').edge(1, 1, 30, 30, '242a30')
-    for k in range(5): p.box(5 + k, 11 - k, 5 + k, 11 - k, 'dfeaf0', 170).box(6 + k, 12 - k, 6 + k, 12 - k, 'dfeaf0', 130).box(22 + k, 27 - k, 22 + k, 27 - k, 'dfeaf0', 110)
-    p.save('glass')
-    p = Pic(c='fff8e6', seed=16); p.edge(0, 0, 31, 31, '59616a').edge(1, 1, 30, 30, 'aab2ba').edge(2, 2, 29, 29, 'ffeec0').box(15, 3, 16, 28, 'fffdf4').save('lamp')
-    p = Pic(c=AMBER, seed=17)
-    for y in range(32):
-        for x in range(32):
-            if (x + y) % 16 < 8: p.p[x, y] = rgb('23272c') + (255,)
-    p.grain(4).box(0, 0, 31, 0, '59616a').box(0, 31, 31, 31, '14171b').save('stripe')
-    p = Pic(64, 64, '8d959e', 18)
-    for j in range(4):
-        for i in range(4):
-            a, b = i * 16, j * 16; p.box(a + 1, b + 1, a + 14, b + 14, '14264a').box(a + 1, b + 1, a + 14, b + 4, '1b3260')
-            for k in (4, 8, 12): p.box(a + k, b + 1, a + k, b + 14, '2c4a80')
-            p.box(a + 1, b + 7, a + 14, b + 7, '6f86ad')
-    p.quarters('cell')
-    p = Pic(64, 64, '6e4f1c', 19)
-    for j in range(4):
-        for i in range(4): p.plate(i * 16, j * 16, i * 16 + 15, j * 16 + 15, 'd9a944', 26, -44, 6)
-    p.quarters('gold')
-    p = Pic(c='1a1e22', seed=20)
-    for x in range(0, 32, 4): p.box(x, 0, x, 31, '59616a').box(x + 1, 0, x + 2, 31, '3d454d').box(x + 3, 0, x + 3, 31, '171a1e')
-    p.grain(4).box(0, 0, 31, 1, '6b747d').box(0, 30, 31, 31, '30363d').save('tubes_side'); p = Pic(c='30363d', seed=21); p.plate(0, 0, 31, 31, '3a4149', 16, -16, 3)
-    for y in range(4, 30, 6):
-        for x in range(4, 30, 6): p.box(x, y, x + 2, y + 2, '14171b')
-    p.save('tubes_end')
-    p = Pic(c=DARK, seed=22); p.plate(0, 0, 31, 31, '363d45', 16, -16, 3)
-    for k, c in ((3, '79828a'), (4, 'aab2ba'), (6, '1a1e22'), (7, COPPER), (8, COPPER), (10, '1a1e22')): p.edge(k, k, 31 - k, 31 - k, c)
-    p.box(11, 11, 20, 20, '0c2430').box(12, 12, 19, 19, '1c5a70').box(13, 13, 18, 18, '3fb4d6').box(14, 14, 15, 15, 'd8f8ff').save('lens')
-    p = Pic(c=SEAM, seed=23); p.plate(0, 0, 31, 31, SILVER).edge(3, 3, 28, 28, 'd3d8dd')
-    for x in (5, 25):
-        for y in (5, 25): p.rivet(x, y, SILVER)
-    p.save('hull_case')
-    p = Pic(c='000000', seed=24); p.box(0, 0, 31, 31, '000000', 0)
-    for k in range(0, 32, 8): p.box(k, 0, k + 1, 31, '59616a').box(0, k, 31, k + 1, '6b747d')
-    for k in range(4, 32, 8): p.box(k, 0, k, 31, '3d454d')
-    p.edge(0, 0, 31, 31, '79828a').save('grate')
-    p = Pic(c='e8e2d6', seed=25)
-    for y in range(0, 32, 4): p.box(0, y, 31, y, 'f8f4ea').box(0, y + 3, 31, y + 3, 'aaa294')
-    p.box(0, 0, 8, 31, 'f2ede2').grain(2).save('insulator')
-    p = Pic(c='2b3036', seed=26); p.plate(0, 0, 31, 31, 'c9cfd5').edge(0, 0, 31, 31, '3a4149').edge(1, 1, 30, 30, '59616a').box(2, 14, 29, 17, '3a4149').box(13, 12, 18, 19, AMBER).box(14, 13, 17, 18, '23272c').save('crate')
-    def machine(name, seed, paint): p = Pic(c=SEAM, seed=seed); p.plate(0, 0, 31, 31, SILVER).edge(4, 4, 27, 27, '59616a').box(5, 5, 26, 26, '14171b'); paint(p); p.save(name)
-    def core(p):
-        for k in (7, 11): p.edge(k, k, 31 - k, 31 - k, '2c6b7d' if k == 7 else '3fb4d6')
-        p.box(14, 14, 17, 17, 'd8f8ff').box(15, 5, 16, 10, '2c6b7d').box(15, 21, 16, 26, '2c6b7d').box(5, 15, 10, 16, '2c6b7d').box(21, 15, 26, 16, '2c6b7d')
-    machine('core', 30, core)
-    machine('console', 31, lambda p: [p.box(7, y, 7 + w, y, c) for y, w, c in ((8, 12, '7fe7a8'), (10, 8, '3fb4d6'), (12, 15, '3fb4d6'), (14, 6, '7fe7a8'))] + [p.box(7 + 3 * i, 25 - h, 8 + 3 * i, 25, '3fb4d6' if i % 3 else AMBER) for i, h in enumerate((3, 5, 4, 7, 6, 8))])
-    def plug(ins):
-        def f(p):
-            p.edge(7, 7, 24, 24, COPPER).edge(8, 8, 23, 23, '8a4828')
-            for k in range(5): y = 12 + k if ins else 19 - k; p.box(15 - k if not ins else 11 + k, y, 16 + k if not ins else 20 - k, y, AMBER)
-        return f
-    machine('output', 32, plug(False)); machine('input', 33, plug(True))
-    machine('fluid', 34, lambda p: p.edge(8, 8, 23, 23, '79828a').edge(9, 9, 22, 22, 'aab2ba').box(10, 10, 21, 21, '10202c').box(10, 15, 21, 21, '2f7fd0').box(10, 15, 21, 15, '86c4ff'))
-    machine('hatch', 35, lambda p: p.plate(7, 7, 24, 24, 'aab2ba').box(7, 15, 24, 16, '1a1e22').box(13, 11, 18, 13, '23272c').box(13, 18, 18, 20, '23272c'))
-    # for parts that move
-    p = Pic(c=STEEL, seed=40); p.plate(0, 0, 31, 31, STEEL, 22, -26, 7).save('steel'); p = Pic(c=AMBER, seed=41); p.plate(0, 0, 31, 31, AMBER, 20, -50, 4).save('amber'); p = Pic(c='1c1f23', seed=42); p.plate(0, 0, 31, 31, '22262b', 10, -8, 3)
-    for y in range(3, 32, 8): p.box(0, y, 31, y, '33393f')
-    p.save('belt')
-    p = Pic(c='a8c4dc', seed=43)
-    for y in range(32):
-        for x in range(32): p.p[x, y] = mix(rgb('7fa6c8'), rgb('e4f0f8'), ((x + 31 - y) % 64) / 63) + (255,)
-    p.edge(0, 0, 31, 31, '79828a').save('mirror')
-    p = Pic(c='ffffff', seed=44); p.save('light'); p = Pic(c='c9ccd0', seed=45)
-    for y in range(0, 32, 8):
-        for x in range(0, 32, 8): v = p.r.randrange(190, 256); p.box(x, y, x + 7, y + 7, (v, v, v))
-    p.save('plasma')
-    # a sheet for the eye, and for the laboratory: every picture in one
-    names = sorted(f[:-4] for f in os.listdir(OUT) if f.endswith('.png')); print(len(names), 'textures')
-if __name__ == '__main__': main()
+    for f in (rims, hull, frame, base, glass, drive, coil, others, machine): f()
+    print(len([f for f in os.listdir(OUT) if f.endswith('.png')]), 'textures')

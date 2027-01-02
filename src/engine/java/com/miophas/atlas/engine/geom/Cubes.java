@@ -3,27 +3,46 @@ package com.miophas.atlas.engine.geom;
 
 import org.joml.Matrix4f;
 
-/** Draws the parts that move: cuboids and nothing else, in blocks, on a grid of sixteenths. A face longer than a block is cut at every block, so that its picture is as large as on the blocks around it. */
+/** Draws what moves: cuboids and nothing else, in 1/16 of a block. Round things are made of several. A face longer than a block is cut at every block, so its picture is as large as on the blocks around it. */
 public final class Cubes {
-    public final Quads quads = new Quads(); private Matrix4f turn; private Kind kind = Kind.HULL; private String skin; private int axis = -1; private boolean glows;
-    public Cubes of(Kind k) { kind = k; skin = null; axis = -1; glows = false; return this; }
-    /** Along which way the picture of a girder or a winding runs: 0 up, 1 east, 2 south. Without it: the longest side. */
-    public Cubes along(int axis) { this.axis = axis; return this; }
-    public Cubes skin(String name) { skin = name; glows = false; return this; }
-    /** Shines by itself, as strong as the pose says. */
-    public Cubes glow(String name) { skin = name; glows = true; return this; }
+    public final Quads quads = new Quads(); private Matrix4f turn; private int side = Skins.of("steel"), end = side; private int glow; private float tone = 1; private boolean sleeve;
+    /** A cuboid that is really there, for the tests: where parts meet. {@code sleeve}: a rod or a pin that runs inside other parts. */
+    public record Solid(Matrix4f turn, float x0, float y0, float z0, float x1, float y1, float z1, boolean sleeve) { public float volume() { return (x1 - x0) * (y1 - y0) * (z1 - z0); } }
+    public final java.util.List<Solid> solids = new java.util.ArrayList<>();
+    /** What follows runs inside other parts. */
+    public Cubes sleeve(boolean on) { sleeve = on; return this; }
+    public Cubes skin(String name) { side = end = Skins.of(name); glow = 0; return this; }
+    /** Another picture on the two ends of the longest way. */
+    public Cubes skin(String name, String ends) { side = Skins.of(name); end = Skins.of(ends); glow = 0; return this; }
+    public Cubes tone(double t) { tone = (float) t; return this; }
+    /** Shines by itself: 1 like a lamp, 2 and more as strong as the pose says for this group. */
+    public Cubes glow(int group) { glow = group; return this; }
     public Cubes with(Matrix4f m, Runnable what) { var was = turn; turn = was == null ? m : new Matrix4f(was).mul(m); what.run(); turn = was; return this; }
-    /** {@code n} times around the upright axis. */
-    public Cubes around(int n, Runnable what) { for (int i = 0; i < n; i++) with(new Matrix4f().rotateY((float) (2 * Math.PI * i / n)), what); return this; }
-
+    /** {@code n} times around the z axis of the part. */
+    public Cubes around(int n, Runnable what) { for (int i = 0; i < n; i++) with(new Matrix4f().rotateZ((float) (2 * Math.PI * i / n)), what); return this; }
+    public Cubes aroundY(int n, Runnable what) { for (int i = 0; i < n; i++) with(new Matrix4f().rotateY((float) (2 * Math.PI * i / n)), what); return this; }
+    /** In sixteenths. */
+    public Cubes px(double x0, double y0, double z0, double x1, double y1, double z1) { return box(x0 / 16, y0 / 16, z0 / 16, x1 / 16, y1 / 16, z1 / 16); }
+    public Cubes mid(double x, double y, double z, double wx, double wy, double wz) { return box(x - wx / 2, y - wy / 2, z - wz / 2, x + wx / 2, y + wy / 2, z + wz / 2); }
     public Cubes box(double x0, double y0, double z0, double x1, double y1, double z1) {
-        double[] lo = {Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)}, hi = {Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)}; int ax = axis; if (ax < 0) { double x = hi[0] - lo[0], y = hi[1] - lo[1], z = hi[2] - lo[2]; ax = y >= x && y >= z ? 0 : x >= z ? 1 : 2; }
-        for (int f = 0; f < 6; f++) { int n = f < 2 ? 1 : f < 4 ? 2 : 0, a = n == 0 ? 2 : 0, b = n == 1 ? 2 : 1; double w = (f & 1) == 0 ? lo[n] : hi[n]; int cell = (int) Math.floor((f & 1) == 0 ? w + 1e-6 : w - 1e-6);
+        solids.add(new Solid(turn, (float) x0, (float) y0, (float) z0, (float) x1, (float) y1, (float) z1, sleeve)); double[] lo = {x0, y0, z0}, hi = {x1, y1, z1}; int ax = hi[1] - lo[1] >= hi[0] - lo[0] && hi[1] - lo[1] >= hi[2] - lo[2] ? 1 : hi[0] - lo[0] >= hi[2] - lo[2] ? 0 : 2;
+        for (int f = 0; f < 6; f++) { int[] o = Kind.OUT[f], r = Kind.RIGHT[f], d = Kind.DOWN[f]; int n = f < 2 ? 1 : f < 4 ? 2 : 0, a = r[0] != 0 ? 0 : 2, b = d[1] != 0 ? 1 : 2; double w = (f & 1) == 0 ? lo[n] : hi[n]; int cell = (int) Math.floor((f & 1) == 0 ? w + 1e-6 : w - 1e-6); boolean plus = o[n] > 0; float deep = (float) ((plus ? cell + 1 - w : w - cell) * 32); int skin = n == ax ? end : side, q = n != ax && end != side && r[ax] != 0 ? 1 : 0;
             for (int i = (int) Math.floor(lo[a] + 1e-6); i < hi[a] - 1e-6; i++) for (int j = (int) Math.floor(lo[b] + 1e-6); j < hi[b] - 1e-6; j++) {
-                int[] c = new int[3]; c[n] = cell; c[a] = i; c[b] = j; float[] q = new float[6]; for (int k = 0; k < 3; k++) { q[k] = (float) Math.max(0, lo[k] - c[k]); q[k + 3] = (float) Math.min(1, hi[k] - c[k]); } q[n] = q[n + 3] = (float) (w - cell);
-                int form = switch (kind.form) { case TILE -> Kind.tile(c[0], c[1], c[2]); case AXIS -> ax; case SIDE, ANY -> 2; default -> 0; }; quads.face(q, f, c[0], c[1], c[2], skin != null ? skin : kind.skin(form, f), glows, turn); } }
+                float a0 = (float) Math.max(0, lo[a] - i) * 32, a1 = (float) Math.min(1, hi[a] - i) * 32, b0 = (float) Math.max(0, lo[b] - j) * 32, b1 = (float) Math.min(1, hi[b] - j) * 32; int[] c = new int[3]; c[n] = cell; c[a] = i; c[b] = j;
+                quads.face(c[0], c[1], c[2], f, r[a] > 0 ? a0 : 32 - a1, d[b] > 0 ? b0 : 32 - b1, r[a] > 0 ? a1 : 32 - a0, d[b] > 0 ? b1 : 32 - b0, deep, skin, q, tone, glow, turn); } }
         return this;
     }
-    /** A box around the middle {@code x y z}. */
-    public Cubes mid(double x, double y, double z, double wx, double wy, double wz) { return box(x - wx / 2, y - wy / 2, z - wz / 2, x + wx / 2, y + wy / 2, z + wz / 2); }
+    /**
+     * A piece of a block: what the closed block showed there stays on it, down to the last pixel, and the faces that only now come to
+     * light get the picture of this part. Places in sixteenths inside the block {@code x y z}; the part is drawn around {@code ox oy oz}.
+     */
+    public Cubes carve(Skin skin, Grid grid, int x, int y, int z, double x0, double y0, double z0, double x1, double y1, double z1, double ox, double oy, double oz) {
+        var q = new Quads(); skin.cell(x, y, z, q); int v = grid.at(x, y, z); float[] lo = {(float) (x + x0 / 16), (float) (y + y0 / 16), (float) (z + z0 / 16)}, hi = {(float) (x + x1 / 16), (float) (y + y1 / 16), (float) (z + z1 / 16)}; var m = new Matrix4f().translation((float) -ox, (float) -oy, (float) -oz); if (turn != null) m = new Matrix4f(turn).mul(m);
+        q.clip(lo, hi); q.move(m); quads.add(q); double[] a = {lo[0], lo[1], lo[2]}, b = {hi[0], hi[1], hi[2]}; double in = (Grid.kind(v).deep + 0.6) / 32; int[] at = {x, y, z};
+        for (int f = 0; f < 6; f++) { int[] o = Kind.OUT[f]; int w = grid.at(x + o[0], y + o[1], z + o[2]); if (Grid.hides(w) || w >= 0 && (w & 255) == (v & 255)) continue; int n = f < 2 ? 1 : f < 4 ? 2 : 0; if (o[n] > 0 && b[n] > at[n] + 1 - 1e-5) b[n] -= in; else if (o[n] < 0 && a[n] < at[n] + 1e-5) a[n] += in; }
+        return box(a[0] - ox, a[1] - oy, a[2] - oz, b[0] - ox, b[1] - oy, b[2] - oz);
+    }
+    /** The whole block. */
+    public Cubes carve(Skin skin, Grid grid, int x, int y, int z, double ox, double oy, double oz) { return carve(skin, grid, x, y, z, 0, 0, 0, 16, 16, 16, ox, oy, oz); }
+    public Cubes put(Quads q) { quads.add(q); return this; }
 }

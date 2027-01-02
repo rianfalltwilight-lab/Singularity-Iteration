@@ -1,57 +1,62 @@
 // SPDX-License-Identifier: Apache-2.0
 package com.miophas.atlas.lab;
 
-import com.miophas.atlas.engine.geom.Mesh;
-import com.miophas.atlas.engine.plant.Plant;
+import com.miophas.atlas.engine.geom.*;
 import com.miophas.atlas.engine.works.*;
 import java.io.*;
 import java.nio.*;
 import java.nio.file.*;
 import java.util.*;
-import java.util.function.BiConsumer;
 
 /**
- * The laboratory: writes what the game would draw (the same drawings, the same plants) into files that lab/web shows without the game.
- *   export WORK LAYOUT DETAIL OUT     the building: OUT.json OUT.mesh OUT.index OUT.cells
- *   run WORK LAYOUT SCRIPT SECONDS OUT    what the plant did, tick by tick, with the place of every joint: OUT.run
+ * The laboratory: writes what the game would draw (the same drawings, looks, pictures and plants) into files that lab/web shows without the game.
+ *   export WORK LAYOUT OUT [PART]         the building: OUT.json OUT.mesh; PART 0..1: only so much of it is built
+ *   run WORK LAYOUT SCRIPT SECONDS OUT    what the plant did, tick by tick, with the place of every part: OUT.run
  */
 public final class Lab {
     public static void main(String[] a) throws Exception {
         switch (a.length == 0 ? "" : a[0]) {
-            case "export" -> export(Works.of(a[1]), Integer.parseInt(a[2]), Integer.parseInt(a[3]), Path.of(a[4]));
-            case "run" -> run(Works.of(a[1]), Integer.parseInt(a[2]), a[3], Double.parseDouble(a[4]), Path.of(a[5]));
-            default -> { System.err.println("export WORK LAYOUT DETAIL OUT | run WORK LAYOUT SCRIPT SECONDS OUT"); System.exit(2); }
+            case "export" -> export(work(a[1]), Integer.parseInt(a[2]), Path.of(a[3]), a.length > 4 ? Double.parseDouble(a[4]) : 1);
+            case "steps" -> { int n = Integer.parseInt(a[4]); for (int i = 1; i <= n; i++) export(work(a[1]), Integer.parseInt(a[2]), Path.of(a[3] + "_" + i), (double) i / n); }
+            case "run" -> run(work(a[1]), Integer.parseInt(a[2]), a[3], Double.parseDouble(a[4]), Path.of(a[5]));
+            default -> { System.err.println("export WORK LAYOUT OUT [PART] | steps WORK LAYOUT OUT N | run WORK LAYOUT SCRIPT SECONDS OUT"); System.exit(2); }
         }
     }
+    static Work work(String id) { var w = Works.of(id); return w != null ? w : Samples.of(id); }
 
-    private static void export(Work w, int layout, int detail, Path out) throws IOException {
-        var d = w.draw(layout, detail, true); Files.createDirectories(out.getParent());
-        int nv = 0, ni = 0; var all = new ArrayList<Mesh>(); for (var z : d.zones) all.add(z.mesh()); for (var j : d.joints) all.add(j.mesh()); for (var q : d.swarms) all.add(q.mesh()); for (var m : all) { nv += m.vertices; ni += m.indices; }
-        var v = ByteBuffer.allocate(nv * 24).order(ByteOrder.LITTLE_ENDIAN); var x = ByteBuffer.allocate(ni * 4).order(ByteOrder.LITTLE_ENDIAN); var at = new int[all.size() + 1]; int base = 0;
-        for (int k = 0; k < all.size(); k++) { var m = all.get(k); at[k] = x.position() / 4; Pack.vertices(m, v); for (int i = 0; i < m.indices; i++) x.putInt(m.index[i] + base); base += m.vertices; } at[all.size()] = ni;
-        Files.write(Path.of(out + ".mesh"), v.array()); Files.write(Path.of(out + ".index"), x.array());
-        int cells = d.cells(); var c = ByteBuffer.allocate(cells * 12).order(ByteOrder.LITTLE_ENDIAN);
-        for (var z : d.zones) for (int i = 0; i < z.cells().size(); i++) { var s = z.cells(); c.putShort((short) s.x[i]).putShort((short) s.y[i]).putShort((short) s.z[i]).put(s.mask[i]).put(s.mat[i]).putInt(s.shows[i]); } Files.write(Path.of(out + ".cells"), c.array());
-        var j = new StringBuilder("{\"id\":\"" + w.id() + "\",\"vertices\":" + nv + ",\"zones\":["); int n = 0, first = 0;
-        for (var z : d.zones) { j.append(n == 0 ? "" : ",").append("{\"id\":\"" + z.id() + "\",\"first\":" + at[n] + ",\"count\":" + z.mesh().indices + ",\"cell\":" + first + ",\"cells\":" + z.cells().size() + "}"); first += z.cells().size(); n++; }
-        j.append("],\"joints\":["); for (var q : d.joints) { j.append(q.index() == 0 ? "" : ",").append("{\"id\":\"" + q.id() + "\",\"zone\":" + q.zone() + ",\"first\":" + at[n] + ",\"count\":" + q.mesh().indices + "}"); n++; }
-        int n0 = n; j.append("],\"spots\":["); n = 0; for (var s : d.spots) j.append(n++ == 0 ? "" : ",").append("{\"kind\":\"" + s.kind() + "\",\"at\":[" + s.x() + "," + s.y() + "," + s.z() + "]}");
-        j.append("],\"swarms\":["); int ns = 0; for (var q : d.swarms) { j.append(ns++ == 0 ? "" : ",").append("{\"zone\":" + q.zone() + ",\"first\":" + at[n0] + ",\"count\":" + q.mesh().indices + ",\"to\":[" + q.tx() + "," + q.ty() + "," + q.tz() + "],\"at\":" + Arrays.toString(q.places()) + "}"); n0++; }
-        j.append("],\"channels\":["); n = 0; for (var s : w.plant(layout).channels()) j.append(n++ == 0 ? "" : ",").append("\"" + s.id() + "\""); j.append("]}"); Files.writeString(Path.of(out + ".json"), j);
-        System.out.printf("%s: %d blocks, %d triangles, %.1f MiB of vertices%n", out.getFileName(), cells, ni / 3, nv * 24 / 1048576.0);
+    private static final int SIZE = 28; private static ByteBuffer out = ByteBuffer.allocate(1 << 22).order(ByteOrder.LITTLE_ENDIAN); private static final float[] l = new float[3];
+    private static void vertices(Quads q, int i, Light light, Drawing.Spot star, org.joml.Matrix4f rest) {
+        if (out.remaining() < SIZE * 4) { var b = ByteBuffer.allocate(out.capacity() * 2).order(ByteOrder.LITTLE_ENDIAN); out.flip(); b.put(out); out = b; } float nx = q.way[3 * i], ny = q.way[3 * i + 1], nz = q.way[3 * i + 2];
+        for (int k = 0; k < 4; k++) { float x = q.at[12 * i + 3 * k], y = q.at[12 * i + 3 * k + 1], z = q.at[12 * i + 3 * k + 2]; var p = new org.joml.Vector3f(x, y, z); var n = new org.joml.Vector3f(nx, ny, nz); if (rest != null) { rest.transformPosition(p); rest.transformDirection(n); } light.sample(p.x, p.y, p.z, n.x, n.y, n.z, l); float s = star == null ? 0 : light.sees(p.x + n.x * 0.05f, p.y + n.y * 0.05f, p.z + n.z * 0.05f, star.x(), star.y(), star.z(), star.dx());
+            out.putFloat(x).putFloat(y).putFloat(z).putShort((short) Math.round(q.uv[8 * i + 2 * k] * 4096)).putShort((short) Math.round(q.uv[8 * i + 2 * k + 1] * 4096)).putShort(q.skin[i]).putShort(q.glow[i]).put((byte) Math.round(nx * 127)).put((byte) Math.round(ny * 127)).put((byte) Math.round(nz * 127)).put((byte) Math.round(q.tone[i] * 100)).put(u(l[0])).put(u(l[1])).put(u(rest == null ? l[2] : 1)).put(u(s)); }
+    }
+    private static byte u(float f) { return (byte) Math.round(Math.clamp(f, 0, 1) * 255); }
+
+    private static void export(Work w, int layout, Path file, double part) throws IOException {
+        var d = w.draw(layout); Files.createDirectories(file.toAbsolutePath().getParent()); out.clear(); Drawing.Spot star = d.spots.stream().filter(s -> s.kind().equals("star")).findFirst().orElse(null); int total = d.cells(), left = (int) Math.round(total * part); var take = new int[d.zones.size()]; for (int i = 0; i < take.length; i++) { take[i] = Math.min(left, d.zones.get(i).cells().size()); left -= take[i]; }
+        var cells = new ArrayList<Cells>(); for (var z : d.zones) cells.add(z.cells()); var closed = Cells.grid(cells, i -> take[i]); Grid open = (x, y, z) -> d.opens.contains(LongMap.key(x, y, z)) ? Grid.THIN : closed.at(x, y, z); int window = Skins.of("window"); var j = new StringBuilder("{\"id\":\"" + w.id() + "\",\"blocks\":" + total + ",\"still\":["); int quads = 0;
+        // the building closed, and with the blocks gone that make way
+        for (int s = 0; s < (d.opens.isEmpty() || part < 1 ? 1 : 2); s++) { var grid = s == 0 ? closed : open; var light = new Light(d, grid); var skin = new Skin(grid); var q = new Quads(); for (int z = 0; z < take.length; z++) { var c = cells.get(z); for (int i = 0; i < take[z]; i++) skin.cell(c.x[i], c.y[i], c.z[i], q); }
+            int first = out.position() / (SIZE * 4), solid = 0; for (int k = 0; k < 2; k++) { for (int i = 0; i < q.count; i++) if (q.skin[i] == window == (k == 1)) vertices(q, i, light, star, null); if (k == 0) solid = out.position() / (SIZE * 4) - first; } j.append(s == 0 ? "" : ",").append("[" + first + "," + solid + "," + (q.count - solid) + "]"); quads = Math.max(quads, q.count); }
+        var light = new Light(d, open); j.append("],\"joints\":["); int parts = 0; var rest = new ArrayList<org.joml.Matrix4f>();
+        for (var q : d.joints) { rest.add(q.parent() < 0 ? q.rest() : new org.joml.Matrix4f(rest.get(q.parent())).mul(q.rest())); int first = out.position() / (SIZE * 4); for (int i = 0; i < q.quads().count; i++) vertices(q.quads(), i, light, star, rest.getLast()); j.append(q.index() == 0 ? "" : ",").append("{\"id\":\"" + q.id() + "\",\"zone\":" + q.zone() + ",\"first\":" + first + ",\"count\":" + q.quads().count + "}"); parts += q.quads().count; }
+        j.append("],\"swarms\":["); int n = 0; for (var q : d.swarms) { int first = out.position() / (SIZE * 4); for (int i = 0; i < q.quads().count; i++) vertices(q.quads(), i, light, null, new org.joml.Matrix4f().translation(0, 300, 0)); j.append(n++ == 0 ? "" : ",").append("{\"first\":" + first + ",\"count\":" + q.quads().count + ",\"to\":[" + q.tx() + "," + q.ty() + "," + q.tz() + "],\"at\":" + Arrays.toString(q.places()) + "}"); }
+        j.append("],\"spots\":["); n = 0; for (var s : d.spots) j.append(n++ == 0 ? "" : ",").append("{\"kind\":\"" + s.kind() + "\",\"at\":[" + s.x() + "," + s.y() + "," + s.z() + "],\"to\":[" + s.dx() + "," + s.dy() + "," + s.dz() + "]}"); j.append("],\"dug\":["); n = 0; for (var c : cells) for (int i = 0; i < c.size(); i++) if (c.y[i] == -1) j.append(n++ == 0 ? "" : ",").append(c.x[i]).append(",").append(c.z[i]);
+        j.append("],\"channels\":["); n = 0; if (w.plant(layout) != null) for (var s : w.plant(layout).channels()) j.append(n++ == 0 ? "" : ",").append("\"" + s.id() + "\""); j.append("],\"skins\":["); n = 0; for (var s : Skins.all()) j.append(n++ == 0 ? "" : ",").append("\"" + s + "\""); j.append("]}");
+        Files.writeString(Path.of(file + ".json"), j); out.flip(); try (var c = Files.newByteChannel(Path.of(file + ".mesh"), StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE)) { c.write(out); } System.out.printf("%s: %d blocks, %d faces standing, %d moving in %d parts, %d make way, unfolds in %.1f s%n", file.getFileName(), total, quads, parts, d.joints.size(), d.opens.size(), w.unfold(layout));
     }
 
-    private static void run(Work w, int layout, String script, double seconds, Path out) throws IOException {
-        var plant = w.plant(layout); var yard = new Bench(); var d = w.draw(layout, 0, true); var pose = new Pose(d); int ticks = (int) (seconds * 20), nc = plant.channels().size(), nj = d.joints.size();
-        var view = new Work.View(nc); var b = ByteBuffer.allocate(16 + ticks * 4 * (2 * nc + 12 * nj)).order(ByteOrder.LITTLE_ENDIAN); b.putInt(ticks).putInt(nc).putInt(nj).putInt(0); BiConsumer<Integer, Runnable> dummy = null; float[] m = new float[16];
+    /** Each tick: how far it is open, the lamp groups, the channels and their angles, twelve numbers for each part. */
+    private static void run(Work w, int layout, String script, double seconds, Path file) throws IOException {
+        var plant = w.plant(layout); var yard = new Bench(); var d = w.draw(layout); var pose = new Pose(d); int ticks = (int) (seconds * 20), nc = plant == null ? 0 : plant.channels().size(), nj = d.joints.size(); var view = new Work.View(nc); var b = ByteBuffer.allocate(16 + ticks * 4 * (12 + 2 * nc + 12 * nj)).order(ByteOrder.LITTLE_ENDIAN); b.putInt(ticks).putInt(nc).putInt(nj).putInt(0); float[] m = new float[16];
         if (plant instanceof com.miophas.atlas.engine.plant.FactoryPlant f) { var g = new Goods(); for (var i : new String[]{"iron_ore", "copper_ore", "redstone", "log"}) g.all.put(i, 100_000L); f.store = g; f.shop.add(new com.miophas.atlas.engine.plan.Planner(Goods::making, 10_000).plan("machine", 400, g.all())); }
-        var acts = Script.of(script, plant, yard); String last = "";
+        var acts = Script.of(script, plant, yard); String last = ""; double full = w.unfold(layout);
         for (int t = 0; t < ticks; t++) {
-            acts.accept(t / 20.0); yard.outside(); plant.step(yard); plant.read(view.value); for (int i = 0; i < nc; i++) view.angle[i] += view.value[i] * 0.05; view.clock = t / 20.0; yard.turn(t); view.sun = yard.sun(); view.daylight = (float) yard.light;
-            if (!plant.phase().equals(last)) { last = plant.phase(); System.out.printf("%.1f %s  ", t / 20.0, last); }
-            w.pose(layout, view, pose); pose.solve(); for (float f : view.value) b.putFloat(f); for (double f : view.angle) b.putFloat((float) f);
+            acts.accept(t / 20.0); view.open = Math.clamp(view.open + ((yard.open != null ? yard.open : plant != null && plant.opens()) ? 0.05 : -0.05), 0, full); yard.ready = view.open >= full; yard.outside(); if (plant != null) { plant.step(yard); plant.read(view.value); } for (int i = 0; i < nc; i++) view.angle[i] += view.value[i] * 0.05; view.clock = t / 20.0; yard.turn(t); view.sun = yard.sun(); view.daylight = (float) yard.light;
+            if (plant != null && !plant.phase().equals(last)) { last = plant.phase(); System.out.printf("%.1f %s  ", t / 20.0, last); }
+            for (int i = 0; i < 8; i++) pose.glow(i, 0); w.pose(layout, view, pose); pose.solve(); b.putFloat((float) view.open).putFloat(view.sun[0]).putFloat(view.sun[1]).putFloat(view.sun[2]); for (int i = 0; i < 8; i++) b.putFloat(pose.glow(i)); for (float f : view.value) b.putFloat(f); for (double f : view.angle) b.putFloat((float) f);
             for (int i = 0; i < nj; i++) { pose.place(i).get(m); for (int k = 0; k < 4; k++) b.putFloat(m[4 * k]).putFloat(m[4 * k + 1]).putFloat(m[4 * k + 2]); }
         }
-        Files.write(out, b.array()); System.out.printf("%n%s: %d ticks%n", out.getFileName(), ticks);
+        Files.write(Path.of(file + ".run"), b.array()); System.out.printf("%n%s: %d ticks%n", file.getFileName(), ticks);
     }
 }

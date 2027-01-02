@@ -27,7 +27,7 @@ public final class CombinedPlant implements Plant {
     @Override public void step(Site s) {
         time += DT; electric = 0; boolean go = run && s.zone("core"), room = s.capacity() - s.stored() > POWER * 2; double burnt = 0, lost = 0, paid = 0;
         switch (phase) {
-            case REST -> { if (go && (s.wantsMore() || s.stored() < s.capacity() * 0.7)) go(Phase.PURGE); }
+            case REST -> { if (go && s.ready() && (s.wantsMore() || s.stored() < s.capacity() * 0.7)) go(Phase.PURGE); }
             case PURGE -> { if (!go) go(Phase.COOL); double eu = Math.min(1500, Math.max(0, G * 0.16 - gas.stored())); double got = s.consume((long) eu); paid += got; gas.add(got); if (gas.speed() > 0.38 || time > 12 && gas.speed() > 0.1) go(Phase.LIGHT); }
             case LIGHT -> { if (!go) go(Phase.COOL); else if (gas.speed() > 0.97) go(Phase.RUN); }
             case RUN -> { if (!go || !room && load < 0.06) go(Phase.COOL); }

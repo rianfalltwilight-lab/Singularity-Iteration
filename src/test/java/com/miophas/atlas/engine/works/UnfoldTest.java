@@ -1,0 +1,60 @@
+package com.miophas.atlas.engine.works;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import com.miophas.atlas.engine.geom.*;
+import java.util.*;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+import org.junit.jupiter.api.Test;
+
+/** Every building that unfolds: what moves comes out of the blocks that were there, looks like them at the start, and never runs through anything. */
+class UnfoldTest {
+    private static final float SLACK = 0.02f;   // a third of a pixel
+
+    /** A cuboid somewhere in space: middle, three half axes, the box around it. */
+    private record Box(int joint, boolean sleeve, Vector3f mid, Vector3f[] half, float[] lo, float[] hi) {
+        static Box of(int joint, Cubes.Solid s, Matrix4f place) {
+            var m = s.turn() == null ? new Matrix4f(place) : new Matrix4f(place).mul(s.turn()); var mid = m.transformPosition(new Vector3f((s.x0() + s.x1()) / 2, (s.y0() + s.y1()) / 2, (s.z0() + s.z1()) / 2));
+            var h = new Vector3f[]{m.transformDirection(new Vector3f((s.x1() - s.x0()) / 2, 0, 0)), m.transformDirection(new Vector3f(0, (s.y1() - s.y0()) / 2, 0)), m.transformDirection(new Vector3f(0, 0, (s.z1() - s.z0()) / 2))}; return of(joint, s.sleeve(), mid, h);
+        }
+        static Box of(int joint, boolean sleeve, Vector3f mid, Vector3f[] h) { float[] lo = new float[3], hi = new float[3]; for (int k = 0; k < 3; k++) { float e = Math.abs(h[0].get(k)) + Math.abs(h[1].get(k)) + Math.abs(h[2].get(k)); lo[k] = mid.get(k) - e; hi[k] = mid.get(k) + e; } return new Box(joint, sleeve, mid, h, lo, hi); }
+        static Box cell(int x, int y, int z) { return of(-1, false, new Vector3f(x + 0.5f, y + 0.5f, z + 0.5f), new Vector3f[]{new Vector3f(0.5f, 0, 0), new Vector3f(0, 0.5f, 0), new Vector3f(0, 0, 0.5f)}); }
+        /** How deep two of them are in each other; 0 or less: they are not. */
+        float meets(Box o) {
+            for (int k = 0; k < 3; k++) if (lo[k] > o.hi[k] - SLACK || o.lo[k] > hi[k] - SLACK) return 0; float least = 9; var way = new Vector3f(o.mid).sub(mid); var axes = new ArrayList<Vector3f>(15); for (var h : half) axes.add(new Vector3f(h)); for (var h : o.half) axes.add(new Vector3f(h)); for (var a : half) for (var b : o.half) axes.add(new Vector3f(a).cross(b));
+            for (var a : axes) { float l = a.length(); if (l < 1e-5f) continue; a.div(l); float r = 0; for (var h : half) r += Math.abs(h.dot(a)); for (var h : o.half) r += Math.abs(h.dot(a)); least = Math.min(least, r - Math.abs(way.dot(a))); if (least <= SLACK) return 0; } return least;
+        }
+        boolean holds(Vector3f p, float slack) { var d = new Vector3f(p).sub(mid); for (var h : half) { float l = h.length(); if (Math.abs(d.dot(h) / l) > l - slack) return false; } return true; }
+    }
+    private static List<Box> boxes(Drawing d, Pose p) { p.solve(); var out = new ArrayList<Box>(); for (var j : d.joints) for (var s : j.solids()) out.add(Box.of(j.index(), s, p.place(j.index()))); return out; }
+    private static Work.View view(Work w, int l, double open) { var v = new Work.View(w.plant(l).channels().size()); v.open = open; return v; }
+    private static void forAll(java.util.function.BiConsumer<Work, Integer> what) { for (var w : Works.ALL) for (int l = 0; l < w.layouts().size(); l++) if (w.unfold(l) > 0) what.accept(w, l); }
+
+    @Test void whatMovesComesOutOfTheBlocksThatMakeWay() { forAll((w, l) -> {
+        var d = w.draw(l); var p = new Pose(d); w.pose(l, view(w, l, 0), p); double volume = 0; for (var b : boxes(d, p)) { if (!b.sleeve) volume += 8 * b.half[0].length() * b.half[1].length() * b.half[2].length();
+            for (int i = 0; i < 27; i++) { var c = new Vector3f(b.mid).add(new Vector3f(b.half[0]).mul((i % 3 - 1) * 0.98f)).add(new Vector3f(b.half[1]).mul((i / 3 % 3 - 1) * 0.98f)).add(new Vector3f(b.half[2]).mul((i / 9 - 1) * 0.98f)); int x = (int) Math.floor(c.x), y = (int) Math.floor(c.y), z = (int) Math.floor(c.z); assertTrue(d.opens.contains(LongMap.key(x, y, z)) || b.sleeve && Grid.hides(d.grid(true).at(x, y, z)), w.id() + ": " + d.joints.get(b.joint).id() + " begins outside of the blocks at " + x + " " + y + " " + z); } }
+        assertTrue(volume <= d.opens.size() + 0.01, w.id() + ": " + volume + " blocks of metal out of " + d.opens.size()); }); }
+
+    @Test void theFirstPictureOfTheMachineIsTheLastOneOfTheBlocks() { forAll((w, l) -> {
+        var d = w.draw(l); var p = new Pose(d); w.pose(l, view(w, l, 0), p); var solid = boxes(d, p); var grid = d.grid(true); var skin = new Skin(grid); var parts = new HashMap<Long, List<float[]>>();
+        for (var j : d.joints) { var q = new Quads(); q.add(j.quads()); q.move(p.place(j.index())); for (int i = 0; i < q.count; i++) { float[] f = new float[22]; System.arraycopy(q.at, 12 * i, f, 0, 12); System.arraycopy(q.uv, 8 * i, f, 12, 8); f[20] = q.skin[i]; f[21] = q.way[3 * i] + 2 * q.way[3 * i + 1] + 4 * q.way[3 * i + 2]; float x = (f[0] + f[6]) / 2 - q.way[3 * i] * 0.01f, y = (f[1] + f[7]) / 2 - q.way[3 * i + 1] * 0.01f, z = (f[2] + f[8]) / 2 - q.way[3 * i + 2] * 0.01f; parts.computeIfAbsent(LongMap.key((int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z)), k -> new ArrayList<>()).add(f); } }
+        int seen = 0; for (long k : d.opens) { var q = new Quads(); skin.cell(LongMap.x(k), LongMap.y(k), LongMap.z(k), q); for (int i = 0; i < q.count; i++) { int face = i; for (float[] uw : new float[][]{{0.31f, 0.27f}, {0.82f, 0.63f}}) {
+            var c = new Vector3f(); float[] t = new float[2]; for (int n = 0; n < 3; n++) c.setComponent(n, q.at[12 * i + n] + (q.at[12 * i + 9 + n] - q.at[12 * i + n]) * uw[0] + (q.at[12 * i + 3 + n] - q.at[12 * i + n]) * uw[1]); for (int n = 0; n < 2; n++) t[n] = q.uv[8 * i + n] + (q.uv[8 * i + 6 + n] - q.uv[8 * i + n]) * uw[0] + (q.uv[8 * i + 2 + n] - q.uv[8 * i + n]) * uw[1]; var n = new Vector3f(q.way[3 * i], q.way[3 * i + 1], q.way[3 * i + 2]); seen++;
+            assertTrue(parts.getOrDefault(k, List.of()).stream().anyMatch(f -> f[20] == q.skin[face] && same(f, c, t, n)), w.id() + ": a face of the block " + LongMap.x(k) + " " + LongMap.y(k) + " " + LongMap.z(k) + " is missing on the parts");
+            var out = new Vector3f(c).add(new Vector3f(n).mul(0.012f)); for (var b : solid) assertFalse(b.holds(out, 0), w.id() + ": " + d.joints.get(b.joint).id() + " stands out of the closed block at " + out); } } } assertTrue(seen > 20); }); }
+    private static boolean same(float[] f, Vector3f p, float[] t, Vector3f n) {
+        if (Math.abs(f[21] - (n.x + 2 * n.y + 4 * n.z)) > 0.01f) return false; var a = new Vector3f(f[0], f[1], f[2]); var v = new Vector3f(f[3], f[4], f[5]).sub(a); var u = new Vector3f(f[9], f[10], f[11]).sub(a); var d = new Vector3f(p).sub(a); if (Math.abs(d.dot(n)) > 0.002f) return false; float s = d.dot(u) / u.lengthSquared(), r = d.dot(v) / v.lengthSquared(); if (s < -1e-3 || s > 1.001 || r < -1e-3 || r > 1.001) return false;
+        for (int k = 0; k < 2; k++) if (Math.abs(f[12 + k] + (f[18 + k] - f[12 + k]) * s + (f[14 + k] - f[12 + k]) * r - t[k]) > 0.004f) return false; return true;
+    }
+
+    @Test void nothingRunsThroughAnything() { forAll((w, l) -> {
+        if (l > 0 && w.draw(l).joints.size() > 400) return; var d = w.draw(l); var p = new Pose(d); var grid = d.grid(false); double end = w.unfold(l); int spin = 8;
+        for (int i = 0, n = (int) (end / 0.1) + 1; i <= n + spin; i++) { var v = view(w, l, Math.min(end, i * 0.1)); if (i > n) for (int k = 0; k < v.angle.length; k++) v.angle[k] = (i - n) * 0.137; w.pose(l, v, p); var all = boxes(d, p); all.sort(Comparator.comparingDouble(b -> b.lo[0])); String when = w.id() + " " + w.layouts().get(l) + " at " + i / 10.0 + " s: ";
+            for (int a = 0; a < all.size(); a++) { var x = all.get(a); if (x.sleeve) continue; for (int b = a + 1; b < all.size(); b++) { var y = all.get(b); if (y.lo[0] > x.hi[0]) break; if (y.sleeve || y.joint == x.joint) continue; float deep = x.meets(y); assertTrue(deep <= 0, when + d.joints.get(x.joint).id() + " and " + d.joints.get(y.joint).id() + " by " + deep * 16 + " px"); }
+                for (int cx = (int) Math.floor(x.lo[0]); cx < x.hi[0]; cx++) for (int cy = (int) Math.floor(x.lo[1]); cy < x.hi[1]; cy++) for (int cz = (int) Math.floor(x.lo[2]); cz < x.hi[2]; cz++) if (grid.at(cx, cy, cz) >= 0) { float deep = x.meets(Box.cell(cx, cy, cz)); assertTrue(deep <= 0, when + d.joints.get(x.joint).id() + " and the block " + cx + " " + cy + " " + cz + " by " + deep * 16 + " px"); } } } }); }
+
+    @Test void itGoesBackToTheSameBlocksFromAnywhere() { forAll((w, l) -> {
+        var d = w.draw(l); Pose a = new Pose(d), b = new Pose(d); var r = new Random(4); double at = 0, end = w.unfold(l); int way = 1; for (int t = 0; t < 600; t++) { if (r.nextInt(40) == 0) way = -way; at = Math.clamp(at + way * 0.05, 0, end); w.pose(l, view(w, l, at), a); } for (; at > 0; at = Math.max(0, at - 0.05)) w.pose(l, view(w, l, at), a); w.pose(l, view(w, l, 0), a); w.pose(l, view(w, l, 0), b); a.solve(); b.solve();
+        for (var j : d.joints) assertTrue(a.place(j.index()).equals(b.place(j.index()), 1e-6f), w.id() + ": " + j.id()); }); }
+}

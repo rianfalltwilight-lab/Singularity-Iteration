@@ -14,29 +14,27 @@ public final class Pen {
     public Pen four(Runnable what) { for (int i = 0; i < 4; i++) turn(i, what); return this; }
     public Pen move(int x, int y, int z, Runnable what) { int a = dx, b = dy, c = dz; dx += x; dy += y; dz += z; what.run(); dx = a; dy = b; dz = c; return this; }
 
-    private static final int[] RIGHT = {0, 1, 5, 4, 2, 3};
-    /** A face after quarter turns. */
-    public static int turned(int face, int quarters) { for (int i = 0; i < (quarters & 3); i++) face = RIGHT[face]; return face; }
-    public Pen set(Kind k, int form, int x, int y, int z) {
-        x += dx; y += dy; z += dz; for (int i = 0; i < quarter; i++) { int t = x; x = -z; z = t; }
-        form = switch (k.form) { case TILE -> Kind.tile(x, y, z); case AXIS -> form == 0 || (quarter & 1) == 0 ? form : 3 - form; case SIDE, ANY -> turned(form, quarter); case STEP -> turned(form & 7, quarter) | form & 8; default -> form; };
-        cells.put(Cells.key(x, y, z), new Cell(x, y, z, k, form, stage)); return this;
-    }
-    /** For a kind with an axis: along the longest side; for one that looks somewhere: north. */
-    public Pen box(Kind k, int x0, int y0, int z0, int x1, int y1, int z1) {
-        int x = Math.abs(x1 - x0), y = Math.abs(y1 - y0), z = Math.abs(z1 - z0); return box(k, k.form == Kind.Form.AXIS ? y >= x && y >= z ? 0 : x >= z ? 1 : 2 : k.form == Kind.Form.SIDE || k.form == Kind.Form.STEP || k.form == Kind.Form.ANY ? 2 : 0, x0, y0, z0, x1, y1, z1);
-    }
+    public Pen set(Kind k, int form, int x, int y, int z) { x += dx; y += dy; z += dz; for (int i = 0; i < quarter; i++) { int t = x; x = -z; z = t; } cells.put(LongMap.key(x, y, z), new Cell(x, y, z, k, k.turnedForm(form, quarter), stage)); return this; }
+    public Pen set(Kind k, int x, int y, int z) { return set(k, k.turn == Kind.Turn.SIDE ? 2 : 0, x, y, z); }
+    /** With a side: the front looks north unless said otherwise. */
+    public Pen box(Kind k, int x0, int y0, int z0, int x1, int y1, int z1) { return box(k, k.turn == Kind.Turn.SIDE ? 2 : 0, x0, y0, z0, x1, y1, z1); }
     public Pen box(Kind k, int form, int x0, int y0, int z0, int x1, int y1, int z1) { for (int y = Math.min(y0, y1); y <= Math.max(y0, y1); y++) for (int z = Math.min(z0, z1); z <= Math.max(z0, z1); z++) for (int x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) set(k, form, x, y, z); return this; }
     /** The four walls of a box. */
-    public Pen walls(Kind k, int x0, int y0, int z0, int x1, int y1, int z1) { return box(k, x0, y0, z0, x1, y1, z0).box(k, x0, y0, z1, x1, y1, z1).box(k, x0, y0, z0, x0, y1, z1).box(k, x1, y0, z0, x1, y1, z1); }
-    /** The same with a kind that looks outwards. */
-    public Pen faces(Kind k, int x0, int y0, int z0, int x1, int y1, int z1) { return box(k, 2, x0, y0, z0, x1, y1, z0).box(k, 3, x0, y0, z1, x1, y1, z1).box(k, 4, x0, y0, z0, x0, y1, z1).box(k, 5, x1, y0, z0, x1, y1, z1); }
-    /** One ring of a kind with an axis, lying flat: a square coil. */
-    public Pen ring(Kind k, int x0, int y, int z0, int x1, int z1) { return box(k, 1, x0, y, z0, x1, y, z0).box(k, 1, x0, y, z1, x1, y, z1).box(k, 2, x0, y, z0 + 1, x0, y, z1 - 1).box(k, 2, x1, y, z0 + 1, x1, y, z1 - 1); }
+    public Pen walls(Kind k, int x0, int y0, int z0, int x1, int y1, int z1) { return box(k, 2, x0, y0, z0, x1, y1, z0).box(k, 3, x0, y0, z1, x1, y1, z1).box(k, 4, x0, y0, z0 + 1, x0, y1, z1 - 1).box(k, 5, x1, y0, z0 + 1, x1, y1, z1 - 1); }
+    /** A square ring around an axis along z: {@code r} blocks from the middle. */
+    public Pen walls3(Kind k, int cx, int cy, int r, int z0, int z1) { return box(k, cx - r, cy + r, z0, cx + r, cy + r, z1).box(k, cx - r, cy - r, z0, cx + r, cy - r, z1).box(k, cx - r, cy - r + 1, z0, cx - r, cy + r - 1, z1).box(k, cx + r, cy - r + 1, z0, cx + r, cy + r - 1, z1); }
     /** The twelve edges of a box. */
-    public Pen frame(Kind k, int x0, int y0, int z0, int x1, int y1, int z1) { ring(k, x0, y0, z0, x1, z1); ring(k, x0, y1, z0, x1, z1); return box(k, 0, x0, y0, z0, x0, y1, z0).box(k, 0, x1, y0, z0, x1, y1, z0).box(k, 0, x0, y0, z1, x0, y1, z1).box(k, 0, x1, y0, z1, x1, y1, z1); }
-    public Pen posts(Kind k, int x0, int y0, int z0, int x1, int y1, int z1) { return box(k, 0, x0, y0, z0, x0, y1, z0).box(k, 0, x1, y0, z0, x1, y1, z0).box(k, 0, x0, y0, z1, x0, y1, z1).box(k, 0, x1, y0, z1, x1, y1, z1); }
-    public Pen clear(int x0, int y0, int z0, int x1, int y1, int z1) { for (int y = y0; y <= y1; y++) for (int z = z0; z <= z1; z++) for (int x = x0; x <= x1; x++) { int a = x + dx, b = y + dy, c = z + dz; for (int i = 0; i < quarter; i++) { int t = a; a = -c; c = t; } cells.remove(Cells.key(a, b, c)); } return this; }
-    /** A railing on the blocks of a flat ring, at their outer side. */
-    public Pen rails(int x0, int y, int z0, int x1, int z1) { return box(Kind.RAIL, 4, x0, y, z0 + 1, x0, y, z1 - 1).box(Kind.RAIL, 5, x1, y, z0 + 1, x1, y, z1 - 1).box(Kind.RAIL, 2, x0, y, z0, x1, y, z0).box(Kind.RAIL, 3, x0, y, z1, x1, y, z1); }
+    public Pen frame(Kind k, int x0, int y0, int z0, int x1, int y1, int z1) { for (int y : new int[]{y0, y1}) walls(k, x0, y, z0, x1, y, z1); return posts(k, x0, y0, z0, x1, y1, z1); }
+    public Pen posts(Kind k, int x0, int y0, int z0, int x1, int y1, int z1) { return box(k, x0, y0, z0, x0, y1, z0).box(k, x1, y0, z0, x1, y1, z0).box(k, x0, y0, z1, x0, y1, z1).box(k, x1, y0, z1, x1, y1, z1); }
+    public Pen clear(int x0, int y0, int z0, int x1, int y1, int z1) { for (int y = y0; y <= y1; y++) for (int z = z0; z <= z1; z++) for (int x = x0; x <= x1; x++) { int a = x + dx, b = y + dy, c = z + dz; for (int i = 0; i < quarter; i++) { int t = a; a = -c; c = t; } cells.remove(LongMap.key(a, b, c)); } return this; }
+    public boolean has(int x, int y, int z) { return cells.containsKey(LongMap.key(x, y, z)); }
+
+    // ---- round things, made of blocks: a block belongs to the figure when its middle does. They are the same in all four quarters
+    /** How far a block lies outside, for a figure with eight sides: flat sides of blocks and corners of steps. */
+    public static double eight(double x, double z) { x = Math.abs(x); z = Math.abs(z); return Math.max(Math.max(x, z), (x + z) * 0.70711); }
+    public static double round(double x, double z) { return Math.sqrt(x * x + z * z); }
+    @FunctionalInterface public interface Far { double of(double x, double z); }
+    /** All blocks of a layer between two distances, both ends included. */
+    public Pen ring(Kind k, Far far, double in, double out, int y0, int y1) { int n = (int) Math.ceil(out) + 1; for (int z = -n; z <= n; z++) for (int x = -n; x <= n; x++) { double r = far.of(x, z); if (r >= in && r <= out) for (int y = y0; y <= y1; y++) set(k, k.turn == Kind.Turn.SIDE ? Math.abs(x) > Math.abs(z) ? x > 0 ? 4 : 5 : z > 0 ? 2 : 3 : 0, x, y, z); } return this; }
+    public Pen disc(Kind k, Far far, double out, int y0, int y1) { return ring(k, far, 0, out, y0, y1); }
 }

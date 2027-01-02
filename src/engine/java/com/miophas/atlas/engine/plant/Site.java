@@ -19,6 +19,8 @@ public interface Site {
     double take(String supply, double amount);
     /** Gives up to {@code amount} of a product and returns what found room. */
     double give(String product, double amount);
+    /** Whether the machine stands unfolded and locked. Nothing may run before. */
+    default boolean ready() { return true; }
     /** The way to the sun (x east, y up) and how much of its light arrives, 0 to 1. */
     default float[] sun() { return new float[]{0, 1, 0}; }
     default double daylight() { return 1; }

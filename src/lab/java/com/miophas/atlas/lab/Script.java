@@ -11,6 +11,6 @@ final class Script {
         var parts = text.isBlank() ? new String[0] : text.trim().split("\\s+"); var done = new boolean[parts.length];
         return now -> { for (int i = 0; i < parts.length; i++) { int c = parts[i].indexOf(':'); if (done[i] || now < Double.parseDouble(parts[i].substring(0, c))) continue; done[i] = true; var w = parts[i].substring(c + 1).split("=");
             switch (w[0]) { case "start" -> plant.order(true); case "stop" -> plant.order(false); case "trip" -> plant.trip(); case "demand" -> b.demand = Double.parseDouble(w[1]); case "day" -> b.day = Double.parseDouble(w[1]); case "capacity" -> b.capacity = Double.parseDouble(w[1]); case "feed" -> b.feed = Double.parseDouble(w[1]); case "stored" -> b.stored = Double.parseDouble(w[1]);
-                case "missing" -> b.missing.add(w[1]); case "back" -> b.missing.remove(w[1]); case "light" -> b.light = Double.parseDouble(w[1]); default -> throw new IllegalArgumentException(parts[i]); } } };
+                case "open" -> b.open = true; case "close" -> b.open = false; case "missing" -> b.missing.add(w[1]); case "back" -> b.missing.remove(w[1]); case "light" -> b.light = Double.parseDouble(w[1]); default -> throw new IllegalArgumentException(parts[i]); } } };
     }
 }
