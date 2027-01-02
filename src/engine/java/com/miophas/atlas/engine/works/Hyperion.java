@@ -1,0 +1,76 @@
+// SPDX-License-Identifier: Apache-2.0
+package com.miophas.atlas.engine.works;
+
+import static com.miophas.atlas.engine.geom.Kind.*;
+import com.miophas.atlas.engine.geom.*;
+import com.miophas.atlas.engine.motion.Rig;
+import com.miophas.atlas.engine.motion.Way;
+import com.miophas.atlas.engine.plant.*;
+import org.joml.Matrix4f;
+
+/**
+ * HYPERION. A ring with four straight sides and round corners, low and quiet, under a band of glass. In the corners stand eight magnets,
+ * whose caps rise from the coils. East: the detector, a silver cube that opens in the middle. West: the target. South: the cavities that
+ * push the beam. North: the control house, and from the middle of the ring the line that lets the bunches in.
+ */
+public final class Hyperion extends Base {
+    /** Half a straight side, the bow of a corner, the middle line of the ring from its centre, and the height of the beam. */
+    private static final int S = 12, BOW = 20, R = S + BOW, Y = 4, CORNER = 26; private static final double LONG = 8 * S + 2 * Math.PI * BOW; private static final int BUNCHES = 6;
+    private static final int[][] MAGNETS = new int[8][]; static { for (int i = 0; i < 8; i++) { double a = Math.PI / 8 + Math.PI / 4 * i; double c = Math.cos(a), s = Math.sin(a); MAGNETS[i] = new int[]{(int) Math.round(Math.signum(c) * S + c * BOW), (int) Math.round(Math.signum(s) * S + s * BOW)}; } }
+    @Override public String id() { return "hyperion"; }
+    @Override public Plant plant(int l) { return new RingPlant(); }
+    /** How far a block lies from the corners of the inner square: the middle line is at {@link #BOW}. */
+    private static double far(double x, double z) { double a = Math.max(0, Math.abs(x) - S), b = Math.max(0, Math.abs(z) - S); return Math.sqrt(a * a + b * b); }
+    @Override protected void unfold(int l, Rig r) {
+        for (int i = 0; i < 8; i++) r.slide("cap" + i, 0.3 + 0.28 * i, 1.9 + 0.28 * i, Way.HEAVY, 0, 30, 0);
+        for (int s = 0; s < 2; s++) { int q = s * 2 - 1; r.slide("pins" + s, 0.4, 1.1, Way.HEAVY, 0, 0, -12 * q).slide("half" + s, 1.3, 4.4, Way.HEAVY, 0, 0, 64 * q); } r.slide("plate", 2.6, 3.8, Way.HEAVY, -20, 0, 0).slide("axis", 2.6, 3.8, Way.HEAVY, -14, 0, 0);
+    }
+    @Override protected Drawing make(int l) {
+        var b = Drawing.builder(); b.zone("core", p -> {
+            // the ring: a bed of copper under the beam, walls of hull on a foot of frame, glass above
+            p.stage(Stage.GROUND).also(q -> ring(q, BASE, BOW - 3.4, BOW + 3.4, 0, 0)).stage(Stage.FRAME).also(q -> ring(q, FRAME, BOW + 1.5, BOW + 2.5, 1, 1)).also(q -> ring(q, FRAME, BOW - 2.5, BOW - 1.5, 1, 1)).stage(Stage.LINES).also(q -> ring(q, COIL, BOW - 0.5, BOW + 1.49, Y - 2, Y - 2)).stage(Stage.FITTINGS).also(q -> ring(q, LAMP, BOW - 1.49, BOW - 0.51, Y - 2, Y - 2));
+            p.stage(Stage.SHELL).also(q -> ring(q, HULL, BOW + 1.5, BOW + 2.5, 2, Y + 2)).also(q -> ring(q, HULL, BOW - 2.5, BOW - 1.5, 2, Y + 2)).stage(Stage.FITTINGS).also(q -> ring(q, WINDOW, BOW - 1.49, BOW + 1.49, Y + 2, Y + 2));
+            // the corners go in large steps: a low cube under glass between two magnets
+            for (int q = 0; q < 4; q++) p.turn(q, () -> p.clear(S + 5, 0, S + 5, R + 4, Y + 2, R + 4)); for (int a = -CORNER; a <= CORNER; a += 2 * CORNER) for (int c = -CORNER; c <= CORNER; c += 2 * CORNER) p.stage(Stage.GROUND).box(BASE, a - 4, 0, c - 4, a + 4, 0, c + 4).stage(Stage.LINES).box(COIL, 2, a - 2, Y - 2, c - 2, a + 2, Y - 2, c + 2).stage(Stage.FITTINGS).walls(LAMP, a - 2, Y - 2, c - 2, a + 2, Y - 2, c + 2).stage(Stage.SHELL).walls(HULL, a - 3, 1, c - 3, a + 3, Y + 2, c + 3).stage(Stage.FITTINGS).box(WINDOW, a - 2, Y + 2, c - 2, a + 2, Y + 2, c + 2).stage(Stage.FRAME).posts(FRAME, a - 3, 1, c - 3, a + 3, Y + 2, c + 3).walls(FRAME, a - 3, 1, c - 3, a + 3, 1, c + 3);
+            // the magnets
+            for (var m : MAGNETS) { int x = m[0], z = m[1]; p.stage(Stage.GROUND).box(BASE, x - 4, 0, z - 4, x + 4, 0, z + 4).clear(x - 3, 1, z - 3, x + 3, Y + 4, z + 3).stage(Stage.SHELL).walls(HULL, x - 3, 1, z - 3, x + 3, Y + 2, z + 3).stage(Stage.LINES).box(COIL, 2, x - 2, Y + 2, z - 2, x + 2, Y + 3, z + 2).stage(Stage.FRAME).posts(FRAME, x - 3, 1, z - 3, x + 3, Y + 2, z + 3).walls(FRAME, x - 3, 1, z - 3, x + 3, 1, z + 3); p.stage(Stage.SHELL).walls(HULL, x - 3, Y + 3, z - 3, x + 3, Y + 5, z + 3).box(HULL, x - 3, Y + 5, z - 3, x + 3, Y + 5, z + 3).stage(Stage.FRAME).posts(FRAME, x - 3, Y + 3, z - 3, x + 3, Y + 5, z + 3).walls(FRAME, x - 3, Y + 5, z - 3, x + 3, Y + 5, z + 3).stage(Stage.FITTINGS).box(CAPTURE, x - 1, Y + 5, z - 1, x + 1, Y + 5, z + 1); }
+            for (var m : MAGNETS) hole(p, m[0], m[1]); for (int a = -CORNER; a <= CORNER; a += 2 * CORNER) for (int c = -CORNER; c <= CORNER; c += 2 * CORNER) hole(p, a, c);
+            // east: the detector over its pit. Rings of iron, copper and gold around the place where the bunches meet
+            p.clear(R - 7, 0, -S, R + 7, Y + 4, S).stage(Stage.GROUND).box(BASE, R - 9, -4, -S - 1, R + 9, -4, S + 1).walls(BASE, R - 9, -3, -S - 1, R + 9, 0, S + 1).stage(Stage.FRAME); for (int s = -1; s < 2; s += 2) p.box(FRAME, 3, R + 8 * s, -3, -S, R + 8 * s, -2, S); p.stage(Stage.SHELL); for (int s = -1; s < 2; s += 2) p.box(HULL, R - 2, 1, (S + 1) * s, R + 2, Y + 1, (S + 1) * s).box(HULL, R, Y, 9 * s, R, Y, S * s);
+            p.stage(Stage.MACHINE); for (int z = -8; z <= 8; z++) { boolean end = Math.abs(z) == 8, seam = Math.abs(z) == 2 || Math.abs(z) == 3; if (end) for (int q = 1; q < 7; q++) p.stage(Stage.SHELL).walls3(q == 3 ? FRAME : HULL, R, Y, q, z, z); else { p.stage(Stage.MACHINE).walls3(CAPTURE, R, Y, 3, z, z).walls3(COIL, R, Y, 5, z, z); p.walls3(RADIATOR, R, Y, 6, z, z); if (Math.abs(z) < 3) p.walls3(FRAME, R, Y, 4, z, z).stage(Stage.FITTINGS).walls3(WINDOW, R, Y, 2, z, z); } p.stage(end || seam ? Stage.FRAME : Stage.SHELL).walls3(end || seam ? FRAME : HULL, R, Y, 7, z, z); }
+            p.stage(Stage.FRAME); for (int z : new int[]{-5, 5}) for (int s = -1; s < 2; s += 2) p.box(FRAME, R + 7 * s, Y - 7, z, R + 7 * s, Y + 7, z); p.stage(Stage.FITTINGS).box(LAMP, R - 7, Y + 2, 0, R - 7, Y + 4, 0).box(LAMP, R + 7, Y - 1, 0, R + 7, Y + 1, 0);
+            // south: three cavities, each with its source of waves on top
+            p.turn(1, () -> { for (int c = -8; c <= 8; c += 8) { p.clear(R - 3, 1, c - 2, R + 3, Y + 3, c + 2).stage(Stage.SHELL).walls3(HULL, R, Y, 3, c - 2, c + 2).stage(Stage.LINES).walls3(COIL, R, Y, 3, c - 1, c + 1).stage(Stage.FRAME).walls3(FRAME, R, Y, 3, c - 2, c - 2).walls3(FRAME, R, Y, 3, c + 2, c + 2).stage(Stage.GROUND).box(BASE, R - 4, 0, c - 3, R + 4, 0, c + 3).stage(Stage.SHELL).box(HULL, R - 1, Y + 4, c - 1, R + 1, Y + 9, c + 1).stage(Stage.FRAME).walls(FRAME, R - 1, Y + 9, c - 1, R + 1, Y + 9, c + 1).walls(FRAME, R - 1, Y + 4, c - 1, R + 1, Y + 4, c + 1).stage(Stage.FITTINGS).box(EMITTER, 1, R - 1, Y + 10, c - 1, R + 1, Y + 10, c + 1); } });
+            // west: the target behind a plate of gold that turns
+            Kit.house(p, -R - 10, 1, -7, -R + 4, 11, 7, 7); p.stage(Stage.GROUND).box(BASE, -R - 14, 0, -8, -R + 5, 0, 8).stage(Stage.SHELL).box(HULL, -R - 10, 2, -3, -R - 10, 8, 3).stage(Stage.FRAME).box(FRAME, -R - 9, 1, -4, -R - 9, 9, 4).stage(Stage.MACHINE).clear(-R - 10, 3, -2, -R - 10, 7, 2).box(CAPTURE, -R - 10, 3, -2, -R - 10, 7, 2).stage(Stage.FITTINGS).box(WINDOW, -R - 7, 3, -7, -R + 1, 8, -7).box(WINDOW, -R - 7, 3, 7, -R + 1, 8, 7).box(LAMP, -R - 7, 10, -7, -R + 1, 10, -7).box(LAMP, -R - 7, 10, 7, -R + 1, 10, 7); for (int s = -1; s < 2; s += 2) p.set(PORT, 4, -R - 10, 2, 5 * s);
+            // north: the control house
+            Kit.house(p, -8, 1, -R - 13, 8, 7, -R - 4, 9); p.stage(Stage.GROUND).box(BASE, -9, 0, -R - 15, 9, 0, -R - 3).stage(Stage.FITTINGS).box(WINDOW, -3, 3, -R - 13, 3, 5, -R - 13).box(LAMP, -7, 6, -R - 13, 7, 6, -R - 13).set(CONTROL, 2, 0, 2, -R - 13); for (int i = 0; i < 4; i++) p.set(POWER, 2, i < 2 ? -7 + 2 * i : 1 + 2 * i, 2, -R - 13); p.stage(Stage.LINES).box(HULL, -1, 2, -R - 3, 1, 4, -R - 3);
+            // the middle: the source, and the line to the ring
+            Kit.house(p, -4, 1, -4, 4, 8, 4, 4); p.stage(Stage.GROUND).box(BASE, -5, 0, -5, 5, 0, 5).box(BASE, -2, 0, 3 - R, 2, 0, -6).stage(Stage.FITTINGS).box(WINDOW, -2, 3, 4, 2, 6, 4).box(WINDOW, -4, 3, -2, -4, 6, 2).box(WINDOW, 4, 3, -2, 4, 6, 2).box(EMITTER, 1, -1, 8, -1, 1, 8, 1); for (int z = 3 - R; z <= -5; z++) { int n = Math.floorMod(z, 4); p.stage(n == 0 ? Stage.FRAME : Stage.LINES).walls3(n == 0 ? FRAME : n == 2 ? HULL : COIL, 0, Y, 1, z, z); if (n == 0) p.stage(Stage.FRAME).box(FRAME, 2, -1, 1, z, -1, Y - 2, z).box(FRAME, 2, 1, 1, z, 1, Y - 2, z); }
+        });
+        var g = b.sofar(); var skin = new Skin(g); var none = new Matrix4f();
+        for (int i = 0; i < 8; i++) { int x = MAGNETS[i][0], z = MAGNETS[i][1]; b.opens(x - 3, Y + 5, z - 3, x + 3, Y + 5, z + 3).opens(x - 3, Y + 3, z - 3, x + 3, Y + 4, z - 3).opens(x - 3, Y + 3, z + 3, x + 3, Y + 4, z + 3).opens(x - 3, Y + 3, z - 2, x - 3, Y + 4, z + 2).opens(x + 3, Y + 3, z - 2, x + 3, Y + 4, z + 2);
+            b.joint("cap" + i, null, "core", none, c -> c.skin("steel_dark").blocks(skin, g, x - 3, Y + 5, z - 3, x + 3, Y + 5, z + 3, 0, 0, 0).blocks(skin, g, x - 3, Y + 3, z - 3, x + 3, Y + 4, z - 3, 0, 0, 0).blocks(skin, g, x - 3, Y + 3, z + 3, x + 3, Y + 4, z + 3, 0, 0, 0).blocks(skin, g, x - 3, Y + 3, z - 2, x - 3, Y + 4, z + 2, 0, 0, 0).blocks(skin, g, x + 3, Y + 3, z - 2, x + 3, Y + 4, z + 2, 0, 0, 0));
+            b.joint("coil" + i, null, "core", none, c -> { c.light(5); for (int s = 0; s < 2; s++) c.px(16 * x - 32.5, 16 * Y + 54, 16 * z - 24 + s * 56, 16 * x + 48.5, 16 * Y + 56, 16 * z - 16 + s * 56); });
+            b.joint("rods" + i, null, "core", none, c -> { c.sleeve(true).skin("steel", "amber"); for (int s = 0; s < 4; s++) { double a = 16 * x + 8 + (s % 2 * 2 - 1) * 48, d = 16 * z + 8 + (s / 2 * 2 - 1) * 48; c.px(a - 2.5, 16 * Y + 48, d - 2.5, a + 2.5, 16 * Y + 88, d + 2.5); } }); }
+        for (int s = 0; s < 2; s++) { int q = s * 2 - 1, z0 = s == 0 ? -8 : 3, z1 = s == 0 ? -3 : 8; b.opens(R - 7, Y - 7, z0, R + 7, Y + 7, z1).joint("half" + s, null, "core", none, c -> { c.skin("steel_dark"); int e = z0 < 0 ? z0 : z1; for (int[] k : new int[][]{{-7, 3, 7, 7}, {-7, -7, 7, -3}, {-7, -2, -3, 2}, {3, -2, 7, 2}}) c.blocks(skin, g, R + k[0], Y + k[1], z0, R + k[2], Y + k[3], z1, 0, 0, 0); for (int[] k : new int[][]{{-2, 1, 2, 2}, {-2, -2, 2, -1}, {-2, 0, -1, 0}, {1, 0, 2, 0}}) c.blocks(skin, g, R + k[0], Y + k[1], e, R + k[2], Y + k[3], e, 0, 0, 0); });
+            b.joint("pins" + s, "half" + s, "core", none, c -> { c.sleeve(true).skin("steel", "amber"); for (int i = 0; i < 4; i++) { double x = 16 * R + 8 + (i % 2 * 2 - 1) * 112, y = 16 * Y + 8 + (i / 2 * 2 - 1) * 80; c.px(x - 3, y - 3, q > 0 ? 48 : -60, x + 3, y + 3, q > 0 ? 76 : -32); } }); }
+        b.joint("pipe", null, "core", none, c -> { c.sleeve(true).skin("steel_dark"); for (int s = -1; s < 2; s += 2) for (int k = 0; k < 4; k++) { int u = k % 2 * 2 - 1, v = k / 2 * 2 - 1; c.px(16 * R + 8 + u * 5 - 1, 16 * Y + 8 + v * 5 - 1, s < 0 ? -128 : 48, 16 * R + 8 + u * 5 + 1, 16 * Y + 8 + v * 5 + 1, s < 0 ? -32 : 144); } });
+        b.opens(-R - 10, 3, -2, -R - 10, 7, 2).joint("plate", null, "core", new Matrix4f().translation(-R - 9.5f, 5.5f, 0.5f), c -> c.skin("steel_dark").blocks(skin, g, -R - 10, 3, -2, -R - 10, 7, 2, -R - 9.5, 5.5, 0.5)).joint("axis", null, "core", none, c -> c.sleeve(true).skin("steel_dark").px(-16 * R - 154, 82, 2, -16 * R - 144, 94, 14));
+        // the bunches: light, and nothing else. Two rows that go round against each other
+        for (int i = 0; i < 2 * BUNCHES; i++) { int way = i / BUNCHES; b.joint("bunch" + i, null, "core", none, c -> { c.light(4 - way); for (int k = 0; k < 5; k++) { double w = 2.6 - 0.45 * k; c.px(-w / 2, -w / 2, 20 - 17 * k, w / 2, w / 2, 35 - 17 * k); } }); }
+        b.joint("meet", null, "core", new Matrix4f().translation(R + 0.5f, Y + 0.5f, 0.5f), c -> { c.light(7); for (int i = 0; i < 18; i++) { double a = i * 2.39996, up = (i + 0.5) / 18 * 1.7 - 0.85, w = Math.sqrt(1 - up * up), x = 0, y = 0, z = 0, turn = (i % 3 - 1) * 0.16; for (int k = 0; k < 7; k++) { double n = 0.26; x += Math.cos(a + turn * k) * w * n; y += Math.sin(a + turn * k) * w * n; z += up * n; double e = 0.09 - 0.008 * k; c.mid(x, y, z, e, e, e); } } c.mid(0, 0, 0, 0.3, 0.3, 0.3); });
+        b.spot("core", "core", 0.5, 2.5, -R - 12.5, 0, 0, -1); for (int i = 0; i < 4; i++) b.spot("port", "core", (i < 2 ? -7 + 2 * i : 1 + 2 * i) + 0.5, 2.5, -R - 12.5, 0, 0, -1); for (int s = -1; s < 2; s += 2) b.spot("goods", "core", -R - 9.5, 2.5, 5 * s + 0.5, -1, 0, 0);
+        b.room(-R - 4, 0, -R - 4, R + 4, Y + 11, R + 4).room(R - 9, -4, -S - 1, R + 9, Y + 8, S + 1).room(-9, 0, -R - 15, 9, 8, -R - 3).room(-R - 14, 0, -8, -R - 4, 12, 8); return b.build();
+    }
+    /** Where the beam goes in and out of a magnet: panes, so that one sees it pass. */
+    private static void hole(Pen p, int x, int z) { for (int a = -3; a <= 3; a++) for (int c = -3; c <= 3; c++) if ((Math.abs(a) == 3 || Math.abs(c) == 3) && Math.abs(far(x + a, z + c) - BOW) < 1.49) p.stage(Stage.FITTINGS).box(WINDOW, x + a, Y - 1, z + c, x + a, Y + 1, z + c); }
+    /** All blocks of some layers between two distances from the inner square. */
+    private static void ring(Pen p, Kind k, double in, double out, int y0, int y1) { int n = R + 5; for (int z = -n; z <= n; z++) for (int x = -n; x <= n; x++) { double r = far(x, z); if (r >= in && r <= out) for (int y = y0; y <= y1; y++) p.set(k, x, y, z); } }
+    /** A place on the middle line, {@code s} blocks from the detector: x, z and the way it goes. */
+    private static double[] track(double s) { s = s % LONG; if (s < 0) s += LONG; double bow = Math.PI / 2 * BOW; double quarter = 2 * S + bow; int q = (int) (s / quarter); double t = s - q * quarter, x, z, a; if (t < S) { x = R; z = t; a = 0; } else if (t < S + bow) { a = (t - S) / BOW; x = S + BOW * Math.cos(a); z = S + BOW * Math.sin(a); } else { a = Math.PI / 2; x = S - (t - S - bow); z = R; } for (int i = 0; i < q; i++) { double w = x; x = -z; z = w; } return new double[]{x, z, a + q * Math.PI / 2}; }
+    @Override protected void run(int l, View v, Pose p) {
+        double lap = v.angle[3] / (2 * Math.PI) * LONG; float fill = v.value[9], beam = v.value[2]; for (int i = 0; i < 2 * BUNCHES; i++) { boolean back = i >= BUNCHES; double[] t = track((back ? -lap : lap) + LONG * (i % BUNCHES) / BUNCHES + (back ? LONG / BUNCHES / 2 : 0)); float side = back ? -0.12f : 0.12f, size = Math.min(1, fill * BUNCHES - i % BUNCHES); var m = p.more("bunch" + i); m.translate((float) t[0] + 0.5f, Y + 0.5f + side, (float) t[1] + 0.5f).rotateY((float) -t[2] + (back ? (float) Math.PI : 0)).scale(Math.max(0, size) * (0.7f + 0.5f * beam), Math.max(0, size) * (0.7f + 0.5f * beam), Math.max(0, size)); }
+        float hit = v.value[5]; p.more("meet").rotateZ((float) Math.floor(v.clock * 2) * 1.7f).rotateX((float) Math.floor(v.clock * 2) * 0.9f).scale(hit > 0.02f ? 0.55f + 0.45f * (1 - hit) : 0); p.more("plate").rotateX((float) v.angle[7] * (float) Math.clamp((v.open - 3.8) * 4, 0, 1)); p.glow(1, v.value[1]); p.glow(5, v.value[4]); p.glow(4, 0.7 + 0.5 * beam); p.glow(3, 0.7 + 0.5 * beam); p.glow(7, hit);
+    }
+}

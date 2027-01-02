@@ -28,6 +28,8 @@ public final class Pen {
     public Pen frame(Kind k, int x0, int y0, int z0, int x1, int y1, int z1) { for (int y : new int[]{y0, y1}) walls(k, x0, y, z0, x1, y, z1); return posts(k, x0, y0, z0, x1, y1, z1); }
     public Pen posts(Kind k, int x0, int y0, int z0, int x1, int y1, int z1) { return box(k, x0, y0, z0, x0, y1, z0).box(k, x1, y0, z0, x1, y1, z0).box(k, x0, y0, z1, x0, y1, z1).box(k, x1, y0, z1, x1, y1, z1); }
     public Pen clear(int x0, int y0, int z0, int x1, int y1, int z1) { for (int y = y0; y <= y1; y++) for (int z = z0; z <= z1; z++) for (int x = x0; x <= x1; x++) { int a = x + dx, b = y + dy, c = z + dz; for (int i = 0; i < quarter; i++) { int t = a; a = -c; c = t; } cells.remove(LongMap.key(a, b, c)); } return this; }
+    /** Lets a building draw with a tool of its own in the middle of a row of calls. */
+    public Pen also(java.util.function.Consumer<Pen> what) { what.accept(this); return this; }
     public boolean has(int x, int y, int z) { return cells.containsKey(LongMap.key(x, y, z)); }
 
     // ---- round things, made of blocks: a block belongs to the figure when its middle does. They are the same in all four quarters

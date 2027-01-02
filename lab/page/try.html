@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>擎天计划建筑实看</title>
+<meta name="claude:search" content="擎天计划（PROJECT ATLAS）的可交互展示页：在浏览器里转动、缩放六座方块工业建筑，拖动时间轴看它们展开、运行和收回。可以切换白天、傍晚、夜间和光影模式。又名 ATLAS 三维查看器、模组建筑转台。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;background:#24282c;color:#eef0f1;color-scheme:dark;font:16px/1.5 "Noto Sans SC",system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+header,footer{padding:12px max(2vw,14px);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}h1{font-weight:900;font-size:22px;line-height:1.2;margin:0 auto 0 0}a{color:#eb9557}
+#works{display:flex;flex-wrap:wrap;gap:6px}button,select{font:inherit;color:inherit;background:#363c42;border:1px solid #59636e;border-radius:3px;min-height:44px;padding:0 14px;cursor:pointer}button[aria-pressed=true]{background:#e4e8eb;color:#1d2023;border-color:#e4e8eb}
+:focus-visible{outline:3px solid #eb9557;outline-offset:2px}#c{display:block;width:100%;height:100%;touch-action:none;cursor:grab;background:#1b1f22}#c:active{cursor:grabbing}
+#time{flex:1 1 200px;min-height:44px;accent-color:#eb9557}label{display:flex;align-items:center;gap:7px;min-height:44px}input[type=checkbox]{width:20px;height:20px;accent-color:#eb9557}#say{flex:1 1 100%;margin:0;color:#b3b9be;font-size:14px}
+</style></head><body>
+<header><h1>擎天计划建筑实看</h1><div id="works" role="group" aria-label="选择建筑"></div></header>
+<canvas id="c" tabindex="0" aria-label="建筑的三维画面。拖动旋转，滚轮或双指缩放，方向键也能转。"></canvas>
+<footer><button id="play" type="button">暂停</button><input id="time" type="range" min="0" max="60" step="0.05" value="0" aria-label="时间"><select id="hour" aria-label="时刻"><option value="day">白天</option><option value="evening">傍晚</option><option value="night">夜间</option></select><label><input id="fancy" type="checkbox">光影</label>
+<p id="say">正在准备…</p><p style="margin:0;color:#b3b9be;font-size:14px">拖动旋转，滚轮或双指缩放，按住 Shift 拖动平移。几何、贴图和动作与模组用的是同一套；这里是离线画面，还没有在 Minecraft 里运行过。</p></footer>
+<script src="try/studio.js"></script><script type="module" src="try/view.js"></script></body></html>
