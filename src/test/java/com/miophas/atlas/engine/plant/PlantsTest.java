@@ -1,0 +1,46 @@
+package com.miophas.atlas.engine.plant;
+
+import static org.junit.jupiter.api.Assertions.*;
+import com.miophas.atlas.engine.works.*;
+import java.util.*;
+import org.joml.Vector3f;
+import org.junit.jupiter.api.Test;
+
+class PlantsTest {
+    @Test void thePistonBurnsOnlyWhatIsUsed() {
+        var y = new Yard(0, 10_000); var p = new PistonPlant(); y.tanks.put("fuel", 1e6);
+        for (int t = 0; t < 4000; t++) { y.outside(); p.step(y); } double left = y.tanks.get("fuel"); assertEquals(1e6 - left, y.generated, 1e-6); assertTrue(y.stored > 10_000 - 48);
+        for (int t = 0; t < 4000; t++) { y.outside(); p.step(y); } assertEquals(left, y.tanks.get("fuel"), 0, "it stands still when the store is full");
+    }
+
+    @Test void theCombinedCycleKeepsItsBooks() {
+        for (int seed = 0; seed < 8; seed++) { var r = new Random(seed); var y = new Yard(4e5, 3e6); var p = new CombinedPlant(); p.order(true);
+            for (int t = 0; t < 20_000; t++) { if (r.nextInt(900) == 0) p.order(r.nextInt(4) > 0); if (r.nextInt(400) == 0) y.demand = r.nextDouble() * 13_000; if (r.nextInt(3000) == 0) y.tanks.put("fuel", r.nextInt(3) == 0 ? 0 : 1e12); y.outside(); p.step(y); }
+            double[] q = p.sums(); assertEquals(q[0], q[1] + q[2] + p.stored(), 1e-6 * q[0] + 1, "seed " + seed); }
+        var y = new Yard(1e5, 4e6); var p = new CombinedPlant(); p.order(true); y.demand = 1e9; double f0 = 0, g0 = 0; y.tanks.put("fuel", 1e15); int first = -1;
+        for (int t = 0; t < 6000; t++) { y.outside(); if (y.stored < 2000) y.stored = 2000; p.step(y); if (first < 0 && p.output() > 0) first = t; if (t == 4000) { f0 = y.tanks.get("fuel"); g0 = y.generated; } }
+        double eff = (y.generated - g0) / (f0 - y.tanks.get("fuel")); System.out.printf("combined cycle: first power after %.0f s, %.0f EU/t, %.1f %% of the fuel%n", first / 20.0, p.output(), eff * 100); assertEquals(CombinedPlant.POWER, p.output(), 400); assertTrue(eff > 0.58 && eff < 0.63, "" + eff); assertTrue(first < 800);
+    }
+
+    @Test void theGardenWorksThroughTheNight() {
+        var y = new Yard(1e7, 1e8); var p = new GardenPlant(270); y.demand = p.power() * 0.38; int dark = 0; double in = 0;
+        for (int t = 0; t < 24_000 * 3; t++) { double a = 2 * Math.PI * t / 24_000; y.sun = new float[]{(float) Math.cos(a), (float) Math.sin(a), 0}; y.light = Math.sin(a) > 0 ? 1 : 0; y.outside(); if (t > 24_000 && y.more) dark++; p.step(y); }
+        double[] q = p.sums(); assertEquals(q[0], q[1] + q[2] + p.stored(), 1e-6 * q[0] + 1); System.out.printf("garden of 270: turbine %.0f EU/t, %.0f EU/t as a mean over day and night%n", p.power(), q[1] / 72_000); assertEquals(0, dark, "no light in the night");
+    }
+
+    /** Each mirror sends the middle of the sun to the middle of the tower, at every hour; and none looks into the ground. */
+    @Test void theMirrorsMeetTheTower() {
+        for (int l = 0; l < 3; l++) { float[] at = Garden.places(l); var to = new Vector3f(0, Garden.tower(l) - 4, 0); assertEquals(0, at.length % 3);
+            for (double h = 0.1; h < 3.1; h += 0.25) { var sun = new Vector3f((float) Math.cos(h), (float) Math.sin(h), 0); for (int i = 0; i < at.length; i += 3) { var p = new Vector3f(at[i], at[i + 1], at[i + 2]); var n = Garden.facing(p, to, sun); var ray = new Vector3f(sun).negate(); ray.sub(new Vector3f(n).mul(2 * ray.dot(n))); var want = new Vector3f(to).sub(p).normalize(); assertTrue(ray.dot(want) > 0.99999f); assertTrue(n.y > 0); } } }
+    }
+
+    @Test void theDrillGivesWhatItWasPaid() {
+        var y = new Yard(1e9, 1e9); var p = new DrillPlant(); p.order(true); for (int t = 0; t < 12_000; t++) { y.outside(); p.step(y); } double ore = y.made.get("ore"); assertEquals(y.consumed / DrillPlant.UNIT, ore, 1.01); System.out.printf("drill: %.0f ore in ten minutes, %.0f m deep%n", ore, p.depth());
+    }
+
+    /** Every plant can be saved at any moment and goes on from there. */
+    @Test void saving() {
+        for (var w : Works.ALL) for (int l = 0; l < w.layouts().size(); l++) { var r = new Random(5); var y = new Yard(5e9, 1e10); y.tanks.put("fuel", 1e15); y.feed = 1e7; var p = w.plant(l); p.order(true);
+            for (int t = 0; t < 2000; t++) { y.outside(); p.step(y); if (r.nextInt(80) == 0) { var m = new HashMap<String, Double>(); p.save(m); var q = w.plant(l); q.load(m); var m2 = new HashMap<String, Double>(); q.save(m2); for (var e : m.entrySet()) assertEquals(e.getValue(), m2.get(e.getKey()), 1e-9 * Math.abs(e.getValue()) + 1e-9, w.id() + "." + e.getKey()); p = q; } float[] o = new float[p.channels().size()]; p.read(o); for (int i = 0; i < o.length; i++) assertTrue(o[i] >= 0 && o[i] <= p.channels().get(i).most() * 1.0001, w.id() + " " + p.channels().get(i) + " " + o[i]); } }
+    }
+}

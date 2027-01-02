@@ -46,6 +46,11 @@ final class Shade {
         return (grid[((Y - y0) * d + Z - z0) * w + X - x0] >> bit & 1) != 0;
     }
 
+    /** A part that moves gets the lamp light of the place where it rests. */
+    void warm(Mesh m, org.joml.Matrix4f rest) {
+        if (grid.length == 0) return; IntStream.range(0, m.vertices).parallel().forEach(i -> { var p = rest.transformPosition(new org.joml.Vector3f(m.pos[3 * i], m.pos[3 * i + 1], m.pos[3 * i + 2])); var n = rest.transformDirection(new org.joml.Vector3f(m.nor[3 * i], m.nor[3 * i + 1], m.nor[3 * i + 2])); m.warm[i] = (byte) Math.round(255 * Math.min(1, Math.sqrt(3.2f * warm(p.x + n.x * 0.35f, p.y + n.y * 0.35f, p.z + n.z * 0.35f, n.x, n.y, n.z)))); });
+    }
+
     /** {@code star}: a light in the middle, or null. */
     void bake(Mesh m, Drawing.Spot star) {
         if (grid.length == 0) return;
@@ -59,7 +64,7 @@ final class Shade {
                 open += free * c; all += c;
             }
             m.light[i] = (byte) Math.round(255 * (all <= 0 ? 1 : open / all));
-            m.warm[i] = (byte) Math.round(255 * Math.min(1, Math.sqrt(1.4f * warm(px, py, pz, m.nor[3 * i], m.nor[3 * i + 1], m.nor[3 * i + 2]))));
+            m.warm[i] = (byte) Math.round(255 * Math.min(1, Math.sqrt(3.2f * warm(px, py, pz, m.nor[3 * i], m.nor[3 * i + 1], m.nor[3 * i + 2]))));
             if (star == null) return;
             // five points of the star: a soft edge of the shadow
             int seen = 0;
