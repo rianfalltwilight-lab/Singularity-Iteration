@@ -57,5 +57,15 @@ public final class Cubes {
         for (int y = y0; y <= y1; y++) for (int z = z0; z <= z1; z++) for (int x = x0; x <= x1; x++) { int v = grid.at(x, y, z); if (v < 0) continue; for (int f = 0; f < 6; f++) { int[] o = Kind.OUT[f]; int w = grid.at(x + o[0], y + o[1], z + o[2]); boolean hid = Grid.hides(w) || w >= 0 && (w & 255) == (v & 255); (hid ? own : skin).face(x, y, z, f, v, q, null); } }
         var m = new Matrix4f().translation((float) -ox, (float) -oy, (float) -oz); if (turn != null) m = new Matrix4f(turn).mul(m); q.move(m); quads.add(q); solids.add(new Solid(turn, (float) (x0 - ox), (float) (y0 - oy), (float) (z0 - oz), (float) (x1 + 1 - ox), (float) (y1 + 1 - oy), (float) (z1 + 1 - oz), sleeve, true)); return this;
     }
+    /**
+     * A slice of several blocks at once, between two places {@code from} and {@code to} on one way ({@code axis} 0 x, 1 y, 2 z; in blocks): what the blocks showed stays on it,
+     * and the cuts get the picture of this part. All blocks of a slice are of one kind.
+     */
+    public Cubes slice(Skin skin, Grid grid, int x0, int y0, int z0, int x1, int y1, int z1, int axis, double from, double to, double ox, double oy, double oz) {
+        var q = new Quads(); int v = grid.at(x0, y0, z0); for (int y = y0; y <= y1; y++) for (int z = z0; z <= z1; z++) for (int x = x0; x <= x1; x++) skin.cell(x, y, z, q); int[] p = {x0, y0, z0}, e = {x1 + 1, y1 + 1, z1 + 1}; float[] lo = {x0, y0, z0}, hi = {x1 + 1, y1 + 1, z1 + 1}; lo[axis] = (float) from; hi[axis] = (float) to; var m = new Matrix4f().translation((float) -ox, (float) -oy, (float) -oz); if (turn != null) m = new Matrix4f(turn).mul(m);
+        q.clip(lo, hi); q.move(m); quads.add(q); double[] a = {lo[0], lo[1], lo[2]}, b = {hi[0], hi[1], hi[2]}; double in = (Grid.kind(v).deep + 0.6) / 32;
+        for (int f = 0; f < 6; f++) { int[] o = Kind.OUT[f]; int n = f < 2 ? 1 : f < 4 ? 2 : 0; boolean plus = o[n] > 0, open = false; for (int y = y0; y <= y1; y++) for (int z = z0; z <= z1; z++) for (int x = x0; x <= x1; x++) { int[] at = {x, y, z}; if (at[n] != (plus ? e[n] - 1 : p[n])) continue; int w = grid.at(x + o[0], y + o[1], z + o[2]); open |= !(Grid.hides(w) || w >= 0 && (w & 255) == (v & 255)); } if (!open) continue; if (plus && b[n] > e[n] - 1e-5) b[n] -= in; else if (!plus && a[n] < p[n] + 1e-5) a[n] += in; }
+        return box(a[0] - ox, a[1] - oy, a[2] - oz, b[0] - ox, b[1] - oy, b[2] - oz);
+    }
     public Cubes put(Quads q) { quads.add(q); return this; }
 }

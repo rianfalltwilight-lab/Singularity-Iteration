@@ -22,6 +22,8 @@ public interface Plant {
     /** The state to save, as plain numbers by name, and back. Unknown names are ignored, missing ones keep their start value. */
     void save(Map<String, Double> out);
     void load(Map<String, Double> in);
+    /** Whether energy may pass through this port of the building now. */
+    default boolean gate(int port) { return true; }
     /** EU made in the last tick. */
     default double output() { return 0; }
     /** One word for what it does now, a key of the language file. */

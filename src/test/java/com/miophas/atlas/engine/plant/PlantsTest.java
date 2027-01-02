@@ -68,7 +68,7 @@ class PlantsTest {
     /** Every plant can be saved at any moment and goes on from there. */
     @Test void saving() {
         for (var w : Works.ALL) for (int l = 0; l < w.layouts().size(); l++) { var r = new Random(5); var y = new Yard(5e9, 1e10); y.tanks.put("fuel", 1e15); y.feed = 1e7; var p = w.plant(l); p.order(true);
-            for (int t = 0; t < 2000; t++) { y.outside(); p.step(y); if (r.nextInt(80) == 0) { var m = new HashMap<String, Double>(); p.save(m); var q = w.plant(l); q.load(m); var m2 = new HashMap<String, Double>(); q.save(m2); for (var e : m.entrySet()) assertEquals(e.getValue(), m2.get(e.getKey()), 1e-9 * Math.abs(e.getValue()) + 1e-9, w.id() + "." + e.getKey()); p = q; } float[] o = new float[p.channels().size()]; p.read(o); for (int i = 0; i < o.length; i++) assertTrue(o[i] >= 0 && o[i] <= p.channels().get(i).most() * 1.0001, w.id() + " " + p.channels().get(i) + " " + o[i]); } }
+            for (int t = 0; t < 2000; t++) { y.outside(); p.step(y); if (r.nextInt(80) == 0) { var m = new HashMap<String, Double>(); p.save(m); var q = w.plant(l); q.load(m); var m2 = new HashMap<String, Double>(); q.save(m2); for (var e : m.entrySet()) assertEquals(e.getValue(), m2.get(e.getKey()), 1e-9 * Math.abs(e.getValue()) + 1e-9, w.id() + "." + e.getKey()); p = q; } float[] o = new float[p.channels().size()]; p.read(o); for (int i = 0; i < o.length; i++) assertTrue(Math.abs(o[i]) <= p.channels().get(i).most() * 1.0001, w.id() + " " + p.channels().get(i) + " " + o[i]); } }
     }
 
     /** The rock gives four times as much for some minutes, then what comes up from below and no more; left alone it gets hot again. */
@@ -85,4 +85,37 @@ class PlantsTest {
         var rain = new double[1]; var s = new Yard(0, 1e9) { @Override public double inflow() { return rain[0]; } }; var p = new PumpPlant(); for (int t = 0; t < 400; t++) p.step(s); assertEquals(0, p.level(), 1e-9); rain[0] = 8_192; for (int t = 0; t < 2_000; t++) p.step(s); assertEquals(8_192.0 * 2_000, s.stored(), 1, "all the rain is in the account"); assertEquals("rain", p.phase());
         rain[0] = 0; s.stored = 5e8; double was = p.level(); for (int t = 0; t < 1_200; t++) { p.step(s); assertTrue(Math.abs(p.level() - was) < 0.0027, "the water jumps"); was = p.level(); } assertEquals(0.5, p.level(), 1e-3); p.order(false); assertTrue(p.opens()); int t = 0; for (; p.opens() && t < 4_000; t++) p.step(s); assertEquals(0, p.level(), 1e-3); assertTrue(t < 1_200, "it closes after " + t + " ticks");
     }
+
+    /** A switchyard in a test: some lines bring, some take, and each has a rank. */
+    private static final class Lines extends Yard implements Feeders {
+        final double[] need, moved; final int[] rank; final boolean[] gives, off, hot; SwitchPlant p; final double reserve = 1e6; Lines(int n, double stored, double capacity) { super(stored, capacity); need = new double[n]; moved = new double[n]; rank = new int[n]; gives = new boolean[n]; off = new boolean[n]; hot = new boolean[n]; }
+        @Override public void outside() { double want = 0; for (int i = 0; i < need.length; i++) { moved[i] = 0; if (!p.gate(i)) continue; if (gives[i]) want += need[i]; else { moved[i] = Math.min(need[i], capacity - stored); stored += moved[i]; received += moved[i]; } } double part = want > 0 ? Math.min(1, free() / want) : 1; more = part < 1; for (int i = 0; i < need.length; i++) if (gives[i] && p.gate(i)) { moved[i] = need[i] * part; stored -= moved[i]; sent += moved[i]; } }
+        @Override public Feeders feeders() { return this; } @Override public boolean gives(int i) { return gives[i]; } @Override public int rank(int i) { return rank[i]; } @Override public boolean wanted(int i) { return !off[i]; } @Override public boolean blocked(int i) { return hot[i]; } @Override public double moved(int i) { return moved[i]; } @Override public double free() { return Math.max(0, stored - reserve); }
+        void run(int ticks) { for (int t = 0; t < ticks; t++) { outside(); p.step(this); } }
+    }
+    /** Too little comes in: first the line that can wait is left out, then the plain one; the important one never lacks anything. When there is enough again, all come back, and no line is switched all the time. */
+    @Test void theYardKeepsTheImportantLines() {
+        var y = new Lines(4, 1e6, 2e9); y.p = new SwitchPlant(4); y.gives[1] = y.gives[2] = y.gives[3] = true; y.rank[1] = 0; y.rank[2] = 1; y.rank[3] = 2; y.need[0] = 100_000; y.need[1] = 30_000; y.need[2] = 40_000; y.need[3] = 20_000; y.p.order(true); y.run(400); for (int i = 0; i < 4; i++) assertEquals(SwitchPlant.State.ON, y.p.state(i)); assertEquals("run", y.p.phase());
+        y.stored = 2e6; y.need[0] = 75_000; y.run(1_200); assertEquals(SwitchPlant.State.SHED, y.p.state(3)); assertEquals(SwitchPlant.State.ON, y.p.state(2)); assertEquals("shed", y.p.phase());
+        int turns = 0; double lacked = 0, was = y.p.arm(2), third = y.p.arm(3); y.need[0] = 45_000; for (int t = 0; t < 12_000; t++) { y.run(1); if (t > 200 && y.p.gate(1)) lacked += y.need[1] - y.moved[1]; for (int i = 2; i < 4; i++) { double a = y.p.arm(i); if (a >= 1 && (i == 2 ? was : third) < 1) turns++; if (i == 2) was = a; else third = a; } assertTrue(y.p.gate(1), "the important line stays on"); } System.out.printf("switchyard: %.1f %% of what the important line wants is missing over ten minutes of shortage, %d times was another line tried%n", lacked / (30_000 * 11_800) * 100, turns); assertTrue(lacked < 0.02 * 30_000 * 11_800, "lacked " + lacked); assertTrue(turns < 40, "switched " + turns + " times");
+        y.need[0] = 200_000; y.run(3_000); for (int i = 0; i < 4; i++) assertEquals(SwitchPlant.State.ON, y.p.state(i), "line " + i);
+        // lines of one rank share what there is; none is left out for another
+        for (int i = 1; i < 4; i++) y.rank[i] = 2; y.need[0] = 10_000; y.stored = 1e6; y.run(2_000); for (int i = 1; i < 4; i++) assertEquals(SwitchPlant.State.ON, y.p.state(i)); assertEquals("short", y.p.holdup());
+        // a line that is turned round opens first: its port never changes sides under load
+        y.gives[3] = false; y.run(1); assertFalse(y.p.gate(3)); int at = 0; while (!y.p.gate(3) && at++ < 200) y.run(1); assertTrue(at > 30 && at < 100, "turned after " + at);
+        // a cable that would burn keeps its line open, and a line that is switched off carries nothing
+        y.hot[1] = true; y.off[2] = true; y.run(1); assertFalse(y.p.gate(1)); assertFalse(y.p.gate(2)); y.run(40); assertEquals(SwitchPlant.State.BLOCKED, y.p.state(1)); assertEquals(SwitchPlant.State.OFF, y.p.state(2)); assertEquals("volt", y.p.holdup()); y.p.order(false); y.run(60); assertFalse(y.p.opens());
+    }
+    /** Nothing is lost or made while lines are switched, changed and cut at random, and the yard starts again from an empty account. */
+    @Test void theYardKeepsItsBooks() {
+        for (int seed = 0; seed < 20; seed++) { var r = new Random(seed); int n = 4 * (1 + seed % 3); var y = new Lines(n, 0, 5e8); y.p = new SwitchPlant(n); y.p.order(true); for (int i = 0; i < n; i++) { y.gives[i] = (i & 1) == 1; y.rank[i] = r.nextInt(3); y.need[i] = Math.pow(10, 1 + 6 * r.nextDouble()); }
+            for (int t = 0; t < 20_000; t++) { int i = r.nextInt(n); switch (r.nextInt(400)) { case 0 -> y.off[i] = !y.off[i]; case 1 -> y.gives[i] = !y.gives[i]; case 2 -> y.rank[i] = r.nextInt(3); case 3 -> y.need[i] = Math.pow(10, 1 + 6 * r.nextDouble()); case 4 -> y.hot[i] = !y.hot[i]; case 5 -> y.p.order(r.nextInt(4) > 0); case 6 -> { var m = new HashMap<String, Double>(); y.p.save(m); y.p = new SwitchPlant(n); y.p.load(m); } default -> { } } y.run(1); for (int k = 0; k < n; k++) if (y.off[k] || y.hot[k]) assertFalse(y.p.gate(k)); }
+            assertEquals(y.received, y.stored + y.sent + y.consumed, 1e-6 * y.received + 1); }
+    }
+    /** What is lost in the cells grows with the square of the current, and nothing else is lost. */
+    @Test void theBatteryLosesLessWhenItIsLarger() {
+        double[] kept = new double[2]; for (int k = 0; k < 2; k++) { int rows = k == 0 ? 1 : 4; var y = new Yard(1e9, CellPlant.HOLDS * rows); var p = new CellPlant(rows); p.order(true); for (int t = 0; t < 40; t++) p.step(y); double was = y.stored; y.feed = CellPlant.FLOW; for (int t = 0; t < 1_500; t++) { y.outside(); p.step(y); } y.feed = 0; double in = y.received; y.demand = CellPlant.FLOW; while (y.stored > was) { y.outside(); p.step(y); } kept[k] = y.sent / in; assertEquals(was0(y), y.stored + y.sent + y.consumed, 1); assertTrue(p.heat() <= 1.2); double c = y.consumed; y.demand = 0; for (int t = 0; t < 2_000; t++) p.step(y); assertEquals(c, y.consumed, 1, "standing still costs nothing"); }
+        System.out.printf("battery: at the same power one row gives back %.1f %%, four rows %.1f %%%n", kept[0] * 100, kept[1] * 100); assertTrue(kept[0] > 0.86 && kept[0] < 0.91); assertTrue(kept[1] > 0.96);
+    }
+    private static double was0(Yard y) { return 1e9 + y.received; }
 }

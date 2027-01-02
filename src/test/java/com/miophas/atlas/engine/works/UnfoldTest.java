@@ -63,6 +63,19 @@ class UnfoldTest {
         var d = w.draw(l); Pose a = new Pose(d), b = new Pose(d); var r = new Random(4); double at = 0, end = w.unfold(l); int way = 1; for (int t = 0; t < 600; t++) { if (r.nextInt(40) == 0) way = -way; at = Math.clamp(at + way * 0.05, 0, end); w.pose(l, view(w, l, at), a); } for (; at > 0; at = Math.max(0, at - 0.05)) w.pose(l, view(w, l, at), a); w.pose(l, view(w, l, 0), a); w.pose(l, view(w, l, 0), b); a.solve(); b.solve();
         for (var j : d.joints) assertTrue(a.place(j.index()).equals(b.place(j.index()), 1e-6f), w.id() + ": " + j.id()); }); }
 
+    /** Both arms of a breaker on their whole way, each pair of lines at a different moment: they pass the posts, the gantries and the hoods, and their tips meet at the end and not before. */
+    @Test void breakersMeetOnlyEachOther() {
+        var w = Works.of("argus"); var d = w.draw(0); var grid = d.grid(false); var v = view(w, 0, w.unfold(0)); int n = Argus.lines(0);
+        for (double q = 0; q <= 1.0001; q += 0.01) { for (int i = 0; i < n; i++) v.value[3 + 3 * i] = (float) Math.min(1, (q + 0.25 * i) % 1.0001); var p = new Pose(d); w.pose(0, v, p); var all = boxes(d, p).stream().filter(x -> !x.sleeve && d.joints.get(x.joint).id().startsWith("arm") || d.joints.get(x.joint).id().startsWith("hood")).toList();
+            for (var x : all) { for (int cx = (int) Math.floor(x.lo[0] + SLACK); cx < x.hi[0] - SLACK; cx++) for (int cy = (int) Math.floor(x.lo[1] + SLACK); cy < x.hi[1] - SLACK; cy++) for (int cz = (int) Math.floor(x.lo[2] + SLACK); cz < x.hi[2] - SLACK; cz++) if (grid.at(cx, cy, cz) >= 0) assertTrue(x.meets(Box.cell(cx, cy, cz)) <= 0, d.joints.get(x.joint).id() + " at " + q + " runs into " + cx + " " + cy + " " + cz); for (var y : all) if (y.joint != x.joint) assertTrue(x.meets(y) <= 0, d.joints.get(x.joint).id() + " and " + d.joints.get(y.joint).id() + " at " + q); } }
+        for (int i = 0; i < n; i++) v.value[3 + 3 * i] = 1; var p = new Pose(d); w.pose(0, v, p); var all = boxes(d, p); for (int i = 0; i < n; i++) { float[] z = new float[2]; for (int k = 0; k < 2; k++) { int j = d.joint("arm" + k + "/" + i); var b = all.stream().filter(x -> x.joint == j && !x.sleeve).findFirst().orElseThrow(); int s = (i & 1) == 0 ? -1 : 1; z[k] = (k == 0) == (s > 0) ? b.hi[2] : b.lo[2]; } assertEquals(z[0], z[1], 1e-3f, "the tips of line " + i); }
+    }
+
+    /** The piles touch their bar when they have come up, and the light between the plates is as high as the charge. */
+    @Test void pilesReachTheBar() {
+        var w = Works.of("volta"); var d = w.draw(2); var v = view(w, 2, w.unfold(2)); v.value[1] = 1; var p = new Pose(d); w.pose(2, v, p); p.solve(); for (int h = 0; h < 2 * Volta.rows(2); h++) { float top = 95.4f / 16 + p.place(d.joint("pole" + h)).m31(); assertTrue(top > 9.9 && top < 10.1, "pole " + h + " ends at " + top); var c = p.place(d.joint("charge" + h)); assertEquals(top - 0.5, c.m31() + c.m11(), 0.1); }
+    }
+
     /** A capsule on its whole way, up and down: through the gate, between the coils, past the other one. */
     @Test void capsulesMeetNothing() {
         var w = Works.of("hermes"); var d = w.draw(0); var grid = d.grid(false); var v = view(w, 0, w.unfold(0)); java.util.function.BiConsumer<Double, Double> look = (a, b) -> { v.value[1] = (float) (double) a; v.value[4] = (float) (double) b; var p = new Pose(d); w.pose(0, v, p); var all = boxes(d, p).stream().filter(x -> !x.sleeve).toList();
