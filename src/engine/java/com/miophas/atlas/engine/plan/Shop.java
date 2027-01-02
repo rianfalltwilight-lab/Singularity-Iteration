@@ -28,7 +28,7 @@ public final class Shop {
 
     /** Takes an order back; what its stations hold goes into the store again. False when there is no room for it: then nothing changes. */
     public boolean cancel(int id, Store store) {
-        for (var s : stations) if (s.busy() && s.order.id == id) { if (!store.put(s.holds)) return false; clear(s); } return orders.removeIf(o -> o.id == id);
+        for (var s : stations) if (s.busy() && s.order.id == id) { if (!store.put(s.holds)) return false; s.order.begun[s.job] -= s.times; clear(s); } return orders.removeIf(o -> o.id == id);
     }
     private static void clear(Station s) { s.order = null; s.job = -1; s.holds = s.gives = Map.of(); s.left = 0; }
 

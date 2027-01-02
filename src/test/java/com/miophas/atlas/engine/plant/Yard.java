@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.Set;
 
 /** A place for plants in tests: an account with exact books, a demand from outside, tanks and a sky. */
-public final class Yard implements Site {
+public class Yard implements Site {
     public double stored, capacity, demand, feed; public long given, takenIn; public double delivered; public boolean more;
     public final Map<String, Double> tanks = new HashMap<>(), made = new HashMap<>(); public final Set<String> missing = new HashSet<>();
     public double generated, consumed, sent, received; public float[] sun = {0, 1, 0}; public double light = 1;

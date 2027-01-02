@@ -42,6 +42,8 @@ public final class CombinedPlant implements Plant {
         gas.add(burnt * GAS); boiler += burnt * (1 - GAS); lost += gas.coast() + steam.coast();
         double pull = Math.max(0, boiler - BOILER * 0.25) * 0.011; pull = Math.min(pull, FUEL * (1 - GAS) * 1.1); boiler -= pull; steam.add(pull * STEAM); lost += pull * (1 - STEAM);
         double cold = boiler * 0.0002; boiler -= cold; lost += cold;
+        // told to stop: the steam goes past the turbine and the brakes take the rotors, so that the halls close in minutes and not in a quarter of an hour
+        if (!run) { double off = boiler * 0.03 * DT; boiler -= off; lost += off; for (var r : new Spin[]{gas, steam}) lost -= r.add(-(r.stored() * 0.045 * DT + 1)); }
         for (var r : new Spin[]{gas, steam}) { double most = r == gas ? G : S, over = r.stored() - most; if (over > 0) { long in = s.generate((long) over); electric += in; double off = -r.add(-over); lost += off - in; } }
         lamps += Math.clamp((phase == Phase.REST ? 0.15 : 1) - lamps, -DT / 4, DT / 3);
         sums[0] += burnt + paid; sums[1] += electric; sums[2] += lost;

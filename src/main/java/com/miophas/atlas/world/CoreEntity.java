@@ -66,7 +66,8 @@ public final class CoreEntity extends FacilityControllerBlockEntity implements M
     public final Work work; private int layout; private Plans.Entry entry; private Plant plant; private Job job;
     public final Store store; private final FluidTank fuel = new FluidTank(TANK, s -> Fuels.of(s) > 0) { @Override protected void onContentsChanged() { setChanged(); } }, water = new FluidTank(TANK, s -> s.is(net.minecraft.tags.FluidTags.WATER)) { @Override protected void onContentsChanged() { setChanged(); } };
     private double open, heat, ore; private Way way = Way.SHUT, shown = Way.SHUT; private int cursor, clock, packet = -1; private boolean stands, sky = true, settled; private GameProfile owner = NOBODY; private CompoundTag savedJob; private final List<Map.Entry<String, Long>> savedOrders = new ArrayList<>();
-    private final ArrayList<BlockPos> leftovers = new ArrayList<>(); private String told = ""; private float[] sent = new float[0]; private double fed;
+    /** A block of an older size that has to go, and what was paid for it. */ private record Left(BlockPos at, Kind kind, int good, int amount) { }
+    private final ArrayList<Left> leftovers = new ArrayList<>(); private long planned; private String told = ""; private float[] sent = new float[0]; private double fed;
 
     public CoreEntity(BlockPos p, BlockState s) {
         super(Atlas.CORE_ENTITY.get(), p, s); work = ((CoreBlock) s.getBlock()).work; store = new Store(4_096, this::setChanged); take(0);
@@ -92,13 +93,18 @@ public final class CoreEntity extends FacilityControllerBlockEntity implements M
     @Override protected void work(ServerLevel level, EnergyFacility facility, MegaSite site) {
         clock++; var ground = new WorldGround(this, level);
         if (savedJob != null) { job.load(read(savedJob)); savedJob = null; } if (!settled) { settled = true; cursor = 0; if (way == Way.OPEN) way = Way.OPENING; if (!savedOrders.isEmpty() && plant instanceof FactoryPlant f) { for (var o : savedOrders) { var p = plan(level, o.getKey(), o.getValue()); if (p.ready()) f.shop.add(p); } savedOrders.clear(); } }
-        boolean whole = site.isWorking(); if (clock % 20 == 1) { ports(level, facility); facility.setCapacity(whole ? spec().capacity() : Specs.SITE); sky = level.dimensionType().hasSkyLight() && level.canSeeSky(world(new BlockPos(0, entry.hi().getY() + 1, 0))); }
+        boolean whole = true, sure = true; for (var z : site.zones()) if (!site.plan().zone(z.id()).optional()) { whole &= z.stands() || z.active(); sure &= z.active() || !z.stands(); } if (clock % 20 == 1) { ports(level, facility); facility.setCapacity(whole ? spec().capacity() : Specs.SITE); sky = level.dimensionType().hasSkyLight() && level.canSeeSky(world(new BlockPos(0, entry.hi().getY() + 1, 0))); }
         if (whole != stands) { stands = whole; if (getBlockState().getValue(CoreBlock.STANDS) != whole) level.setBlock(worldPosition, getBlockState().setValue(CoreBlock.STANDS, whole), Block.UPDATE_CLIENTS); setChanged(); }
         // a machine that stands open is not built on; it folds first
-        if (!leftovers.isEmpty()) { for (int i = 0; i < 64 && !leftovers.isEmpty(); i++) { var p = leftovers.removeLast(); if (level.isLoaded(p) && level.getBlockState(p).getBlock() instanceof ModuleBlock) level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE); } setChanged(); }
-        else if (way == Way.SHUT) { var m = job.mode(); job.step(ground); if (m != Job.Mode.REST && m != Job.Mode.DONE) setChanged(); } else if (job.mode() == Job.Mode.REMOVE || job.mode() == Job.Mode.CLEAR) plant.order(false);
-        plant.step(new Here(level, facility, site)); unfold(level, whole); tell(level);
+        if (!leftovers.isEmpty()) { sweep(level, ground); setChanged(); }
+        else if (way == Way.SHUT || way == Way.OPEN && job.mode() != Job.Mode.REMOVE) { var m = job.mode(); job.step(ground); if (m != Job.Mode.REST && m != Job.Mode.DONE) setChanged(); } else if (job.mode() == Job.Mode.REMOVE) plant.order(false);
+        // while a part of the building is not loaded, or has not been looked at again after loading, nobody knows whether the machine may run: it stands still, and nothing is switched off for that
+        if (sure) { plant.step(new Here(level, facility, site)); unfold(level, whole); } tell(level);
         if (plant.opens() || open > 0) setChanged();
+    }
+    /** Takes away what an older size had and this one has not. Its worth counts for the new one as soon as it is gone, and only if it was still there. */
+    private void sweep(ServerLevel level, WorldGround ground) {
+        for (int i = leftovers.size() - 1, n = 64; i >= 0 && n > 0; i--) { var q = leftovers.get(i); if (!level.isLoaded(q.at)) continue; n--; leftovers.remove(i); if (level.getBlockState(q.at).getBlock() instanceof ModuleBlock m && m.kind == q.kind && ground.clear(q.at)) job.refund(q.good, q.amount); }
     }
     private void unfold(ServerLevel level, boolean whole) {
         double most = work.unfold(layout); if (most <= 0) return; boolean want = plant.opens() && (whole || open > 0) && job.mode() != Job.Mode.REMOVE || plant.opens() && open > 0;
@@ -115,7 +121,7 @@ public final class CoreEntity extends FacilityControllerBlockEntity implements M
 
     /** Takes all energy ports that stand in the building or beside the core into the account, and sets them. */
     private void ports(ServerLevel level, EnergyFacility f) {
-        var spec = spec(); long v = packet < 0 ? spec.packet() : voltage(packet); var mine = new ArrayList<PowerEntity>(); for (var p : Cores.ports(level)) if (!(p instanceof PistonEntity) && !p.isRemoved() && (covers(p.getBlockPos()) || p.getBlockPos().distManhattan(worldPosition) == 1)) mine.add(p);
+        var spec = spec(); long v = packet < 0 ? spec.packet() : voltage(packet); var mine = new ArrayList<PowerEntity>(); for (var p : Cores.ports(level)) if (!(p instanceof PistonEntity) && !p.isRemoved() && (covers(p.getBlockPos()) || p.getBlockPos().distManhattan(worldPosition) == 1 && !(Cores.at(level, p.getBlockPos()) instanceof CoreEntity c && c != this && c.covers(p.getBlockPos())))) mine.add(p);
         for (var p : mine) {
             var b = (PowerBlock) p.getBlockState().getBlock(); if (b.battery != spec.store()) { var s = Atlas.power(spec.store()).defaultBlockState().setValue(ModuleBlock.SIDE, p.getBlockState().getValue(ModuleBlock.SIDE)); level.setBlock(p.getBlockPos(), s, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE); continue; }
             if (p.facility() != f) f.connect(p); int i = entry.powers().indexOf(p.getBlockPos().subtract(worldPosition).rotate(back())); boolean gives = spec.give() > 0, takes = spec.take() > 0;
@@ -132,7 +138,7 @@ public final class CoreEntity extends FacilityControllerBlockEntity implements M
         @Override public long stored() { return f.stored(); } @Override public long capacity() { return f.capacity(); }
         @Override public long consume(long eu) { return eu <= 0 ? 0 : f.consume(worldPosition, eu, false); } @Override public long generate(long eu) { return eu <= 0 ? 0 : f.generate(worldPosition, eu, false); }
         @Override public long delivered() { return (long) f.lastTick().delivered(); } @Override public boolean wantsMore() { return f.wantsMore(); }
-        @Override public boolean zone(String id) { return site.isActive(id) && way != Way.SHUTTING; } @Override public boolean ready() { return open >= work.unfold(layout); }
+        @Override public boolean zone(String id) { var z = site.zone(id); return z != null && (z.active() || z.stands()) && way != Way.SHUTTING; } @Override public boolean ready() { return open >= work.unfold(layout); }
         @Override public double take(String s, double n) {
             if (s.equals("water")) { heat += n; int mb = (int) Math.min(heat, water.getFluidAmount()); water.drain(mb, IFluidHandler.FluidAction.EXECUTE); double short_ = Math.max(0, heat - mb - 1); heat = Math.min(1, heat - mb); return Math.max(0, n - short_); }
             if (!s.equals("fuel")) return 0; double worth = Fuels.of(fuel.getFluid()) * spec().fuel(); if (worth <= 0 && fed < n) { double got = fed; fed = 0; return got; }
@@ -149,9 +155,10 @@ public final class CoreEntity extends FacilityControllerBlockEntity implements M
     // ---- telling others
     private void tell(ServerLevel level) {
         boolean other = way != shown; if (clock % 4 != 0 && !other) return; shown = way; var v = new float[plant.channels().size()]; plant.read(v); boolean moved = v.length != sent.length || other || clock % 40 == 0; for (int i = 0; i < v.length && !moved; i++) moved = Math.abs(v[i] - sent[i]) > 1e-4f * Math.max(1, Math.abs(v[i])); boolean turning = way == Way.OPENING || way == Way.SHUTTING || way == Way.OPEN && open < work.unfold(layout); if (!moved && !turning && job.at() < 0) return;
-        sent = v; int at = job.at(); Net.near(level, worldPosition, new Net.Pulse(worldPosition, layout, (float) open, (byte) way.ordinal(), turning ? plant.opens() ? 1 : -1 : 0, zones(), v, at < 0 || job.paused() ? Long.MIN_VALUE : LongMap.key(entry.sheet().x[at], entry.sheet().y[at], entry.sheet().z[at])));
+        sent = v; int at = job.at(); Net.near(level, worldPosition, new Net.Pulse(worldPosition, layout, (float) open, (byte) way.ordinal(), turning ? plant.opens() ? 1 : -1 : 0, zones(), asked(), v, at < 0 || job.paused() ? Long.MIN_VALUE : LongMap.key(entry.sheet().x[at], entry.sheet().y[at], entry.sheet().z[at])));
     }
     private int zones() { int m = 0, i = 0; var s = site(); if (s != null) for (var z : entry.drawing().zones) { if (s.isActive(z.id())) m |= 1 << i; i++; } return m; }
+    private int asked() { int m = 0, i = 0; for (var z : entry.drawing().zones) { if (!z.optional() || job.chosen(i)) m |= 1 << i; i++; } return m; }
     /** What the window shows. */
     public CompoundTag report(ServerLevel level, int seenStore) {
         var t = new CompoundTag(); var f = facility(); if (f == null) return t; var flow = f.average(); t.putLong("stored", f.stored()); t.putLong("capacity", f.capacity()); t.putDouble("made", flow.generated()); t.putDouble("used", flow.consumed()); t.putDouble("out", flow.delivered()); t.putDouble("in", flow.received());
@@ -167,14 +174,14 @@ public final class CoreEntity extends FacilityControllerBlockEntity implements M
 
     /** What a player asks for in the window. */
     public void order(ServerPlayer who, Net.Order o) {
-        if (!(level instanceof ServerLevel l)) return; var m = job.mode(); boolean idle = way == Way.SHUT;
+        if (!(level instanceof ServerLevel l)) return; var m = job.mode();
         switch (o.what()) {
             case "run" -> plant.order(o.number() > 0); case "trip" -> plant.trip();
-            case "look" -> job.look(); case "build" -> { if (!idle) plant.order(false); job.build(o.number() > 0); } case "pause" -> job.pause(!job.paused()); case "repair" -> { if (m == Job.Mode.DONE) job.repair(); else job.build(false); }
+            case "look" -> job.look(); case "build" -> job.build(o.number() > 0); case "pause" -> job.pause(!job.paused()); case "repair" -> { if (m == Job.Mode.DONE) job.repair(); else job.build(false); }
             case "remove" -> { plant.order(false); job.remove(); } case "zone" -> { int z = (int) o.number(); if (z >= 0 && z < entry.sheet().sections.size()) job.choose(z, !job.chosen(z)); }
             case "volt" -> { packet = Math.clamp((int) o.number(), 0, 13); if (facility() != null) ports(l, facility()); } case "layout" -> layout(who, l, (int) o.number());
             case "take" -> { var i = Store.item(o.text()); int n = (int) Math.min(o.number(), Math.min(i.getDefaultMaxStackSize(), store.has(o.text()))); if (n > 0) { var s = new ItemStack(i, (int) store.remove(o.text(), n)); who.getInventory().add(s); if (!s.isEmpty()) store.add(o.text(), s.getCount()); } }
-            case "plan", "make" -> { if (plant instanceof FactoryPlant f) { long n = Math.clamp(o.number(), 1, 1_000_000); var p = plan(l, o.text(), n); var t = new CompoundTag(); t.putString("item", o.text()); t.putLong("count", n); t.putBoolean("ready", p.ready()); t.putBoolean("large", p.tooLarge()); t.putDouble("eu", p.eu()); t.putInt("steps", p.jobs().size()); var a = new CompoundTag(); p.missing().forEach(a::putLong); t.put("missing", a); var b = new CompoundTag(); p.takes().forEach(b::putLong); t.put("takes", b); if (o.what().equals("make") && p.ready() && f.shop.orders().size() < 32) { f.shop.add(p); t.putBoolean("begun", true); } Net.to(who, new Net.Report(worldPosition, "plan", t)); } }
+            case "plan", "make" -> { if (plant instanceof FactoryPlant f && l.getGameTime() - planned >= 4) { planned = l.getGameTime(); long n = Math.clamp(o.number(), 1, 1_000_000); var p = plan(l, o.text(), n); var t = new CompoundTag(); t.putString("item", o.text()); t.putLong("count", n); t.putBoolean("ready", p.ready()); t.putBoolean("large", p.tooLarge()); t.putDouble("eu", p.eu()); t.putInt("steps", p.jobs().size()); var a = new CompoundTag(); p.missing().forEach(a::putLong); t.put("missing", a); var b = new CompoundTag(); p.takes().forEach(b::putLong); t.put("takes", b); if (o.what().equals("make") && p.ready() && f.shop.orders().size() < 32) { f.shop.add(p); t.putBoolean("begun", true); } Net.to(who, new Net.Report(worldPosition, "plan", t)); } }
             case "cancel" -> { if (plant instanceof FactoryPlant f) f.shop.cancel((int) o.number(), store); }
             default -> { }
         }
@@ -184,9 +191,8 @@ public final class CoreEntity extends FacilityControllerBlockEntity implements M
     private void layout(ServerPlayer who, ServerLevel l, int to) {
         if (to == layout || to < 0 || to >= work.layouts().size()) return; var m = job.mode(); if (way != Way.SHUT || plant.opens() || m != Job.Mode.REST && m != Job.Mode.DONE) { who.displayClientMessage(Component.translatable("si_atlas.layout.busy"), true); return; }
         if (!job.audit(new WorldGround(this, l))) { who.displayClientMessage(Component.translatable("si_atlas.layout.away"), true); return; }
-        var old = entry; var was = job.save(); var h = old.home(); var keep = new java.util.HashSet<BlockPos>(); var next = Plans.of(work, to); for (int i = 0; i < next.sheet().size(); i++) keep.add(new BlockPos(next.sheet().x[i], next.sheet().y[i], next.sheet().z[i]).subtract(next.home())); var paid = java.util.BitSet.valueOf(was.paid());
-        for (int i = paid.nextSetBit(0); i >= 0; i = paid.nextSetBit(i + 1)) { var p = new BlockPos(old.sheet().x[i], old.sheet().y[i], old.sheet().z[i]).subtract(h); if (!keep.contains(p)) leftovers.add(world(p)); }
-        take(to); job.load(was); if (was.mode().equals("REST")) job.look(); setChanged(); sent = new float[0];
+        var old = entry.sheet(); var was = job; var h = entry.home(); take(to); var d = entry.home().subtract(h); int[] go = job.adopt(was, d.getX(), d.getY(), d.getZ());
+        for (int i : go) leftovers.add(new Left(world(new BlockPos(old.x[i], old.y[i], old.z[i]).subtract(h)), Kind.ALL[old.what[i] & 255], old.good[i], old.amount[i])); if (job.mode() == Job.Mode.REST) job.look(); setChanged(); sent = new float[0];
     }
 
     public boolean whole() { return stands; } public double seconds() { return work.unfold(layout); } public double unfolded() { double m = seconds(); return m <= 0 ? stands ? 1 : 0 : open / m; } public void order(boolean on) { plant.order(on); setChanged(); }
@@ -198,8 +204,8 @@ public final class CoreEntity extends FacilityControllerBlockEntity implements M
     @Override public Component getDisplayName() { return Component.translatable("si_atlas.name." + work.id()); }
     @Override public AbstractContainerMenu createMenu(int id, Inventory inv, Player who) { return new CoreMenu(id, inv, this); }
 
-    private static CompoundTag write(Job.State s) { var t = new CompoundTag(); t.putString("mode", s.mode()); t.putBoolean("paused", s.paused()); t.putBoolean("earth", s.earth()); t.putInt("cells", s.cells()); t.putLongArray("paid", s.paid()); t.putLongArray("parts", s.parts()); t.putLongArray("chosen", s.chosen()); t.putLongArray("credit", s.credit()); t.putLongArray("spent", s.spent()); t.putIntArray("front", s.front()); return t; }
-    private static Job.State read(CompoundTag t) { return new Job.State(t.getString("mode").isEmpty() ? "REST" : t.getString("mode"), t.getBoolean("paused"), t.getBoolean("earth"), t.getInt("cells"), t.getLongArray("paid"), t.getLongArray("parts"), t.getLongArray("chosen"), t.getLongArray("credit"), t.getLongArray("spent"), t.getIntArray("front")); }
+    private static CompoundTag write(Job.State s) { var t = new CompoundTag(); t.putString("mode", s.mode()); t.putBoolean("paused", s.paused()); t.putBoolean("earth", s.earth()); t.putInt("cells", s.cells()); t.putLongArray("paid", s.paid()); t.putLongArray("parts", s.parts()); t.putLongArray("chosen", s.chosen()); t.putLongArray("credit", s.credit()); t.putLongArray("spent", s.spent()); t.putLongArray("stood", s.stood()); t.putIntArray("front", s.front()); return t; }
+    private static Job.State read(CompoundTag t) { return new Job.State(t.getString("mode").isEmpty() ? "REST" : t.getString("mode"), t.getBoolean("paused"), t.getBoolean("earth"), t.getInt("cells"), t.getLongArray("paid"), t.getLongArray("parts"), t.getLongArray("chosen"), t.getLongArray("credit"), t.getLongArray("spent"), t.getLongArray("stood"), t.getIntArray("front")); }
     @Override protected void state(StateIO s) {
         super.state(s); int l = s.io("layout", layout, StateIO.SYNC); if (s.loading() && l != layout) take(l); if (s.receiving() || s.sending()) return;
         packet = s.io("volt", packet); open = s.io("open", open); way = s.io("way", way); ore = s.io("ore", ore); heat = s.io("water_due", heat); fed = s.io("fuel_due", fed); stands = s.io("stands", stands);
@@ -209,13 +215,14 @@ public final class CoreEntity extends FacilityControllerBlockEntity implements M
         // what lies on a work table goes into the saved store and its order begins again: nothing is lost and nothing is there twice
         s.part("goods", () -> { var t = store.save(); if (plant instanceof FactoryPlant f) for (var h : f.shop.held()) h.forEach((k, n) -> t.putLong(k, t.getLong(k) + n)); return t; }, store::load);
         s.part("orders", () -> { var t = new CompoundTag(); var a = new ListTag(); if (plant instanceof FactoryPlant f) for (var o : f.shop.orders()) { var e = new CompoundTag(); e.putString("item", o.plan.item()); e.putLong("n", o.left()); a.add(e); } for (var o : savedOrders) { var e = new CompoundTag(); e.putString("item", o.getKey()); e.putLong("n", o.getValue()); a.add(e); } t.put("all", a); return t; }, t -> { savedOrders.clear(); for (var e : t.getList("all", Tag.TAG_COMPOUND)) savedOrders.add(Map.entry(((CompoundTag) e).getString("item"), ((CompoundTag) e).getLong("n"))); });
-        s.part("left", () -> { var t = new CompoundTag(); t.putLongArray("all", leftovers.stream().mapToLong(BlockPos::asLong).toArray()); return t; }, t -> { leftovers.clear(); for (long p : t.getLongArray("all")) leftovers.add(BlockPos.of(p)); });
+        s.part("left", () -> { var t = new CompoundTag(); t.putLongArray("all", leftovers.stream().mapToLong(q -> q.at.asLong()).toArray()); t.putIntArray("worth", leftovers.stream().mapToInt(q -> q.kind.ordinal() | q.good << 8 | q.amount << 16).toArray()); return t; }, t -> { leftovers.clear(); var p = t.getLongArray("all"); var w = t.getIntArray("worth"); for (int i = 0; i < Math.min(p.length, w.length); i++) leftovers.add(new Left(BlockPos.of(p[i]), Kind.ALL[w[i] & 255], w[i] >> 8 & 255, w[i] >>> 16)); });
     }
     @Override public void onLoad() { super.onLoad(); if (level instanceof ServerLevel l) Cores.add(l, this); }
     @Override public void setRemoved() { if (level instanceof ServerLevel l) Cores.remove(l, this); if (gone != null) gone.run(); super.setRemoved(); }
     /** The core is taken away: the building closes, and the core keeps what was in its store, its tanks and its account. */
     void leave(ServerLevel l) {
-        for (var p : entry.opens()) swing(l, world(p), false); way = Way.SHUT; open = 0; var s = new ItemStack(getBlockState().getBlock()); var all = saveWithoutMetadata(l.registryAccess()); var t = new CompoundTag(); for (var k : List.of("facility", "layout", "fuel", "water", "goods")) if (all.contains(k)) t.put(k, all.get(k));
+        for (var p : entry.opens()) swing(l, world(p), false); way = Way.SHUT; open = 0; var account = facility(); if (account != null) for (var p : List.copyOf(account.ports())) account.disconnect(p);
+        if (savedJob != null) { job.load(read(savedJob)); savedJob = null; } var back = store.save(); job.hand().forEach((k, n) -> { var i = WorldGround.item(k); back.putLong(i, back.getLong(i) + n); }); store.load(back); var s = new ItemStack(getBlockState().getBlock()); var all = saveWithoutMetadata(l.registryAccess()); var t = new CompoundTag(); for (var k : List.of("facility", "layout", "fuel", "water", "goods")) if (all.contains(k)) t.put(k, all.get(k));
         var f = facility(); if (store.total() > 0 || !fuel.isEmpty() || !water.isEmpty() || f != null && f.stored() > 0) BlockItem.setBlockEntityData(s, getType(), t); Block.popResource(l, worldPosition, s);
     }
 

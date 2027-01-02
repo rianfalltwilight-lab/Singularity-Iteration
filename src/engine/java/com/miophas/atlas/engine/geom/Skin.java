@@ -50,7 +50,7 @@ public final class Skin {
     private int same(int x, int y, int z, int f, int me, int row, int way) { int[] d = Kind.DOWN[f]; int n = 0; while (n < FAR) { int i = (n + 1) * way, a = x + d[0] * i, b = y + d[1] * i, c = z + d[2] * i; if (seen(a, b, c, f) != me || row(a, b, c, f, me) != row) break; n++; } return n; }
     /** The plate in which the block {@code i} of {@code n} lies. Long surfaces that cannot be measured whole are divided by their place in the world. */
     static int plate(int before, int after, int place) {
-        if (before >= FAR || after >= FAR) return Math.floorDiv(place, 4) + 1000; int n = before + after + 1; if (n < 4) return 0; int parts = n < 6 ? 1 : Math.max(2, Math.round(n / (n < 12 ? 3.5f : 4.5f))); return ((2 * before + 1) * parts) / (2 * n);
+        if (before + after >= FAR) return Math.floorDiv(place, 4) + 1000; int n = before + after + 1; if (n < 4) return 0; int parts = n < 6 ? 1 : Math.max(2, Math.round(n / (n < 12 ? 3.5f : 4.5f))); return ((2 * before + 1) * parts) / (2 * n);
     }
     private static float chance(int a, int b, int c, int f) { long h = a * 73856093L ^ b * 19349663L ^ c * 83492791L ^ f * 2654435761L; h ^= h >>> 13; h *= 0x5bd1e995L; h ^= h >>> 15; return (h & 0xFFFF) / 65536f; }
 
@@ -65,7 +65,7 @@ public final class Skin {
             int row = row(x, y, z, f, me), l = row & 255, rr = row >> 8, u = same(x, y, z, f, me, row, -1), dn = same(x, y, z, f, me, row, 1), px = plate(l, rr, across), py = plate(u, dn, downward); plates = true;
             if (edge[0] == SAME && plate(l - 1, rr + 1, across - 1) != px) seam[0] = 1; if (edge[2] == SAME && plate(l + 1, rr - 1, across + 1) != px) seam[2] = 1;
             if (edge[1] == SAME && (u == 0 || plate(u - 1, dn + 1, downward - 1) != py)) seam[1] = 1; if (edge[3] == SAME && (dn == 0 || plate(u + 1, dn - 1, downward + 1) != py)) seam[3] = 1;
-            float c = chance(px * 31 + across - l, py * 17 + downward - u, x * Kind.OUT[f][0] + y * Kind.OUT[f][1] + z * Kind.OUT[f][2], f); if (l + rr + u + dn > 0) tone = (hull ? 0.945f : 0.95f) + 0.055f * c;
+            float c = chance(px * 31 + (l + rr >= FAR ? 0 : across - l), py * 17 + (u + dn >= FAR ? 0 : downward - u), x * Kind.OUT[f][0] + y * Kind.OUT[f][1] + z * Kind.OUT[f][2], f); if (l + rr + u + dn > 0) tone = (hull ? 0.945f : 0.95f) + 0.055f * c;
             pic = switch (k) { case BASE -> f < 2 ? BASE[tile] : SIDE; case WINDOW -> WINDOW; case CAPTURE -> CAPTURE[tile]; case MASS -> MASS[tile]; default -> HULL[tile]; }; rivets = hull;
             if (hull && l + rr + 1 >= 6 && u + dn + 1 >= 3 && edge[0] == SAME && edge[1] == SAME && edge[2] == SAME && edge[3] == SAME && seam[0] + seam[1] + seam[2] + seam[3] == 0 && c < 0.16f && plate(l - 1, rr + 1, across - 1) == px && Math.floorMod(across * 5 + downward * 3, 7) == 0) pic = c < 0.08f ? HATCH : GRILLE;
             if (k == Kind.BASE && f >= 2) { deep = 0; rim = 3; rimSkin = RIM_HULL; if (edge[1] != OPEN) rim = 0; edge[0] = edge[0] == OPEN ? JOIN : edge[0]; edge[2] = edge[2] == OPEN ? JOIN : edge[2]; edge[3] = JOIN; } else if (k == Kind.BASE) { rim = 3; rimSkin = RIM_HULL; }

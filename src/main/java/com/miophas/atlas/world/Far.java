@@ -8,5 +8,5 @@ import net.minecraft.core.BlockPos;
 public final class Far {
     public static Consumer<BlockPos> client = p -> { };
     private Far() { }
-    static void changed(BlockPos p) { client.accept(p); }
+    public static void changed(BlockPos p) { client.accept(p); }
 }

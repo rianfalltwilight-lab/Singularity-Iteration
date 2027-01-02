@@ -40,6 +40,18 @@ class PlantsTest {
         var y = new Yard(1e9, 1e9); var p = new DrillPlant(); p.order(true); for (int t = 0; t < 12_000; t++) { y.outside(); p.step(y); } double ore = y.made.get("ore"); assertEquals(y.consumed / DrillPlant.UNIT, ore, 1.01); System.out.printf("drill: %.0f ore in ten minutes, %.0f m deep%n", ore, p.depth());
     }
 
+    /** A full silo: the work that is paid for waits in the machine, and no more is paid. */
+    @Test void aFullSiloCostsNothing() {
+        var y = new Yard(1e9, 1e9) { @Override public double give(String s, double n) { return 0; } }; var p = new DrillPlant(); p.order(true); for (int t = 0; t < 600; t++) p.step(y); double paid = y.consumed; for (int t = 0; t < 6000; t++) p.step(y); assertEquals(paid, y.consumed); assertEquals("full", p.holdup()); assertTrue(paid <= DrillPlant.UNIT * 4 + 1e6, "paid ahead: " + paid);
+    }
+    /** What is told to stop closes within a few minutes, whatever it holds and however full the account is, so that it can be repaired and taken down. */
+    @Test void everythingCanBeStopped() {
+        for (var w : Works.ALL) for (int l = 0; l < w.layouts().size(); l++) for (double level : new double[]{0, 0.5, 1}) {
+            var y = new Yard(level * 1e10, 1e10); var p = w.plant(l); p.order(true); for (int t = 0; t < 6000; t++) { p.step(y); if (level < 1) y.stored = level * 1e10; else y.stored = 1e10; } p.order(false); int t = 0; while (p.opens() && t < 20 * 900) { p.step(y); t++; if (level == 1) y.stored = 1e10; } assertFalse(p.opens(), w.id() + " " + l + " at " + level + " never closes: " + p.phase());
+            if (t > 20 * 200) System.out.printf("%s %s closes %d s after the order, account at %.0f %%%n", w.id(), w.layouts().get(l), t / 20, level * 100);
+        }
+    }
+
     /** Every plant can be saved at any moment and goes on from there. */
     @Test void saving() {
         for (var w : Works.ALL) for (int l = 0; l < w.layouts().size(); l++) { var r = new Random(5); var y = new Yard(5e9, 1e10); y.tanks.put("fuel", 1e15); y.feed = 1e7; var p = w.plant(l); p.order(true);

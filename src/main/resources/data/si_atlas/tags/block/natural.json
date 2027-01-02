@@ -17,6 +17,18 @@
     "minecraft:end_stone",
     "minecraft:soul_sand",
     "minecraft:soul_soil",
-    "minecraft:magma_block"
+    "minecraft:magma_block",
+    "#c:ores",
+    "#minecraft:flowers",
+    "#minecraft:saplings",
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom",
+    "minecraft:sugar_cane",
+    "minecraft:bamboo",
+    "minecraft:cactus",
+    "minecraft:pumpkin",
+    "minecraft:melon",
+    "minecraft:moss_block",
+    "minecraft:amethyst_block"
   ]
 }

@@ -2,6 +2,9 @@ modLoader = "javafml"
 loaderVersion = "[4,)"
 license = "Apache-2.0"
 
+[[mixins]]
+config = "si_atlas.mixins.json"
+
 [[mods]]
 modId = "${mod_id}"
 version = "${mod_version}"

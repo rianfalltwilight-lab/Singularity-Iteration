@@ -35,7 +35,7 @@ public final class PistonEntity extends PowerEntity {
             @Override public long delivered() { return (long) own.lastTick().delivered(); } @Override public boolean wantsMore() { return own.wantsMore(); } @Override public boolean zone(String id) { return true; } @Override public double give(String s, double n) { return 0; }
             @Override public double take(String s, double n) { if (heat < n) { double v = Fuels.of(slot.getStackInSlot(0)); if (v > 0) { slot.extractItem(0, 1, false); heat += v; } } double got = Math.min(heat, n); heat -= got; if (got > 0) setChanged(); return got; }
         });
-        if (++clock % 5 == 0) { var v = new float[plant.channels().size()]; plant.read(v); boolean moved = v.length != sent.length || clock % 100 == 0; for (int i = 0; i < v.length && !moved; i++) moved = Math.abs(v[i] - sent[i]) > 1e-3f; if (moved) { sent = v; Net.near(l, worldPosition, new Net.Pulse(worldPosition, 0, 0, (byte) 0, 0, 1, v, Long.MIN_VALUE)); } }
+        if (++clock % 5 == 0) { var v = new float[plant.channels().size()]; plant.read(v); boolean moved = v.length != sent.length || clock % 100 == 0; for (int i = 0; i < v.length && !moved; i++) moved = Math.abs(v[i] - sent[i]) > 1e-3f; if (moved) { sent = v; Net.near(l, worldPosition, new Net.Pulse(worldPosition, 0, 0, (byte) 0, 0, 1, 1, v, Long.MIN_VALUE)); } }
     }
     void toggle() { plant.order(!plant.ordered()); setChanged(); }
     void say(Player who) { var s = slot.getStackInSlot(0); who.displayClientMessage(PistonBlock.status(!plant.ordered() ? "off" : plant.output() > 0 ? "run" : heat < 48 && s.isEmpty() ? "empty" : "full", String.format("%,d", own == null ? 0 : own.stored()), s.getCount(), (int) PistonPlant.POWER), true); }

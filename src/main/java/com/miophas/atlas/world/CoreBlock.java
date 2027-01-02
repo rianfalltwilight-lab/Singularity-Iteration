@@ -17,7 +17,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Mirror;
@@ -49,7 +48,6 @@ public final class CoreBlock extends Block implements EntityBlock {
     @Override public BlockState getStateForPlacement(BlockPlaceContext c) { return defaultBlockState().setValue(FACING, c.getHorizontalDirection()); }
     @Override protected BlockState rotate(BlockState s, Rotation r) { return s.setValue(FACING, r.rotate(s.getValue(FACING))); }
     @Override protected BlockState mirror(BlockState s, Mirror m) { return s.setValue(FACING, m.mirror(s.getValue(FACING))); }
-    @Override public void onBlockStateChange(LevelReader level, BlockPos pos, BlockState before, BlockState after) { if (level.isClientSide()) Far.changed(pos); }
 
     @Override public BlockEntity newBlockEntity(BlockPos p, BlockState s) { return new CoreEntity(p, s); }
     @Override public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level l, BlockState s, BlockEntityType<T> t) { if (t != Atlas.CORE_ENTITY.get()) return null; return l.isClientSide ? (a, b, c, e) -> ((CoreEntity) e).clientTick() : (a, b, c, e) -> ((CoreEntity) e).serverTick(); }

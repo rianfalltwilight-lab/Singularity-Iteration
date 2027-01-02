@@ -81,7 +81,7 @@ public final class Atlas {
         bus.addListener((RegisterCapabilitiesEvent e) -> {
             CoreCapabilityRegistration.registerComponent(e, POWER_ENTITY.get()); CoreCapabilityRegistration.registerComponent(e, PISTON_ENTITY.get());
             e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PISTON_ENTITY.get(), (t, side) -> t.slot); e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CORE_ENTITY.get(), (t, side) -> t.store);
-            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PORT_ENTITY.get(), (t, side) -> t.items()); e.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PORT_ENTITY.get(), (t, side) -> t.fluids());
+            e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PORT_ENTITY.get(), (t, side) -> t.items); e.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PORT_ENTITY.get(), (t, side) -> t.fluids);
         });
     }
 }

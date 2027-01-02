@@ -46,6 +46,23 @@ class JobTest {
             j.remove(); run(j, w, 60_000, Job.Mode.REST); assertEquals(0, w.ours()); String[] plain = {"hull", "frame", "base", "coil", "window"}; for (int k = 0; k < 5; k++) assertEquals((bill.getOrDefault(sheet.goods.get(k), 0L) + 40) * sheet.unit, w.store.getOrDefault(sheet.goods.get(k), 0L) * sheet.unit + w.store.getOrDefault(plain[k], 0L) * 8 + lost[k], "seed " + seed + ": " + sheet.goods.get(k) + " in, out and lost"); }
         System.out.printf("construction: %d ticks with disturbances, %d saves, every site whole, and what was put in came back or was seen to be lost%n", ticks, saves);
     }
+    /** Another size of the same building, back and forth, also while it is still being built or taken down, with blocks broken and an old save in between: nobody gets one plate more than was put in. */
+    @Test void anotherSizeIsNoGift() {
+        for (var id : List.of("array", "garden", "pillar")) for (int seed = 0; seed < 12; seed++) {
+            var r = new Random(seed); var work = Works.of(id); int n = work.layouts().size(); var sheets = new Sheet[n]; for (int i = 0; i < n; i++) sheets[i] = Sheet.of(work.draw(i), z -> Map.of("rotor", 2), 999, 0, 0); var w = new World(); var put = new HashMap<String, Long>(); for (var q : sheets) q.bill(z -> true).forEach((k, v) -> put.merge(k, v + 20, Math::max)); w.store.putAll(put); var lost = new long[5]; int at = 0; var j = new Job(sheets[0]); j.build(true); var left = new ArrayList<int[]>();
+            for (int round = 0; round < 10; round++) {
+                for (int t = 0, most = 200 + r.nextInt(1800); t < most; t++) { if (left.isEmpty()) j.step(w); else { var q = left.removeLast(); if (Objects.equals(w.blocks.get(World.k(q[0], q[1], q[2])), q[3])) { w.clear(q[0], q[1], q[2]); j.refund(q[4], q[5]); } }
+                    if (left.isEmpty() && r.nextInt(150) == 0) { var o = j.sheet; int i = r.nextInt(o.size()); if (w.blocks.remove(World.k(o.x[i], o.y[i], o.z[i])) != null) lost[o.good[i]] += o.amount[i]; } }
+                if (r.nextInt(3) == 0) { var s = j.save(); j = new Job(sheets[at]); j.load(s); } if (r.nextInt(4) == 0) { if (j.mode() == Job.Mode.REMOVE) j.build(true); else j.remove(); }
+                while (!left.isEmpty()) { var q = left.removeLast(); if (Objects.equals(w.blocks.get(World.k(q[0], q[1], q[2])), q[3])) { w.clear(q[0], q[1], q[2]); j.refund(q[4], q[5]); } }
+                int to = r.nextInt(n); if (to != at) { var was = j; j = new Job(sheets[to]); for (int i : j.adopt(was, 0, 0, 0)) left.add(new int[]{was.sheet.x[i], was.sheet.y[i], was.sheet.z[i], was.sheet.what[i], was.sheet.good[i], was.sheet.amount[i]}); at = to; }
+            }
+            while (!left.isEmpty()) { var q = left.removeLast(); if (Objects.equals(w.blocks.get(World.k(q[0], q[1], q[2])), q[3])) { w.clear(q[0], q[1], q[2]); j.refund(q[4], q[5]); } }
+            j.build(true); run(j, w, 90_000, Job.Mode.DONE); assertEquals(Job.Mode.DONE, j.mode(), id + " " + seed + ": " + j.why()); assertTrue(whole(j, w)); j.remove(); run(j, w, 90_000, Job.Mode.REST); assertEquals(0, w.ours(), id + " " + seed); var o = j.sheet; String[] plain = {"hull", "frame", "base", "coil", "window"}; j.hand().forEach((k, v) -> w.store.merge(k, v, Long::sum));
+            for (int k = 0; k < 5; k++) { long in = put.getOrDefault(o.goods.get(k), 0L) * o.unit, out = w.store.getOrDefault(o.goods.get(k), 0L) * o.unit + w.store.getOrDefault(plain[k], 0L) * 8 + lost[k]; assertEquals(in, out, id + " " + seed + ": " + o.goods.get(k)); }
+            assertEquals(put.getOrDefault("rotor", 0L), w.store.getOrDefault("rotor", 0L), id + " " + seed + ": rotors");
+        }
+    }
     @Test void aNewerDrawingKeepsWhatWasPaid() {
         var w = new World(); var a = combine(); a.bill(z -> false).forEach(w.store::put); var j = new Job(a); j.build(false); run(j, w, 50_000, Job.Mode.DONE); var s = j.save(); var b = Sheet.of(Works.of("combine").draw(0), z -> Map.of("rotor", 2, "winding", 2), 0, 0, 0); var q = new Job(b); q.load(s); if (b.size() != a.size()) assertEquals(Job.Mode.BUILD, q.mode()); run(q, w, 50_000, Job.Mode.DONE); assertEquals(Job.Mode.DONE, q.mode(), q.why());
     }

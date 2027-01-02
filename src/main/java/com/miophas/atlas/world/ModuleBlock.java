@@ -16,7 +16,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
@@ -48,7 +47,7 @@ public class ModuleBlock extends Block {
     }
     protected static Properties properties(Kind k) {
         var p = BlockBehaviour.Properties.of().mapColor(switch (k) { case FRAME, RADIATOR, MASS, DRIVE -> MapColor.COLOR_GRAY; case WINDOW -> MapColor.COLOR_BLACK; case LAMP -> MapColor.QUARTZ; case COIL, CAPTURE -> MapColor.COLOR_ORANGE; default -> MapColor.METAL; })
-            .strength(2.5f, 30).sound(k == Kind.WINDOW || k == Kind.LAMP || k == Kind.MIRROR ? SoundType.GLASS : k == Kind.BASE ? SoundType.STONE : SoundType.METAL).isSuffocating((s, l, a) -> false);
+            .strength(2.5f, 30).forceSolidOn().sound(k == Kind.WINDOW || k == Kind.LAMP || k == Kind.MIRROR ? SoundType.GLASS : k == Kind.BASE ? SoundType.STONE : SoundType.METAL).isSuffocating((s, l, a) -> false);
         if (k.clear()) p.noOcclusion().isViewBlocking((s, l, a) -> false); if (k.light() > 0) p.lightLevel(s -> s.getValue(OPEN) ? 0 : k.light()); return p;
     }
     /** The property that holds the form of this kind, or null. It is asked while the block is still being made. */
@@ -74,7 +73,6 @@ public class ModuleBlock extends Block {
     @Override protected BlockState mirror(BlockState s, Mirror m) { return form() != SIDE ? s : s.setValue(SIDE, m.mirror(Direction.values()[s.getValue(SIDE)]).ordinal()); }
     @Override protected boolean isRandomlyTicking(BlockState s) { return s.getValue(OPEN); }
     @Override protected void randomTick(BlockState s, ServerLevel l, BlockPos p, RandomSource r) { var core = Cores.at(l, p); if (core == null || !core.armed()) l.setBlock(p, s.setValue(OPEN, false), 18); }
-    @Override public void onBlockStateChange(LevelReader level, BlockPos pos, BlockState before, BlockState after) { if (level.isClientSide()) Far.changed(pos); }
 
     /** A console anywhere in a building opens the building. */
     @Override protected InteractionResult useWithoutItem(BlockState s, Level l, BlockPos p, Player who, BlockHitResult hit) {

@@ -24,7 +24,7 @@ final class Scenes {
     private Scenes() { }
 
     /** Where every picture lies on the sheet of the game. */
-    static float[] sprites() { int n = Skins.all().size(); if (sprites.length != 4 * n) { var s = new float[4 * n]; for (int i = 0; i < n; i++) { var t = Bake.sprite(i); s[4 * i] = t.getU0(); s[4 * i + 1] = t.getV0(); s[4 * i + 2] = t.getU1(); s[4 * i + 3] = t.getV1(); } sprites = s; } return sprites; }
+    static float[] sprites() { int n = Skins.all().size(); if (sprites.length != 4 * n) { var s = new float[4 * n]; for (int i = 0; i < n; i++) { var t = Bake.sprite(i); float near = t.uvShrinkRatio() / 2, du = (t.getU1() - t.getU0()) * near, dv = (t.getV1() - t.getV0()) * near; s[4 * i] = t.getU0() + du; s[4 * i + 1] = t.getV0() + dv; s[4 * i + 2] = t.getU1() - du; s[4 * i + 3] = t.getV1() - dv; } sprites = s; } return sprites; }
     /** Set when the pictures were loaded again; that happens beside the thread that draws. */
     static volatile boolean reload;
     private static void clear() { ALL.values().forEach(Scene::close); ALL.clear(); DIRTY.clear(); }
@@ -39,10 +39,10 @@ final class Scenes {
         var mc = Minecraft.getInstance(); if (mc.level != level) { clear(); OUTLINED.clear(); level = mc.level; } if (reload) { reload = false; sprites = new float[0]; clear(); } if (level == null) return; ALL.entrySet().removeIf(e -> { if (!e.getKey().isRemoved() && e.getKey().getLevel() == level) return false; e.getValue().close(); return true; });
         if (!mc.isPaused()) for (var s : ALL.values()) s.voices.tick();
         // a module looks at its neighbours up to sixteen blocks away; the sections around a change are drawn again, a few times a second and not for each block
-        if (++clock % 8 == 0 && !DIRTY.isEmpty()) { for (long s : new ArrayList<>(DIRTY)) { int x = SectionPos.x(s), y = SectionPos.y(s), z = SectionPos.z(s); mc.levelRenderer.setSectionDirty(x, y, z); } DIRTY.clear(); }
+        if (++clock % 16 == 0 && !DIRTY.isEmpty()) { for (long s : new ArrayList<>(DIRTY)) { int x = SectionPos.x(s), y = SectionPos.y(s), z = SectionPos.z(s); mc.levelRenderer.setSectionDirty(x, y, z); } DIRTY.clear(); }
     }
-    /** A module came, went or turned. */
-    static void changed(BlockPos p) { if (!Minecraft.getInstance().isSameThread()) return; for (int a = 0; a < 3; a++) for (int d = -16; d <= 16; d += 16) DIRTY.add(SectionPos.asLong(p.getX() + (a == 0 ? d : 0) >> 4, p.getY() + (a == 1 ? d : 0) >> 4, p.getZ() + (a == 2 ? d : 0) >> 4)); }
+    /** A module came, went or turned. What a face looks like follows from its row and from the rows above and below, so the sections across the edges of this one are asked too; those across its corners never see it. */
+    static void changed(BlockPos p) { if (!Minecraft.getInstance().isSameThread()) return; int x = p.getX() >> 4, y = p.getY() >> 4, z = p.getZ() >> 4; for (int i = -1; i < 2; i++) for (int j = -1; j < 2; j++) for (int k = -1; k < 2; k++) if (i == 0 || j == 0 || k == 0) DIRTY.add(SectionPos.asLong(x + i, y + j, z + k)); }
 
     static void draw(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES) return; long now = System.nanoTime(); double dt = Math.min(0.1, (now - last) / 1e9); last = now; if (ALL.isEmpty()) return; var mc = Minecraft.getInstance(); if (mc.level == null) return; if (mc.isPaused()) dt = 0;

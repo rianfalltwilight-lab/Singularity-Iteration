@@ -43,7 +43,13 @@ public final class CoreScreen extends AbstractContainerScreen<CoreMenu> {
     private static Component t(String key, Object... with) { return Component.translatable("si_atlas." + key, with); }
 
     /** A report came. */
-    static void hear(Net.Report r) { if (Minecraft.getInstance().screen instanceof CoreScreen s && s.core() != null && s.core().getBlockPos().equals(r.pos())) { if (r.what().equals("plan")) s.plan = r.tag(); else { s.seen = r.tag(); if (r.tag().contains("goods")) { s.goods.clear(); var g = r.tag().getCompound("goods"); g.getAllKeys().stream().sorted(Comparator.comparingLong((String k) -> -g.getLong(k))).forEach(k -> s.goods.put(k, g.getLong(k))); } var now = s.seen.getInt("layout") + "/" + s.seen.getString("job") + "/" + s.seen.getBoolean("paused") + "/" + s.seen.getBoolean("run") + "/" + s.seen.getLong("volt") + "/" + s.seen.getBoolean("whole"); if (!now.equals(s.shape)) { s.shape = now; s.rebuildWidgets(); } } } }
+    static void hear(Net.Report r) { if (Minecraft.getInstance().screen instanceof CoreScreen s && s.core() != null && s.core().getBlockPos().equals(r.pos())) { if (r.what().equals("plan")) s.plan = r.tag(); else { s.seen = r.tag(); if (r.tag().contains("goods")) { s.goods.clear(); var g = r.tag().getCompound("goods"); g.getAllKeys().stream().sorted(Comparator.comparingLong((String k) -> -g.getLong(k))).forEach(k -> s.goods.put(k, g.getLong(k))); } var now = s.seen.getInt("layout") + "/" + s.seen.getString("job") + "/" + s.seen.getBoolean("paused") + "/" + s.seen.getBoolean("run") + "/" + s.seen.getLong("volt") + "/" + s.seen.getBoolean("whole") + "/" + chosen(s.seen); if (!now.equals(s.shape)) { s.shape = now; s.rebuildWidgets(); } } } }
+
+    private static String chosen(CompoundTag t) { var b = new StringBuilder(); var z = t.getList("zones", Tag.TAG_COMPOUND); for (int i = 0; i < z.size(); i++) b.append(z.getCompound(i).getBoolean("chosen") ? '1' : '0'); return b.toString(); }
+    /** The height of a zone in the list: more of them stand closer together. */
+    private int line() { return Math.clamp(68 / Math.max(1, seen.getList("zones", Tag.TAG_COMPOUND).size()), 10, 13); }
+    /** New buttons, but who is typing goes on typing. */
+    @Override protected void rebuildWidgets() { var old = getFocused(); int box = old == null ? 0 : old == search ? 1 : old == number ? 2 : 0, at = box == 1 ? search.getCursorPosition() : box == 2 ? number.getCursorPosition() : 0; super.rebuildWidgets(); var b = box == 1 ? search : box == 2 ? number : null; setFocused(b); if (b != null) b.moveCursorTo(at, false); }
 
     // ---- the buttons of each page
     private Button button(int x, int y, int w, Component c, Runnable what) { return button(x, y, w, c, null, what); }
@@ -60,7 +66,7 @@ public final class CoreScreen extends AbstractContainerScreen<CoreMenu> {
                 button(56, END - 18, 46, t("button.look"), t("button.look.tip"), () -> send("look", 0, "")).active = idle;
                 if (idle) { boolean done = mode.equals("DONE"); button(104, END - 18, 50, t(done ? "button.repair" : "button.build"), t(done ? "button.repair.tip" : "button.build.tip"), () -> send(done ? "repair" : "build", earth ? 1 : 0, "")); } else button(104, END - 18, 50, t(paused ? "button.go" : "button.pause"), () -> send("pause", 0, ""));
                 button(156, END - 18, 46, t("button.earth." + (earth ? "on" : "off")), t("button.earth.tip"), () -> { earth = !earth; rebuildWidgets(); }); button(204, END - 18, 44, sure > 0 ? t("button.sure").copy().withStyle(s -> s.withColor(BAD)) : t("button.remove"), t("button.remove.tip"), () -> { if (sure > 0) { sure = 0; send("remove", 0, ""); } else sure = 60; rebuildWidgets(); }).active = !mode.equals("REMOVE");
-                var z = seen.getList("zones", Tag.TAG_COMPOUND); for (int i = 0, row = 0; i < z.size() && row < 5; i++, row++) { var q = z.getCompound(i); if (!q.getBoolean("optional")) continue; int k = i; button(84, TOP + 20 + row * 13, 14, Component.literal(q.getBoolean("chosen") ? "x" : " "), t("button.zone.tip"), () -> send("zone", k, "")).setHeight(12); } }
+                var z = seen.getList("zones", Tag.TAG_COMPOUND); for (int i = 0, h = line(); i < z.size() && i < 6; i++) { var q = z.getCompound(i); if (!q.getBoolean("optional")) continue; int k = i; button(84, TOP + 20 + i * h, 14, Component.literal(q.getBoolean("chosen") ? "x" : " "), t("button.zone.tip"), () -> send("zone", k, "")).setHeight(h - 1); } }
             case STORE -> search(8, 120);
             case MAKE -> { search(8, 90); number = new EditBox(font, leftPos + 102, topPos + TOP, 44, 14, Component.empty()); number.setMaxLength(7); number.setValue(amount); number.setFilter(s -> s.chars().allMatch(Character::isDigit)); number.setResponder(s -> { amount = s; ask(); }); addRenderableWidget(number); button(150, TOP - 1, 46, t("button.make"), t("button.make.tip"), () -> { if (!chosen.isEmpty()) send("make", count(), chosen); }); }
         }
@@ -108,7 +114,7 @@ public final class CoreScreen extends AbstractContainerScreen<CoreMenu> {
     private Component where() { var w = seen.getIntArray("where"); return Component.literal(w.length == 3 ? w[0] + " " + w[1] + " " + w[2] : ""); }
     private void site(GuiGraphics g, int mx, int my) {
         int n = core().work.layouts().size(); var name = n > 1 ? t("layout." + core().work.id() + "." + core().work.layouts().get(seen.getInt("layout"))) : t("layout.only"); text(g, name, n > 1 ? 53 - font.width(name) / 2 : 8, TOP + 4, INK);
-        var z = seen.getList("zones", Tag.TAG_COMPOUND); for (int i = 0; i < Math.min(5, z.size()); i++) { var q = z.getCompound(i); int y = TOP + 21 + i * 13; var id = q.getString("id"); int slash = id.indexOf('/'); text(g, slash < 0 ? t("zone." + id) : t("zone." + id.substring(0, slash), Integer.parseInt(id.substring(slash + 1)) + 1), 8, y, INK); bar(g, 8, y + 8, 72, q.getDouble("good"), q.getDouble("good") >= 1 ? 0x5FA36E : 0xD98A3A); }
+        var z = seen.getList("zones", Tag.TAG_COMPOUND); for (int i = 0, h = line(); i < Math.min(6, z.size()); i++) { var q = z.getCompound(i); int y = TOP + 21 + i * h; var id = q.getString("id"); int slash = id.indexOf('/'); text(g, slash < 0 ? t("zone." + id) : t("zone." + id.substring(0, slash), Integer.parseInt(id.substring(slash + 1)) + 1), 8, y, INK); bar(g, 8, y + 8, 72, q.getDouble("good"), q.getDouble("good") >= 1 ? 0x5FA36E : 0xD98A3A); }
         sunk(g, 104, TOP, W - 112, 46); wrap(g, advice(), 107, TOP + 3, W - 118, PALE, 3); var mode = seen.getString("job"); if (!mode.isEmpty() && !mode.equals("REST")) { bar(g, 107, TOP + 39, W - 118, seen.getDouble("done"), 0xD98A3A); }
         var gs = scene(); if (gs != null && gs.ghost.on) { var s = t("outline", gs.ghost.missing, gs.ghost.wrong); text(g, s, 107, TOP + 29, gs.ghost.wrong > 0 ? BAD : DIM); }
         // what the site needs, and how much of it lies in the store
@@ -133,9 +139,10 @@ public final class CoreScreen extends AbstractContainerScreen<CoreMenu> {
     // ---- hands
     private int at(double mx, double my, int top, int rows) { int x = (int) mx - leftPos - 11, y = (int) my - topPos - top; return x < 0 || y < 0 || x >= COLS * 18 || y >= rows * 18 ? -1 : x / 18 + (y / 18 + scroll) * COLS; }
     @Override public boolean mouseClicked(double mx, double my, int b) {
+        if (getFocused() instanceof EditBox e && !e.isMouseOver(mx, my)) setFocused(null);
         if (page == Page.STORE) { int i = at(mx, my, TOP + 19, ROWS + 1); var l = stored(); if (i >= 0 && i < l.size()) { send("take", b == 1 ? 1 : 64, l.get(i)); return true; } }
         if (page == Page.MAKE) { int i = at(mx, my, TOP + 18, 2); if (i >= 0 && i < found.size()) { chosen = found.get(i); plan = new CompoundTag(); ask(); return true; } var o = seen.getList("orders", Tag.TAG_COMPOUND); int k = ((int) my - topPos - TOP - 58) / 12; if (mx >= leftPos + W - 20 && mx < leftPos + W - 10 && my >= topPos + TOP + 58 && k < Math.min(4, o.size())) { send("cancel", o.getCompound(k).getInt("id"), ""); return true; } }
-        if (search != null && !search.isMouseOver(mx, my)) search.setFocused(false); return super.mouseClicked(mx, my, b);
+        return super.mouseClicked(mx, my, b);
     }
     @Override public boolean mouseScrolled(double mx, double my, double dx, double dy) { int n = page == Page.STORE ? stored().size() : page == Page.MAKE ? found.size() : 0, rows = page == Page.STORE ? ROWS + 1 : 2; scroll = Math.clamp(scroll - (int) Math.signum(dy), 0, Math.max(0, (n + COLS - 1) / COLS - rows)); return true; }
     @Override public boolean keyPressed(int key, int scan, int mods) { for (AbstractWidget w : new AbstractWidget[]{search, number}) if (w != null && w.isFocused() && key != 256) { w.keyPressed(key, scan, mods); return true; } return super.keyPressed(key, scan, mods); }

@@ -21,9 +21,9 @@ public final class DrillPlant implements Plant {
     public double depth() { return depth; }
     private void go(Phase p) { phase = p; time = 0; }
     @Override public void step(Site s) {
-        time += DT; boolean ok = run && s.zone("core"); double got = ok ? s.consume((long) Math.min(MOST, s.stored())) : 0; power += (got / MOST - power) * 0.1; work += got;
+        time += DT; boolean ok = run && s.zone("core"); double got = ok && work < UNIT * 4 ? s.consume((long) Math.min(MOST, s.stored())) : 0; power += (got / MOST - power) * 0.1; work += got;
         // the ore waits in the silo; when that is full the work waits too, and nothing is lost
-        full = 0; if (work >= UNIT) { double n = Math.floor(work / UNIT), put = s.give("ore", n); work -= put * UNIT; if (put < n) { full = 1; work = Math.min(work, UNIT * 4); } }
+        full = 0; if (work >= UNIT) { double n = Math.floor(work / UNIT), put = s.give("ore", n); work -= put * UNIT; if (put < n) full = 1; }
         switch (phase) {
             case REST -> { if (ok && got > 0 && s.ready()) go(Phase.DRILL); }
             case DRILL -> { if (arm.at() > 0.001 && drive.at() > 0.999) break; double down = 0.012 * Math.sqrt(power) * DT * 4; drive.step(Math.max(0, drive.at() - Math.max(down * 30, 0.02))); depth += down * 24; if (!ok) go(Phase.REST); else if (drive.at() < 0.02) go(Phase.JOIN); }

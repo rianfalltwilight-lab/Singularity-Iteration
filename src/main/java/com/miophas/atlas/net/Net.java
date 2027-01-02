@@ -20,11 +20,11 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 /** The three messages of ATLAS: what a machine does (to all who can see it), what its window shows (to the one who has it open), and what that player asks for. */
 public final class Net {
     private static final int MOST = 64;
-    /** A few numbers from which every moving part follows. {@code open}: seconds of unfolding. {@code to}: whether it goes on opening or closing. {@code zones}: one bit for each that stands whole. {@code site}: the cell in which the site works now. */
-    public record Pulse(BlockPos pos, int layout, float open, byte way, float to, int zones, float[] value, long site) implements CustomPacketPayload {
+    /** A few numbers from which every moving part follows. {@code open}: seconds of unfolding. {@code to}: whether it goes on opening or closing. {@code zones}: one bit for each that stands whole. {@code asked}: one for each that the player wants. {@code site}: the cell in which the site works now. */
+    public record Pulse(BlockPos pos, int layout, float open, byte way, float to, int zones, int asked, float[] value, long site) implements CustomPacketPayload {
         public static final Type<Pulse> TYPE = new Type<>(Atlas.id("pulse")); public static final StreamCodec<RegistryFriendlyByteBuf, Pulse> CODEC = StreamCodec.of(Pulse::write, Pulse::read);
-        private static void write(RegistryFriendlyByteBuf b, Pulse p) { b.writeBlockPos(p.pos); b.writeByte(p.layout); b.writeFloat(p.open); b.writeByte(p.way); b.writeFloat(p.to); b.writeVarInt(p.zones); b.writeByte(p.value.length); for (float v : p.value) b.writeFloat(v); b.writeLong(p.site); }
-        private static Pulse read(RegistryFriendlyByteBuf b) { var at = b.readBlockPos(); int l = b.readByte(); float o = b.readFloat(); byte w = b.readByte(); float t = b.readFloat(); int z = b.readVarInt(); var v = new float[Math.min(MOST, b.readUnsignedByte())]; for (int i = 0; i < v.length; i++) v[i] = b.readFloat(); return new Pulse(at, l, o, w, t, z, v, b.readLong()); }
+        private static void write(RegistryFriendlyByteBuf b, Pulse p) { b.writeBlockPos(p.pos); b.writeByte(p.layout); b.writeFloat(p.open); b.writeByte(p.way); b.writeFloat(p.to); b.writeVarInt(p.zones); b.writeVarInt(p.asked); b.writeByte(p.value.length); for (float v : p.value) b.writeFloat(v); b.writeLong(p.site); }
+        private static Pulse read(RegistryFriendlyByteBuf b) { var at = b.readBlockPos(); int l = b.readByte(); float o = b.readFloat(); byte w = b.readByte(); float t = b.readFloat(); int z = b.readVarInt(), q = b.readVarInt(); var v = new float[Math.min(MOST, b.readUnsignedByte())]; for (int i = 0; i < v.length; i++) v[i] = b.readFloat(); return new Pulse(at, l, o, w, t, z, q, v, b.readLong()); }
         @Override public Type<Pulse> type() { return TYPE; }
     }
     public record Report(BlockPos pos, String what, CompoundTag tag) implements CustomPacketPayload {
