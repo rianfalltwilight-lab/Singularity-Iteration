@@ -10,7 +10,9 @@ const $ = i => document.getElementById(i), WORKS = {
   hyperion: {name: '粒子加速器', t: 6, cam: [-64, 44, -66, 2, 0, 0, 48], plain: 60, size: 130, note: '磁体抬起顶盖，粒子转圈加速，再打到靶上。'},
   vulcan: {name: '地热电站', t: 8, cam: [-44, 30, -40, 4, 9, 6, 48], plain: 60, size: 130, note: '5,717 块。四片井盖滑开，铜色桅杆降进竖井，约 18 秒后汽轮机转起来。'},
   hermes: {name: '货运站', t: 2, cam: [40, 22, -52, 0, 17, -6, 56], plain: 60, size: 130, note: '5,359 块。塔像望远镜一样升起，先射出一个货舱，再接住一个。'},
-  tethys: {name: '抽水蓄能电站', t: 20, cam: [-50, 38, -72, 0, 8, -14, 50], plain: 60, size: 130, note: '9,397 块。前 50 秒抽水，之后放水，水位就是存电量。'}};
+  tethys: {name: '抽水蓄能电站', t: 20, cam: [-50, 38, -72, 0, 8, -14, 50], plain: 60, size: 130, note: '9,397 块。前 50 秒抽水，之后放水，水位就是存电量。'},
+  argus: {name: '变电站', t: 6, cam: [-30, 24, -44, 9, 4, 0, 42], plain: 60, size: 120, note: '3,341 块，8 条线路。30 秒时手动断开一条，约 53 秒时电不够，自动断开次要的线路。'},
+  volta: {name: '储能阵列', t: 4, cam: [-34, 24, -36, 1, 4, 4, 44], plain: 60, size: 120, note: '3,932 块，16 座电堆。前 32 秒充电，之后放电；光柱多高就存了多少。'}};
 let now, t = 0, play = true, hour = 'day', fancy = 0, eye = null, last = 0, busy = false, dirty = true, length = 60, open = false;
 const polar = c => { const d = [c[0] - c[3], c[1] - c[4], c[2] - c[5]], r = Math.hypot(...d); return {r, a: Math.atan2(d[0], d[2]), e: Math.asin(d[1] / r), to: c.slice(3, 6), fov: c[6]}; };
 const cam = () => { const {r, a, e, to, fov} = eye; return [to[0] + r * Math.cos(e) * Math.sin(a), Math.max(0.4, to[1] + r * Math.sin(e)), to[2] + r * Math.cos(e) * Math.cos(a), ...to, fov]; };

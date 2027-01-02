@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mio_icif:resource/item_lithium_dust"
+          }
+        ]
+      }
+    },
+    "known": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "si_atlas:volta_core"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has",
+      "known"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "si_atlas:volta_core"
+    ]
+  }
+}

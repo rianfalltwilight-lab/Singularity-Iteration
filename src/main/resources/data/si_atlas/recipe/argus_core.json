@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CSC",
+    "EHE",
+    "CSC"
+  ],
+  "key": {
+    "E": {
+      "tag": "c:circuits/elite"
+    },
+    "S": {
+      "item": "mio_icif:wiring/block_substation"
+    },
+    "H": {
+      "item": "mio_icif:producer/block_machine_hull_advanced"
+    },
+    "C": {
+      "tag": "c:plates/carbon"
+    }
+  },
+  "result": {
+    "id": "si_atlas:argus_core",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CLC",
+    "EHE",
+    "CLC"
+  ],
+  "key": {
+    "E": {
+      "tag": "c:circuits/elite"
+    },
+    "L": {
+      "item": "mio_icif:resource/item_lithium_dust"
+    },
+    "H": {
+      "item": "mio_icif:producer/block_machine_hull_advanced"
+    },
+    "C": {
+      "tag": "c:plates/carbon"
+    }
+  },
+  "result": {
+    "id": "si_atlas:volta_core",
+    "count": 1
+  }
+}

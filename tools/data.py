@@ -10,7 +10,7 @@ OUT = {}
 def put(path, what): OUT[path] = json.dumps(what, ensure_ascii=False, indent=2) + '\n'
 WORTH = {k: int(w) for k, w in re.findall(r'\b([A-Z]+)\([^;]*?Good\.[A-Z]+, (\d)\)', open(os.path.join(ROOT, 'src/engine/java/com/miophas/atlas/engine/geom/Kind.java'), encoding='utf-8').read())}
 GOOD = {k.lower(): g.lower() for k, g in re.findall(r'\b([A-Z]+)\([^;]*?Good\.([A-Z]+), \d\)', open(os.path.join(ROOT, 'src/engine/java/com/miophas/atlas/engine/geom/Kind.java'), encoding='utf-8').read())}
-MODULES = list(GOOD); WORKS = ['array', 'combine', 'garden', 'pillar', 'prometheus', 'daedalus', 'hyperion', 'helios', 'vulcan', 'hermes', 'tethys']; CORES = [w + '_core' for w in WORKS]; GOODS = ['panel', 'beam', 'concrete', 'wire', 'pane']
+MODULES = list(GOOD); WORKS = ['array', 'combine', 'garden', 'pillar', 'prometheus', 'daedalus', 'hyperion', 'helios', 'vulcan', 'hermes', 'tethys', 'argus', 'volta']; CORES = [w + '_core' for w in WORKS]; GOODS = ['panel', 'beam', 'concrete', 'wire', 'pane']
 assert len(MODULES) == 16, MODULES
 
 # what the game needs to see; the real look is worked out in the client (ModuleModel)
@@ -52,6 +52,8 @@ CORE = {
     'vulcan': (['CAC', 'GHM', 'DAD'], {'A': ADV, 'M': MOTOR, 'H': HULL, 'C': CARBON, 'G': item('minecraft:magma_block'), 'D': item('mio_icif:resource/item_drill_bit')}),
     'hermes': (['CAC', 'RHR', 'CMC'], {'A': ADV, 'M': MOTOR, 'H': HULL, 'C': CARBON, 'R': item('minecraft:powered_rail')}),
     'tethys': (['SAS', 'MHM', 'SWS'], {'A': ADV, 'M': MOTOR, 'H': HULL, 'S': STEEL, 'W': item('minecraft:cauldron')}),
+    'argus': (['CSC', 'EHE', 'CSC'], {'E': ELITE, 'S': item('mio_icif:wiring/block_substation'), 'H': HULL, 'C': CARBON}),
+    'volta': (['CLC', 'EHE', 'CLC'], {'E': ELITE, 'L': item('mio_icif:resource/item_lithium_dust'), 'H': HULL, 'C': CARBON}),
     'helios': (['IUI', 'TST', 'IUI'], {'U': ULT, 'T': item('mio_icif:fusion/block_fusion_toroidal_coil'), 'S': item('mio_icif:wiring/block_smes'), 'I': IRIDIUM})}
 for w, (rows, key) in CORE.items(): shaped(w + '_core', rows, key, w + '_core')
 # ---- what a beam makes of a target. Each loses a few protons (or catches neutrons, as thorium does); the price lies well below that of making the same from UU

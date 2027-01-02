@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>擎天计划阶段预览</title>
-<meta name="claude:search" content="擎天计划（PROJECT ATLAS）的阶段预览页：八座方块工业建筑。含人造恒星点火、驱动阵列、电站施工、制造中心和粒子加速器的影片，方块连接和剖面图，以及一个可以转动建筑的交互页。页面为白底、石墨灰与铜色。又名 ATLAS 视觉原型、模组建筑样张。">
+<meta name="claude:search" content="擎天计划（PROJECT ATLAS）的阶段预览页：十三座方块工业建筑。含人造恒星点火、驱动阵列、电站施工、变电站拉弧、储能阵列、制造中心和粒子加速器的影片，方块连接和剖面图，以及一个可以转动建筑的交互页。页面为白底、石墨灰与铜色。又名 ATLAS 视觉原型、模组建筑样张。">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17191b);--ink:light-dark(#1d2023,#eceeef);--soft:light-dark(#5b6268,#a7adb2);--line:light-dark(#d5d8da,#383c40);--cu:light-dark(#a8511d,#e58a4c)}
@@ -12,9 +12,9 @@ video,img{display:block;width:100%;height:auto;background:#24282c}figure{margin:
 .g{display:grid;gap:22px 18px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px}.g .w{grid-column:1/-1}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:640px){.g,.g3{grid-template-columns:minmax(0,1fr)}}
 ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 18px;list-style:none;margin:20px 0 0;padding:0}ol button{all:unset;cursor:pointer;display:block;width:100%;min-height:44px;border-top:3px solid var(--cu);padding-top:7px;font-weight:500}ol button:focus-visible{outline:3px solid var(--cu);outline-offset:3px}ol small{display:block;color:var(--soft);font-weight:400;font-size:13px}
 table{border-collapse:collapse;width:100%;margin-top:14px}td,th{border-top:1px solid var(--line);padding:10px 12px 10px 0;text-align:left;vertical-align:top}th{font-weight:500;color:var(--soft)}
-b{font-weight:500;color:var(--cu)}a{color:var(--cu);display:inline-block;padding:6px 0}
+.in p>a{display:inline;padding:0}b{font-weight:500;color:var(--cu)}a{color:var(--cu);display:inline-block;padding:6px 0}
 </style></head><body>
-<section class="band dark"><div class="in"><h1>擎天计划阶段预览</h1><p>单体是方块，成型后才有形态，运行后才有动作。这里是十一座建筑，最新加的三座在中间。<a href="try.html">打开交互页，自己转着看</a>。</p>
+<section class="band dark"><div class="in"><h1>擎天计划阶段预览</h1><p>单体是方块，成型后才有形态，运行后才有动作。这里是十三座建筑，最新的是<a href="#argus">变电站</a>和<a href="#volta">储能阵列</a>。<a href="try.html">打开交互页，自己转着看</a>。</p>
 <video id="star" src="helios.mp4" poster="hday.jpg" controls muted playsinline preload="metadata"></video>
 <ol id="sk"></ol>
 <p style="margin-top:22px;color:var(--soft)">全部画面来自独立实验室：几何、贴图、时间轴和运行模型就是模组要用的那一套，代码也已经接进模组，但<b>还没有在 Minecraft 里运行过</b>。影片有剪接，并压缩了部分等待时间。</p></div></section>
@@ -45,6 +45,13 @@ b{font-weight:500;color:var(--cu)}a{color:var(--cu);display:inline-block;padding
 <video src="daedalus.mp4" controls muted playsinline preload="metadata" poster="d2.jpg"></video>
 <div class="g"><figure class="w"><img src="k2.jpg" alt="制造中心剖面" loading="lazy"><figcaption>剖面：行车、两座炉子、六个工位和货架</figcaption></figure></div></div></section>
 
+<section class="band" id="argus"><div class="in"><h2>变电站</h2><p>把几张电网接到一起，4 到 12 条线路。每条线路单独选方向、电压和重要程度，各有一对铜尖断路臂：合上才通电，带电拉开会起电弧。电不够时先断“可延后”的线路，“重要”的一直接着；电够了自动接回。设的电压超过导线能承受的，就不接通。</p>
+<video src="argus.mp4" controls muted playsinline preload="metadata" poster="ar1.jpg"></video>
+<div class="g"><figure><img src="ar2.jpg" alt="断路臂拉开时的电弧" loading="lazy"><figcaption>带电断开一条线路，后面几条照常送电</figcaption></figure><figure><img src="ar3.jpg" alt="变电站夜间" loading="lazy"><figcaption>夜间（光影模式）：罩子升起，露出铜绕组</figcaption></figure></div></div></section>
+<section class="band dark" id="volta"><div class="in"><h2>储能阵列</h2><p>伏打电堆：极板和电解质一层隔一层。启动后 16 层向上拉开，顶到铜母线。每排 400 亿 EU，可以从 1 排扩到 4 排。放着不漏电；满功率充一次再放一次，大约能拿回 88.7 %，排数越多、用得越轻，损失越小。</p>
+<video src="volta.mp4" controls muted playsinline preload="metadata" poster="vo1.jpg"></video>
+<div class="g"><figure><img src="vo2.jpg" alt="电堆之间的走廊" loading="lazy"><figcaption>电堆之间：光柱多高，就存了多少电</figcaption></figure><figure><img src="vo3.jpg" alt="储能阵列夜间" loading="lazy"><figcaption>夜间（光影模式）：正面的长条是总电量，从左往右涨</figcaption></figure></div></div></section>
+
 <section class="band"><div class="in"><h2>货运站</h2><p>塔分三级，平时收在一起，启动后像望远镜一样升起。货舱从大厅滑到塔底，被线圈射上天；另一座站用同样的线圈接住。你只写“这里要有多少”，有余货的站会自己送来。</p>
 <video src="hermes.mp4" controls muted playsinline preload="metadata" poster="he1.jpg"></video>
 <div class="g"><figure><img src="he0.jpg" alt="货运站停机" loading="lazy"><figcaption>停机：塔收拢</figcaption></figure><figure><img src="he1.jpg" alt="货运站运行" loading="lazy"><figcaption>运行：三级塔升到 41 格高</figcaption></figure></div></div></section>
@@ -56,12 +63,12 @@ b{font-weight:500;color:var(--cu)}a{color:var(--cu);display:inline-block;padding
 <div class="g"><figure class="w"><img src="g1.jpg" alt="葵园" loading="lazy"><figcaption>葵园：每面镜子都按太阳位置对准塔顶</figcaption></figure><figure><img src="p1.jpg" alt="擎天柱" loading="lazy"><figcaption>擎天柱：用电把重物升上去，放下来再发电。远看高度就知道还剩多少</figcaption></figure><figure><img src="r1.jpg" alt="深层钻机" loading="lazy"><figcaption>深层钻机：钻杆一节一节接上去，不挖坏地面</figcaption></figure></div></div></section>
 
 <section class="band"><div class="in"><h2>现在到哪一步</h2><table><tr><th>内容</th><th>状态</th></tr>
-<tr><td>十一座建筑和一台小发电机的外形、动作、运行模型</td><td>已完成。离线检查通过：活动部件不穿插，随时中断都能收回原样，能量账目守恒</td></tr>
+<tr><td>十三座建筑和一台小发电机的外形、动作、运行模型</td><td>已完成。离线检查通过：活动部件不穿插，随时中断都能收回原样，能量账目守恒</td></tr>
 <tr><td>方块、界面、配方、四种语言、联机同步、自动施工</td><td>已写进模组，能编译，也检查过两遍代码。没有在游戏里试过</td></tr>
 <tr><td>声音</td><td>借用本体已有的声音，还没有在游戏里听过</td></tr>
 <tr><td>游戏内的画面、手感和帧率</td><td>未验证</td></tr>
 <tr><td>跨站货运的存档</td><td>离线模拟了 2,195 次断电，货物没有丢失，也没有变多。没有在游戏里试过</td></tr>
-<tr><td>水力、海洋、储能阵列、变电站、防御指挥</td><td>还没开始</td></tr></table></div></section>
+<tr><td>水力、海洋、防御指挥、跨区域输电</td><td>还没开始</td></tr></table></div></section>
 <script>{
 const v=document.getElementById('star'),L=[[0,'唤醒','飞轮和涡轮展开'],[5,'部署','发射头推近，遮板打开'],[9,'注气','探针升起，气体聚拢'],[12,'压缩与点火','先压到四成，再点燃'],[17,'升功率','恒星逐渐长大'],[22,'稳定运行','表面翻涌'],[28,'熄火','缩小，变红，消散']];
 document.getElementById('sk').innerHTML=L.map(x=>`<li><button type="button" data-t="${x[0]}">${x[1]}<small>${x[2]}</small></button></li>`).join('');

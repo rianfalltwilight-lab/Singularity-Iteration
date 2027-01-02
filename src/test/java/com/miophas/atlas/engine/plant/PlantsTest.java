@@ -89,7 +89,7 @@ class PlantsTest {
     /** A switchyard in a test: some lines bring, some take, and each has a rank. */
     private static final class Lines extends Yard implements Feeders {
         final double[] need, moved; final int[] rank; final boolean[] gives, off, hot; SwitchPlant p; final double reserve = 1e6; Lines(int n, double stored, double capacity) { super(stored, capacity); need = new double[n]; moved = new double[n]; rank = new int[n]; gives = new boolean[n]; off = new boolean[n]; hot = new boolean[n]; }
-        @Override public void outside() { double want = 0; for (int i = 0; i < need.length; i++) { moved[i] = 0; if (!p.gate(i)) continue; if (gives[i]) want += need[i]; else { moved[i] = Math.min(need[i], capacity - stored); stored += moved[i]; received += moved[i]; } } double part = want > 0 ? Math.min(1, free() / want) : 1; more = part < 1; for (int i = 0; i < need.length; i++) if (gives[i] && p.gate(i)) { moved[i] = need[i] * part; stored -= moved[i]; sent += moved[i]; } }
+        @Override public void outside() { double want = 0; for (int i = 0; i < need.length; i++) { moved[i] = 0; if (!p.gate(i) || p.gives(i) != gives[i]) continue; if (gives[i]) want += need[i]; else { moved[i] = Math.min(need[i], capacity - stored); stored += moved[i]; received += moved[i]; } } double part = want > 0 ? Math.min(1, free() / want) : 1; more = part < 1; for (int i = 0; i < need.length; i++) if (gives[i] && p.gate(i) && p.gives(i)) { moved[i] = need[i] * part; stored -= moved[i]; sent += moved[i]; } }
         @Override public Feeders feeders() { return this; } @Override public boolean gives(int i) { return gives[i]; } @Override public int rank(int i) { return rank[i]; } @Override public boolean wanted(int i) { return !off[i]; } @Override public boolean blocked(int i) { return hot[i]; } @Override public double moved(int i) { return moved[i]; } @Override public double free() { return Math.max(0, stored - reserve); }
         void run(int ticks) { for (int t = 0; t < ticks; t++) { outside(); p.step(this); } }
     }
@@ -101,8 +101,10 @@ class PlantsTest {
         y.need[0] = 200_000; y.run(3_000); for (int i = 0; i < 4; i++) assertEquals(SwitchPlant.State.ON, y.p.state(i), "line " + i);
         // lines of one rank share what there is; none is left out for another
         for (int i = 1; i < 4; i++) y.rank[i] = 2; y.need[0] = 10_000; y.stored = 1e6; y.run(2_000); for (int i = 1; i < 4; i++) assertEquals(SwitchPlant.State.ON, y.p.state(i)); assertEquals("short", y.p.holdup());
+        // a world that is loaded again finds every line as it was
+        var m = new HashMap<String, Double>(); y.p.save(m); y.p = new SwitchPlant(4); y.p.load(m); for (int t = 0; t < 40; t++) { y.run(1); for (int i = 0; i < 4; i++) { assertTrue(y.p.gate(i), "line " + i + " stays connected"); assertEquals(y.gives[i], y.p.gives(i)); } }
         // a line that is turned round opens first: its port never changes sides under load
-        y.gives[3] = false; y.run(1); assertFalse(y.p.gate(3)); int at = 0; while (!y.p.gate(3) && at++ < 200) y.run(1); assertTrue(at > 30 && at < 100, "turned after " + at);
+        y.gives[3] = false; assertTrue(y.p.gate(3) && y.p.gives(3), "connected as before until the next tick"); y.run(1); assertFalse(y.p.gate(3)); assertTrue(y.p.gives(3), "the old way while the arms part"); int at = 0; while (!y.p.gate(3) && at++ < 200) y.run(1); assertTrue(at > 30 && at < 100, "turned after " + at);
         // a cable that would burn keeps its line open, and a line that is switched off carries nothing
         y.hot[1] = true; y.off[2] = true; y.run(1); assertFalse(y.p.gate(1)); assertFalse(y.p.gate(2)); y.run(40); assertEquals(SwitchPlant.State.BLOCKED, y.p.state(1)); assertEquals(SwitchPlant.State.OFF, y.p.state(2)); assertEquals("volt", y.p.holdup()); y.p.order(false); y.run(60); assertFalse(y.p.opens());
     }

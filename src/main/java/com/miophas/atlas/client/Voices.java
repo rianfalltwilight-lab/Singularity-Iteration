@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package com.miophas.atlas.client;
 
+import com.miophas.atlas.engine.works.Argus;
 import com.miophas.atlas.world.CoreEntity;
 import java.util.ArrayList;
 import java.util.List;
@@ -32,6 +33,8 @@ final class Voices {
     static {
         ALL.put("vulcan", List.of(new Voice("machine.steam.rotor", "spin", 1, 0.5f, 1), new Voice("machine.boiler.water", "flow", 0.8f, 0.6f, 0.9f), new Voice("machine.reactor.pump", "fan", 0.5f, 0.6f, 0.8f)));
         ALL.put("hermes", List.of(new Voice("machine.fusion.magnet", "field", 1.3f, 0.7f, 1.35f), new Voice("machine.workshop.belt", "move", 0.9f, 0.7f, 0.9f), new Voice("machine.steam.rotor", "wheel", 0.5f, 0.5f, 0.9f)));
+        ALL.put("argus", List.of(new Voice("machine.power.induction", "load", 1, 0.7f, 1), new Voice("machine.power.transfer", "load", 0.5f, 0.6f, 0.9f)));
+        ALL.put("volta", List.of(new Voice("machine.power.winding", "lift", 0.8f, 0.7f, 1), new Voice("machine.power.induction", "fall", 0.8f, 0.7f, 1), new Voice("machine.reactor.pump", "heat", 0.5f, 0.6f, 0.8f)));
         ALL.put("tethys", List.of(new Voice("machine.pump.motor", "lift", 1, 0.6f, 0.9f), new Voice("machine.steam.rotor", "fall", 1, 0.5f, 0.8f), new Voice("machine.power.water", "low", 0.5f, 0.8f, 0.8f)));
     }
 
@@ -50,10 +53,13 @@ final class Voices {
         playing.removeIf(Loop::isStopped); if (far) return; if (way >= 0 && p.way() != way) { if (p.way() == 1) once("power.warm", 2, 0.8f, near()); if (p.way() == 3) once("power.fold", 2, 0.8f, near()); } way = p.way();
         // a capsule leaves
         if (scene.core.work.id().equals("hermes")) { int s = (int) scene.sent("phase"); if (s == 4 && state == 3) once("armory.launch", 3, 0.6f, near()); state = s; }
+        // a breaker: the blow when its arms meet, the crack when they part under load; no more than one of each in a tick
+        if (scene.core.work.id().equals("argus")) { int on = 0, cut = 0; for (int i = 0; i < Argus.lines(scene.core.layout()); i++) { if (scene.sent("arm" + i) >= 1) on |= 1 << i; if (scene.sent("spark" + i) > 0.05) cut |= 1 << i; } var spots = scene.entry.drawing().spots("port"); int a = on & ~closed, b = cut & ~sparks; if (way >= 0 && a != 0 && known) once("armory.latch", 1.8f, 0.5f, at(spots.get(Integer.numberOfTrailingZeros(a)))); if (b != 0 && known) once("machine.workshop.plasma", 1.6f, 1.4f, at(spots.get(Integer.numberOfTrailingZeros(b)))); closed = on; sparks = cut; known = true; }
         steam(mc.level); // locks that catch, one after the other, while the machine unfolds
         if (p.way() == 2 && p.to() != 0 && clock % 14 == 0) once("armory.latch", 1.4f, 0.55f + 0.1f * (clock / 14 % 3), near());
         if (p.site() != site) { if (p.site() != Long.MIN_VALUE && clock % 3 == 0) once("blueprint.place", 0.5f, 0.9f + 0.2f * (float) Math.random(), scene.drone()); site = p.site(); }
     }
+    private int closed, sparks; private boolean known; private Vec3 at(com.miophas.atlas.engine.geom.Drawing.Spot q) { var v = scene.turn.transformPosition(q.x(), q.y(), q.z(), new org.joml.Vector3f()); var o = scene.core.getBlockPos(); return new Vec3(o.getX() + v.x, o.getY() + v.y, o.getZ() + v.z); }
     private int state; private final java.util.Random chance = new java.util.Random();
     /** White steam out of a cooling tower, as much as the machine makes. */
     private void steam(net.minecraft.client.multiplayer.ClientLevel l) {

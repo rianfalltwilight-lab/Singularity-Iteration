@@ -32,6 +32,8 @@ vulcan_core|伏尔甘地热电站核心|VULCAN geothermal core|ウルカヌス�
 tethys_core|忒堤斯抽水蓄能核心|TETHYS pumped storage core|テテュス揚水発電所の中枢|Ядро ГАЭС «Тефида»
 hermes_core|赫尔墨斯货运站核心|HERMES freight core|ヘルメス貨物駅の中枢|Ядро грузовой станции «Гермес»
 pillar_core|擎天柱核心|Gravity tower core|重力塔の中枢|Ядро гравитационной башни
+argus_core|阿耳戈斯变电站核心|ARGUS switchyard core|アルゴス変電所の中枢|Ядро подстанции «Аргус»
+volta_core|伏打储能阵列核心|VOLTA battery core|ボルタ蓄電所の中枢|Ядро батареи «Вольта»
 prometheus_core|普罗米修斯深钻核心|PROMETHEUS drill core|プロメテウス深掘機の中枢|Ядро буровой «Прометей»
 hyperion_core|许珀里翁加速器核心|HYPERION accelerator core|ヒュペリオン加速器の中枢|Ядро ускорителя «Гиперион»
 daedalus_core|代达罗斯制造中心核心|DAEDALUS factory core|ダイダロス工場の中枢|Ядро фабрики «Дедал»
@@ -46,6 +48,8 @@ name.vulcan|伏尔甘地热电站|VULCAN geothermal plant|ウルカヌス地熱�
 name.tethys|忒堤斯抽水蓄能电站|TETHYS pumped storage|テテュス揚水発電所|ГАЭС «Тефида»
 name.hermes|赫尔墨斯货运站|HERMES freight station|ヘルメス貨物駅|Грузовая станция «Гермес»
 name.pillar|擎天柱|Gravity tower|重力塔|Гравитационная башня
+name.argus|阿耳戈斯区域变电站|ARGUS switchyard|アルゴス変電所|Подстанция «Аргус»
+name.volta|伏打储能阵列|VOLTA battery|ボルタ蓄電所|Батарея «Вольта»
 name.prometheus|普罗米修斯深层钻机|PROMETHEUS deep drill|プロメテウス深掘機|Глубинная буровая «Прометей»
 name.hyperion|许珀里翁粒子加速器|HYPERION accelerator|ヒュペリオン粒子加速器|Ускоритель «Гиперион»
 name.daedalus|代达罗斯制造中心|DAEDALUS factory|ダイダロス工場|Фабрика «Дедал»
@@ -57,6 +61,8 @@ work.vulcan|从很深的热岩里取热发电，不烧燃料，日夜不停。�
 work.tethys|把水抽到高处存电，放下来发电。水面多高就存了多少。雨水和山上的溪流会白白送电。|It pumps water up to store energy and lets it down to give energy back. The level shows the charge. Rain and brooks add energy for nothing.|水を汲み上げて蓄電し、落として発電する。水位が蓄電量を示す。雨と沢の水は無料の電力になる。|Качает воду наверх, запасая энергию, и спускает, отдавая её. Уровень воды показывает запас. Дождь и ручьи дают энергию даром.
 work.hermes|用电磁线圈把货舱射上天，由另一座站接住。写明想要什么，有余货的站会自己送来。|Coils throw a capsule into the sky and another station catches it. Say what you want; stations with goods to spare send it.|コイルで貨物カプセルを空へ打ち上げ、別の駅が受け止める。欲しい物を書けば、余っている駅が送ってくる。|Катушки бросают капсулу в небо, а другая станция ловит её. Укажите, что нужно: станции с излишком пришлют сами.
 work.pillar|把很重的配重提上去存电，放下来发电。存多久都不会漏。|It lifts a great mass to store energy and lowers it to give energy back. Nothing leaks.|重い錘を持ち上げて蓄電し、下ろして発電する。漏れはない。|Поднимает огромный груз, запасая энергию, и опускает, отдавая её. Без потерь при хранении.
+work.argus|把几张电网接到一起。每条线路单独选电压和方向。电不够时先断次要的线路，保住重要的。|It joins several networks. Each line has its own voltage and way. When energy is short, lines that can wait are cut first.|複数の電力網をつなぐ。線ごとに電圧と向きを選ぶ。不足時は後回しの線から切り、重要な線を守る。|Соединяет несколько сетей. У каждой линии своё напряжение и направление. При нехватке сначала отключаются менее важные.
+work.volta|一摞摞极板和电解质，就是最早的那种电池，只是大得多。收发电很快，放着不漏；用得越猛，发热损失越多。|Plates and electrolyte in piles: the oldest battery, only much larger. It is fast and does not leak. The harder it works, the more it loses as heat.|極板と電解質を積んだ最古の電池を巨大にした物。充放電は速く、放置しても減らない。酷使するほど熱で失う。|Стопки пластин и электролита: старейшая батарея, только огромная. Быстрая и без утечек. Чем выше нагрузка, тем больше потерь тепла.
 work.prometheus|向很深的地方钻，不挖坏地面。用电把矿石送上来。|It drills very deep and leaves the ground whole. It uses energy and brings up ore.|地表を壊さずに深く掘る。電力を使い、鉱石を上げる。|Бурит очень глубоко, не разрушая поверхность. Тратит энергию, поднимает руду.
 work.hyperion|把粒子加速到很高的能量，再打到靶上。靶里的原子核会变成另一种元素。|It speeds up particles and lets them hit a target. The nuclei in the target become another element.|粒子を加速して標的に当てる。標的の原子核は別の元素になる。|Разгоняет частицы и бьёт ими по мишени. Ядра мишени становятся другим элементом.
 work.daedalus|告诉它要什么、要多少，它自己拆解配方、调配工位，一路做到成品。|Tell it what you want and how many. It plans every step and makes the finished goods.|欲しい物と数を伝えるだけ。工程を組み、完成品まで作る。|Назовите предмет и количество. Она сама спланирует шаги и сделает готовое.
@@ -94,6 +100,7 @@ page.site|施工|Site|施工|Стройка
 page.store|仓储|Store|倉庫|Склад
 page.make|制造|Make|製造|Заказы
 page.want|货运|Freight|貨物|Грузы
+page.lines|线路|Lines|線路|Линии
 button.start|启动|Start|起動|Пуск
 button.stop|停机|Stop|停止|Стоп
 button.trip|紧急熄灭|Trip|緊急消火|Аварийно
@@ -120,6 +127,32 @@ button.make|下单|Order|注文|Заказать
 button.make.tip|材料够就开始制造|Starts when all goods are there|資材が足りれば製造を始める|Начнёт, если материалов хватает
 button.want|想要|Want|要求|Нужно
 button.want.tip|这座站里至少要有这么多。别的站会一直补到这个数。|This station shall have so many. The others keep it at that number.|この駅に置いておきたい数。他の駅が補充し続ける。|Сколько должно быть на этой станции. Другие будут пополнять запас.
+button.line.gives|送电|Gives|送電|Отдаёт
+button.line.takes|收电|Takes|受電|Берёт
+button.line.way.tip|切换方向：从这条线路收电，或向它送电。断路器会先断开再换向。|Turns the line round: the yard takes energy from it or gives it. The breaker opens first.|向きを切り替える：この線から受電、または送電。先に遮断器が開く。|Меняет направление: брать с линии или отдавать в неё. Сначала выключатель размыкается.
+button.line.volt.tip|这条线路的送电电压。每秒检查一次导线，超过它能承受的就断开。机器能不能承受要你自己确认。|The voltage of this line. Its cable is checked once a second, and the line opens if that is too much for it. Whether your machines bear it, you must know.|この線の送電電圧。導線は毎秒点検し、耐えられなければ切断する。機械が耐えられるかは自分で確認する。|Напряжение линии. Кабель проверяется раз в секунду; если он не выдержит, линия отключится. Выдержат ли машины, проверьте сами.
+button.line.rank.0|重要|Vital|重要|Важная
+button.line.rank.1|普通|Plain|普通|Обычная
+button.line.rank.2|可延后|Can wait|後回し|Подождёт
+button.line.rank.tip|电不够时，先断“可延后”，再断“普通”，“重要”的不断。有电了会自动接回。|When energy is short, lines that can wait are cut first, then plain ones. Vital lines stay. All come back by themselves.|不足時は「後回し」から切り、次に「普通」。「重要」は切らない。回復すれば自動で戻る。|При нехватке сначала отключаются «Подождёт», затем «Обычные». «Важные» остаются. Потом всё включится само.
+button.line.rank.in|变电站在对方电网里算哪一级用电。“可延后”表示只取对方用剩的电。|How urgent the yard is as a load of that network. Can wait: it takes only what is left over.|相手の電力網での変電所の優先度。「後回し」なら余った分だけ受け取る。|Насколько важна подстанция как потребитель той сети. «Подождёт»: берёт только излишек.
+button.line.on|接通|Connect|接続|Вкл.
+button.line.off|断开|Cut off|切断|Откл.
+button.line.off.tip|把这条线路和变电站断开或接回，其他线路不受影响|Cuts this line off or connects it. The others go on.|この線だけを切断・接続する。他の線には影響しない|Отключает или включает эту линию. Остальные работают.
+line.in|收|In|受|Вх
+line.out|送|Out|送|Вых
+line.at|线路 %s，%s|Line %s. %s|線路 %s、%s|Линия %s. %s
+line.now|线路 %s：%s|Line %s: %s|線路 %s：%s|Линия %s: %s
+line.state.0|已手动断开|Cut off by hand|手動で切断|Отключена вручную
+line.state.1|已接通|Connected|接続中|Включена
+line.state.2|等待接通|Waits to connect|接続待ち|Ждёт включения
+line.state.3|电不够，暂时断开|Cut for now, energy is short|不足のため一時切断|Временно отключена
+line.state.4|导线承受不了这个电压|Too high for its cable|導線が電圧に耐えられない|Велико для кабеля
+line.alone|端口还没接导线|No cable at the port|ポートに導線がない|К порту не подведён кабель
+line.bears|导线最多承受 %s V|The cable bears %s V|導線の上限 %s V|Кабель держит %s В
+line.bears.all|导线能承受任何电压|The cable bears any voltage|導線はどの電圧にも耐える|Кабель держит любое напряжение
+line.unmet|这段线路还缺 %s EU/t|This line still lacks %s EU/t|この線は %s EU/t 不足|Линии не хватает %s EU/t
+line.hint|每条线路在“线路”页单独设置|Set each line on the page Lines|各線は「線路」で設定する|Линии настраиваются на странице «Линии»
 search|搜索|Search|検索|Поиск
 phase.unbuilt|还没建好|Not yet whole|未完成|Ещё не построено
 phase.array.rest|已收拢|Folded|格納中|Сложен
@@ -158,6 +191,21 @@ phase.hermes.unload|取消发射|Called off|発射中止|Запуск отмен
 phase.pillar.hold|配重锁定|Mass locked|錘を固定|Груз зафиксирован
 phase.pillar.lift|提升配重|Lifts the mass|錘を上げている|Поднимает груз
 phase.pillar.fall|配重下降发电|Lowers the mass|錘を下ろして発電|Опускает груз
+phase.argus.rest|全部断开|All lines open|全線切断|Все линии отключены
+phase.argus.open|变压器开罩|The hoods go up|覆いを上げている|Кожухи поднимаются
+phase.argus.fold|断开并合罩|Opens its lines|切断して格納中|Отключает линии
+phase.argus.switch|断路臂动作中|Breakers move|遮断器が作動中|Ход выключателей
+phase.argus.run|输电中|Energy flows|送電中|Передаёт энергию
+phase.argus.idle|已接通，没有电流|Connected, no flow|接続済み、電流なし|Включена, тока нет
+phase.argus.shed|电不够，已断次要线路|Short: some lines cut|不足：後回しの線を切断|Нехватка: часть отключена
+phase.volta.rest|已收拢|Folded|格納中|Сложена
+phase.volta.open|电堆升起|The piles go up|電堆を展開中|Стопки поднимаются
+phase.volta.fold|电堆收回|The piles go down|電堆を格納中|Стопки опускаются
+phase.volta.lift|充电|Takes energy|充電中|Заряжается
+phase.volta.fall|放电|Gives energy|放電中|Отдаёт
+phase.volta.hold|待命|Ready|待機|Готова
+phase.volta.full|已充满|Full|満充電|Полная
+phase.volta.empty|已放空|Empty|空|Пустая
 phase.prometheus.rest|停机|At rest|停止|Стоит
 phase.prometheus.drill|钻进|Drills|掘削|Бурит
 phase.prometheus.raise|提起钻头|Raises the head|ヘッドを上げる|Поднимает головку
@@ -192,6 +240,10 @@ holdup.ground|地下没有热量|No heat below|地下に熱がない|Внизу 
 holdup.ground.hint|换一个底下有岩浆的地方|Build where there is lava below|下に溶岩のある場所に建てる|Стройте там, где внизу есть лава
 holdup.sky|塔顶上方被挡住了|The sky over the tower is blocked|塔の上空が塞がっている|Небо над башней закрыто
 holdup.sky.hint|拆掉塔口正上方的方块|Take away the blocks right above the tower|塔の真上のブロックを取り除く|Уберите блоки прямо над башней
+holdup.volt|有线路电压太高|A line is set too high|電圧が高すぎる線がある|Напряжение линии велико
+holdup.volt.hint|在“线路”页调低电压，或换更粗的导线|Lower its voltage on the page Lines, or use a stronger cable|「線路」で電圧を下げるか、太い導線に替える|Снизьте напряжение на странице «Линии» или возьмите кабель мощнее
+holdup.short|进来的电不够分|Too little comes in|供給が足りない|Энергии не хватает
+holdup.short.hint|接更多电源，或把次要线路设为“可延后”|Connect more sources, or let some lines wait|電源を増やすか、一部の線を「後回し」にする|Добавьте источники или пометьте линии «Подождёт»
 phase.hyperion.rest|停机|At rest|停止|Стоит
 phase.hyperion.cool|磁体降温|Magnets cool down|磁石を冷却|Магниты охлаждаются
 phase.hyperion.fill|注入粒子|Lets particles in|粒子を入射|Впуск частиц
@@ -248,10 +300,17 @@ layout.garden.270|270 镜|270 mirrors|鏡 270|270 зеркал
 layout.garden.480|480 镜|480 mirrors|鏡 480|480 зеркал
 layout.pillar.56|56 格高|56 high|高さ 56|Высота 56
 layout.pillar.104|104 格高|104 high|高さ 104|Высота 104
+layout.argus.4|4 条线路|4 lines|4 線|4 линии
+layout.argus.8|8 条线路|8 lines|8 線|8 линий
+layout.argus.12|12 条线路|12 lines|12 線|12 линий
+layout.volta.8|8 座电堆|8 piles|電堆 8|8 стопок
+layout.volta.16|16 座电堆|16 piles|電堆 16|16 стопок
+layout.volta.32|32 座电堆|32 piles|電堆 32|32 стопки
 zone.core|主体|Main part|本体|Основная часть
 zone.arms|约束臂|Arms|拘束腕|Захваты
 zone.hall|汽轮机房 %s|Hall %s|タービン棟 %s|Машзал %s
 zone.field|镜场|Mirror field|鏡の園|Поле зеркал
+zone.row|电堆第 %s 排|Piles, row %s|電堆 第 %s 列|Ряд %s
 outline|还缺 %s，放错 %s|%s missing, %s wrong|不足 %s、誤り %s|Нет: %s, не то: %s
 bill|仓储 %s / 需要 %s|In store %s / needed %s|倉庫 %s / 必要 %s|На складе %s / нужно %s
 bill.title|施工用料|Goods for the site|施工資材|Материалы
