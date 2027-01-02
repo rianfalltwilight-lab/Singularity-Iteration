@@ -1,0 +1,807 @@
+{
+  "suit.ink.knit": {
+    "subtitle": "mio_icif.subtitle.suit.ink.knit",
+    "sounds": [
+      {
+        "name": "mio_icif:suit/ink/knit1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:suit/ink/knit2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:suit/ink/knit3",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:suit/ink/knit4",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:suit/ink/knit5",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:suit/ink/knit6",
+        "stream": false
+      }
+    ]
+  },
+  "suit.arc.settle": {
+    "subtitle": "mio_icif.subtitle.suit.arc.settle",
+    "sounds": [
+      {
+        "name": "mio_icif:suit/arc/settle1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:suit/arc/settle2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:suit/arc/settle3",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:suit/arc/settle4",
+        "stream": false
+      }
+    ]
+  },
+  "suit.eclipse.close": {
+    "subtitle": "mio_icif.subtitle.suit.eclipse.close",
+    "sounds": [
+      {
+        "name": "mio_icif:suit/eclipse/close1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:suit/eclipse/close2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:suit/eclipse/close3",
+        "stream": false
+      }
+    ]
+  },
+  "suit.visor.seal": {
+    "subtitle": "mio_icif.subtitle.suit.visor.seal",
+    "sounds": [
+      {
+        "name": "mio_icif:suit/visor/seal1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:suit/visor/seal2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:suit/visor/seal3",
+        "stream": false
+      }
+    ]
+  },
+  "armory.arm.release": {
+    "subtitle": "mio_icif.subtitle.armory.arm.release",
+    "sounds": [
+      {
+        "name": "mio_icif:armory/arm/release1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:armory/arm/release2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:armory/arm/release3",
+        "stream": false
+      }
+    ]
+  },
+  "armory.lift.light": {
+    "subtitle": "mio_icif.subtitle.armory.lift.light",
+    "sounds": [
+      {
+        "name": "mio_icif:armory/lift/light1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:armory/lift/light2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:armory/lift/light3",
+        "stream": false
+      }
+    ]
+  },
+  "armory.lift.heavy": {
+    "subtitle": "mio_icif.subtitle.armory.lift.heavy",
+    "sounds": [
+      {
+        "name": "mio_icif:armory/lift/heavy1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:armory/lift/heavy2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:armory/lift/heavy3",
+        "stream": false
+      }
+    ]
+  },
+  "armory.home": {
+    "subtitle": "mio_icif.subtitle.armory.home",
+    "sounds": [
+      {
+        "name": "mio_icif:armory/home1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:armory/home2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:armory/home3",
+        "stream": false
+      }
+    ]
+  },
+  "handheld.ready.tool": {
+    "subtitle": "mio_icif.subtitle.handheld.ready.tool",
+    "sounds": [
+      {
+        "name": "mio_icif:handheld/ready/tool1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/ready/tool2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/ready/tool3",
+        "stream": false
+      }
+    ]
+  },
+  "handheld.ready.weapon": {
+    "subtitle": "mio_icif.subtitle.handheld.ready.weapon",
+    "sounds": [
+      {
+        "name": "mio_icif:handheld/ready/weapon1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/ready/weapon2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/ready/weapon3",
+        "stream": false
+      }
+    ]
+  },
+  "handheld.saber.form": {
+    "subtitle": "mio_icif.subtitle.handheld.saber.form",
+    "sounds": [
+      {
+        "name": "mio_icif:handheld/saber/form1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/saber/form2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/saber/form3",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/saber/form4",
+        "stream": false
+      }
+    ]
+  },
+  "handheld.saber.fall": {
+    "subtitle": "mio_icif.subtitle.handheld.saber.fall",
+    "sounds": [
+      {
+        "name": "mio_icif:handheld/saber/fall1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/saber/fall2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/saber/fall3",
+        "stream": false
+      }
+    ]
+  },
+  "handheld.saber.chip": {
+    "subtitle": "mio_icif.subtitle.handheld.saber.chip",
+    "sounds": [
+      {
+        "name": "mio_icif:handheld/saber/chip1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/saber/chip2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/saber/chip3",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/saber/chip4",
+        "stream": false
+      }
+    ]
+  },
+  "handheld.edge.gather": {
+    "subtitle": "mio_icif.subtitle.handheld.edge.gather",
+    "sounds": [
+      {
+        "name": "mio_icif:handheld/edge/gather1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/edge/gather2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/edge/gather3",
+        "stream": false
+      }
+    ]
+  },
+  "handheld.wrench.ring": {
+    "subtitle": "mio_icif.subtitle.handheld.wrench.ring",
+    "sounds": [
+      {
+        "name": "mio_icif:handheld/wrench/ring1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/wrench/ring2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/wrench/ring3",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/wrench/ring4",
+        "stream": false
+      }
+    ]
+  },
+  "handheld.wrench.close": {
+    "subtitle": "mio_icif.subtitle.handheld.wrench.close",
+    "sounds": [
+      {
+        "name": "mio_icif:handheld/wrench/close1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/wrench/close2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/wrench/close3",
+        "stream": false
+      }
+    ]
+  },
+  "handheld.claw.open": {
+    "subtitle": "mio_icif.subtitle.handheld.claw.open",
+    "sounds": [
+      {
+        "name": "mio_icif:handheld/claw/open1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/claw/open2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/claw/open3",
+        "stream": false
+      }
+    ]
+  },
+  "handheld.bow.open": {
+    "subtitle": "mio_icif.subtitle.handheld.bow.open",
+    "sounds": [
+      {
+        "name": "mio_icif:handheld/bow/open1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/bow/open2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/bow/open3",
+        "stream": false
+      }
+    ]
+  },
+  "handheld.bow.shut": {
+    "subtitle": "mio_icif.subtitle.handheld.bow.shut",
+    "sounds": [
+      {
+        "name": "mio_icif:handheld/bow/shut1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/bow/shut2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/bow/shut3",
+        "stream": false
+      }
+    ]
+  },
+  "handheld.rocket.swing": {
+    "subtitle": "mio_icif.subtitle.handheld.rocket.swing",
+    "sounds": [
+      {
+        "name": "mio_icif:handheld/rocket/swing1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/rocket/swing2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/rocket/swing3",
+        "stream": false
+      }
+    ]
+  },
+  "handheld.cannon.vanes": {
+    "subtitle": "mio_icif.subtitle.handheld.cannon.vanes",
+    "sounds": [
+      {
+        "name": "mio_icif:handheld/cannon/vanes1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/cannon/vanes2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/cannon/vanes3",
+        "stream": false
+      }
+    ]
+  },
+  "handheld.shield.raise": {
+    "subtitle": "mio_icif.subtitle.handheld.shield.raise",
+    "sounds": [
+      {
+        "name": "mio_icif:handheld/shield/raise1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/shield/raise2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/shield/raise3",
+        "stream": false
+      }
+    ]
+  },
+  "handheld.shield.lower": {
+    "subtitle": "mio_icif.subtitle.handheld.shield.lower",
+    "sounds": [
+      {
+        "name": "mio_icif:handheld/shield/lower1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/shield/lower2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/shield/lower3",
+        "stream": false
+      }
+    ]
+  },
+  "handheld.shield.hit": {
+    "subtitle": "mio_icif.subtitle.handheld.shield.hit",
+    "sounds": [
+      {
+        "name": "mio_icif:handheld/shield/hit1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/shield/hit2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/shield/hit3",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/shield/hit4",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/shield/hit5",
+        "stream": false
+      }
+    ]
+  },
+  "handheld.scan.sweep": {
+    "subtitle": "mio_icif.subtitle.handheld.scan.sweep",
+    "sounds": [
+      {
+        "name": "mio_icif:handheld/scan/sweep1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/scan/sweep2",
+        "stream": false
+      }
+    ]
+  },
+  "handheld.plunger": {
+    "subtitle": "mio_icif.subtitle.handheld.plunger",
+    "sounds": [
+      {
+        "name": "mio_icif:handheld/plunger1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/plunger2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:handheld/plunger3",
+        "stream": false
+      }
+    ]
+  },
+  "body.land.heavy": {
+    "subtitle": "mio_icif.subtitle.body.land.heavy",
+    "sounds": [
+      {
+        "name": "mio_icif:body/land/heavy1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:body/land/heavy2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:body/land/heavy3",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:body/land/heavy4",
+        "stream": false
+      }
+    ]
+  },
+  "bastion.gate.run": {
+    "subtitle": "mio_icif.subtitle.bastion.gate.run",
+    "sounds": [
+      {
+        "name": "mio_icif:bastion/gate/run1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/gate/run2",
+        "stream": false
+      }
+    ]
+  },
+  "bastion.gate.open": {
+    "subtitle": "mio_icif.subtitle.bastion.gate.open",
+    "sounds": [
+      {
+        "name": "mio_icif:bastion/gate/open1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/gate/open2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/gate/open3",
+        "stream": false
+      }
+    ]
+  },
+  "bastion.gate.shut": {
+    "subtitle": "mio_icif.subtitle.bastion.gate.shut",
+    "sounds": [
+      {
+        "name": "mio_icif:bastion/gate/shut1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/gate/shut2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/gate/shut3",
+        "stream": false
+      }
+    ]
+  },
+  "bastion.roof.open": {
+    "subtitle": "mio_icif.subtitle.bastion.roof.open",
+    "sounds": [
+      {
+        "name": "mio_icif:bastion/roof/open1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/roof/open2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/roof/open3",
+        "stream": false
+      }
+    ]
+  },
+  "bastion.roof.shut": {
+    "subtitle": "mio_icif.subtitle.bastion.roof.shut",
+    "sounds": [
+      {
+        "name": "mio_icif:bastion/roof/shut1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/roof/shut2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/roof/shut3",
+        "stream": false
+      }
+    ]
+  },
+  "bastion.door.open": {
+    "subtitle": "mio_icif.subtitle.bastion.door.open",
+    "sounds": [
+      {
+        "name": "mio_icif:bastion/door/open1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/door/open2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/door/open3",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/door/open4",
+        "stream": false
+      }
+    ]
+  },
+  "bastion.door.shut": {
+    "subtitle": "mio_icif.subtitle.bastion.door.shut",
+    "sounds": [
+      {
+        "name": "mio_icif:bastion/door/shut1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/door/shut2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/door/shut3",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/door/shut4",
+        "stream": false
+      }
+    ]
+  },
+  "bastion.lift.run": {
+    "subtitle": "mio_icif.subtitle.bastion.lift.run",
+    "sounds": [
+      {
+        "name": "mio_icif:bastion/lift/run1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/lift/run2",
+        "stream": false
+      }
+    ]
+  },
+  "bastion.lift.stop": {
+    "subtitle": "mio_icif.subtitle.bastion.lift.stop",
+    "sounds": [
+      {
+        "name": "mio_icif:bastion/lift/stop1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/lift/stop2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/lift/stop3",
+        "stream": false
+      }
+    ]
+  },
+  "bastion.drum.turn": {
+    "subtitle": "mio_icif.subtitle.bastion.drum.turn",
+    "sounds": [
+      {
+        "name": "mio_icif:bastion/drum/turn1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/drum/turn2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/drum/turn3",
+        "stream": false
+      }
+    ]
+  },
+  "bastion.wall.open": {
+    "subtitle": "mio_icif.subtitle.bastion.wall.open",
+    "sounds": [
+      {
+        "name": "mio_icif:bastion/wall/open1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/wall/open2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/wall/open3",
+        "stream": false
+      }
+    ]
+  },
+  "bastion.cells.carry": {
+    "subtitle": "mio_icif.subtitle.bastion.cells.carry",
+    "sounds": [
+      {
+        "name": "mio_icif:bastion/cells/carry1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/cells/carry2",
+        "stream": false
+      }
+    ]
+  },
+  "bastion.cells.grip": {
+    "subtitle": "mio_icif.subtitle.bastion.cells.grip",
+    "sounds": [
+      {
+        "name": "mio_icif:bastion/cells/grip1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/cells/grip2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/cells/grip3",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:bastion/cells/grip4",
+        "stream": false
+      }
+    ]
+  },
+  "tower.rail.unfold": {
+    "subtitle": "mio_icif.subtitle.tower.rail.unfold",
+    "sounds": [
+      {
+        "name": "mio_icif:tower/rail/unfold1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:tower/rail/unfold2",
+        "stream": false
+      }
+    ]
+  },
+  "tower.rail.fold": {
+    "subtitle": "mio_icif.subtitle.tower.rail.fold",
+    "sounds": [
+      {
+        "name": "mio_icif:tower/rail/fold1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:tower/rail/fold2",
+        "stream": false
+      }
+    ]
+  },
+  "tower.rail.fire": {
+    "subtitle": "mio_icif.subtitle.tower.rail.fire",
+    "sounds": [
+      {
+        "name": "mio_icif:tower/rail/fire1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:tower/rail/fire2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:tower/rail/fire3",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:tower/rail/fire4",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:tower/rail/fire5",
+        "stream": false
+      }
+    ]
+  },
+  "tower.star.fire": {
+    "subtitle": "mio_icif.subtitle.tower.star.fire",
+    "sounds": [
+      {
+        "name": "mio_icif:tower/star/fire1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:tower/star/fire2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:tower/star/fire3",
+        "stream": false
+      }
+    ]
+  },
+  "tower.coil.strike": {
+    "subtitle": "mio_icif.subtitle.tower.coil.strike",
+    "sounds": [
+      {
+        "name": "mio_icif:tower/coil/strike1",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:tower/coil/strike2",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:tower/coil/strike3",
+        "stream": false
+      },
+      {
+        "name": "mio_icif:tower/coil/strike4",
+        "stream": false
+      }
+    ]
+  }
+}

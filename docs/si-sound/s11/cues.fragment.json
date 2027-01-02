@@ -1,0 +1,77 @@
+{
+  "append_to_sounds": {
+    "armoury": [
+      "armory.arm.release",
+      "tower.rail.unfold",
+      "tower.rail.fold"
+    ],
+    "piece_flies": [
+      "armory.lift.light",
+      "armory.lift.heavy",
+      "armory.home"
+    ],
+    "hand": [
+      "handheld.ready.tool",
+      "handheld.ready.weapon",
+      "handheld.saber.form",
+      "handheld.saber.fall",
+      "handheld.edge.gather",
+      "handheld.wrench.ring",
+      "handheld.wrench.close",
+      "handheld.claw.open",
+      "handheld.bow.open",
+      "handheld.bow.shut",
+      "handheld.rocket.swing",
+      "handheld.cannon.vanes",
+      "handheld.shield.raise",
+      "handheld.shield.lower",
+      "handheld.scan.sweep",
+      "handheld.plunger"
+    ],
+    "blow_heavy": [
+      "handheld.saber.chip",
+      "handheld.shield.hit"
+    ],
+    "landing": [
+      "body.land.heavy"
+    ],
+    "build": [
+      "bastion.gate.run",
+      "bastion.gate.open",
+      "bastion.gate.shut",
+      "bastion.roof.open",
+      "bastion.roof.shut",
+      "bastion.door.open",
+      "bastion.door.shut",
+      "bastion.lift.run",
+      "bastion.lift.stop",
+      "bastion.drum.turn",
+      "bastion.wall.open",
+      "bastion.cells.carry",
+      "bastion.cells.grip"
+    ],
+    "gun_big": [
+      "tower.star.fire",
+      "tower.coil.strike"
+    ]
+  },
+  "covered_by_suit_wildcard": [
+    "suit.ink.knit",
+    "suit.arc.settle",
+    "suit.eclipse.close",
+    "suit.visor.seal"
+  ],
+  "new_cues": {
+    "rail_burst": {
+      "group": "fight",
+      "level": 7,
+      "carry": 1,
+      "alike": 5,
+      "gap": 0.035,
+      "priority": 5,
+      "sounds": [
+        "tower.rail.fire"
+      ]
+    }
+  }
+}

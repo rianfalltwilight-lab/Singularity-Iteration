@@ -1,0 +1,18 @@
+来源	事件	中文	原相对路径	原基音Hz	目标Hz	实测Hz	原SHA256
+S91	wingman.apex.cruise	顶级机体 巡航	s91/apex/cruise1.ogg	61.8	66.7	66.6	962b238b91736118aab5dabbd93f3f9b055a1d249c9fb96b60a97bff890bdcb3
+S91	wingman.apex.idle	顶级机体 怠速	s91/apex/idle1.ogg	46.4	50	50.1	66d4092da68e96c5e938ab2ab78809f7ef0b64c960552f59ac893d946664590f
+S91	wingman.nano.cruise	纳米机体 巡航	s91/nano/cruise1.ogg	83.9	75	75.1	a1745579309cb4b46ba64a8f665814cd1b501cf7bc1359a71677e8c6391530c7
+S91	wingman.nano.idle	纳米机体 怠速	s91/nano/idle1.ogg	63.2	66.7	66.8	6623c3eccf63b6b5d1db08910ec9104212b4bdd70c6991ce3ad796691d4d2f35
+S91	wingman.plain.cruise	普通机体 巡航	s91/plain/cruise1.ogg	88.4	100	99.9	024a223120d0b5a79925cfd9dabde723733dd665110e8f257166ed9f960ac098
+S91	wingman.plain.idle	普通机体 怠速	s91/plain/idle1.ogg	67.1	66.7	66.8	6e8e352bb9c6e1e600171431a1f4cac12d5e81b619e567aea0f49a1e4191924f
+S91	wingman.quantum.cruise	量子机体 巡航	s91/quantum/cruise1.ogg	111.3	100	100.1	3b621eb4cfe46c3133c390ac3ba07506cf8cc8b49c11e85e8d31ba3790784319
+S91	wingman.quantum.idle	量子机体 怠速	s91/quantum/idle1.ogg	84.9	75	74.8	e26fdab45027a577a1f51681a22f5c118ea0bc9f582265c63100b8692a0aebad
+S92	core.gravity.active	引力核心持续供能	s92/gravity/active1.ogg	72.3	75	75.0	262547e62e4c1b58fb3af163904058fdb005568fc259cb68c778b8ba192719b9
+S92	core.gravity.idle	引力核心待机	s92/gravity/idle1.ogg	54.4	50	50.1	e88ac655cf79e8bcc40afaf170e30a534895aa90f21df5a19ba01071189f51fa
+S92	core.propulsion.active	推进核心持续供能	s92/propulsion/active1.ogg	205.1	200	199.9	41fa71255e5c6d3633125d3743a70a97c803323bfa9e85cf6e9b3c31f12ddaa6
+S92	core.propulsion.idle	推进核心待机	s92/propulsion/idle1.ogg	143.0	150	150.0	4a881104dfeab2accbe93000a6b4d3cf44f8f7e0d0d69e9173573b167ddc745e
+S92	core.solar.active	太阳能核心持续供能	s92/solar/active1.ogg	146.0	150	150.1	fa625abc2c16fdc7b755a5ef3a99dfe94204c0538a3900c9e2e0e7bef34bf7fb
+S92	core.solar.idle	太阳能核心待机	s92/solar/idle1.ogg	131.7	133.3	133.3	7dbc0e59914c04b91635820fe04acd5717d50eb0062df91f0b2b8dd5931e7e3d
+S95	wingman.charge	机体间输电	s95/charge1.ogg	147.1	150	150.0	36c9435f4e2def2a544ba2d5c110c5a743e46e0002b12614d6106bbb2d78a58a
+S95	wingman.drive	磁悬推进	s95/drive1.ogg	101.1	100	100.0	90c282b4f1d55bb25950fba4aa339cc7a8b60903746099ab66443918da7152ce
+S95	wingman.line	牵引索受力	s95/line1.ogg	84.1	75	75.0	b67b967e6232528f77a1ecc5f1b51ba48629b0d854fc8e1d2eb4c88c27a48657

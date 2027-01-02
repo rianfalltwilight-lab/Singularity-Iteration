@@ -1,0 +1,163 @@
+批次	事件	中文	文件	循环	秒	峰值dBFS	LUFS	锐度	循环基音Hz	跳转点	接缝步长比	SHA256
+K	suit.ink.knit	墨脉鳞片咬合	src/studio/resources/assets/mio_icif/sounds/suit/ink/knit1.ogg	否	0.25	-12.19	-23.0	0.078		0		6c81603eec775bf06a72efeca24e2646457373777bb3d07b5033153de134a6e0
+K	suit.ink.knit	墨脉鳞片咬合	src/studio/resources/assets/mio_icif/sounds/suit/ink/knit2.ogg	否	0.25	-11.43	-23.0	0.078		0		d33fef134d7c018d81c92b13882cc515d541bcf1e360ea66b1d29d6c78d286db
+K	suit.ink.knit	墨脉鳞片咬合	src/studio/resources/assets/mio_icif/sounds/suit/ink/knit3.ogg	否	0.25	-12.035	-22.9	0.082		0		922fd1651ed207207899a32538e239fe291c3842d89f75467f9f093fb74afd97
+K	suit.ink.knit	墨脉鳞片咬合	src/studio/resources/assets/mio_icif/sounds/suit/ink/knit4.ogg	否	0.25	-11.6	-23.0	0.079		0		69e053d1a16bf1e4604cc135649ab598efe0db0724f8c0e81d2f53ee14a15575
+K	suit.ink.knit	墨脉鳞片咬合	src/studio/resources/assets/mio_icif/sounds/suit/ink/knit5.ogg	否	0.25	-11.805	-23.0	0.080		0		4ee79383099be7b73c908334899e1956ba34a4e2dae527e7d03432ea4ae5133e
+K	suit.ink.knit	墨脉鳞片咬合	src/studio/resources/assets/mio_icif/sounds/suit/ink/knit6.ogg	否	0.25	-12.766	-23.0	0.074		0		54d890fbc8d304bb4477e17b6db14827f0114bab8179a1e911724268ec4bb7d6
+K	suit.arc.settle	白弧锁相	src/studio/resources/assets/mio_icif/sounds/suit/arc/settle1.ogg	否	0.4	-17.011	-23.0	0.005		0		0c5390ce3325e7b61afe56a2b2837bd7261f5d2552550ec1103d1609022170cf
+K	suit.arc.settle	白弧锁相	src/studio/resources/assets/mio_icif/sounds/suit/arc/settle2.ogg	否	0.4	-16.671	-23.0	0.005		0		456fdaab27ccc33bfb7ef9573d868770e776668a4d0ab7177eb9e6632f83bcf5
+K	suit.arc.settle	白弧锁相	src/studio/resources/assets/mio_icif/sounds/suit/arc/settle3.ogg	否	0.4	-16.622	-23.0	0.005		0		2f03a29a952d9acd76ea2ac0da99c2c0159d36d6e7ed1f74d8003e3a1a7021ce
+K	suit.arc.settle	白弧锁相	src/studio/resources/assets/mio_icif/sounds/suit/arc/settle4.ogg	否	0.4	-15.953	-23.0	0.005		0		37580c061f6f90db417d5d82d16cc33f32a17f2021029cffdf4621b2008a9b17
+K	suit.eclipse.close	日蚀闭合	src/studio/resources/assets/mio_icif/sounds/suit/eclipse/close1.ogg	否	0.7	-15.332	-23.1	0.002		0		838fdb354a846f705fb84973a4a05772ce06925ad3501ce17e013c6ae559fe0c
+K	suit.eclipse.close	日蚀闭合	src/studio/resources/assets/mio_icif/sounds/suit/eclipse/close2.ogg	否	0.7	-13.433	-23.0	0.003		0		4ccddd88e8b5fc1d0765efcd3696d27aad1ce2850b60cd97cb27e1aa425bc437
+K	suit.eclipse.close	日蚀闭合	src/studio/resources/assets/mio_icif/sounds/suit/eclipse/close3.ogg	否	0.7	-12.434	-23.0	0.003		0		95e820c2d05aa95e03052d3d150c87a5975eeec0c89cb8f14164be7033d0155d
+K	suit.visor.seal	面甲密封	src/studio/resources/assets/mio_icif/sounds/suit/visor/seal1.ogg	否	0.3	-13.242	-23.0	0.028		0		d1bbb2be1fea78aa534a0014dd8c5fd200f3c6210ed2905054c29a1899db4e9d
+K	suit.visor.seal	面甲密封	src/studio/resources/assets/mio_icif/sounds/suit/visor/seal2.ogg	否	0.3	-12.995	-23.0	0.030		0		454be5d281c3ef1aff074b1f76230df4156cca426fffd93e96e5e4e49ac748d7
+K	suit.visor.seal	面甲密封	src/studio/resources/assets/mio_icif/sounds/suit/visor/seal3.ogg	否	0.3	-12.829	-23.0	0.030		0		70d49446fb7523c4326d605dfa58edad1dac1fc26302e4fe3c54c8d03b2c6fb6
+K	armory.arm.release	折叠臂释放	src/studio/resources/assets/mio_icif/sounds/armory/arm/release1.ogg	否	0.6	-10.597	-23.0	0.051		0		534db7437e8dd861773d1365eed4a8c647f0a9d268893cd660e8909706da9023
+K	armory.arm.release	折叠臂释放	src/studio/resources/assets/mio_icif/sounds/armory/arm/release2.ogg	否	0.6	-10.203	-22.9	0.054		0		7ed14d06dd6673e8ab2c69579e5691a2429d9d6c63aeae1063c311d44786762d
+K	armory.arm.release	折叠臂释放	src/studio/resources/assets/mio_icif/sounds/armory/arm/release3.ogg	否	0.6	-10.636	-23.0	0.049		0		985ba1036c0a0b357287999b8f28a7f82918b9fbcc18ca7fb484bbbd5b66f667
+K	armory.lift.light	轻件起飞	src/studio/resources/assets/mio_icif/sounds/armory/lift/light1.ogg	否	0.8	-13.109	-23.0	0.097		0		c20e99ce893118781b1f85f394163d6989510c5f751c21c2359193a611648c20
+K	armory.lift.light	轻件起飞	src/studio/resources/assets/mio_icif/sounds/armory/lift/light2.ogg	否	0.8	-12.533	-23.0	0.099		0		8c83c11200759faa67e66d3f0948f4e605b58654889760effea1631bd462f238
+K	armory.lift.light	轻件起飞	src/studio/resources/assets/mio_icif/sounds/armory/lift/light3.ogg	否	0.8	-13.642	-23.1	0.094		0		b6b05b8e9734324617f8d4ce7115e6a33721cea61b8a0235e2bf86163f6fbb9c
+K	armory.lift.heavy	重件起飞	src/studio/resources/assets/mio_icif/sounds/armory/lift/heavy1.ogg	否	0.8	-13.119	-23.0	0.037		0		ed670569d6041c3181c080ae61ba9a18f6775fe50fc9d570ac7f1fcc6d1cb703
+K	armory.lift.heavy	重件起飞	src/studio/resources/assets/mio_icif/sounds/armory/lift/heavy2.ogg	否	0.8	-13.333	-23.0	0.038		0		5b817437b9ced18fa79618a57962b473d8d6e33164d880298fb665eb5ecde375
+K	armory.lift.heavy	重件起飞	src/studio/resources/assets/mio_icif/sounds/armory/lift/heavy3.ogg	否	0.8	-13.332	-23.1	0.037		0		9c276be5bbd80b172c57970de372121f79de4c8ef9c225b8df79b75b2f2d94fb
+K	armory.home	武装归库	src/studio/resources/assets/mio_icif/sounds/armory/home1.ogg	否	0.9	-12.646	-23.0	0.091		0		1d4dc0a61f1a5d6c3383af3223f77f29257a5753c9e20b7c3e4097b14138e981
+K	armory.home	武装归库	src/studio/resources/assets/mio_icif/sounds/armory/home2.ogg	否	0.9	-13.26	-23.0	0.083		0		4dc55c2cb6310943df7500b3f31b1ceb5821dec4749cac2cb431c47fe65ce8b1
+K	armory.home	武装归库	src/studio/resources/assets/mio_icif/sounds/armory/home3.ogg	否	0.9	-14.182	-23.0	0.085		0		7eae87b63f2cd93f87528b1c7b93caab80778c57b634af8cc9b82484db0d0269
+K	handheld.ready.tool	工具入手	src/studio/resources/assets/mio_icif/sounds/handheld/ready/tool1.ogg	否	0.25	-12.899	-23.0	0.040		0		b5a5d61bcf9d063d2a48daf2c925c3701196d4998833e82a819ef161f563c0c5
+K	handheld.ready.tool	工具入手	src/studio/resources/assets/mio_icif/sounds/handheld/ready/tool2.ogg	否	0.25	-12.765	-22.9	0.046		0		485fb03ac3bb72a626f573b371f31df76062f3f03007a54922352b35b6caa5db
+K	handheld.ready.tool	工具入手	src/studio/resources/assets/mio_icif/sounds/handheld/ready/tool3.ogg	否	0.25	-12.709	-23.1	0.043		0		75cc729498966517ca6747092a7ca2d5fd94f8acb7a877195abe0ec165dd54fc
+K	handheld.ready.weapon	武器入手	src/studio/resources/assets/mio_icif/sounds/handheld/ready/weapon1.ogg	否	0.25	-12.159	-23.0	0.043		0		1e389e5430a8ca87f922b732e46676ee474ec2b661fb15c5c59313614ad8b02b
+K	handheld.ready.weapon	武器入手	src/studio/resources/assets/mio_icif/sounds/handheld/ready/weapon2.ogg	否	0.25	-11.831	-23.0	0.052		0		22799b7acae6935d488c314bfeb7e1124bf00d85119f238b6a54b2818cee3fe4
+K	handheld.ready.weapon	武器入手	src/studio/resources/assets/mio_icif/sounds/handheld/ready/weapon3.ogg	否	0.25	-11.774	-23.0	0.038		0		4bb887014d1a6a4b8c5964806f2cbb55ddc1f3eb458237b8072562d8d7ff0aa9
+L	handheld.saber.form	纳米剑成形	src/studio/resources/assets/mio_icif/sounds/handheld/saber/form1.ogg	否	0.5	-11.906	-23.0	0.054		0		fec1c760599cdeb079eae013e093c1af67812f5d13d6e42e28da7e47365e1764
+L	handheld.saber.form	纳米剑成形	src/studio/resources/assets/mio_icif/sounds/handheld/saber/form2.ogg	否	0.5	-11.727	-23.0	0.051		0		9e9dcd89273fb8d5cab8fda354596a8e87dd8cb88d1d27b245670b532bb4e6a9
+L	handheld.saber.form	纳米剑成形	src/studio/resources/assets/mio_icif/sounds/handheld/saber/form3.ogg	否	0.5	-10.614	-23.0	0.054		0		4cfd4c9847abda07fc8214b0ef0ff311fd9c1c681ae9fa83155c0d76f5a5f862
+L	handheld.saber.form	纳米剑成形	src/studio/resources/assets/mio_icif/sounds/handheld/saber/form4.ogg	否	0.5	-11.076	-23.0	0.049		0		3d9fa19901b07826282c63a22a7c806a901bea29e5e0794d0afb471c4e8f8359
+L	handheld.saber.fall	断电归柄	src/studio/resources/assets/mio_icif/sounds/handheld/saber/fall1.ogg	否	0.6	-12.98	-23.0	0.048		0		d2480cbba3975846be31e209068885d6deb5c268100d2184fd46fb64e4167642
+L	handheld.saber.fall	断电归柄	src/studio/resources/assets/mio_icif/sounds/handheld/saber/fall2.ogg	否	0.6	-13.931	-23.0	0.047		0		3c4017b359abd44509c035c62eec94aadc9d1ccda18d799ce1c8ff2e42869ac2
+L	handheld.saber.fall	断电归柄	src/studio/resources/assets/mio_icif/sounds/handheld/saber/fall3.ogg	否	0.6	-14.03	-23.0	0.045		0		b0dad9bbf5de8b0224747bd7554326c73e829769b89529ac1bdb167fe238b86c
+L	handheld.saber.chip	崩块回弹	src/studio/resources/assets/mio_icif/sounds/handheld/saber/chip1.ogg	否	0.3	-8.983	-23.0	0.061		0		409d8efe9d6e04c70807c4e9d27b7605db0173f008cc700f7c9496352688bcf0
+L	handheld.saber.chip	崩块回弹	src/studio/resources/assets/mio_icif/sounds/handheld/saber/chip2.ogg	否	0.3	-10.908	-23.0	0.093		0		60386350cca91a09d8793784f42807048f5985633315bc946dfc3a0db3916072
+L	handheld.saber.chip	崩块回弹	src/studio/resources/assets/mio_icif/sounds/handheld/saber/chip3.ogg	否	0.3	-10.371	-23.0	0.070		0		00da311388e330f26c9f55c5745dc075214601e5d53a378d996e4765d7477b59
+L	handheld.saber.chip	崩块回弹	src/studio/resources/assets/mio_icif/sounds/handheld/saber/chip4.ogg	否	0.3	-8.638	-23.1	0.091		0		b35a4396cee30cc682e708274f05a9d62bee56ac8e078964fbe75dbeb422f362
+L	handheld.edge.gather	量子剑超载	src/studio/resources/assets/mio_icif/sounds/handheld/edge/gather1.ogg	否	0.5	-13.657	-23.0	0.044		0		13aeb89b8dc0ef7b82eb7d09fc81f554a3dbf22fecd0d520a5d2e6d3ba752f15
+L	handheld.edge.gather	量子剑超载	src/studio/resources/assets/mio_icif/sounds/handheld/edge/gather2.ogg	否	0.5	-13.498	-23.0	0.046		0		dc0ce94624efb7fa83bf775758466d0b3106bc93c52269355c3c68963e395f72
+L	handheld.edge.gather	量子剑超载	src/studio/resources/assets/mio_icif/sounds/handheld/edge/gather3.ogg	否	0.5	-12.965	-23.0	0.046		0		f21df03be12d572c6b3f27fcb2468157088ce9e690f590e4f0cbf61f118dc56d
+L	handheld.wrench.ring	磁极换向	src/studio/resources/assets/mio_icif/sounds/handheld/wrench/ring1.ogg	否	0.5	-11.683	-23.0	0.041		0		6fde8a8261cdc1aff87ac135d725f64bf8d5fbd46b0357ba1eda77a5ec26520a
+L	handheld.wrench.ring	磁极换向	src/studio/resources/assets/mio_icif/sounds/handheld/wrench/ring2.ogg	否	0.5	-10.896	-23.0	0.036		0		e9201c782079c873f3261990b1f98374209907881043c879258314c18dcb6945
+L	handheld.wrench.ring	磁极换向	src/studio/resources/assets/mio_icif/sounds/handheld/wrench/ring3.ogg	否	0.5	-11.508	-22.9	0.031		0		cc88978c1e31f0e8ab04c889ea00127a444628bf62c23a1d9205a4eb69bfa01b
+L	handheld.wrench.ring	磁极换向	src/studio/resources/assets/mio_icif/sounds/handheld/wrench/ring4.ogg	否	0.5	-10.178	-23.0	0.031		0		ad21f4f5f0e31bbbc42041c3c529cecf265bc3879b5225f70c73d243fb5600e6
+L	handheld.wrench.close	扳手闭环	src/studio/resources/assets/mio_icif/sounds/handheld/wrench/close1.ogg	否	0.2	-10.974	-23.0	0.026		0		a735f76081d43e9349dce68ef769e99a075d3c786cbe782470f65092efd9101b
+L	handheld.wrench.close	扳手闭环	src/studio/resources/assets/mio_icif/sounds/handheld/wrench/close2.ogg	否	0.2	-10.622	-23.0	0.022		0		275f12389931c09ddfb4599615df85ff81a567208337824618f1782fceab0974
+L	handheld.wrench.close	扳手闭环	src/studio/resources/assets/mio_icif/sounds/handheld/wrench/close3.ogg	否	0.2	-10.316	-22.9	0.028		0		c6ec80acb6a29074481ac3fbf0ebfd775fe0a62ece9fa0154dbb1cff61aa13c4
+L	handheld.claw.open	铱钻展爪	src/studio/resources/assets/mio_icif/sounds/handheld/claw/open1.ogg	否	0.35	-12.012	-23.0	0.046		0		fb5516bd295fc976cc1ba4b1b389ed7ff82efa035ca647390250b780356f33d9
+L	handheld.claw.open	铱钻展爪	src/studio/resources/assets/mio_icif/sounds/handheld/claw/open2.ogg	否	0.35	-12.636	-23.0	0.063		0		1b617660fecb8ad47ee6349a4ae4184a653f95cd3cf7d72a374c2e1409845f32
+L	handheld.claw.open	铱钻展爪	src/studio/resources/assets/mio_icif/sounds/handheld/claw/open3.ogg	否	0.35	-12.284	-23.1	0.058		0		de03e233d5fd02c8303955cc4c4324e854c60447e652e4dfc536fb4f15bbd504
+L	handheld.bow.open	弓臂展开	src/studio/resources/assets/mio_icif/sounds/handheld/bow/open1.ogg	否	0.35	-10.12	-23.0	0.063		0		f2712e84923e688999e3062ae79c764f88e38fd24b534b12ed869ae83253a4d5
+L	handheld.bow.open	弓臂展开	src/studio/resources/assets/mio_icif/sounds/handheld/bow/open2.ogg	否	0.35	-12.916	-22.9	0.072		0		82e0457bb86a3e96fd9f8c68981ca51111346e03e81b6ba331d03ea7b71f17aa
+L	handheld.bow.open	弓臂展开	src/studio/resources/assets/mio_icif/sounds/handheld/bow/open3.ogg	否	0.35	-11.072	-23.0	0.075		0		2a1b46b108ce3a9f459f04fecd82670f0314a36ef0b7a0815f4b0d1e17614b12
+L	handheld.bow.shut	弓臂收起	src/studio/resources/assets/mio_icif/sounds/handheld/bow/shut1.ogg	否	0.35	-12.766	-23.0	0.078		0		daa69051c86050becd6865db6c0710b0fe42a067e937d44b57167a4ddc43062a
+L	handheld.bow.shut	弓臂收起	src/studio/resources/assets/mio_icif/sounds/handheld/bow/shut2.ogg	否	0.35	-11.123	-23.0	0.060		0		20fd7f134c47a7bc7e625daa2d2ee314c800386b3b2925a37f670067a8fc248a
+L	handheld.bow.shut	弓臂收起	src/studio/resources/assets/mio_icif/sounds/handheld/bow/shut3.ogg	否	0.35	-11.2	-23.0	0.068		0		eff4b93b66454628cb131b1e592063f94c7d73e7b9794e1a6a381884f6b51bc1
+L	handheld.rocket.swing	后膛装填	src/studio/resources/assets/mio_icif/sounds/handheld/rocket/swing1.ogg	否	1.1	-11.416	-22.9	0.031		0		82664cc9056f53f61d989117c9cd94c7ad58842f5665fd3636f299add2c0a1b7
+L	handheld.rocket.swing	后膛装填	src/studio/resources/assets/mio_icif/sounds/handheld/rocket/swing2.ogg	否	1.1	-11.651	-23.0	0.034		0		c895baca2fe34467facbb591f1a651bd072b7acfac4b9f44399c922f6ce6c37b
+L	handheld.rocket.swing	后膛装填	src/studio/resources/assets/mio_icif/sounds/handheld/rocket/swing3.ogg	否	1.1	-12.447	-23.0	0.033		0		4b859722409ca7f3d68050dc730ac015b928a3a0ab6cdcfb9de84193d943eb32
+L	handheld.cannon.vanes	导流片张开	src/studio/resources/assets/mio_icif/sounds/handheld/cannon/vanes1.ogg	否	0.4	-10.369	-23.0	0.087		0		46e12b849f7ef209e41ebbb252b96a59882ddadc2227b231b27b39551592273a
+L	handheld.cannon.vanes	导流片张开	src/studio/resources/assets/mio_icif/sounds/handheld/cannon/vanes2.ogg	否	0.4	-10.728	-23.0	0.073		0		576bbe7f3a3718afbb4f7f17eb7978dc42d8b141795500df9ea825cff0d2dd61
+L	handheld.cannon.vanes	导流片张开	src/studio/resources/assets/mio_icif/sounds/handheld/cannon/vanes3.ogg	否	0.4	-10.025	-23.0	0.074		0		100ede0e2325f2cb57608f5e5349106855f0ddfeea249277a1ba64194eb277a1
+L	handheld.shield.raise	破浪犁展开	src/studio/resources/assets/mio_icif/sounds/handheld/shield/raise1.ogg	否	0.35	-11.65	-23.0	0.019		0		fd5d3c8ca894ed5fa9c8c03304605c85fc74c42d33c2e3c3e765cd24de807a99
+L	handheld.shield.raise	破浪犁展开	src/studio/resources/assets/mio_icif/sounds/handheld/shield/raise2.ogg	否	0.35	-11.625	-23.0	0.024		0		addaf256d5c883b04ed02c54a7df866c81b413b90a3aa86310878b644cc878b9
+L	handheld.shield.raise	破浪犁展开	src/studio/resources/assets/mio_icif/sounds/handheld/shield/raise3.ogg	否	0.35	-11.087	-23.0	0.021		0		1b04794b537b1df81a6b84f233b15220df3805c9796bfe4fc26b623452b60531
+L	handheld.shield.lower	破浪犁收起	src/studio/resources/assets/mio_icif/sounds/handheld/shield/lower1.ogg	否	0.35	-10.12	-22.9	0.022		0		72e87649eb96c4110a4392ab3b7fbd71a75be6cef376f3e28f091037adf5e004
+L	handheld.shield.lower	破浪犁收起	src/studio/resources/assets/mio_icif/sounds/handheld/shield/lower2.ogg	否	0.35	-10.711	-23.0	0.031		0		45ec54c33c212f118f1804acc4d238f5c4e09c4675860a0e4bb06f56090c3bd7
+L	handheld.shield.lower	破浪犁收起	src/studio/resources/assets/mio_icif/sounds/handheld/shield/lower3.ogg	否	0.35	-10.436	-23.0	0.021		0		54d87b4b78d014b6518028d502216c87651c9e2baf56014fd381f9eae5458f9f
+L	handheld.shield.hit	厚钢格挡	src/studio/resources/assets/mio_icif/sounds/handheld/shield/hit1.ogg	否	0.3	-12.283	-23.0	0.032		0		d2fe4749a37f2d4d615f7609d3c721b1ab71e58feb1d21f505a28defec60f336
+L	handheld.shield.hit	厚钢格挡	src/studio/resources/assets/mio_icif/sounds/handheld/shield/hit2.ogg	否	0.3	-11.362	-22.9	0.020		0		5882e0c5f3843951908190e58171f6ed9821de7ed880d0a545686ec96b933f23
+L	handheld.shield.hit	厚钢格挡	src/studio/resources/assets/mio_icif/sounds/handheld/shield/hit3.ogg	否	0.3	-11.998	-23.0	0.027		0		ef86b21d0c42a05bd57d3624ff20707abb7c6e55a4c7f00e23290909f1d30f3c
+L	handheld.shield.hit	厚钢格挡	src/studio/resources/assets/mio_icif/sounds/handheld/shield/hit4.ogg	否	0.3	-11.697	-23.0	0.028		0		b5a00383e034c19ff1d4827d027ab40ba219aa307bac99c6bcd9e0253116ef80
+L	handheld.shield.hit	厚钢格挡	src/studio/resources/assets/mio_icif/sounds/handheld/shield/hit5.ogg	否	0.3	-11.982	-22.9	0.015		0		a35ff277b542193e433d9828f32360d1c9204a060dfe99dfa6f4cf07750c04a0
+L	handheld.scan.sweep	扫描回波	src/studio/resources/assets/mio_icif/sounds/handheld/scan/sweep1.ogg	否	0.6	-15.258	-23.0	0.008		0		88f140347c8af7d86b535b828fd010f5dc4b346cdd7821d761b96ccb3bb420f1
+L	handheld.scan.sweep	扫描回波	src/studio/resources/assets/mio_icif/sounds/handheld/scan/sweep2.ogg	否	0.6	-13.459	-23.0	0.009		0		61cdc19d55e975e354e12b53cf87535c4894e2bbc90e5746f039da72fbbf9993
+L	handheld.plunger	齿条压发	src/studio/resources/assets/mio_icif/sounds/handheld/plunger1.ogg	否	0.45	-10.368	-23.0	0.023		0		cd1d65b1ec6b9ea68b4df3566c105c3b6a3b59dd7f369df74e729bfb2e14faf1
+L	handheld.plunger	齿条压发	src/studio/resources/assets/mio_icif/sounds/handheld/plunger2.ogg	否	0.45	-11.856	-22.9	0.033		0		2cfdf06c17839084c38edd59b15d0b40dd5cd6cdd572551582b10b03b76b0f18
+L	handheld.plunger	齿条压发	src/studio/resources/assets/mio_icif/sounds/handheld/plunger3.ogg	否	0.45	-12.658	-23.0	0.025		0		e6811008f9b399b9ef3a56db64897e300129fbc587275c4d8e57675ac6ff8e82
+L	body.land.heavy	重甲落地	src/studio/resources/assets/mio_icif/sounds/body/land/heavy1.ogg	否	0.4	-12.538	-23.1	0.031		0		1d74d83806694b7e55182e2d68bf06e415a0dd0e34f3cd3fd256649af1ec1ba0
+L	body.land.heavy	重甲落地	src/studio/resources/assets/mio_icif/sounds/body/land/heavy2.ogg	否	0.4	-13.762	-23.0	0.027		0		85fba7c3c636d53cf7611aebb4a2e1676134af8c5e36cad8f3d1804dc756f9cc
+L	body.land.heavy	重甲落地	src/studio/resources/assets/mio_icif/sounds/body/land/heavy3.ogg	否	0.4	-11.848	-23.0	0.028		0		d1b0f786753ff072f42056280a4849e59bcbc706fb41a3f873a34ae160311bbf
+L	body.land.heavy	重甲落地	src/studio/resources/assets/mio_icif/sounds/body/land/heavy4.ogg	否	0.4	-12.835	-23.0	0.017		0		4184e7a6e2f211fe5bba6164edd9b9be3b9e2d80b1d70a3eb2ec6d24fe632b63
+M	bastion.gate.run	主闸滑轨	src/studio/resources/assets/mio_icif/sounds/bastion/gate/run1.ogg	是	28.0	-19.014	-32.3	0.002	50.0	40	0.103	814f853d1789fa6a17bab539a34fd37550b797e675e1e2b04263e3a5cb055168
+M	bastion.gate.run	主闸滑轨	src/studio/resources/assets/mio_icif/sounds/bastion/gate/run2.ogg	是	28.0	-18.663	-32.3	0.002	50.0	40	0.745	709136f5e34407527b0254146ba43e8f77d20e09814a70a875620a6998c8af29
+M	bastion.gate.open	主闸解锁	src/studio/resources/assets/mio_icif/sounds/bastion/gate/open1.ogg	否	0.9	-12.883	-23.0	0.026		0		5a9f1aa4ed23ce3e7d25bcc015bc2f8ba3b15005c7edfd60a84087e8a07812d9
+M	bastion.gate.open	主闸解锁	src/studio/resources/assets/mio_icif/sounds/bastion/gate/open2.ogg	否	0.9	-11.914	-23.0	0.024		0		d54f70bd99792e1960009a125d9c350ccdacb41597d2e5d8f99fd74bdd13fa54
+M	bastion.gate.open	主闸解锁	src/studio/resources/assets/mio_icif/sounds/bastion/gate/open3.ogg	否	0.9	-11.554	-22.9	0.029		0		0e5d6f785058587174630e6269950c03952e83fd6a18472c3c0b87184e6d7830
+M	bastion.gate.shut	主闸落锁	src/studio/resources/assets/mio_icif/sounds/bastion/gate/shut1.ogg	否	0.9	-12.881	-23.0	0.020		0		48b7d5fe02001a72eb11d9a9cb431c45736e9ec5bd21ace04a78189ca752d6e6
+M	bastion.gate.shut	主闸落锁	src/studio/resources/assets/mio_icif/sounds/bastion/gate/shut2.ogg	否	0.9	-12.82	-23.0	0.018		0		260980ef694ee2603de8ff67ad3f680ff3137b163ed434643e2c71c86559e0fc
+M	bastion.gate.shut	主闸落锁	src/studio/resources/assets/mio_icif/sounds/bastion/gate/shut3.ogg	否	0.9	-12.865	-23.1	0.019		0		8dca6a54c8b68c9b1e5a227568646ebf38247026f75ed86fc5b25b9afe5d6848
+M	bastion.roof.open	天门开启	src/studio/resources/assets/mio_icif/sounds/bastion/roof/open1.ogg	否	1.0	-13.487	-23.1	0.028		0		15fff5cdc27c07f70d27b8a7f1b33532c63f96db92d60266475d6b0caa36d4c5
+M	bastion.roof.open	天门开启	src/studio/resources/assets/mio_icif/sounds/bastion/roof/open2.ogg	否	1.0	-13.742	-23.0	0.028		0		85fbe11ac6abbae233f1481aeb0fdc8949f6887cfa40180722ddb4eea3889626
+M	bastion.roof.open	天门开启	src/studio/resources/assets/mio_icif/sounds/bastion/roof/open3.ogg	否	1.0	-12.113	-23.1	0.028		0		43b6dbe902b6dd4432dc5d09535109f36005f89a3c2d614666c762a8d14b6bde
+M	bastion.roof.shut	天门关闭	src/studio/resources/assets/mio_icif/sounds/bastion/roof/shut1.ogg	否	1.0	-13.586	-23.0	0.022		0		b83364a201662d13a776c3abedb24e733b334be3cc2eb12c96689c7a51b2edc8
+M	bastion.roof.shut	天门关闭	src/studio/resources/assets/mio_icif/sounds/bastion/roof/shut2.ogg	否	1.0	-13.919	-23.0	0.020		0		9d2626e00cc0d38324a6482399f923059f4216cbf7e18b792b7181a2d5f63faa
+M	bastion.roof.shut	天门关闭	src/studio/resources/assets/mio_icif/sounds/bastion/roof/shut3.ogg	否	1.0	-14.18	-23.1	0.024		0		2db13035c89b88116ea82eb77f6a17b5dd880f7af7a06d6cc76568fc21b596b4
+M	bastion.door.open	小门开启	src/studio/resources/assets/mio_icif/sounds/bastion/door/open1.ogg	否	0.35	-14.117	-23.0	0.059		0		10bea41352f6fb1c40e047b3b0bb61f58e843d7c5cf7cf85b74d768dc024721b
+M	bastion.door.open	小门开启	src/studio/resources/assets/mio_icif/sounds/bastion/door/open2.ogg	否	0.35	-13.577	-23.0	0.057		0		598b278083923243253a851049636fc97426a93b6958c0c578efa9d8294a5822
+M	bastion.door.open	小门开启	src/studio/resources/assets/mio_icif/sounds/bastion/door/open3.ogg	否	0.35	-13.089	-23.0	0.062		0		69b14205d3cb042ff3194dcb1bd42a4067cb2060870741f4b42b6e7b30c1834d
+M	bastion.door.open	小门开启	src/studio/resources/assets/mio_icif/sounds/bastion/door/open4.ogg	否	0.35	-13.541	-23.0	0.059		0		fb60edf965922ed64e8c0e52cf1fa3534795ede54509b33761dddeb73b14c141
+M	bastion.door.shut	小门关闭	src/studio/resources/assets/mio_icif/sounds/bastion/door/shut1.ogg	否	0.35	-11.236	-22.9	0.042		0		dee6da9b0df41f72f54997abe1bb5754874e3998f472fe07060101b48d4068eb
+M	bastion.door.shut	小门关闭	src/studio/resources/assets/mio_icif/sounds/bastion/door/shut2.ogg	否	0.35	-10.784	-23.0	0.040		0		19713badce4a9a756f1b12be2c5c8640e359698ce5a4e5c95388b4de1bbbe3c1
+M	bastion.door.shut	小门关闭	src/studio/resources/assets/mio_icif/sounds/bastion/door/shut3.ogg	否	0.35	-11.493	-23.1	0.052		0		f4320893ae48a5c95d9c9d5fffdf76e51c3d4c82bffd06cf0dccfc7275576553
+M	bastion.door.shut	小门关闭	src/studio/resources/assets/mio_icif/sounds/bastion/door/shut4.ogg	否	0.35	-11.181	-23.1	0.044		0		1c4a495821bf95ce57762a40f0c78053dac38961c61ec664314663759486463c
+M	bastion.lift.run	升降台运行	src/studio/resources/assets/mio_icif/sounds/bastion/lift/run1.ogg	是	28.0	-20.376	-31.3	0.004	125.0	40	0.256	370b80833a4f80ad4ab3c35bbfc6468330122e4cb5a54450530e0f5de0007998
+M	bastion.lift.run	升降台运行	src/studio/resources/assets/mio_icif/sounds/bastion/lift/run2.ogg	是	28.0	-19.898	-31.3	0.004	125.0	40	0.654	4ab8d96c8a8054ee4bee9d1fadb67cb8e3e0949e868b65330ebe9ac03cc3397e
+M	bastion.lift.stop	升降台平层	src/studio/resources/assets/mio_icif/sounds/bastion/lift/stop1.ogg	否	0.5	-12.517	-23.0	0.019		0		042a683b44c59a137f1ba2fce09afa0d192c5d3c9577f7fb369d1c9ab33f67b7
+M	bastion.lift.stop	升降台平层	src/studio/resources/assets/mio_icif/sounds/bastion/lift/stop2.ogg	否	0.5	-12.214	-23.0	0.017		0		fde021ebf63bcc43620956d3bfa745a4604c88d33d6637e8a23214af727eadd5
+M	bastion.lift.stop	升降台平层	src/studio/resources/assets/mio_icif/sounds/bastion/lift/stop3.ogg	否	0.5	-12.175	-23.0	0.014		0		b8ad2cefcc21c29d9df2daeffb5786c09d978d663a6bb38e9361bdc710e4207d
+M	bastion.drum.turn	弹仓转位	src/studio/resources/assets/mio_icif/sounds/bastion/drum/turn1.ogg	否	0.6	-11.942	-22.9	0.023		0		83d404a9e270f47bd4d9734b811fe3cf3d287e352b853d88ac8d25f2bacd032a
+M	bastion.drum.turn	弹仓转位	src/studio/resources/assets/mio_icif/sounds/bastion/drum/turn2.ogg	否	0.6	-10.285	-23.0	0.020		0		b05a8c324ea2d3f04e3efb977b7e44fe723a963b438f5002881f248aff98304b
+M	bastion.drum.turn	弹仓转位	src/studio/resources/assets/mio_icif/sounds/bastion/drum/turn3.ogg	否	0.6	-10.163	-23.0	0.019		0		135b51efb96f63871d8f4bdbc47885da85d1473e5f34e99cf4ba8406e3ab0cda
+M	bastion.wall.open	器械壁卷帘	src/studio/resources/assets/mio_icif/sounds/bastion/wall/open1.ogg	否	0.3	-11.708	-23.1	0.044		0		c511883347a2830774928fcbfd6eb4f51b9ea5306030e641a301f5104c30ac98
+M	bastion.wall.open	器械壁卷帘	src/studio/resources/assets/mio_icif/sounds/bastion/wall/open2.ogg	否	0.3	-11.166	-23.0	0.054		0		9d0833d8c41c3e2863d5a62bd50b7970372552bc729acc6bf388a85bca0ca24c
+M	bastion.wall.open	器械壁卷帘	src/studio/resources/assets/mio_icif/sounds/bastion/wall/open3.ogg	否	0.3	-11.373	-23.0	0.038		0		3fbeaf08ea759141086c3758da3f123b8ecc10d79e063cf76878886d44fa6876
+M	bastion.cells.carry	工程元搬运	src/studio/resources/assets/mio_icif/sounds/bastion/cells/carry1.ogg	是	28.0	-16.997	-30.6	0.061	0.0	40	0.93	b1e2bd0ec5657d9ef7533c0ddfc603ecc20ad7c5974be5677c2c960ab8512ff0
+M	bastion.cells.carry	工程元搬运	src/studio/resources/assets/mio_icif/sounds/bastion/cells/carry2.ogg	是	28.0	-17.696	-30.7	0.059	0.0	40	0.121	90da43b3e5e4fdd2d551473312dc2d57a5a87e73178d59a9232e4db57ea398c9
+M	bastion.cells.grip	工程元夹持	src/studio/resources/assets/mio_icif/sounds/bastion/cells/grip1.ogg	否	0.15	-10.686	-23.1	0.065		0		dbdae321b13303af9998883382e042e547d3cc2f320c7fc390920a83dce44ffa
+M	bastion.cells.grip	工程元夹持	src/studio/resources/assets/mio_icif/sounds/bastion/cells/grip2.ogg	否	0.15	-13.191	-23.0	0.060		0		5af64cad07a329811c18add44929e70e705b9658f472c48574113623cde5ec8d
+M	bastion.cells.grip	工程元夹持	src/studio/resources/assets/mio_icif/sounds/bastion/cells/grip3.ogg	否	0.15	-11.78	-23.0	0.078		0		309570530bf4d932d755148e35cdb346cd4e33e748f1466ef8d4df7d7490bc9a
+M	bastion.cells.grip	工程元夹持	src/studio/resources/assets/mio_icif/sounds/bastion/cells/grip4.ogg	否	0.15	-12.054	-23.1	0.053		0		d863cfb495aa12a152b18613b940bf7067c0b95bda53ccf62603453a4d5d001a
+J	tower.rail.unfold	轨道炮展开	src/studio/resources/assets/mio_icif/sounds/tower/rail/unfold1.ogg	否	0.5	-9.446	-22.9	0.041		0		00b90e9decaf19875912b83c0acb19b484c2b0e2159525dfdd4677f148202947
+J	tower.rail.unfold	轨道炮展开	src/studio/resources/assets/mio_icif/sounds/tower/rail/unfold2.ogg	否	0.5	-10.342	-23.0	0.045		0		95a5c12119e59994111fa06164d51eb39208e6f794f8dcce71a23ebef32c56f4
+J	tower.rail.fold	轨道炮收拢	src/studio/resources/assets/mio_icif/sounds/tower/rail/fold1.ogg	否	0.5	-10.622	-23.0	0.040		0		3e956d2f2c2e83236ebb82f33fb680c60216d452963b16013e75a7ed10b29014
+J	tower.rail.fold	轨道炮收拢	src/studio/resources/assets/mio_icif/sounds/tower/rail/fold2.ogg	否	0.5	-9.487	-23.0	0.044		0		4b307f6b313eb4d7daeff97cfd73fec1c5d3e592441854658863fb254c60f999
+J	tower.rail.fire	轨道炮发射	src/studio/resources/assets/mio_icif/sounds/tower/rail/fire1.ogg	否	0.5	-13.176	-23.3	0.054		0		8311ea256d45a93e9914889d2fae9a53f091dcb29b39c67498c0103fdb7df968
+J	tower.rail.fire	轨道炮发射	src/studio/resources/assets/mio_icif/sounds/tower/rail/fire2.ogg	否	0.5	-13.252	-23.2	0.065		0		fb6dc560d0c6107fdbb784b30fa4fc78c7a717efebd8c898e3ac01b9713a1c52
+J	tower.rail.fire	轨道炮发射	src/studio/resources/assets/mio_icif/sounds/tower/rail/fire3.ogg	否	0.5	-12.313	-23.3	0.062		0		6b18139960e5abdb9edde6ee58b96f561bec171b98af373c751a82d8eb4a8485
+J	tower.rail.fire	轨道炮发射	src/studio/resources/assets/mio_icif/sounds/tower/rail/fire4.ogg	否	0.5	-12.389	-23.2	0.073		0		695b2c1b262340be6b3ab2dfff0ef713aa223d09bf497bcd1b1a22627a82001a
+J	tower.rail.fire	轨道炮发射	src/studio/resources/assets/mio_icif/sounds/tower/rail/fire5.ogg	否	0.5	-12.677	-23.3	0.054		0		a2b7999e3339b60ad51ab5df36e4149315d6d4d88162c8a4bc8cb53826ee7603
+J	tower.star.fire	巡天星阵齐射	src/studio/resources/assets/mio_icif/sounds/tower/star/fire1.ogg	否	0.6	-14.291	-23.0	0.087		0		04021019217e17bedcb501426ebfe6aa2f32c96fbf3da3a5f1e100b548069e6c
+J	tower.star.fire	巡天星阵齐射	src/studio/resources/assets/mio_icif/sounds/tower/star/fire2.ogg	否	0.6	-14.168	-23.0	0.074		0		460ebd17b7acbc80f0c7df50c3e12199d4363f7e42012c7b1112ff0146616434
+J	tower.star.fire	巡天星阵齐射	src/studio/resources/assets/mio_icif/sounds/tower/star/fire3.ogg	否	0.6	-14.743	-23.0	0.078		0		be81d5791fe2429594a512633c68c3d462adda6ea86a0aeb479181061986ec67
+J	tower.coil.strike	线圈击穿	src/studio/resources/assets/mio_icif/sounds/tower/coil/strike1.ogg	否	0.4	-10.965	-23.0	0.064		0		a4da2c97a772e7096f066527859346bafbfad0d3c87313019745e4ec10e5691c
+J	tower.coil.strike	线圈击穿	src/studio/resources/assets/mio_icif/sounds/tower/coil/strike2.ogg	否	0.4	-11.401	-22.9	0.083		0		7d16d5e17c1ef718a93e9f45da70e2be5f0f8e78e69261cfacd21b67008e6e55
+J	tower.coil.strike	线圈击穿	src/studio/resources/assets/mio_icif/sounds/tower/coil/strike3.ogg	否	0.4	-12.111	-23.1	0.074		0		2c75d148a492705b772864d8de240059a64250a819cb43aeb4c01b2e0105e11a
+J	tower.coil.strike	线圈击穿	src/studio/resources/assets/mio_icif/sounds/tower/coil/strike4.ogg	否	0.4	-11.325	-23.0	0.082		0		5417784406119bfa6584a796c6681a4feb0a9a181d95affbea12ae0b650d8a39
+R	wingman.apex.cruise	顶级机体 巡航	src/studio/resources/assets/mio_icif/alternatives/s11/sounds/s91/apex/cruise1.ogg	是	22.181438	-18.714	-30.9	0.022	66.6	40	0.703	3820f21d8e13129834409a5a7b1b64dfb737e8adaa508c941fbcaaea50c12d7c
+R	wingman.apex.idle	顶级机体 怠速	src/studio/resources/assets/mio_icif/alternatives/s11/sounds/s91/apex/idle1.ogg	是	25.906271	-18.724	-32.2	0.003	50.1	40	0.632	b83958ca6cc21b822c4545c05fc1164028db60e0f2d6256e190388fa2974a6de
+R	wingman.nano.cruise	纳米机体 巡航	src/studio/resources/assets/mio_icif/alternatives/s11/sounds/s91/nano/cruise1.ogg	是	26.848	-17.993	-29.4	0.071	75.1	40	0.108	f2e8f78c0538b932e29af2ec6b9b37a2f1cb37ddc435530ce1e506645c7ba1e5
+R	wingman.nano.idle	纳米机体 怠速	src/studio/resources/assets/mio_icif/alternatives/s11/sounds/s91/nano/idle1.ogg	是	26.530729	-19.211	-31.1	0.087	66.8	40	0.042	f4a025edbdda85575e466ae3e1e8ae2af463078c19551715295845f335fd8e90
+R	wingman.plain.cruise	普通机体 巡航	src/studio/resources/assets/mio_icif/alternatives/s11/sounds/s91/plain/cruise1.ogg	是	21.216	-14.816	-27.0	0.063	99.9	40	0.673	9eb7676421f7e03f930953b7420124f10dd319dd9af4e910aded65a35722b2d5
+R	wingman.plain.idle	普通机体 怠速	src/studio/resources/assets/mio_icif/alternatives/s11/sounds/s91/plain/idle1.ogg	是	28.244167	-18.444	-31.2	0.041	66.8	40	0.742	0375853ab25f10f93d46be3e616bc591d02b93667536d34652d845f0fffc5645
+R	wingman.quantum.cruise	量子机体 巡航	src/studio/resources/assets/mio_icif/alternatives/s11/sounds/s91/quantum/cruise1.ogg	是	26.712	-15.914	-27.2	0.015	100.1	40	0.306	d5c76209bce0e82146184a9d29a9335eb8a570a94342e31a036c77114f3b03dc
+R	wingman.quantum.idle	量子机体 怠速	src/studio/resources/assets/mio_icif/alternatives/s11/sounds/s91/quantum/idle1.ogg	是	31.696	-19.38	-31.3	0.006	74.8	40	0.85	9d94457c4d5e9374caace5bb0c1bd18d11871ad102e8024c7c17c6a436cffdd6
+R	core.gravity.active	引力核心持续供能	src/studio/resources/assets/mio_icif/alternatives/s11/sounds/s92/gravity/active1.ogg	是	26.028	-17.439	-30.0	0.002	75.0	40	0.506	2308938a8c1af9f87edfce7483bae6ef7e0a44846371554f642ede5def625b1f
+R	core.gravity.idle	引力核心待机	src/studio/resources/assets/mio_icif/alternatives/s11/sounds/s92/gravity/idle1.ogg	是	22.848	-17.427	-30.2	0.002	50.1	40	0.101	4fbde2ba9da99e50204b891d006d5b186c71b8bc9a1bfbdeb57457836c527065
+R	core.propulsion.active	推进核心持续供能	src/studio/resources/assets/mio_icif/alternatives/s11/sounds/s92/propulsion/active1.ogg	是	27.6885	-18.944	-30.4	0.099	199.9	40	0.607	4b4de919717544623dddff9576a3d48b797b7e5adb993b80e3d895237ca304a7
+R	core.propulsion.idle	推进核心待机	src/studio/resources/assets/mio_icif/alternatives/s11/sounds/s92/propulsion/idle1.ogg	是	20.02	-18.807	-30.1	0.111	150.0	40	0.127	43f8370e46cda9299be81ba58b44a8da56ef4acac818af75845d74857869904a
+R	core.solar.active	太阳能核心持续供能	src/studio/resources/assets/mio_icif/alternatives/s11/sounds/s92/solar/active1.ogg	是	26.28	-19.943	-31.1	0.048	150.1	40	0.318	d67e4ac1b6aebd2c48ce681f7f752a6657fac1aa88f28a405c57613d2358ceb5
+R	core.solar.idle	太阳能核心待机	src/studio/resources/assets/mio_icif/alternatives/s11/sounds/s92/solar/idle1.ogg	是	20.747937	-19.083	-30.1	0.049	133.3	40	0.649	01ad49f3fbb500306ba8a5aa918c03f64ba446ade1f4ef67c96d9e2dc8896212
+R	wingman.charge	机体间输电	src/studio/resources/assets/mio_icif/alternatives/s11/sounds/s95/charge1.ogg	是	23.536	-18.703	-30.1	0.024	150.0	40	0.336	2e3272bcb730a7c9439e7f3607b7750c475389b0f26897b481923f07bfdb06c9
+R	wingman.drive	磁悬推进	src/studio/resources/assets/mio_icif/alternatives/s11/sounds/s95/drive1.ogg	是	26.286	-16.555	-28.1	0.007	100.0	40	0.095	51ff438018399f1298f0c37e294347638bae952172abe52dd3af91697e219943
+R	wingman.line	牵引索受力	src/studio/resources/assets/mio_icif/alternatives/s11/sounds/s95/line1.ogg	是	28.033333	-17.821	-29.3	0.003	75.0	40	0.718	548106728034f2d416c24aa0c5aefe727e29583b84f43d0756659fd62151ea7f
