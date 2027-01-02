@@ -1,6 +1,6 @@
 .gradle/
-build/
+/build/
 run/
-out/
+/out/
 .DS_Store
 *.class
