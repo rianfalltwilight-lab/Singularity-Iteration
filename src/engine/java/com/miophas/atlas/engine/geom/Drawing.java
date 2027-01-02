@@ -25,7 +25,8 @@ public final class Drawing {
     public record Spot(String kind, String zone, float x, float y, float z, float dx, float dy, float dz) { }
 
     /** Many equal things that turn by one rule (the mirrors of a field): one mesh, and x, y, z for each. {@code tx ty tz}: what they look at. */
-    public record Swarm(String id, int zone, Quads quads, float[] places, float tx, float ty, float tz) { public int size() { return places.length / 3; } }
+    /** Many of the same: {@code quads} stand in the frame of {@code joint}, and that frame once at each place. {@code aimed}: turned about the joint {@code pivot} towards the point {@code t} and the sun. */
+    public record Swarm(String id, int zone, Quads quads, float[] places, float tx, float ty, float tz, int joint, int pivot, boolean aimed) { public int size() { return places.length / 3; } }
 
     /** A space that must be free of ground. */
     public record Room(int x0, int y0, int z0, int x1, int y1, int z1) { }
@@ -72,7 +73,7 @@ public final class Drawing {
         /** What has been drawn so far, for parts that are cut out of it. */
         public Grid sofar() { return (x, y, z) -> { for (var p : pens.values()) { var c = p.cells.get(LongMap.key(x, y, z)); if (c != null) return Grid.of(c.kind(), c.form()); } return Grid.AIR; }; }
         public Builder spot(String kind, String zone, double x, double y, double z, double dx, double dy, double dz) { spots.add(new Spot(kind, zone, (float) x, (float) y, (float) z, (float) dx, (float) dy, (float) dz)); return this; }
-        public Builder swarm(String id, String zone, float[] places, float tx, float ty, float tz, Consumer<Cubes> what) { var draw = new Cubes(); what.accept(draw); swarms.add(new Swarm(id, zone(zone), draw.quads, places, tx, ty, tz)); return this; }
+        public Builder swarm(String id, String zone, float[] places, float tx, float ty, float tz, String joint, String pivot, boolean aimed, Consumer<Cubes> what) { var draw = new Cubes(); what.accept(draw); swarms.add(new Swarm(id, zone(zone), draw.quads, places, tx, ty, tz, jointAt.get(joint), jointAt.get(pivot), aimed)); return this; }
         public Builder room(int x0, int y0, int z0, int x1, int y1, int z1) { rooms.add(new Room(x0, y0, z0, x1, y1, z1)); return this; }
 
         public Drawing build() {

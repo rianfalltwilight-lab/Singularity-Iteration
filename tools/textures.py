@@ -137,10 +137,10 @@ def others():
     p = Pic(c='30363d', seed=46).metal(0, 0, 31, 31, '3d454d', 2, False).box(0, 12, 31, 19, COPPER).box(0, 12, 31, 12, 'e9a271').box(0, 19, 31, 19, '7c4326').box(0, 15, 31, 16, '8a4d2b').save('emitter_side')
     p = Pic(c='9fc0da', seed=47)
     for y in range(32):
-        for x in range(32): p.dot(x, y, mix('7ba3c4', 'dcebf5', min(1, max(0, (x + 31 - y) / 62))))
+        for x in range(32): d = x + 31 - y; p.dot(x, y, 'e6f3fc' if 26 <= d < 33 or 37 <= d < 39 else mix('5b95cb', 'a9d2f0', d / 62))
     p.box(15, 0, 16, 31, '59636e').box(0, 15, 31, 16, '59636e').save('mirror')
     for y in range(32):
-        for x in range(32): p.dot(x, y, mix('7ba3c4', 'dcebf5', min(1, max(0, (x + 31 - y) / 62))))
+        for x in range(32): d = x + 31 - y; p.dot(x, y, 'e6f3fc' if 26 <= d < 33 or 37 <= d < 39 else mix('5b95cb', 'a9d2f0', d / 62))
     p.edge(0, 0, 31, 31, 'eef5fa', '59636e').save('mirror_face')
     p = Pic(c=SILVER, seed=48).metal(0, 0, 31, 31, SILVER, 2, True).box(0, 9, 31, 9, '98a1aa').box(0, 10, 31, 10, 'f8fafb').box(0, 20, 31, 20, '98a1aa').box(0, 21, 31, 21, 'f8fafb')
     for y in (4, 14, 25): p.box(3, y, 5, y + 1, '59636e').box(26, y, 28, y + 1, '59636e')
