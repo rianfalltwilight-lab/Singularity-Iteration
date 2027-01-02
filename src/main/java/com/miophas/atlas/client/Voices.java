@@ -22,7 +22,7 @@ final class Voices {
     private record Voice(String sound, String channel, float volume, float low, float high) { }
     private static final Map<String, List<Voice>> ALL = Map.of(
         "array", List.of(new Voice("machine.steam.rotor", "spin", 0.9f, 0.5f, 1.25f), new Voice("machine.power.winding", "level", 0.35f, 0.8f, 1)),
-        "combine", List.of(new Voice("machine.steam.rotor", "gas", 1.3f, 0.5f, 1.15f), new Voice("machine.steam.rotor", "steam", 0.9f, 0.5f, 0.9f), new Voice("machine.boiler.fire", "flame", 1, 0.8f, 1), new Voice("machine.power.alternator", "load", 0.6f, 0.9f, 1)),
+        "combine", List.of(new Voice("machine.steam.rotor", "gas", 1.3f, 0.5f, 1.15f), new Voice("machine.steam.rotor", "steam", 0.9f, 0.5f, 0.9f), new Voice("machine.steam.rotor", "gas2", 1.3f, 0.5f, 1.12f), new Voice("machine.boiler.fire", "flame", 1, 0.8f, 1), new Voice("machine.power.alternator", "load", 0.6f, 0.9f, 1)),
         "garden", List.of(new Voice("machine.steam.rotor", "spin", 1, 0.5f, 1.05f), new Voice("machine.boiler.water", "heat", 0.5f, 0.8f, 1)),
         "pillar", List.of(new Voice("machine.power.winding", "lift", 1, 0.7f, 1), new Voice("machine.power.induction", "fall", 1, 0.7f, 1)),
         "prometheus", List.of(new Voice("machine.drill.deep", "turn", 1.4f, 0.6f, 0.95f), new Voice("machine.drill.motor", "drive", 0.8f, 0.7f, 1), new Voice("machine.pump.motor", "pump", 0.6f, 0.7f, 0.9f)),

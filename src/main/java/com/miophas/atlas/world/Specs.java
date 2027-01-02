@@ -18,7 +18,7 @@ public record Specs(long capacity, long give, long take, long packet, boolean st
     public static Specs of(String work, int l) {
         return switch (work) {
             case "array" -> { long n = 2L << l; yield new Specs((long) (SpinPlant.HOLDS * n), (long) (SpinPlant.FLOW * n), (long) (SpinPlant.FLOW * n), 2_048, true, 0, 4_096); }
-            case "combine" -> new Specs(4_000_000, (long) CombinedPlant.POWER, 0, 2_048, false, 2.15, 16_384);
+            case "combine" -> new Specs(4_000_000L << l, (long) CombinedPlant.POWER << l, 0, 2_048, false, 2.15, 16_384);
             case "garden" -> new Specs(20_000_000, 32_768, 0, 8_192, false, 0, 16_384);
             case "pillar" -> new Specs(l == 0 ? 400_000_000_000L : 1_000_000_000_000L, 4_194_304, 4_194_304, 32_768, true, 0, 32_768);
             case "prometheus" -> new Specs(100_000_000, 0, 131_072, 8_192, false, 0, 262_144);

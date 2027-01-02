@@ -7,15 +7,18 @@ import java.util.Map;
 /** Draws a building out of blocks. All places are whole blocks and both ends belong to the box. What is drawn later replaces what was there. */
 public final class Pen {
     record Cell(int x, int y, int z, Kind kind, int form, Stage stage) { }
-    final Map<Long, Cell> cells = new HashMap<>(); private Stage stage = Stage.FRAME; private int quarter, dx, dy, dz;
+    final Map<Long, Cell> cells = new HashMap<>(); private Stage stage = Stage.FRAME; private int quarter, dx, dy, dz, glass; private boolean flip;
     public Pen stage(Stage s) { stage = s; return this; }
     /** Draws the same thing turned by quarters around the middle block, from north to east. */
     public Pen turn(int quarters, Runnable what) { int q = quarter, x = dx, y = dy, z = dz; quarter = quarters & 3; dx = dy = dz = 0; what.run(); quarter = q; dx = x; dy = y; dz = z; return this; }
     public Pen four(Runnable what) { for (int i = 0; i < 4; i++) turn(i, what); return this; }
     public Pen move(int x, int y, int z, Runnable what) { int a = dx, b = dy, c = dz; dx += x; dy += y; dz += z; what.run(); dx = a; dy = b; dz = c; return this; }
 
+    /** Draws the same thing as a mirror would show it: what stood at x stands at {@code sum - x}. */
+    public Pen mirror(int sum, Runnable what) { boolean f = flip; int g = glass; flip = true; glass = sum; what.run(); flip = f; glass = g; return this; }
+
     /** {@code form} is a side; only kinds that have one look at it. */
-    public Pen set(Kind k, int form, int x, int y, int z) { if (k.turn != Kind.Turn.SIDE && form > 3) form = 0; x += dx; y += dy; z += dz; for (int i = 0; i < quarter; i++) { int t = x; x = -z; z = t; } cells.put(LongMap.key(x, y, z), new Cell(x, y, z, k, k.turnedForm(form, quarter), stage)); return this; }
+    public Pen set(Kind k, int form, int x, int y, int z) { if (k.turn != Kind.Turn.SIDE && form > 3) form = 0; if (flip) { x = glass - x; if (k.turn == Kind.Turn.SIDE && form > 3) form ^= 1; } x += dx; y += dy; z += dz; for (int i = 0; i < quarter; i++) { int t = x; x = -z; z = t; } cells.put(LongMap.key(x, y, z), new Cell(x, y, z, k, k.turnedForm(form, quarter), stage)); return this; }
     public Pen set(Kind k, int x, int y, int z) { return set(k, k.turn == Kind.Turn.SIDE ? 2 : 0, x, y, z); }
     /** With a side: the front looks north unless said otherwise. */
     public Pen box(Kind k, int x0, int y0, int z0, int x1, int y1, int z1) { return box(k, k.turn == Kind.Turn.SIDE ? 2 : 0, x0, y0, z0, x1, y1, z1); }
@@ -27,7 +30,7 @@ public final class Pen {
     /** The twelve edges of a box. */
     public Pen frame(Kind k, int x0, int y0, int z0, int x1, int y1, int z1) { for (int y : new int[]{y0, y1}) walls(k, x0, y, z0, x1, y, z1); return posts(k, x0, y0, z0, x1, y1, z1); }
     public Pen posts(Kind k, int x0, int y0, int z0, int x1, int y1, int z1) { return box(k, x0, y0, z0, x0, y1, z0).box(k, x1, y0, z0, x1, y1, z0).box(k, x0, y0, z1, x0, y1, z1).box(k, x1, y0, z1, x1, y1, z1); }
-    public Pen clear(int x0, int y0, int z0, int x1, int y1, int z1) { for (int y = y0; y <= y1; y++) for (int z = z0; z <= z1; z++) for (int x = x0; x <= x1; x++) { int a = x + dx, b = y + dy, c = z + dz; for (int i = 0; i < quarter; i++) { int t = a; a = -c; c = t; } cells.remove(LongMap.key(a, b, c)); } return this; }
+    public Pen clear(int x0, int y0, int z0, int x1, int y1, int z1) { for (int y = y0; y <= y1; y++) for (int z = z0; z <= z1; z++) for (int x = x0; x <= x1; x++) { int a = (flip ? glass - x : x) + dx, b = y + dy, c = z + dz; for (int i = 0; i < quarter; i++) { int t = a; a = -c; c = t; } cells.remove(LongMap.key(a, b, c)); } return this; }
     /** Lets a building draw with a tool of its own in the middle of a row of calls. */
     public Pen also(java.util.function.Consumer<Pen> what) { what.accept(this); return this; }
     public boolean has(int x, int y, int z) { return cells.containsKey(LongMap.key(x, y, z)); }

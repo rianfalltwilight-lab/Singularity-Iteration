@@ -45,7 +45,7 @@ name.hyperion|许珀里翁粒子加速器|HYPERION accelerator|ヒュペリオ�
 name.daedalus|代达罗斯制造中心|DAEDALUS factory|ダイダロス工場|Фабрика «Дедал»
 name.helios|赫利俄斯人造恒星|HELIOS artificial star|ヘリオス人工恒星|Искусственная звезда «Гелиос»
 work.array|一排飞轮。把电变成转动存起来，要用时马上还回来。|A row of flywheels. It stores energy as rotation and gives it back at once.|フライホイールの列。電力を回転として蓄え、すぐに返す。|Ряд маховиков. Запасает энергию вращением и сразу отдаёт её.
-work.combine|燃气轮机在前，余热再推动汽轮机。同样的燃料能多发一倍的电。|A gas turbine first, then a steam turbine on its waste heat. It makes twice the energy from the same fuel.|ガスタービンの排熱で蒸気タービンも回す。同じ燃料で二倍の電力。|Газовая турбина, а на её тепле паровая. Вдвое больше энергии из того же топлива.
+work.combine|燃气轮机在前，余热再推动汽轮机。同样的燃料能多发一倍的电。以后可以再加一条燃机线。|A gas turbine first, then a steam turbine on its waste heat. It makes twice the energy from the same fuel.|ガスタービンの排熱で蒸気タービンも回す。同じ燃料で二倍の電力。|Газовая турбина, а на её тепле паровая. Вдвое больше энергии из того же топлива.
 work.garden|镜子跟着太阳转，把光送到塔顶。白天存下的热，夜里继续发电。|Mirrors follow the sun and send its light to the tower. Heat from the day makes energy at night.|鏡が太陽を追い、光を塔の頂へ送る。昼の熱で夜も発電する。|Зеркала следят за солнцем и шлют свет на башню. Дневное тепло даёт энергию ночью.
 work.pillar|把很重的配重提上去存电，放下来发电。存多久都不会漏。|It lifts a great mass to store energy and lowers it to give energy back. Nothing leaks.|重い錘を持ち上げて蓄電し、下ろして発電する。漏れはない。|Поднимает огромный груз, запасая энергию, и опускает, отдавая её. Без потерь при хранении.
 work.prometheus|向很深的地方钻，不挖坏地面。用电把矿石送上来。|It drills very deep and leaves the ground whole. It uses energy and brings up ore.|地表を壊さずに深く掘る。電力を使い、鉱石を上げる。|Бурит очень глубоко, не разрушая поверхность. Тратит энергию, поднимает руду.
@@ -205,6 +205,8 @@ layout.only|标准布局|Standard|標準|Стандарт
 layout.array.2|2 台|2 wheels|2 基|2 маховика
 layout.array.4|4 台|4 wheels|4 基|4 маховика
 layout.array.8|8 台|8 wheels|8 基|8 маховиков
+layout.combine.1|一条线|One line|1 系統|Одна линия
+layout.combine.2|两条线|Two lines|2 系統|Две линии
 layout.garden.120|120 镜|120 mirrors|鏡 120|120 зеркал
 layout.garden.270|270 镜|270 mirrors|鏡 270|270 зеркал
 layout.garden.480|480 镜|480 mirrors|鏡 480|480 зеркал

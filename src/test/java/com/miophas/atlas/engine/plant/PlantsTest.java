@@ -14,12 +14,18 @@ class PlantsTest {
     }
 
     @Test void theCombinedCycleKeepsItsBooks() {
-        for (int seed = 0; seed < 8; seed++) { var r = new Random(seed); var y = new Yard(4e5, 3e6); var p = new CombinedPlant(); p.order(true);
-            for (int t = 0; t < 20_000; t++) { if (r.nextInt(900) == 0) p.order(r.nextInt(4) > 0); if (r.nextInt(400) == 0) y.demand = r.nextDouble() * 13_000; if (r.nextInt(3000) == 0) y.tanks.put("fuel", r.nextInt(3) == 0 ? 0 : 1e12); y.outside(); p.step(y); }
+        for (int seed = 0; seed < 8; seed++) { var r = new Random(seed); var y = new Yard(4e5, 3e6); var p = new CombinedPlant(1 + seed % 2); p.order(true);
+            for (int t = 0; t < 20_000; t++) { if (r.nextInt(900) == 0) p.order(r.nextInt(4) > 0); if (r.nextInt(400) == 0) y.demand = r.nextDouble() * 13_000 * (1 + seed % 2); if (r.nextInt(3000) == 0) y.tanks.put("fuel", r.nextInt(3) == 0 ? 0 : 1e12); y.outside(); p.step(y); }
             double[] q = p.sums(); assertEquals(q[0], q[1] + q[2] + p.stored(), 1e-6 * q[0] + 1, "seed " + seed); }
         var y = new Yard(1e5, 4e6); var p = new CombinedPlant(); p.order(true); y.demand = 1e9; double f0 = 0, g0 = 0; y.tanks.put("fuel", 1e15); int first = -1;
         for (int t = 0; t < 6000; t++) { y.outside(); if (y.stored < 2000) y.stored = 2000; p.step(y); if (first < 0 && p.output() > 0) first = t; if (t == 4000) { f0 = y.tanks.get("fuel"); g0 = y.generated; } }
         double eff = (y.generated - g0) / (f0 - y.tanks.get("fuel")); System.out.printf("combined cycle: first power after %.0f s, %.0f EU/t, %.1f %% of the fuel%n", first / 20.0, p.output(), eff * 100); assertEquals(CombinedPlant.POWER, p.output(), 400); assertTrue(eff > 0.58 && eff < 0.63, "" + eff); assertTrue(first < 800);
+    }
+
+    /** The second line comes when it is needed, goes when it is not, and a load between the two does not make it start again and again. */
+    @Test void theSecondLineHelpsWhenItIsNeeded() {
+        var y = new Yard(6e6, 8e6); y.tanks.put("fuel", 1e15); var p = new CombinedPlant(2); p.order(true); double[] load = {0.5, 1.7, 2, 0.95, 1.1, 0.3}; int[] on = {1, 2, 2, -1, -1, 1};
+        for (int k = 0; k < load.length; k++) { y.demand = load[k] * CombinedPlant.POWER; int turns = 0, was = p.running(); double sent = 0; for (int t = 0; t < 12_000; t++) { y.outside(); p.step(y); if (t > 2400) { if (p.running() != was) turns++; sent += y.delivered; } was = p.running(); } System.out.printf("two lines at %.2f: %d run, %d changes in 8 minutes, %.0f of %.0f EU/t, account %.0f %%%n", load[k], p.running(), turns, sent / 9600, y.demand, 100 * y.stored / y.capacity); if (on[k] > 0) assertEquals(on[k], p.running(), "at " + load[k]); assertTrue(turns <= 4, turns + " changes at " + load[k]); assertTrue(sent / 9600 > y.demand * 0.97, "at " + load[k]); }
     }
 
     @Test void theGardenWorksThroughTheNight() {

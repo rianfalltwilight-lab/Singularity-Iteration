@@ -200,6 +200,8 @@
   "si_atlas.layout.array.2": "2 wheels",
   "si_atlas.layout.array.4": "4 wheels",
   "si_atlas.layout.array.8": "8 wheels",
+  "si_atlas.layout.combine.1": "One line",
+  "si_atlas.layout.combine.2": "Two lines",
   "si_atlas.layout.garden.120": "120 mirrors",
   "si_atlas.layout.garden.270": "270 mirrors",
   "si_atlas.layout.garden.480": "480 mirrors",
