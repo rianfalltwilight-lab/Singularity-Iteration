@@ -14,13 +14,14 @@ public final class Pen {
     public Pen four(Runnable what) { for (int i = 0; i < 4; i++) turn(i, what); return this; }
     public Pen move(int x, int y, int z, Runnable what) { int a = dx, b = dy, c = dz; dx += x; dy += y; dz += z; what.run(); dx = a; dy = b; dz = c; return this; }
 
-    public Pen set(Kind k, int form, int x, int y, int z) { x += dx; y += dy; z += dz; for (int i = 0; i < quarter; i++) { int t = x; x = -z; z = t; } cells.put(LongMap.key(x, y, z), new Cell(x, y, z, k, k.turnedForm(form, quarter), stage)); return this; }
+    /** {@code form} is a side; only kinds that have one look at it. */
+    public Pen set(Kind k, int form, int x, int y, int z) { if (k.turn != Kind.Turn.SIDE && form > 3) form = 0; x += dx; y += dy; z += dz; for (int i = 0; i < quarter; i++) { int t = x; x = -z; z = t; } cells.put(LongMap.key(x, y, z), new Cell(x, y, z, k, k.turnedForm(form, quarter), stage)); return this; }
     public Pen set(Kind k, int x, int y, int z) { return set(k, k.turn == Kind.Turn.SIDE ? 2 : 0, x, y, z); }
     /** With a side: the front looks north unless said otherwise. */
     public Pen box(Kind k, int x0, int y0, int z0, int x1, int y1, int z1) { return box(k, k.turn == Kind.Turn.SIDE ? 2 : 0, x0, y0, z0, x1, y1, z1); }
     public Pen box(Kind k, int form, int x0, int y0, int z0, int x1, int y1, int z1) { for (int y = Math.min(y0, y1); y <= Math.max(y0, y1); y++) for (int z = Math.min(z0, z1); z <= Math.max(z0, z1); z++) for (int x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) set(k, form, x, y, z); return this; }
     /** The four walls of a box. */
-    public Pen walls(Kind k, int x0, int y0, int z0, int x1, int y1, int z1) { return box(k, 2, x0, y0, z0, x1, y1, z0).box(k, 3, x0, y0, z1, x1, y1, z1).box(k, 4, x0, y0, z0 + 1, x0, y1, z1 - 1).box(k, 5, x1, y0, z0 + 1, x1, y1, z1 - 1); }
+    public Pen walls(Kind k, int x0, int y0, int z0, int x1, int y1, int z1) { boolean w = k.turn == Kind.Turn.SIDE; return box(k, w ? 2 : 0, x0, y0, z0, x1, y1, z0).box(k, w ? 3 : 0, x0, y0, z1, x1, y1, z1).box(k, w ? 4 : 0, x0, y0, z0 + 1, x0, y1, z1 - 1).box(k, w ? 5 : 0, x1, y0, z0 + 1, x1, y1, z1 - 1); }
     /** A square ring around an axis along z: {@code r} blocks from the middle. */
     public Pen walls3(Kind k, int cx, int cy, int r, int z0, int z1) { return box(k, cx - r, cy + r, z0, cx + r, cy + r, z1).box(k, cx - r, cy - r, z0, cx + r, cy - r, z1).box(k, cx - r, cy - r + 1, z0, cx - r, cy + r - 1, z1).box(k, cx + r, cy - r + 1, z0, cx + r, cy + r - 1, z1); }
     /** The twelve edges of a box. */

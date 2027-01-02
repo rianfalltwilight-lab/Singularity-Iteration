@@ -22,7 +22,8 @@ public enum Kind {
     /** Dense tungsten: weight, and nothing else. */ MASS(3, 1, Turn.NONE, Good.CONCRETE, 2),
     /** The control of a building. */ CONTROL(4, 3, Turn.SIDE, Good.WIRE, 2),
     /** Energy in and out. */ POWER(4, 3, Turn.SIDE, Good.WIRE, 2),
-    /** Goods and fluids in and out. */ PORT(4, 3, Turn.SIDE, Good.BEAM, 2);
+    /** Goods and fluids in and out. */ PORT(4, 3, Turn.SIDE, Good.BEAM, 2),
+    /** The free-piston generator: a machine of its own in one block. */ PISTON(3, 12, Turn.SIDE, Good.BEAM, 2);
 
     /** What the form number means: nothing; the way a row runs (0 by itself, 1 x, 2 y, 3 z: set by hand); the side that it looks to. */
     public enum Turn { NONE, RUN, SIDE }
@@ -38,7 +39,7 @@ public enum Kind {
     public boolean clear() { return this == WINDOW; }
     public int light() { return this == LAMP ? 15 : 0; }
     /** Those that close a wall together with the hull: only their front is different. */
-    public boolean hull() { return this == HULL || this == CONTROL || this == POWER || this == PORT; }
+    public boolean hull() { return this == HULL || this == CONTROL || this == POWER || this == PORT || this == PISTON; }
 
     // the faces of the game: down, up, north, south, west, east. As seen from outside: out, to the right, down
     public static final int[][] OUT = {{0, -1, 0}, {0, 1, 0}, {0, 0, -1}, {0, 0, 1}, {-1, 0, 0}, {1, 0, 0}}, RIGHT = {{1, 0, 0}, {1, 0, 0}, {-1, 0, 0}, {1, 0, 0}, {0, 0, 1}, {0, 0, -1}}, DOWN = {{0, 0, -1}, {0, 0, 1}, {0, -1, 0}, {0, -1, 0}, {0, -1, 0}, {0, -1, 0}};

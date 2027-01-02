@@ -5,7 +5,7 @@ import java.util.List;
 
 /** Every building of ATLAS. */
 public final class Works {
-    public static final List<Work> ALL = List.of(new Array());
+    public static final List<Work> ALL = List.of(new Piston(), new Array(), new Combine(), new Helios());
     private Works() { }
     public static Work of(String id) { for (var w : ALL) if (w.id().equals(id)) return w; return null; }
 }

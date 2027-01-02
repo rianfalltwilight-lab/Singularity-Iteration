@@ -22,7 +22,7 @@ public final class Skin {
     private static int pair(String n) { int a = s(n); s(n + "_lo"); return a; }
     private static int[] set(String n, int c) { int[] o = new int[c]; for (int i = 0; i < c; i++) o[i] = s(n + "_" + i); return o; }
     private static final int[] HULL = set("hull", 4), BASE = set("base", 4), CAPTURE = set("capture", 4), MASS = set("mass", 4), DRIVE2 = set("drive2", 4), DRIVE3 = set("drive3", 9), EMITTER3 = set("emitter3", 9);
-    private static final int HATCH = s("hull_hatch"), GRILLE = s("hull_grille"), WEB = s("frame_web"), NODE = s("frame_node"), PLATE = s("frame_plate"), SIDE = s("base_side"), WINDOW = s("window"), LAMP = s("lamp"), DRIVE = s("drive"), DRIVE_SIDE = s("drive_side"), COIL = s("coil"), COIL_TURN = s("coil_turn"), COIL_NODE = s("coil_node"), COIL_CLAMP = s("coil_clamp"), FIN = s("radiator"), EMITTER = s("emitter"), EMITTER_SIDE = s("emitter_side"), MIRROR = s("mirror"), MIRROR_SIDE = s("mirror_side"), CONTROL = s("control"), POWER = s("power"), PORT = s("port");
+    private static final int HATCH = s("hull_hatch"), GRILLE = s("hull_grille"), WEB = s("frame_web"), NODE = s("frame_node"), PLATE = s("frame_plate"), SIDE = s("base_side"), WINDOW = s("window"), LAMP = s("lamp"), DRIVE = s("drive"), DRIVE_SIDE = s("drive_side"), COIL = s("coil"), COIL_TURN = s("coil_turn"), COIL_NODE = s("coil_node"), COIL_CLAMP = s("coil_clamp"), FIN = s("radiator"), EMITTER = s("emitter"), EMITTER_SIDE = s("emitter_side"), MIRROR = s("mirror"), MIRROR_SIDE = s("mirror_side"), CONTROL = s("control"), POWER = s("power"), PORT = s("port"), PISTON = s("piston"), GRILL = s("piston_side");
 
     /** All faces of the block at a place that can be seen. */
     public void cell(int x, int y, int z, Quads out) { int v = grid.at(x, y, z); if (v >= 0) for (int f = 0; f < 6; f++) face(x, y, z, f, v, out, null); }
@@ -39,7 +39,7 @@ public final class Skin {
         if (Grid.hides(grid.at(x + dx + o[0], y + dy + o[1], z + dz + o[2]))) return JOIN; int v = grid.at(x + dx, y + dy, z + dz); return Grid.hides(v) ? JOIN : OPEN;
     }
     /** Fronts that stay by themselves however many there are. */
-    private static boolean lonely(int me) { int k = me - 32; return k == Kind.CONTROL.ordinal() || k == Kind.POWER.ordinal() || k == Kind.PORT.ordinal() || k == Kind.MIRROR.ordinal(); }
+    private static boolean lonely(int me) { int k = me - 32; return k == Kind.CONTROL.ordinal() || k == Kind.POWER.ordinal() || k == Kind.PORT.ordinal() || k == Kind.PISTON.ordinal() || k == Kind.MIRROR.ordinal(); }
 
     /** How far the same surface goes to the left and to the right: {@code left | right << 8}. */
     private int row(int x, int y, int z, int f, int me) {
@@ -80,8 +80,9 @@ public final class Skin {
             pic = front ? k == Kind.DRIVE ? DRIVE : EMITTER : k == Kind.DRIVE ? DRIVE_SIDE : EMITTER_SIDE;
             if (front) { int row = row(x, y, z, f, me), l = row & 255, rr = row >> 8, u = same(x, y, z, f, me, row, -1), dn = same(x, y, z, f, me, row, 1), n = l + rr + 1; boolean square = n == u + dn + 1; if (square && n == 3) pic = (k == Kind.DRIVE ? DRIVE3 : EMITTER3)[l + 3 * u]; else if (square && n == 2 && k == Kind.DRIVE) pic = DRIVE2[l + 2 * u]; else if (n + u + dn > 1) for (int i = 0; i < 4; i++) if (edge[i] == SAME) edge[i] = JOIN; }
             else deep = 2;
-        } else pic = switch (k) { case LAMP -> LAMP; case MIRROR -> front ? MIRROR : MIRROR_SIDE; case CONTROL -> CONTROL; case POWER -> POWER; default -> PORT; };
+        } else pic = switch (k) { case LAMP -> LAMP; case MIRROR -> front ? MIRROR : MIRROR_SIDE; case CONTROL -> CONTROL; case POWER -> POWER; case PISTON -> PISTON; default -> PORT; };
         if (k == Kind.LAMP) glow = 1; if (k == Kind.MIRROR && !front) deep = 0;
+        if (k == Kind.PISTON && front) out.face(x, y, z, f, rim, rim, 32 - rim, 32 - rim, 1, WINDOW, 0, 1, 0, turn); if (k == Kind.PISTON && !front && f > 1 && f != (form ^ 1)) pic = GRILL;
         draw(x, y, z, f, me, pic, quarter, tone, glow, rim, deep, rimSkin, rivets, k == Kind.WINDOW, out, turn);
     }
     /** The way of the longest row through a block: 0 x, 1 y, 2 z. Upright when it stands alone. */

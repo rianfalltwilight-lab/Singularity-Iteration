@@ -12,7 +12,7 @@ public final class Array extends Base {
     private static final int[] DEEP = {2, 4, 8};
     @Override public String id() { return "array"; }
     @Override public List<String> layouts() { return List.of("2", "4", "8"); }
-    private static Rotor rotor(int l) { return new Rotor("rotor", 0, 4, 0, DEEP[l], true); }
+    private static Rotor rotor(int l) { return new Rotor("rotor", 0, 4, 0, 2, DEEP[l], true); }
     @Override protected void unfold(int l, Rig r) { rotor(l).rig(r, 0.2); }
     @Override public Plant plant(int l) { return new SpinPlant(DEEP[l]); }
     @Override protected Drawing make(int l) {

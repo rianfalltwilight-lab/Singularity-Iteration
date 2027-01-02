@@ -53,6 +53,8 @@ public final class StarPlant implements Plant {
     @Override public void order(boolean run) { if (run != this.run) { this.run = run; if (run && phase == Phase.COOL && gas > 0.2) go(Phase.RUN); } }
     @Override public boolean ordered() { return run; }
     @Override public void trip() { run = false; if (phase.ordinal() >= Phase.SEED.ordinal() && phase.ordinal() <= Phase.COOL.ordinal()) go(Phase.DUMP); }
+    /** It stays unfolded until the last wheel stands still. */
+    @Override public boolean opens() { if (run || phase != Phase.REST || wheels.speed() > 0.001) return true; for (var h : halls) if (h.speed() > 0.02) return true; return false; }
     public Phase state() { return phase; }
     private void go(Phase next) { phase = next; time = 0; }
 
@@ -72,7 +74,7 @@ public final class StarPlant implements Plant {
     static double burn(double x) { return x < 0.05 ? 0 : Math.pow(x, -2 / 3.0) * Math.exp(-6 * (Math.pow(x, -1 / 3.0) - 1)); }
 
     @Override public void step(Site site) {
-        time += DT; flash += DT; made = electric = cells = turbines = spilled = lost = paid = 0;
+        time += DT; flash += DT; made = electric = cells = turbines = spilled = lost = paid = 0; double back = 0;
         boolean whole = site.zone("core") && site.zone("arms");
         if (!whole && phase.ordinal() > Phase.REST.ordinal()) { if (phase.ordinal() >= Phase.SEED.ordinal() && phase.ordinal() <= Phase.COOL.ordinal()) go(Phase.DUMP); else if (phase != Phase.OPEN && phase != Phase.DUMP) go(Phase.OPEN); }
         pace = lit ? 1.8 : 1;
@@ -81,7 +83,7 @@ public final class StarPlant implements Plant {
         int lock = 0;
         switch (phase) {
             case REST -> { if (run && whole) go(Phase.CHECK); }
-            case CHECK -> { if (!run) go(Phase.OPEN); else if (time * pace > 6) go(Phase.CHARGE); }
+            case CHECK -> { if (!run) go(Phase.OPEN); else if (time * pace > 6 && site.ready()) go(Phase.CHARGE); }
             case CHARGE -> { if (!run) go(Phase.OPEN); else if (charge() > 0.985) go(Phase.CLOSE); }
             case CLOSE -> { if (!run) go(Phase.OPEN); else if (closed) go(Phase.LOCK); }
             case LOCK -> { if (!run) go(Phase.OPEN); lock = (int) (time * pace / 1.1) + 1; if (coherence() > 0.985) go(Phase.SEED); }
@@ -119,6 +121,8 @@ public final class StarPlant implements Plant {
         // ---- flywheels: filled before the start, and again as soon as the star can spare it
         boolean fill = phase == Phase.CHECK || phase == Phase.CHARGE || phase == Phase.RUN && gas > 0.3 && site.stored() > site.capacity() * 0.45;
         if (fill && charge() < 1) { double eu = Math.min(CHARGE_RATE, FLYWHEELS * 1.0001 - wheels.stored()), in = site.consume((long) eu); wheels.add(in); paid += in; }
+        // asked to stand still: what is left in the wheels goes back to its owner, and only then can they be folded
+        if (phase == Phase.REST && !run && wheels.stored() > 0) { if (wheels.speed() < 0.02) { lost += wheels.stored(); wheels.set(0); } else back = -wheels.add(-CHARGE_RATE * 2); }
         lost += wheels.coast();
         // ---- hydrogen
         double target = switch (phase) { case SEED, SQUEEZE, IGNITE -> SEED; case RISE, RUN -> want; default -> 0; };
@@ -152,7 +156,7 @@ public final class StarPlant implements Plant {
         // a sudden load: the star needs some seconds to grow, the flywheels give them, but never what the next ignition needs most
         double low = site.capacity() > 0 ? (double) site.stored() / site.capacity() : 1;
         bridge = phase == Phase.RUN && low < 0.25 && charge() > 0.3 ? -wheels.add(-FUSION * 0.5 * Math.min(1, (0.25 - low) * 8)) : 0;
-        double offer = cells + turbines + bridge, keep = Math.clamp(FIELD_COST * 1.2 - hold, 0, offer); hold += keep; offer -= keep; double sold = offer > 0 ? site.generate((long) offer) : 0; electric = sold; spilled += offer - sold;
+        double offer = cells + turbines + bridge + back, keep = Math.clamp(FIELD_COST * 1.2 - hold, 0, offer); hold += keep; offer -= keep; double sold = offer > 0 ? site.generate((long) offer) : 0; electric = sold; spilled += offer - sold;
         // ---- the governor: what was used, and the account brought to one half
         double use = site.delivered() + paid, level = site.capacity() > 0 ? (double) site.stored() / site.capacity() : 1;
         double ask = site.wantsMore() || level < 0.2 ? 1 : Math.clamp((use + (0.6 - level) * site.capacity() / 400) / (FUSION * 0.7), 0, 1);

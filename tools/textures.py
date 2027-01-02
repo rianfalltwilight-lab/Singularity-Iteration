@@ -38,7 +38,7 @@ class Pic:
     def save(s, name): s.im.save(os.path.join(OUT, name + '.png')); return s
     def split(s, name, n):
         for i in range(n * n): s.im.crop((S * (i % n), S * (i // n), S * (i % n) + S, S * (i // n) + S)).save(os.path.join(OUT, f'{name}_{i}.png'))
-SILVER, GRAPH, DEEP, STEEL, COPPER, GOLD, AMBER, CYAN = 'e4e8eb', '3a4149', '171a1e', 'a7b0b8', 'c9733f', 'd8a63f', 'f0b030', '5fd0ee'
+SILVER, GRAPH, DEEP, STEEL, COPPER, GOLD, AMBER, CYAN = 'e4e8eb', '3a4149', '171a1e', 'a7b0b8', 'c9733f', 'bd9449', 'f0b030', '5fd0ee'
 def rims():
     for name, tones in (('rim_hull', ('fafbfc', 'dde2e6', 'b3bbc3')), ('rim_hull_lo', ('8b949d', 'c8ced4', 'eef1f3')), ('rim_dark', ('77818b', '59626c', '4b535c', '454d56', '3a4149', '23272c')), ('rim_dark_lo', ('1b1f23', '2e343a', '3a4149', '434b54', '4b535c', '5c656f'))):
         p = Pic(c=tones[-1], seed=2)
@@ -122,11 +122,11 @@ def coil():
     p.box(15, 15, 16, 16, DEEP).save('coil_node')
 def others():
     p = Pic(c=DEEP, seed=40)
-    for x in range(0, 32, 4): p.box(x, 0, x, 31, 'c4ccd3').box(x + 1, 0, x + 1, 31, '8b959e').box(x + 2, 0, x + 3, 31, '14171b')
+    for x in range(0, 32, 8): p.box(x + 1, 0, x + 1, 31, 'c4ccd3').box(x + 2, 0, x + 4, 31, '98a2ab').box(x + 5, 0, x + 5, 31, '59636e')
     p.box(0, 15, 31, 16, '59636e').box(0, 14, 31, 14, '77818b').noise(2).save('radiator')
-    p = Pic(64, 64, '5b4012', 41)
+    p = Pic(64, 64, '4a3918', 41)
     for j in range(4):
-        for i in range(4): x, y = i * 16, j * 16; p.metal(x, y, x + 15, y + 15, GOLD if (i + j) % 2 else 'cf9c38', 4, True, 32, -62).edge(x + 4, y + 4, x + 11, y + 11, 'a97c24', 'f0c662')
+        for i in range(4): x, y = i * 16, j * 16; p.metal(x, y, x + 15, y + 15, GOLD if (i + j) % 2 else 'b0883f', 4, True, 26, -48).edge(x + 4, y + 4, x + 11, y + 11, '94702f', 'd9b468')
     p.split('capture', 2)
     for n, name in ((1, 'emitter'), (3, 'emitter3')):
         w = 32 * n; p = Pic(w, w, '30363d', 42 + n).metal(0, 0, w - 1, w - 1, '343b42', 2, False); k = 3 * n
@@ -149,6 +149,13 @@ def others():
     for j in range(4):
         for i in range(2): x = i * 32 + (16 if j % 2 else 0); [p.metal(a, j * 16, a + 31, j * 16 + 15, '5d626d', 3, True, 20, -28) for a in (x, x - 64)]
     p.split('mass', 2)
+    p = Pic(c='1f2429', seed=53).metal(0, 0, 31, 31, '2a2f35', 2, False)
+    for y in (8, 22): p.box(0, y, 31, y + 1, '3d454d').box(0, y + 2, 31, y + 2, DEEP)
+    for x in range(4, 30, 6): p.box(x, 11, x + 2, 21, '22272c')
+    p.save('piston')
+    p = Pic(c=SILVER, seed=54).metal(0, 0, 31, 31, SILVER, 2, False)
+    for y in range(9, 22, 4): p.box(8, y, 23, y + 1, '30363d').box(8, y + 2, 23, y + 2, 'f8fafb')
+    p.save('piston_side')
     def front(name, seed, f): p = Pic(c='1b1f24', seed=seed).metal(0, 0, 31, 31, '23282d', 1, False); f(p); p.save(name)
     def control(p):
         for y, w, c in ((7, 13, '8fe0b0'), (9, 9, '4aa9c6'), (11, 16, '4aa9c6'), (13, 7, '8fe0b0')): p.box(7, y, 6 + w, y, c)

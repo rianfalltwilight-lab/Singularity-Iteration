@@ -5,10 +5,12 @@ import org.joml.Matrix4f;
 
 /** Draws what moves: cuboids and nothing else, in 1/16 of a block. Round things are made of several. A face longer than a block is cut at every block, so its picture is as large as on the blocks around it. */
 public final class Cubes {
-    public final Quads quads = new Quads(); private Matrix4f turn; private int side = Skins.of("steel"), end = side; private int glow; private float tone = 1; private boolean sleeve;
-    /** A cuboid that is really there, for the tests: where parts meet. {@code sleeve}: a rod or a pin that runs inside other parts. */
-    public record Solid(Matrix4f turn, float x0, float y0, float z0, float x1, float y1, float z1, boolean sleeve) { public float volume() { return (x1 - x0) * (y1 - y0) * (z1 - z0); } }
+    public final Quads quads = new Quads(); private Matrix4f turn; private int side = Skins.of("steel"), end = side; private int glow; private float tone = 1; private boolean sleeve, light;
+    /** A cuboid that is really there, for the tests: where parts meet. {@code sleeve}: a rod or a pin that runs inside other parts. {@code rough}: whole blocks, whose faces may lie a little deeper. */
+    public record Solid(Matrix4f turn, float x0, float y0, float z0, float x1, float y1, float z1, boolean sleeve, boolean rough) { public float volume() { return (x1 - x0) * (y1 - y0) * (z1 - z0); } }
     public final java.util.List<Solid> solids = new java.util.ArrayList<>();
+    /** What follows is light and no matter: it may be anywhere. */
+    public Cubes light(int group) { light = group > 0; if (light) skin("light"); glow = group; return this; }
     /** What follows runs inside other parts. */
     public Cubes sleeve(boolean on) { sleeve = on; return this; }
     public Cubes skin(String name) { side = end = Skins.of(name); glow = 0; return this; }
@@ -25,7 +27,7 @@ public final class Cubes {
     public Cubes px(double x0, double y0, double z0, double x1, double y1, double z1) { return box(x0 / 16, y0 / 16, z0 / 16, x1 / 16, y1 / 16, z1 / 16); }
     public Cubes mid(double x, double y, double z, double wx, double wy, double wz) { return box(x - wx / 2, y - wy / 2, z - wz / 2, x + wx / 2, y + wy / 2, z + wz / 2); }
     public Cubes box(double x0, double y0, double z0, double x1, double y1, double z1) {
-        solids.add(new Solid(turn, (float) x0, (float) y0, (float) z0, (float) x1, (float) y1, (float) z1, sleeve)); double[] lo = {x0, y0, z0}, hi = {x1, y1, z1}; int ax = hi[1] - lo[1] >= hi[0] - lo[0] && hi[1] - lo[1] >= hi[2] - lo[2] ? 1 : hi[0] - lo[0] >= hi[2] - lo[2] ? 0 : 2;
+        if (!light) solids.add(new Solid(turn, (float) x0, (float) y0, (float) z0, (float) x1, (float) y1, (float) z1, sleeve, false)); double[] lo = {x0, y0, z0}, hi = {x1, y1, z1}; int ax = hi[1] - lo[1] >= hi[0] - lo[0] && hi[1] - lo[1] >= hi[2] - lo[2] ? 1 : hi[0] - lo[0] >= hi[2] - lo[2] ? 0 : 2;
         for (int f = 0; f < 6; f++) { int[] o = Kind.OUT[f], r = Kind.RIGHT[f], d = Kind.DOWN[f]; int n = f < 2 ? 1 : f < 4 ? 2 : 0, a = r[0] != 0 ? 0 : 2, b = d[1] != 0 ? 1 : 2; double w = (f & 1) == 0 ? lo[n] : hi[n]; int cell = (int) Math.floor((f & 1) == 0 ? w + 1e-6 : w - 1e-6); boolean plus = o[n] > 0; float deep = (float) ((plus ? cell + 1 - w : w - cell) * 32); int skin = n == ax ? end : side, q = n != ax && end != side && r[ax] != 0 ? 1 : 0;
             for (int i = (int) Math.floor(lo[a] + 1e-6); i < hi[a] - 1e-6; i++) for (int j = (int) Math.floor(lo[b] + 1e-6); j < hi[b] - 1e-6; j++) {
                 float a0 = (float) Math.max(0, lo[a] - i) * 32, a1 = (float) Math.min(1, hi[a] - i) * 32, b0 = (float) Math.max(0, lo[b] - j) * 32, b1 = (float) Math.min(1, hi[b] - j) * 32; int[] c = new int[3]; c[n] = cell; c[a] = i; c[b] = j;
@@ -44,5 +46,14 @@ public final class Cubes {
     }
     /** The whole block. */
     public Cubes carve(Skin skin, Grid grid, int x, int y, int z, double ox, double oy, double oz) { return carve(skin, grid, x, y, z, 0, 0, 0, 16, 16, 16, ox, oy, oz); }
+    /**
+     * Blocks that move as one. What was to be seen of them in the building looks just the same; the sides that come to light look as
+     * if nothing had ever stood beside them.
+     */
+    public Cubes blocks(Skin skin, Grid grid, int x0, int y0, int z0, int x1, int y1, int z1, double ox, double oy, double oz) {
+        Grid alone = (x, y, z) -> x < x0 || y < y0 || z < z0 || x > x1 || y > y1 || z > z1 ? Grid.AIR : grid.at(x, y, z); var own = new Skin(alone); var q = new Quads();
+        for (int y = y0; y <= y1; y++) for (int z = z0; z <= z1; z++) for (int x = x0; x <= x1; x++) { int v = grid.at(x, y, z); if (v < 0) continue; for (int f = 0; f < 6; f++) { int[] o = Kind.OUT[f]; int w = grid.at(x + o[0], y + o[1], z + o[2]); boolean hid = Grid.hides(w) || w >= 0 && (w & 255) == (v & 255); (hid ? own : skin).face(x, y, z, f, v, q, null); } }
+        var m = new Matrix4f().translation((float) -ox, (float) -oy, (float) -oz); if (turn != null) m = new Matrix4f(turn).mul(m); q.move(m); quads.add(q); solids.add(new Solid(turn, (float) (x0 - ox), (float) (y0 - oy), (float) (z0 - oz), (float) (x1 + 1 - ox), (float) (y1 + 1 - oy), (float) (z1 + 1 - oz), sleeve, true)); return this;
+    }
     public Cubes put(Quads q) { quads.add(q); return this; }
 }
