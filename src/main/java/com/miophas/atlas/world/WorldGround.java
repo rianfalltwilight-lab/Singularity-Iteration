@@ -47,7 +47,7 @@ final class WorldGround implements Ground {
         var s = level.getBlockState(p); boolean ours = s.getBlock() instanceof ModuleBlock; if (p.equals(core.getBlockPos()) || !ours && !natural(p, s)) return false; var who = FakePlayerFactory.get(level, owner());
         if (!level.mayInteract(who, p) || NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, p, s, who)).isCanceled()) return false;
         if (!ours) for (var d : Block.getDrops(s, level, p, null)) if (d.isComponentsPatchEmpty()) core.store.add(Store.key(d.getItem()), d.getCount());
-        if (!level.setBlock(p, s.getFluidState().createLegacyBlock(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE)) return false; told(p, s.getBlock() instanceof ModuleBlock m ? m.kind : Kind.HULL); return true;
+        var left = s.getFluidState().createLegacyBlock(); if (left.isAir() && core.wet(p)) left = net.minecraft.world.level.block.Blocks.WATER.defaultBlockState(); if (!level.setBlock(p, left, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE)) return false; told(p, s.getBlock() instanceof ModuleBlock m ? m.kind : Kind.HULL); return true;
     }
     @Override public boolean salvage(int x, int y, int z) { if (!(level.getBlockState(at(x, y, z)).getBlock() instanceof ModuleBlock m)) return false; var i = Store.key(Atlas.module(m.kind).asItem()); if (core.store.total() >= core.store.limit()) return false; if (!clear(x, y, z)) return false; core.store.add(i, 1); return true; }
     private GameProfile owner() { return core.owner(); }

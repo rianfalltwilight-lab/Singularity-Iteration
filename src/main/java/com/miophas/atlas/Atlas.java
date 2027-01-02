@@ -57,7 +57,7 @@ public final class Atlas {
     private static final Map<Kind, DeferredBlock<? extends ModuleBlock>> MODULES = new EnumMap<>(Kind.class); private static final List<DeferredItem<?>> SHOWN = new ArrayList<>(); private static final List<DeferredBlock<CoreBlock>> CORES = new ArrayList<>(); private static final Map<Good, DeferredItem<Item>> GOODS = new EnumMap<>(Good.class);
     public static final DeferredBlock<PowerBlock> BATTERY;
     static {
-        for (var w : Works.ALL) if (!w.id().equals("piston")) { var b = BLOCKS.register(w.id() + "_core", () -> new CoreBlock(w)); CORES.add(b); SHOWN.add(ITEMS.register(w.id() + "_core", () -> new BlockItem(b.get(), new Item.Properties().stacksTo(1)))); }
+        for (var w : Works.ALL) if (!w.id().equals("piston")) { var b = BLOCKS.register(w.id() + "_core", () -> new CoreBlock(w)); CORES.add(b); SHOWN.add(ITEMS.register(w.id() + "_core", () -> w.id().equals("nereus") ? new com.miophas.atlas.world.Afloat(b.get(), new Item.Properties().stacksTo(1)) : new BlockItem(b.get(), new Item.Properties().stacksTo(1)))); }
         for (var k : Kind.ALL) { DeferredBlock<? extends ModuleBlock> b = BLOCKS.register(k.id(), () -> switch (k) { case POWER -> new PowerBlock(false); case PORT -> new PortBlock(); case PISTON -> new PistonBlock(); default -> ModuleBlock.of(k); }); MODULES.put(k, b); SHOWN.add(ITEMS.registerSimpleBlockItem(k.id(), b)); }
         BATTERY = BLOCKS.register("power_battery", () -> new PowerBlock(true));
         for (var g : Good.values()) { var i = ITEMS.registerSimpleItem(g.id()); GOODS.put(g, i); SHOWN.add(i); }

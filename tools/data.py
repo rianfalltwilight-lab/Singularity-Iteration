@@ -10,7 +10,7 @@ OUT = {}
 def put(path, what): OUT[path] = json.dumps(what, ensure_ascii=False, indent=2) + '\n'
 WORTH = {k: int(w) for k, w in re.findall(r'\b([A-Z]+)\([^;]*?Good\.[A-Z]+, (\d)\)', open(os.path.join(ROOT, 'src/engine/java/com/miophas/atlas/engine/geom/Kind.java'), encoding='utf-8').read())}
 GOOD = {k.lower(): g.lower() for k, g in re.findall(r'\b([A-Z]+)\([^;]*?Good\.([A-Z]+), \d\)', open(os.path.join(ROOT, 'src/engine/java/com/miophas/atlas/engine/geom/Kind.java'), encoding='utf-8').read())}
-MODULES = list(GOOD); WORKS = ['array', 'combine', 'garden', 'pillar', 'prometheus', 'daedalus', 'hyperion', 'helios', 'vulcan', 'hermes', 'tethys', 'argus', 'volta']; CORES = [w + '_core' for w in WORKS]; GOODS = ['panel', 'beam', 'concrete', 'wire', 'pane']
+MODULES = list(GOOD); WORKS = ['array', 'combine', 'garden', 'pillar', 'prometheus', 'daedalus', 'hyperion', 'helios', 'vulcan', 'hermes', 'tethys', 'argus', 'volta', 'achelous', 'alpheus', 'nereus']; CORES = [w + '_core' for w in WORKS]; GOODS = ['panel', 'beam', 'concrete', 'wire', 'pane']
 assert len(MODULES) == 16, MODULES
 
 # what the game needs to see; the real look is worked out in the client (ModuleModel)
@@ -52,6 +52,9 @@ CORE = {
     'vulcan': (['CAC', 'GHM', 'DAD'], {'A': ADV, 'M': MOTOR, 'H': HULL, 'C': CARBON, 'G': item('minecraft:magma_block'), 'D': item('mio_icif:resource/item_drill_bit')}),
     'hermes': (['CAC', 'RHR', 'CMC'], {'A': ADV, 'M': MOTOR, 'H': HULL, 'C': CARBON, 'R': item('minecraft:powered_rail')}),
     'tethys': (['SAS', 'MHM', 'SWS'], {'A': ADV, 'M': MOTOR, 'H': HULL, 'S': STEEL, 'W': item('minecraft:cauldron')}),
+    'achelous': (['SWS', 'MHM', 'SAS'], {'A': ADV, 'M': MOTOR, 'H': HULL, 'S': STEEL, 'W': item('minecraft:water_bucket')}),
+    'alpheus': (['CAC', 'MHM', 'CWC'], {'A': ADV, 'M': MOTOR, 'H': HULL, 'C': CARBON, 'W': item('minecraft:cauldron')}),
+    'nereus': (['CEC', 'MHM', 'CKC'], {'E': ELITE, 'M': MOTOR, 'H': HULL, 'C': CARBON, 'K': item('minecraft:dried_kelp_block')}),
     'argus': (['CSC', 'EHE', 'CSC'], {'E': ELITE, 'S': item('mio_icif:wiring/block_substation'), 'H': HULL, 'C': CARBON}),
     'volta': (['CLC', 'EHE', 'CLC'], {'E': ELITE, 'L': item('mio_icif:resource/item_lithium_dust'), 'H': HULL, 'C': CARBON}),
     'helios': (['IUI', 'TST', 'IUI'], {'U': ULT, 'T': item('mio_icif:fusion/block_fusion_toroidal_coil'), 'S': item('mio_icif:wiring/block_smes'), 'I': IRIDIUM})}
@@ -72,7 +75,7 @@ ORES = [('minecraft:deepslate_iron_ore', 30), ('minecraft:deepslate_copper_ore',
 TAGS = [('tin', 20), ('lead', 12), ('silver', 6), ('uranium', 6), ('titanium', 5), ('niobium', 3), ('iridium', 1)]
 put(D + 'loot_table/deep_ore.json', {'type': 'minecraft:empty', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': i, 'weight': w * 2} for i, w in ORES] + [{'type': 'minecraft:tag', 'name': 'c:ores/' + t, 'expand': True, 'weight': w if t != 'iridium' else 2} for t, w in TAGS]}]})
 put('data/minecraft/tags/block/mineable/pickaxe.json', {'values': ['si_atlas:' + b for b in MODULES + CORES + ['power_battery']]})
-put(D + 'tags/block/natural.json', {'values': ['#minecraft:dirt', '#minecraft:sand', '#minecraft:base_stone_overworld', '#minecraft:base_stone_nether', '#minecraft:terracotta', '#minecraft:leaves', '#minecraft:snow', '#minecraft:ice', 'minecraft:gravel', 'minecraft:clay', 'minecraft:sandstone', 'minecraft:red_sandstone', 'minecraft:calcite', 'minecraft:dripstone_block', 'minecraft:end_stone', 'minecraft:soul_sand', 'minecraft:soul_soil', 'minecraft:magma_block', '#c:ores', '#minecraft:flowers', '#minecraft:saplings', 'minecraft:brown_mushroom', 'minecraft:red_mushroom', 'minecraft:sugar_cane', 'minecraft:bamboo', 'minecraft:cactus', 'minecraft:pumpkin', 'minecraft:melon', 'minecraft:moss_block', 'minecraft:amethyst_block']})
+put(D + 'tags/block/natural.json', {'values': ['#minecraft:dirt', '#minecraft:sand', '#minecraft:base_stone_overworld', '#minecraft:base_stone_nether', '#minecraft:terracotta', '#minecraft:leaves', '#minecraft:snow', '#minecraft:ice', 'minecraft:gravel', 'minecraft:clay', 'minecraft:sandstone', 'minecraft:red_sandstone', 'minecraft:calcite', 'minecraft:dripstone_block', 'minecraft:end_stone', 'minecraft:soul_sand', 'minecraft:soul_soil', 'minecraft:magma_block', '#c:ores', '#minecraft:flowers', '#minecraft:saplings', 'minecraft:brown_mushroom', 'minecraft:red_mushroom', 'minecraft:sugar_cane', 'minecraft:bamboo', 'minecraft:cactus', 'minecraft:pumpkin', 'minecraft:melon', 'minecraft:moss_block', 'minecraft:amethyst_block', 'minecraft:kelp', 'minecraft:kelp_plant', 'minecraft:sea_pickle', '#minecraft:corals', '#minecraft:wall_corals', '#minecraft:coral_blocks']})
 
 # ---- small pictures of the goods, 16 x 16 as the game's own
 def pictures():

@@ -35,6 +35,9 @@ final class Voices {
         ALL.put("hermes", List.of(new Voice("machine.fusion.magnet", "field", 1.3f, 0.7f, 1.35f), new Voice("machine.workshop.belt", "move", 0.9f, 0.7f, 0.9f), new Voice("machine.steam.rotor", "wheel", 0.5f, 0.5f, 0.9f)));
         ALL.put("argus", List.of(new Voice("machine.power.induction", "load", 1, 0.7f, 1), new Voice("machine.power.transfer", "load", 0.5f, 0.6f, 0.9f)));
         ALL.put("volta", List.of(new Voice("machine.power.winding", "lift", 0.8f, 0.7f, 1), new Voice("machine.power.induction", "fall", 0.8f, 0.7f, 1), new Voice("machine.reactor.pump", "heat", 0.5f, 0.6f, 0.8f)));
+        ALL.put("achelous", List.of(new Voice("machine.power.water", "gate", 1.6f, 0.5f, 0.8f), new Voice("machine.power.water", "drain", 1, 0.6f, 0.9f)));
+        ALL.put("alpheus", List.of(new Voice("machine.steam.rotor", "spin0", 1.1f, 0.4f, 0.8f), new Voice("machine.power.water", "jet0", 1.3f, 0.7f, 1.1f), new Voice("machine.steam.rotor", "spin2", 0.8f, 0.4f, 0.78f), new Voice("machine.power.alternator", "spin0", 0.5f, 0.7f, 0.9f)));
+        ALL.put("nereus", List.of(new Voice("machine.steam.rotor", "turn", 1, 0.35f, 0.6f), new Voice("machine.power.water", "waves", 0.8f, 0.6f, 0.9f), new Voice("machine.pump.motor", "tower", 0.5f, 0.7f, 0.9f), new Voice("machine.boiler.water", "wash0", 0.6f, 0.9f, 1.1f)));
         ALL.put("tethys", List.of(new Voice("machine.pump.motor", "lift", 1, 0.6f, 0.9f), new Voice("machine.steam.rotor", "fall", 1, 0.5f, 0.8f), new Voice("machine.power.water", "low", 0.5f, 0.8f, 0.8f)));
     }
 

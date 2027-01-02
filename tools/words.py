@@ -30,6 +30,9 @@ combine_core|联合循环电站核心|Combined cycle core|複合発電所の中�
 garden_core|葵园核心|Sunflower field core|ひまわり園の中枢|Ядро солнечного поля
 vulcan_core|伏尔甘地热电站核心|VULCAN geothermal core|ウルカヌス地熱発電所の中枢|Ядро геотермальной станции «Вулкан»
 tethys_core|忒堤斯抽水蓄能核心|TETHYS pumped storage core|テテュス揚水発電所の中枢|Ядро ГАЭС «Тефида»
+achelous_core|阿刻罗俄斯水坝核心|ACHELOUS dam core|アケロオスダムの中枢|Ядро плотины «Ахелой»
+alpheus_core|阿尔甫斯水电站核心|ALPHEUS power house core|アルペイオス水力発電所の中枢|Ядро ГЭС «Алфей»
+nereus_core|涅柔斯海上平台核心|NEREUS sea platform core|ネレウス海上基地の中枢|Ядро морской платформы «Нерей»
 hermes_core|赫尔墨斯货运站核心|HERMES freight core|ヘルメス貨物駅の中枢|Ядро грузовой станции «Гермес»
 pillar_core|擎天柱核心|Gravity tower core|重力塔の中枢|Ядро гравитационной башни
 argus_core|阿耳戈斯变电站核心|ARGUS switchyard core|アルゴス変電所の中枢|Ядро подстанции «Аргус»
@@ -46,6 +49,9 @@ name.combine|联合循环电站|Combined cycle plant|複合発電所|Парог�
 name.garden|葵园|Sunflower field|ひまわり園|Солнечное поле
 name.vulcan|伏尔甘地热电站|VULCAN geothermal plant|ウルカヌス地熱発電所|Геотермальная станция «Вулкан»
 name.tethys|忒堤斯抽水蓄能电站|TETHYS pumped storage|テテュス揚水発電所|ГАЭС «Тефида»
+name.achelous|阿刻罗俄斯水坝|ACHELOUS dam|アケロオスダム|Плотина «Ахелой»
+name.alpheus|阿尔甫斯水电站|ALPHEUS power house|アルペイオス水力発電所|ГЭС «Алфей»
+name.nereus|涅柔斯海上平台|NEREUS sea platform|ネレウス海上基地|Морская платформа «Нерей»
 name.hermes|赫尔墨斯货运站|HERMES freight station|ヘルメス貨物駅|Грузовая станция «Гермес»
 name.pillar|擎天柱|Gravity tower|重力塔|Гравитационная башня
 name.argus|阿耳戈斯区域变电站|ARGUS switchyard|アルゴス変電所|Подстанция «Аргус»
@@ -59,6 +65,9 @@ work.combine|燃气轮机在前，余热再推动汽轮机。同样的燃料能�
 work.garden|镜子跟着太阳转，把光送到塔顶。白天存下的热，夜里继续发电。|Mirrors follow the sun and send its light to the tower. Heat from the day makes energy at night.|鏡が太陽を追い、光を塔の頂へ送る。昼の熱で夜も発電する。|Зеркала следят за солнцем и шлют свет на башню. Дневное тепло даёт энергию ночью.
 work.vulcan|从很深的热岩里取热发电，不烧燃料，日夜不停。抽得太快岩石会变凉，要等它慢慢热回来。底下岩浆越多越好。|It takes heat from deep rock and burns no fuel. Rock that gives too much cools and needs time. Lava below makes it better.|深い熱い岩から熱を取って発電する。燃料は不要。取りすぎると岩が冷え、回復に時間がかかる。下に溶岩が多いほど良い。|Берёт тепло глубоких пород и не жжёт топлива. Если брать слишком быстро, порода остывает и греется медленно. Чем больше лавы внизу, тем лучше.
 work.tethys|把水抽到高处存电，放下来发电。水面多高就存了多少。雨水和山上的溪流会白白送电。|It pumps water up to store energy and lets it down to give energy back. The level shows the charge. Rain and brooks add energy for nothing.|水を汲み上げて蓄電し、落として発電する。水位が蓄電量を示す。雨と沢の水は無料の電力になる。|Качает воду наверх, запасая энергию, и спускает, отдавая её. Уровень воды показывает запас. Дождь и ручьи дают энергию даром.
+work.achelous|在高处拦住溪流和雨水，供给低处的水电站。建得越高，同样的水发电越多。周围有更高的山、湖和河，来水更多。自己不发电。|It holds the water of brooks and rain high up, for a power house far below. The higher it stands, the more the same water gives. Hills, lakes and rivers around it bring more. It makes no energy by itself.|高い所で沢と雨の水を溜め、低い所の水力発電所へ送る。高いほど同じ水で多く発電する。周りに山・湖・川があると水が増える。自分では発電しない。|Держит наверху воду ручьёв и дождя для электростанции внизу. Чем выше стоит, тем больше даёт та же вода. Горы, озёра и реки вокруг добавляют воды. Сама энергии не даёт.
+work.alpheus|用高处水坝的水发电：功率 = 流量 × 落差。先从水坝打通一条隧洞，要用电，也要时间。用多少电开几台，剩下的水留在坝里。|It makes energy from the water of a dam above it: power is flow times height. First it bores a tunnel to the dam, which takes energy and time. Only as many wheels run as are needed; the rest of the water stays in the dam.|上のダムの水で発電する。出力は流量×落差。まずダムまで隧道を掘る。電力と時間が要る。必要な台数だけ回り、残りの水はダムに残る。|Даёт энергию из воды плотины наверху: мощность равна расходу, умноженному на высоту. Сначала бурит туннель к плотине, на это нужны энергия и время. Работает столько колёс, сколько нужно, остальная вода остаётся наверху.
+work.nereus|立在海上，用潮汐和海浪发电，从海水里取锂和重水。涨潮落潮时发电，平潮时停。把核心放在海面上。|It stands at sea. Tides and waves give energy, and the water gives lithium and heavy water. It works with flood and ebb and rests at slack water. Put its core on the surface of the sea.|海に立ち、潮と波で発電し、海水からリチウムと重水を取る。満ち引きで発電し、潮止まりで休む。中枢は海面に置く。|Стоит в море. Приливы и волны дают энергию, а вода даёт литий и тяжёлую воду. Работает в прилив и отлив, отдыхает между ними. Ядро ставят на поверхность моря.
 work.hermes|用电磁线圈把货舱射上天，由另一座站接住。写明想要什么，有余货的站会自己送来。|Coils throw a capsule into the sky and another station catches it. Say what you want; stations with goods to spare send it.|コイルで貨物カプセルを空へ打ち上げ、別の駅が受け止める。欲しい物を書けば、余っている駅が送ってくる。|Катушки бросают капсулу в небо, а другая станция ловит её. Укажите, что нужно: станции с излишком пришлют сами.
 work.pillar|把很重的配重提上去存电，放下来发电。存多久都不会漏。|It lifts a great mass to store energy and lowers it to give energy back. Nothing leaks.|重い錘を持ち上げて蓄電し、下ろして発電する。漏れはない。|Поднимает огромный груз, запасая энергию, и опускает, отдавая её. Без потерь при хранении.
 work.argus|把几张电网接到一起。每条线路单独选电压和方向。电不够时先断次要的线路，保住重要的。|It joins several networks. Each line has its own voltage and way. When energy is short, lines that can wait are cut first.|複数の電力網をつなぐ。線ごとに電圧と向きを選ぶ。不足時は後回しの線から切り、重要な線を守る。|Соединяет несколько сетей. У каждой линии своё напряжение и направление. При нехватке сначала отключаются менее важные.
@@ -178,6 +187,25 @@ phase.tethys.hold|水位不变|The water stands still|水位は一定|Урове
 phase.tethys.lift|抽水蓄能|Pumps water up|揚水中|Качает воду вверх
 phase.tethys.fall|放水发电|Lets water down|放水して発電|Спускает воду
 phase.tethys.rain|天然来水|Water comes in by itself|自然の流入|Вода прибывает сама
+phase.achelous.rest|已放空|Empty and closed|空にして格納|Пуста и закрыта
+phase.achelous.open|水池开盖|The basin opens|貯水池を開いている|Бассейн открывается
+phase.achelous.fill|蓄水|Water comes in|貯水中|Набирает воду
+phase.achelous.run|向电站供水|Feeds the power house|発電所へ送水中|Питает электростанцию
+phase.achelous.spill|水满，正在溢流|Full; the rest runs over|満水、越流中|Полна, излишек сливается
+phase.achelous.fold|放水并合盖|Lets its water out|放水して格納中|Сливает воду и закрывается
+phase.alpheus.rest|停机|At rest|停止|Стоит
+phase.alpheus.wait|等待水坝|Waits for a dam|ダムを待機|Ждёт плотину
+phase.alpheus.bore|正在打隧洞|Bores its tunnel|隧道を掘削中|Бурит туннель
+phase.alpheus.run|水力发电|Runs on the water|水力で発電|Работает на воде
+phase.alpheus.dry|水不够|Too little water|水不足|Воды не хватает
+phase.alpheus.idle|待命，水留在坝里|Ready; the water stays up|待機、水はダムに温存|Готова, вода остаётся наверху
+phase.alpheus.fold|关阀停机|Closes its valves|弁を閉じて停止中|Закрывает клапаны
+phase.nereus.rest|已收拢|Folded|格納中|Сложена
+phase.nereus.wait|下面不是水|No water below|下に水がない|Внизу нет воды
+phase.nereus.flood|涨潮发电|Runs on the flood|上げ潮で発電|Работает на приливе
+phase.nereus.ebb|落潮发电|Runs on the ebb|下げ潮で発電|Работает на отливе
+phase.nereus.slack|平潮，水轮停着|Slack water|潮止まり|Стоячая вода
+phase.nereus.fold|收回水轮和吸附架|Folds its wheels and racks|水車と吸着架を格納中|Убирает колёса и кассеты
 phase.hermes.rest|停机|At rest|停止|Стоит
 phase.hermes.idle|等待货物|Waits for goods|貨物待ち|Ждёт груза
 phase.hermes.load|货舱进塔|The capsule rolls in|カプセルを塔へ|Капсула въезжает
@@ -236,6 +264,12 @@ holdup.target|没有可用的靶材|No target|標的がない|Нет мишен�
 holdup.target.hint|把靶材送进货物端口，例如铅锭|Send a target in through a goods port, for example lead ingots|物資ポートから標的を入れる（例：鉛インゴット）|Подайте мишень через грузовой порт, например свинцовые слитки
 holdup.rock|岩石变凉了|The rock has cooled|岩が冷えた|Порода остыла
 holdup.rock.hint|少用一些电，让岩石慢慢热回来|Use less energy for a while; the rock warms up again|使用を減らすと岩は再び温まる|Берите меньше энергии, и порода снова нагреется
+holdup.river|上面没有水坝|No dam above|上にダムがない|Наверху нет плотины
+holdup.river.hint|在 384 格内更高的地方建一座水坝，要同一个主人|Build a dam of your own on higher ground within 384 blocks|384 ブロック以内の高い所に自分のダムを建てる|Постройте свою плотину выше, не дальше 384 блоков
+holdup.dry|坝里的水不够|The dam has too little water|ダムの水が足りない|В плотине мало воды
+holdup.dry.hint|少用一些电，或等水坝蓄水；下雨时来水更多|Use less energy or wait for the dam to fill; rain helps|使用を減らすか、貯水を待つ。雨で水が増える|Берите меньше энергии или подождите, пока плотина наполнится; дождь помогает
+holdup.sea|这里的水太少|Too little water here|ここは水が少ない|Здесь мало воды
+holdup.sea.hint|把平台建在开阔的海面上|Build the platform on open sea|開けた海に建てる|Стройте платформу в открытом море
 holdup.ground|地下没有热量|No heat below|地下に熱がない|Внизу нет тепла
 holdup.ground.hint|换一个底下有岩浆的地方|Build where there is lava below|下に溶岩のある場所に建てる|Стройте там, где внизу есть лава
 holdup.sky|塔顶上方被挡住了|The sky over the tower is blocked|塔の上空が塞がっている|Небо над башней закрыто
@@ -279,6 +313,7 @@ next.now.remove|正在拆除，材料退回仓储。|The building is taken down.
 next.survey|正在勘察场地。|The site is surveyed.|測量中。|Площадка осматривается.
 next.runs|运行中。|It runs.|運転中。|Работает.
 next.start|建好了，到“概况”页启动。|It is whole. Start it on the status page.|完成。「概況」で起動する。|Готово. Запустите на странице «Обзор».
+next.sea|这里的水太少。把核心放到开阔的海面上。|There is too little water here. Put the core on open sea.|ここは水が少ない。開けた海面に中枢を置く。|Здесь мало воды. Поставьте ядро в открытом море.
 next.repair|有方块缺失或放错，按“修复”补上。|Something is missing or wrong. Press "Repair".|欠けや誤りがある。「修復」を押す。|Чего-то не хватает. Нажмите «Ремонт».
 next.look|先按“勘察”看看场地合不合适，再打开“投影”看位置。|Press "Survey" first. "Outline" shows where it will stand.|まず「測量」。「投影」で位置が見える。|Сначала «Осмотр». «Контур» покажет место.
 next.foreign|有 %s 个别的方块挡在场地里，请先移走。|%s other blocks are in the way. Move them first.|他のブロックが %s 個ある。先にどかす。|Мешают чужие блоки: %s. Сначала уберите их.
@@ -306,11 +341,19 @@ layout.argus.12|12 条线路|12 lines|12 線|12 линий
 layout.volta.8|8 座电堆|8 piles|電堆 8|8 стопок
 layout.volta.16|16 座电堆|16 piles|電堆 16|16 стопок
 layout.volta.32|32 座电堆|32 piles|電堆 32|32 стопки
+layout.alpheus.2|2 台水轮|2 wheels|水車 2|2 колеса
+layout.alpheus.4|4 台水轮|4 wheels|水車 4|4 колеса
+layout.alpheus.6|6 台水轮|6 wheels|水車 6|6 колёс
+layout.nereus.2|2 台水轮|2 wheels|水車 2|2 колеса
+layout.nereus.4|4 台水轮|4 wheels|水車 4|4 колеса
+layout.nereus.6|6 台水轮|6 wheels|水車 6|6 колёс
 zone.core|主体|Main part|本体|Основная часть
 zone.arms|约束臂|Arms|拘束腕|Захваты
 zone.hall|汽轮机房 %s|Hall %s|タービン棟 %s|Машзал %s
 zone.field|镜场|Mirror field|鏡の園|Поле зеркал
 zone.row|电堆第 %s 排|Piles, row %s|電堆 第 %s 列|Ряд %s
+zone.pair|水轮组 %s|Wheel pair %s|水車の組 %s|Пара колёс %s
+zone.span|海上分段 %s|Section %s|海上区画 %s|Секция %s
 outline|还缺 %s，放错 %s|%s missing, %s wrong|不足 %s、誤り %s|Нет: %s, не то: %s
 bill|仓储 %s / 需要 %s|In store %s / needed %s|倉庫 %s / 必要 %s|На складе %s / нужно %s
 bill.title|施工用料|Goods for the site|施工資材|Материалы
@@ -334,6 +377,26 @@ want.spare|别的站多出 %s 个|%s to spare elsewhere|他の駅の余り %s|И
 rock.heat|岩石余热|Rock heat|岩の熱|Тепло пород
 rock.ground|岩石余热和这里的地温。地温越高，发的电越多。|Heat left in the rock, and how hot the ground is here. Hotter ground gives more energy.|岩に残る熱と、この場所の地温。地温が高いほど発電量が多い。|Тепло породы и то, насколько горячи здесь недра. Чем горячее, тем больше энергии.
 water.brook|雨水和溪流|Rain and brooks|雨と沢|Дождь и ручьи
+water.pond|水量|Water|水量|Вода
+water.stream|来水|Comes in|流入|Приток
+water.drain|供给电站|To the wheels|発電所へ|К колёсам
+water.spill|溢流|Runs over|越流|Слив
+water.tunnel|隧洞|Tunnel|隧道|Туннель
+water.of|%s / %s 格|%s / %s blocks|%s / %s ブロック|%s / %s бл.
+water.blocks|%s 格|%s blocks|%s ブロック|%s бл.
+water.height|落差|Height|落差|Высота
+water.used|用水|Water used|使用水量|Расход воды
+water.above|坝里有 %s %% 的水，来水 %s m³/s|The dam is %s %% full; %s m³/s come in|ダムの水 %s %%、流入 %s m³/s|Плотина полна на %s %%, приток %s м³/с
+water.law|发电 = 用水 × 落差 × 20。电站建在地下，落差更大。|Energy is water times height times 20. A power house deep below ground has more height.|発電量＝水量×落差×20。地下に建てれば落差は大きくなる。|Энергия равна воде, умноженной на высоту и на 20. Под землёй высота больше.
+water.sea|周围的海水|Sea around it|周りの海水|Море вокруг
+water.tide|潮流|Tide|潮流|Течение
+water.flood|涨潮 %s %%|flood %s %%|上げ潮 %s %%|прилив %s %%
+water.ebb|落潮 %s %%|ebb %s %%|下げ潮 %s %%|отлив %s %%
+water.slack|平潮 %s %%|slack %s %%|潮止まり %s %%|затишье %s %%
+water.no_tide|这里没有|none here|なし|здесь нет
+water.heavy|重水|Heavy water|重水|Тяжёлая вода
+water.moon|每天两次涨潮、两次落潮，满月和新月最强。水轮两个方向都能转。|Two floods and two ebbs a day, strongest at full and new moon. The wheels turn both ways.|一日に満ち引き二回ずつ。満月と新月に最も強い。水車は両方向に回る。|Два прилива и два отлива в сутки, сильнее всего в полнолуние и новолуние. Колёса вращаются в обе стороны.
+water.goods|锂进仓储，重水进罐。两样都从货物端口运走。|Lithium goes into the store and heavy water into the tank. Both leave through a goods port.|リチウムは倉庫へ、重水はタンクへ。どちらも物資ポートから出る。|Литий идёт на склад, тяжёлая вода в бак. И то и другое выходит через грузовой порт.
 sight.phase|阶段|Phase|段階|Этап
 sight.open|展开|Unfolded|展開|Раскрытие
 sight.moves|机械正在移动|Machinery moves|機械が動いている|Механизм движется

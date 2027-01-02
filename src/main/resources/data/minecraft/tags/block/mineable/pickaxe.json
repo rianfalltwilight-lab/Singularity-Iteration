@@ -29,6 +29,9 @@
     "si_atlas:tethys_core",
     "si_atlas:argus_core",
     "si_atlas:volta_core",
+    "si_atlas:achelous_core",
+    "si_atlas:alpheus_core",
+    "si_atlas:nereus_core",
     "si_atlas:power_battery"
   ]
 }

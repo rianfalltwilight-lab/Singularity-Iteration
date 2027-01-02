@@ -29,6 +29,12 @@
     "minecraft:pumpkin",
     "minecraft:melon",
     "minecraft:moss_block",
-    "minecraft:amethyst_block"
+    "minecraft:amethyst_block",
+    "minecraft:kelp",
+    "minecraft:kelp_plant",
+    "minecraft:sea_pickle",
+    "#minecraft:corals",
+    "#minecraft:wall_corals",
+    "#minecraft:coral_blocks"
   ]
 }
