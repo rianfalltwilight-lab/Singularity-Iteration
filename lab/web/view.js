@@ -2,11 +2,12 @@
 // The page where a person walks around a building: studio.js draws, this moves the eye and the clock.
 const $ = i => document.getElementById(i), WORKS = {
   array: {name: '驱动阵列', t: 9, cam: [-9, 6.5, -13, 0.3, 3.6, 0.6, 46], plain: 30, size: 90, note: '194 块。风扇由中间 3×3 的驱动方块展开。'},
-  combine: {name: '联合循环电站', t: 0, cam: [-52, 27, -46, 4, 6, 0, 44], plain: 52, size: 130, note: '6,082 块。燃机、锅炉、汽轮机依次启动，约 20 秒后开始供电。'},
+  combine: {name: '联合循环电站', t: 0, cam: [-52, 27, -46, 4, 6, 0, 44], plain: 52, size: 130, note: '6,662 块。燃机、锅炉、汽轮机依次启动，约 20 秒后开始供电。'},
   garden: {name: '葵园', t: 2, cam: [-58, 34, 62, 0, 14, 0, 50], plain: 52, size: 130, note: '镜子跟着太阳，光落在塔顶。'},
   pillar: {name: '擎天柱', t: 4, cam: [-44, 26, 50, 0, 28, 0, 56], plain: 40, size: 120, note: '用电把重物升上去，放下来再发电。'},
   prometheus: {name: '深层钻机', t: 2, cam: [40, 24, 40, 2, 16, -3, 54], plain: 40, size: 120, note: '钻杆一节一节接上去。'},
-  daedalus: {name: '制造中心', t: 6, cam: [-52, 24, 42, -2, 7, 0, 48], plain: 44, size: 120, note: '行车取料，六台机器同时加工。'}};
+  daedalus: {name: '制造中心', t: 6, cam: [-52, 24, 42, -2, 7, 0, 48], plain: 44, size: 120, note: '行车取料，六台机器同时加工。'},
+  hyperion: {name: '粒子加速器', t: 6, cam: [-64, 44, -66, 2, 0, 0, 48], plain: 60, size: 130, note: '磁体抬起顶盖，粒子转圈加速，再打到靶上。'}};
 let now, t = 0, play = true, hour = 'day', fancy = 0, eye = null, last = 0, busy = false, dirty = true, length = 60, open = false;
 const polar = c => { const d = [c[0] - c[3], c[1] - c[4], c[2] - c[5]], r = Math.hypot(...d); return {r, a: Math.atan2(d[0], d[2]), e: Math.asin(d[1] / r), to: c.slice(3, 6), fov: c[6]}; };
 const cam = () => { const {r, a, e, to, fov} = eye; return [to[0] + r * Math.cos(e) * Math.sin(a), Math.max(0.4, to[1] + r * Math.sin(e)), to[2] + r * Math.cos(e) * Math.cos(a), ...to, fov]; };

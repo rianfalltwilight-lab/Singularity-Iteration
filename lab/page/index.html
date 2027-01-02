@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>擎天计划阶段预览</title>
+<meta name="claude:search" content="擎天计划（PROJECT ATLAS）的阶段预览页：八座方块工业建筑。含人造恒星点火、驱动阵列、电站施工、制造中心和粒子加速器的影片，方块连接和剖面图，以及一个可以转动建筑的交互页。页面为白底、石墨灰与铜色。又名 ATLAS 视觉原型、模组建筑样张。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17191b);--ink:light-dark(#1d2023,#eceeef);--soft:light-dark(#5b6268,#a7adb2);--line:light-dark(#d5d8da,#383c40);--cu:light-dark(#a8511d,#e58a4c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1{font-weight:900;font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 14px}h2{font-weight:900;font-size:clamp(24px,3vw,34px);line-height:1.2;margin:0 0 10px}p{max-width:42em;margin:0 0 14px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1240px;margin:auto}.dark{background:#24282c;color:#eef0f1;--soft:#b3b9be;--line:#454b51;--cu:#eb9557}
+video,img{display:block;width:100%;height:auto;background:#24282c}figure{margin:0}figcaption{color:var(--soft);font-size:14px;line-height:1.55;padding:8px 0 0}
+.g{display:grid;gap:22px 18px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px}.g .w{grid-column:1/-1}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:640px){.g,.g3{grid-template-columns:minmax(0,1fr)}}
+ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 18px;list-style:none;margin:20px 0 0;padding:0}ol button{all:unset;cursor:pointer;display:block;width:100%;min-height:44px;border-top:3px solid var(--cu);padding-top:7px;font-weight:500}ol button:focus-visible{outline:3px solid var(--cu);outline-offset:3px}ol small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+table{border-collapse:collapse;width:100%;margin-top:14px}td,th{border-top:1px solid var(--line);padding:10px 12px 10px 0;text-align:left;vertical-align:top}th{font-weight:500;color:var(--soft)}
+b{font-weight:500;color:var(--cu)}a{color:var(--cu);display:inline-block;padding:6px 0}
+</style></head><body>
+<section class="band dark"><div class="in"><h1>擎天计划阶段预览</h1><p>单体是方块，成型后才有形态，运行后才有动作。这里是八座建筑。<a href="try.html">打开交互页，自己转着看</a>。</p>
+<video id="star" src="helios.mp4" poster="hday.jpg" controls muted playsinline preload="metadata"></video>
+<ol id="sk"></ol>
+<p style="margin-top:22px;color:var(--soft)">全部画面来自独立实验室：几何、贴图、时间轴和运行模型就是模组要用的那一套，代码也已经接进模组，但<b>还没有在 Minecraft 里运行过</b>。影片有剪接，并压缩了部分等待时间。</p></div></section>
+
+<section class="band"><div class="in"><h2>人造恒星</h2><p>建筑约 6 万个方块。外墙每级 4 格，连成整块面板；四座塔各有三个发射头沿滑杆推近。恒星由最多约 3 万个小方块组成，远看是球，近看每一块都在升降。大小、颜色、暗斑和日珥都由运行模型的半径、温度和气体量决定。</p>
+<div class="g"><figure class="w"><img src="hday.jpg" alt="白天满载运行的人造恒星建筑" loading="lazy"><figcaption>满载，原版光照，不用光影</figcaption></figure>
+<figure><img src="hclosed.jpg" alt="未启动" loading="lazy"><figcaption>未启动：灯灭，遮板闭合，发射头收在塔里</figcaption></figure><figure><img src="hnight.jpg" alt="夜间地面视角" loading="lazy"><figcaption>夜间，地面视角（光影模式）</figcaption></figure>
+<figure><img src="habove.jpg" alt="俯瞰" loading="lazy"><figcaption>俯瞰：金色阶梯圆盆把热量收进底部</figcaption></figure><figure><img src="hground.jpg" alt="塔脚" loading="lazy"><figcaption>塔脚，人高 1.8 格</figcaption></figure>
+<figure class="w"><img src="hnear.jpg" alt="恒星表面近景" loading="lazy"><figcaption>表面近景：暗斑下沉，日珥沿磁力线从一个暗斑飞到另一个</figcaption></figure></div>
+<div class="g g3"><figure><img src="hgas.jpg" alt="气体" loading="lazy"><figcaption>注气：还没有形体</figcaption></figure><figure><img src="hpress.jpg" alt="压缩" loading="lazy"><figcaption>压缩：连成一体，变热</figcaption></figure><figure><img src="hflash.jpg" alt="点火" loading="lazy"><figcaption>点火：冲击把外层方块抛出去</figcaption></figure></div>
+<h2 style="margin-top:44px">比较过的做法</h2><p>第一版在恒星正前方有一道 7 格高的磁环，挡住了半颗星，弃用。第二版（下图）拆成上下两道细环，但外墙逐格错位，像波纹管。现在的版本改成 4 格一级的大台阶。</p><figure><img src="star_plan2.png" alt="第二版外墙" loading="lazy" style="max-width:720px"><figcaption>第二版，已淘汰</figcaption></figure></div></section>
+
+<section class="band dark"><div class="in"><h2>一台机器的一生</h2><p>驱动阵列，194 个方块。搭好后外壳解锁，四条梁像风车一样让开，3×3 的驱动方块拆成叶片展开成转子。停机后原路收回，变回原来的方块，再拆掉。活动部件都由让出位置的方块切成，体积不增加。</p>
+<video src="array.mp4" controls muted playsinline preload="metadata" poster="array.jpg"></video></div></section>
+
+<section class="band"><div class="in"><h2>方块与连接</h2><p>16 种模块，单独放都是完整方块。相邻的同类会连成一整面，墙越大，分板越大；拆掉一块，周围会恢复。</p>
+<div class="g"><figure><img src="single.jpg" alt="16 种模块" loading="lazy"><figcaption>16 种模块，单独放置</figcaption></figure><figure><img src="join.jpg" alt="连接" loading="lazy"><figcaption>1 块、2 块、2×2、3×3</figcaption></figure><figure><img src="wall.jpg" alt="大墙" loading="lazy"><figcaption>1×1 到 16×16 的墙</figcaption></figure><figure><img src="house.jpg" alt="小厂房" loading="lazy"><figcaption>几种模块混用的小厂房</figcaption></figure></div></div></section>
+
+<section class="band dark"><div class="in"><h2>联合循环电站</h2><p>先搭一条燃机线，以后可以再加一条，原来的部分不用拆。两条线共用一台汽轮机。负荷低时只开一条，不够了第二条才启动。</p>
+<video src="combine.mp4" controls muted playsinline preload="metadata" poster="cc1.jpg"></video>
+<div class="g"><figure class="w"><img src="k1.jpg" alt="电站剖面" loading="lazy"><figcaption>剖面：进气、压气机、燃烧室、涡轮，余热进锅炉的管排</figcaption></figure><figure><img src="side.jpg" alt="电站傍晚近景" loading="lazy"><figcaption>傍晚近景（光影模式）</figcaption></figure><figure><img src="piston.jpg" alt="自由活塞发电机" loading="lazy"><figcaption>自由活塞发电机，只占一格</figcaption></figure></div></div></section>
+
+<section class="band"><div class="in"><h2>粒子加速器</h2><p>约 1.3 万个方块围成一圈。启动时八座磁体抬起顶盖，探测器向两边拉开。粒子每转一圈加一次速，能量够了就打到靶上，把一种元素变成另一种，例如铅变金、金变铱。停机时束流的能量会留到下次。</p>
+<video src="hyperion.mp4" controls muted playsinline preload="metadata" poster="hy1.jpg"></video>
+<div class="g"><figure><img src="hy1.jpg" alt="加速器全景" loading="lazy"><figcaption>停机时的全景</figcaption></figure><figure><img src="hy3.jpg" alt="加速器夜间" loading="lazy"><figcaption>夜间打靶（光影模式）</figcaption></figure></div></div></section>
+
+<section class="band dark"><div class="in"><h2>制造中心</h2><p>告诉它要什么、要多少，它自己拆配方、排工位。行车去哪一台，是因为那一台真的要开工；没有订单就不动。</p>
+<video src="daedalus.mp4" controls muted playsinline preload="metadata" poster="d2.jpg"></video>
+<div class="g"><figure class="w"><img src="k2.jpg" alt="制造中心剖面" loading="lazy"><figcaption>剖面：行车、两座炉子、六个工位和货架</figcaption></figure></div></div></section>
+
+<section class="band"><div class="in"><h2>葵园、擎天柱、深层钻机</h2>
+<div class="g"><figure class="w"><img src="g1.jpg" alt="葵园" loading="lazy"><figcaption>葵园：每面镜子都按太阳位置对准塔顶</figcaption></figure><figure><img src="p1.jpg" alt="擎天柱" loading="lazy"><figcaption>擎天柱：用电把重物升上去，放下来再发电。远看高度就知道还剩多少</figcaption></figure><figure><img src="r1.jpg" alt="深层钻机" loading="lazy"><figcaption>深层钻机：钻杆一节一节接上去，不挖坏地面</figcaption></figure></div></div></section>
+
+<section class="band dark"><div class="in"><h2>现在到哪一步</h2><table><tr><th>内容</th><th>状态</th></tr>
+<tr><td>八座建筑和一台小发电机的外形、动作、运行模型</td><td>已完成。离线检查通过：活动部件不穿插，随时中断都能收回原样，能量账目守恒</td></tr>
+<tr><td>方块、界面、配方、四种语言、联机同步、自动施工</td><td>已写进模组，能编译，也检查过两遍代码。没有在游戏里试过</td></tr>
+<tr><td>声音</td><td>借用本体已有的声音，还没有在游戏里听过</td></tr>
+<tr><td>游戏内的画面、手感和帧率</td><td>未验证</td></tr>
+<tr><td>水力、抽水蓄能、地热、海洋、物流、防御指挥</td><td>还没开始</td></tr></table></div></section>
+<script>{
+const v=document.getElementById('star'),L=[[0,'唤醒','飞轮和涡轮展开'],[5,'部署','发射头推近，遮板打开'],[9,'注气','探针升起，气体聚拢'],[12,'压缩与点火','先压到四成，再点燃'],[17,'升功率','恒星逐渐长大'],[22,'稳定运行','表面翻涌'],[28,'熄火','缩小，变红，消散']];
+document.getElementById('sk').innerHTML=L.map(x=>`<li><button type="button" data-t="${x[0]}">${x[1]}<small>${x[2]}</small></button></li>`).join('');
+document.getElementById('sk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;v.currentTime=+b.dataset.t+.05;v.play().catch(()=>{})});
+}</script></body></html>

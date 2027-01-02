@@ -29,7 +29,7 @@ public final class Combine extends Base {
         // the gas turbine: compressor in copper, burners in gold, the hot wheel
         Kit.casing(p, 0, 5, -17, 2, z -> z == -17 || z == -10 || z == -6 || z == 2 ? FRAME : z > -10 && z < -6 ? CAPTURE : z == -13 || z == -12 ? COIL : WINDOW); FIRST.blocks(p.stage(Stage.MACHINE)); HOT.blocks(p); Kit.axle(p, 0, 5, -10, -4); p.box(HULL, -3, 1, -17, 3, 1, 2).box(FRAME, -1, 4, -16, 1, 6, -15).box(FRAME, -1, 4, 0, 1, 6, 1);
         // wider and wider: the boiler
-        p.stage(Stage.SHELL); for (int i = 0; i < 4; i++) { p.walls3(HULL, 0, 5 + i / 2, 4 + i, 3 + i, 3 + i); } Kit.house(p, -7, 1, 7, 7, 16, 21, 5); p.stage(Stage.MACHINE); for (int s = -1; s < 2; s += 2) for (int i = 0; i < 3; i++) { int z = 8 + 5 * i - i / 2; p.box(RADIATOR, 7 * s, 4, z, 7 * s, 13, z + 3); }
+        p.stage(Stage.SHELL); for (int i = 0; i < 4; i++) { p.walls3(HULL, 0, 5 + i / 2, 4 + i, 3 + i, 3 + i); } Kit.house(p, -7, 1, 7, 7, 16, 21, 5); p.stage(Stage.MACHINE); for (int s = -1; s < 2; s += 2) for (int i = 0; i < 3; i++) { int z = 8 + 5 * i - i / 2; p.box(RADIATOR, 7 * s, 4, z, 7 * s, 13, z + 3); } for (int z = 10; z < 20; z += 3) p.box(RADIATOR, -5, 3, z, 5, 14, z).box(FRAME, -6, 2, z, 6, 2, z);   // the tubes in which the water boils
         p.stage(Stage.SHELL).box(HULL, -5, 17, 9, 5, 19, 11).box(FRAME, -2, 17, 9, -2, 19, 11).box(FRAME, 2, 17, 9, 2, 19, 11); Kit.stack(p, 0, 17, 17, 38);
         // live steam in a duct of hull, over the yard and down
         p.stage(Stage.LINES).box(HULL, 6, 18, 10, 9, 18, 10).box(HULL, 9, 18, 3, 9, 18, 9).box(HULL, 10, 18, 3, 14, 18, 3).box(HULL, 14, 9, 3, 14, 17, 3).box(FRAME, 9, 1, 3, 9, 17, 3);
