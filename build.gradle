@@ -1,0 +1,64 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+version = mod_version
+group = mod_group_id
+base { archivesName = mod_id }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// engine : geometry, motion, plants, planning, building. Plain Java and JOML; it cannot see the game.
+// main   : the mod. lattice : what needs core.api.lattice (0.1.11.482+), loaded only when it is there.
+// lab    : the offline laboratory. It uses the classes of the engine as they are, and is never shipped.
+sourceSets {
+    engine { }
+    main { compileClasspath += engine.output; runtimeClasspath += engine.output }
+    lattice { compileClasspath += engine.output + main.output }
+    lab { compileClasspath += engine.output; runtimeClasspath += engine.output }
+    test { compileClasspath += engine.output; runtimeClasspath += engine.output }
+}
+
+repositories { mavenCentral() }
+
+neoForge {
+    version = project.neo_version
+    addModdingDependenciesTo sourceSets.lattice
+    parchment { mappingsVersion = project.parchment_mappings_version; minecraftVersion = project.parchment_minecraft_version }
+    mods { "${mod_id}" { sourceSet sourceSets.main; sourceSet sourceSets.engine; sourceSet sourceSets.lattice } }
+    // no runs: this project is developed without starting the game
+}
+
+dependencies {
+    engineImplementation 'org.joml:joml:1.10.5'
+    labImplementation 'org.joml:joml:1.10.5'
+    testImplementation 'org.joml:joml:1.10.5'
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    compileOnly files("libs/singularity-iteration-core-${si_core}.jar")
+    latticeCompileOnly files("libs/singularity-iteration-core-${si_lattice}.jar")
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.compilerArgs += ['-Xlint:deprecation', '-Xmaxerrs', '60'] }
+
+def props = [mod_id: mod_id, mod_version: mod_version, neo_version: neo_version, minecraft_version: minecraft_version, si_core: si_core]
+processResources { inputs.properties props; filesMatching('META-INF/neoforge.mods.toml') { expand props } }
+
+jar {
+    from sourceSets.engine.output
+    from sourceSets.lattice.output
+    from('LICENSE') { into 'META-INF' }
+    reproducibleFileOrder = true
+    preserveFileTimestamps = false
+}
+
+test { useJUnitPlatform(); maxHeapSize = '2g'; testLogging { events 'failed'; exceptionFormat 'full' } }
+
+// The laboratory: ./gradlew lab -Pdo="export helios"
+tasks.register('lab', JavaExec) {
+    classpath = sourceSets.lab.runtimeClasspath
+    mainClass = 'com.miophas.atlas.lab.Lab'
+    maxHeapSize = '3g'
+    args((findProperty('do') ?: 'help').toString().split(' '))
+}
