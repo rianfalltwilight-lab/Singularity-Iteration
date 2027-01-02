@@ -10,7 +10,7 @@ OUT = {}
 def put(path, what): OUT[path] = json.dumps(what, ensure_ascii=False, indent=2) + '\n'
 WORTH = {k: int(w) for k, w in re.findall(r'\b([A-Z]+)\([^;]*?Good\.[A-Z]+, (\d)\)', open(os.path.join(ROOT, 'src/engine/java/com/miophas/atlas/engine/geom/Kind.java'), encoding='utf-8').read())}
 GOOD = {k.lower(): g.lower() for k, g in re.findall(r'\b([A-Z]+)\([^;]*?Good\.([A-Z]+), \d\)', open(os.path.join(ROOT, 'src/engine/java/com/miophas/atlas/engine/geom/Kind.java'), encoding='utf-8').read())}
-MODULES = list(GOOD); WORKS = ['array', 'combine', 'garden', 'pillar', 'prometheus', 'daedalus', 'helios']; CORES = [w + '_core' for w in WORKS]; GOODS = ['panel', 'beam', 'concrete', 'wire', 'pane']
+MODULES = list(GOOD); WORKS = ['array', 'combine', 'garden', 'pillar', 'prometheus', 'daedalus', 'hyperion', 'helios']; CORES = [w + '_core' for w in WORKS]; GOODS = ['panel', 'beam', 'concrete', 'wire', 'pane']
 assert len(MODULES) == 16, MODULES
 
 # what the game needs to see; the real look is worked out in the client (ModuleModel)
@@ -48,13 +48,19 @@ CORE = {
     'pillar': (['CEC', 'MHM', 'CEC'], {'E': ELITE, 'M': MOTOR, 'H': HULL, 'C': CARBON}),
     'prometheus': (['CAC', 'MHM', 'DAD'], {'A': ADV, 'M': MOTOR, 'H': HULL, 'C': CARBON, 'D': item('mio_icif:resource/item_drill_bit')}),
     'daedalus': (['CEC', 'THT', 'CEC'], {'E': ELITE, 'T': item('minecraft:crafting_table'), 'H': HULL, 'C': CARBON}),
+    'hyperion': (['CUC', 'TWT', 'CUC'], {'U': ULT, 'T': item('mio_icif:fusion/block_fusion_toroidal_coil'), 'W': HULL, 'C': CARBON}),
     'helios': (['IUI', 'TST', 'IUI'], {'U': ULT, 'T': item('mio_icif:fusion/block_fusion_toroidal_coil'), 'S': item('mio_icif:wiring/block_smes'), 'I': IRIDIUM})}
 for w, (rows, key) in CORE.items(): shaped(w + '_core', rows, key, w + '_core')
+# ---- what a beam makes of a target. Each loses a few protons (or catches neutrons, as thorium does); the price lies well below that of making the same from UU
+BEAM = {'gold': ('c:ingots/lead', 'minecraft:gold_ingot', 1, 400_000), 'iridium': ('c:ingots/gold', 'mio_icif:resource/item_iridium', 1, 8_000_000), 'silver': ('c:ingots/tin', 'mio_icif:resource/item_silver_ingot', 1, 3_000_000), 'titanium': ('c:ingots/iron', 'mio_icif:resource/item_titanium_ingot', 1, 200_000),
+    'uranium': ('c:dusts/thorium', 'mio_icif:resource/item_uranium_ingot', 1, 4_000_000), 'lithium': ('minecraft:coals', 'mio_icif:resource/item_lithium_dust_small', 1, 1_000_000)}
+BEAMS = {n: {'type': 'si_atlas:transmute', 'ingredient': tag(t), 'result': {'id': i, 'count': c}, 'eu': eu} for n, (t, i, c, eu) in BEAM.items()}
 # the recipe book shows a recipe as soon as its first ingredient is in a pocket
 for path in [p for p in OUT if p.startswith(D + 'recipe/')]:
     name = path[len(D + 'recipe/'):-5]; r = json.loads(OUT[path]); first = r['ingredient'] if 'ingredient' in r else list(r['key'].values())[1 if name.endswith('_core') else 0]; cond = {'items': '#' + first['tag'] if 'tag' in first else first['item']}
     put(D + f'advancement/recipes/{name}.json', {'parent': 'minecraft:recipes/root', 'criteria': {'has': {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [cond]}}, 'known': {'trigger': 'minecraft:recipe_unlocked', 'conditions': {'recipe': 'si_atlas:' + name}}}, 'requirements': [['has', 'known']], 'rewards': {'recipes': ['si_atlas:' + name]}})
 
+for n, r in BEAMS.items(): put(D + f'recipe/transmute/{n}.json', r)
 # ---- loot: a module gives itself; a core gives itself with all that it holds, from its own code
 for k in MODULES + ['power_battery']: put(D + f'loot_table/blocks/{k}.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'si_atlas:' + k.replace('_battery', '')}], 'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
 ORES = [('minecraft:deepslate_iron_ore', 30), ('minecraft:deepslate_copper_ore', 24), ('minecraft:deepslate_coal_ore', 16), ('minecraft:deepslate_redstone_ore', 14), ('minecraft:deepslate_gold_ore', 10), ('minecraft:deepslate_lapis_ore', 8), ('minecraft:deepslate_diamond_ore', 4), ('minecraft:deepslate_emerald_ore', 1)]
@@ -103,7 +109,7 @@ def check():
         r = os.path.join(si, 'src/main/resources'); j = ''.join(OUT.values()) + java; known = ''
         for base, _, fs in os.walk(os.path.join(r, 'data/mio_icif/recipe')): known += ''.join(open(os.path.join(base, f), encoding='utf-8').read() for f in fs if f.endswith('.json'))
         for i in sorted(set(re.findall(r'"#?(mio_icif:[a-z0-9_]+/[a-z0-9_./]+)"', j))): bad += [] if f'"{i}"' in known else [f'the main mod has no {i}']
-        for t in sorted(set(re.findall(r'"#?(c:[a-z0-9_./]+)"', j))): n = t.split(':')[1]; bad += [] if os.path.exists(os.path.join(r, 'data/c/tags/item', n + '.json')) or n in ('glass_blocks', 'plates/iron') else [f'no tag {t} in the main mod']
+        for t in sorted(set(re.findall(r'"#?(c:[a-z0-9_./]+)"', j))): n = t.split(':')[1]; bad += [] if os.path.exists(os.path.join(r, 'data/c/tags/item', n + '.json')) or n in ('glass_blocks', 'plates/iron', 'ingots/iron', 'ingots/gold') else [f'no tag {t} in the main mod']
     return bad
 
 if __name__ == '__main__':

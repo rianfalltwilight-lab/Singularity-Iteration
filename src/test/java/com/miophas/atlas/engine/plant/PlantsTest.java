@@ -40,6 +40,13 @@ class PlantsTest {
         var y = new Yard(1e9, 1e9); var p = new DrillPlant(); p.order(true); for (int t = 0; t < 12_000; t++) { y.outside(); p.step(y); } double ore = y.made.get("ore"); assertEquals(y.consumed / DrillPlant.UNIT, ore, 1.01); System.out.printf("drill: %.0f ore in ten minutes, %.0f m deep%n", ore, p.depth());
     }
 
+    /** What goes into the beam comes out at the target or is still in it, through power cuts, an empty target, stops and saves; and nothing is paid for a beam that has nowhere to go. */
+    @Test void theRingKeepsItsBeam() {
+        var r = new Random(3); var y = new Yard(1e9, 1e9) { boolean target = true; double hit; @Override public double give(String s, double n) { if (!target) return 0; hit += n; return n; } }; var p = new RingPlant(); p.order(true);
+        for (int t = 0; t < 40_000; t++) { if (r.nextInt(300) == 0) y.target = !y.target; if (r.nextInt(500) == 0) y.stored = r.nextBoolean() ? 0 : 1e9; if (r.nextInt(700) == 0) p.order(!p.ordered()); if (r.nextInt(900) == 0) { var m = new HashMap<String, Double>(); p.save(m); p = new RingPlant(); p.load(m); } p.step(y); assertEquals(y.consumed, y.hit + p.energy(), 1, "tick " + t); }
+        y.target = false; y.stored = 1e9; p.order(true); for (int t = 0; t < 2000; t++) p.step(y); double paid = y.consumed; for (int t = 0; t < 4000; t++) p.step(y); assertEquals(paid, y.consumed); assertEquals("target", p.holdup());
+        y.target = true; y.stored = 1e12; y.capacity = 1e12; y.hit = 0; double e = p.energy(); for (int t = 0; t < 12_000; t++) p.step(y); System.out.printf("ring: %.0f EU a tick on the target over ten minutes, %.1f iridium a minute%n", y.hit / 12_000, y.hit / 8e6 / 10);
+    }
     /** A full silo: the work that is paid for waits in the machine, and no more is paid. */
     @Test void aFullSiloCostsNothing() {
         var y = new Yard(1e9, 1e9) { @Override public double give(String s, double n) { return 0; } }; var p = new DrillPlant(); p.order(true); for (int t = 0; t < 600; t++) p.step(y); double paid = y.consumed; for (int t = 0; t < 6000; t++) p.step(y); assertEquals(paid, y.consumed); assertEquals("full", p.holdup()); assertTrue(paid <= DrillPlant.UNIT * 4 + 1e6, "paid ahead: " + paid);

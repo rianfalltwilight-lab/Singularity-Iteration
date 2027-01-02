@@ -1,0 +1,11 @@
+{
+  "type": "si_atlas:transmute",
+  "ingredient": {
+    "tag": "c:ingots/tin"
+  },
+  "result": {
+    "id": "mio_icif:resource/item_silver_ingot",
+    "count": 1
+  },
+  "eu": 3000000
+}

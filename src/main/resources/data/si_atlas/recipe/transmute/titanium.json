@@ -1,0 +1,11 @@
+{
+  "type": "si_atlas:transmute",
+  "ingredient": {
+    "tag": "c:ingots/iron"
+  },
+  "result": {
+    "id": "mio_icif:resource/item_titanium_ingot",
+    "count": 1
+  },
+  "eu": 200000
+}

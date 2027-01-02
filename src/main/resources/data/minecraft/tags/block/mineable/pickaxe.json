@@ -22,6 +22,7 @@
     "si_atlas:pillar_core",
     "si_atlas:prometheus_core",
     "si_atlas:daedalus_core",
+    "si_atlas:hyperion_core",
     "si_atlas:helios_core",
     "si_atlas:power_battery"
   ]

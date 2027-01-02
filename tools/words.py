@@ -30,6 +30,7 @@ combine_core|联合循环电站核心|Combined cycle core|複合発電所の中�
 garden_core|葵园核心|Sunflower field core|ひまわり園の中枢|Ядро солнечного поля
 pillar_core|擎天柱核心|Gravity tower core|重力塔の中枢|Ядро гравитационной башни
 prometheus_core|普罗米修斯深钻核心|PROMETHEUS drill core|プロメテウス深掘機の中枢|Ядро буровой «Прометей»
+hyperion_core|许珀里翁加速器核心|HYPERION accelerator core|ヒュペリオン加速器の中枢|Ядро ускорителя «Гиперион»
 daedalus_core|代达罗斯制造中心核心|DAEDALUS factory core|ダイダロス工場の中枢|Ядро фабрики «Дедал»
 helios_core|赫利俄斯恒星核心|HELIOS star core|ヘリオス恒星の中枢|Ядро звезды «Гелиос»
 @si_atlas
@@ -40,6 +41,7 @@ name.combine|联合循环电站|Combined cycle plant|複合発電所|Парог�
 name.garden|葵园|Sunflower field|ひまわり園|Солнечное поле
 name.pillar|擎天柱|Gravity tower|重力塔|Гравитационная башня
 name.prometheus|普罗米修斯深层钻机|PROMETHEUS deep drill|プロメテウス深掘機|Глубинная буровая «Прометей»
+name.hyperion|许珀里翁粒子加速器|HYPERION accelerator|ヒュペリオン粒子加速器|Ускоритель «Гиперион»
 name.daedalus|代达罗斯制造中心|DAEDALUS factory|ダイダロス工場|Фабрика «Дедал»
 name.helios|赫利俄斯人造恒星|HELIOS artificial star|ヘリオス人工恒星|Искусственная звезда «Гелиос»
 work.array|一排飞轮。把电变成转动存起来，要用时马上还回来。|A row of flywheels. It stores energy as rotation and gives it back at once.|フライホイールの列。電力を回転として蓄え、すぐに返す。|Ряд маховиков. Запасает энергию вращением и сразу отдаёт её.
@@ -47,6 +49,7 @@ work.combine|燃气轮机在前，余热再推动汽轮机。同样的燃料能�
 work.garden|镜子跟着太阳转，把光送到塔顶。白天存下的热，夜里继续发电。|Mirrors follow the sun and send its light to the tower. Heat from the day makes energy at night.|鏡が太陽を追い、光を塔の頂へ送る。昼の熱で夜も発電する。|Зеркала следят за солнцем и шлют свет на башню. Дневное тепло даёт энергию ночью.
 work.pillar|把很重的配重提上去存电，放下来发电。存多久都不会漏。|It lifts a great mass to store energy and lowers it to give energy back. Nothing leaks.|重い錘を持ち上げて蓄電し、下ろして発電する。漏れはない。|Поднимает огромный груз, запасая энергию, и опускает, отдавая её. Без потерь при хранении.
 work.prometheus|向很深的地方钻，不挖坏地面。用电把矿石送上来。|It drills very deep and leaves the ground whole. It uses energy and brings up ore.|地表を壊さずに深く掘る。電力を使い、鉱石を上げる。|Бурит очень глубоко, не разрушая поверхность. Тратит энергию, поднимает руду.
+work.hyperion|把粒子加速到很高的能量，再打到靶上。靶里的原子核会变成另一种元素。|It speeds up particles and lets them hit a target. The nuclei in the target become another element.|粒子を加速して標的に当てる。標的の原子核は別の元素になる。|Разгоняет частицы и бьёт ими по мишени. Ядра мишени становятся другим элементом.
 work.daedalus|告诉它要什么、要多少，它自己拆解配方、调配工位，一路做到成品。|Tell it what you want and how many. It plans every step and makes the finished goods.|欲しい物と数を伝えるだけ。工程を組み、完成品まで作る。|Назовите предмет и количество. Она сама спланирует шаги и сделает готовое.
 work.helios|在地面上点燃一颗恒星。点火要存够电，之后发的电远远多过消耗。|It lights a star on the ground. The ignition needs much stored energy; after that the star gives far more.|地上に恒星を灯す。点火には大きな蓄電が要るが、その後ははるかに多く生む。|Зажигает звезду на земле. Для розжига нужен большой запас энергии, зато потом она даёт намного больше.
 module.hull|合上建筑的外表面。连成一片就是整面墙板。|Closes a building. Several make one wall.|建物を閉じる。並べると一枚の壁になる。|Закрывает здание. Несколько образуют одну стену.
@@ -151,6 +154,22 @@ holdup.power|电不够|Not enough energy|電力不足|Не хватает эне
 holdup.power.hint|把更多的电接到能量端口|Connect more energy to an energy port|電力ポートへもっと給電する|Подведите больше энергии к энергопорту
 holdup.water|冷却水不够|Not enough water|冷却水不足|Не хватает воды
 holdup.water.hint|从货物端口送入水|Send water in through a goods port|物資ポートから水を入れる|Подайте воду через грузовой порт
+holdup.target|没有可用的靶材|No target|標的がない|Нет мишени
+holdup.target.hint|把靶材送进货物端口，例如铅锭|Send a target in through a goods port, for example lead ingots|物資ポートから標的を入れる（例：鉛インゴット）|Подайте мишень через грузовой порт, например свинцовые слитки
+phase.hyperion.rest|停机|At rest|停止|Стоит
+phase.hyperion.cool|磁体降温|Magnets cool down|磁石を冷却|Магниты охлаждаются
+phase.hyperion.fill|注入粒子|Lets particles in|粒子を入射|Впуск частиц
+phase.hyperion.ramp|加速|Speeds up|加速|Разгон
+phase.hyperion.hit|打靶|Hits the target|標的に照射|Удар по мишени
+phase.hyperion.slow|磁场下降|Field goes down|磁場を下げる|Поле спадает
+button.any|自动选择|Automatic|自動|Авто
+button.any.tip|仓储里有什么靶材就打什么。它自己做出来的东西不会再拿去打。|It uses any target in the store. It does not use what it has made itself.|倉庫にある標的を使う。自分で作った物は使わない。|Берёт любую мишень со склада. Своё не трогает.
+beam.target|靶材|Target|標的|Мишень
+beam.cost|束流能量 %s EU，得到 %s 个|Beam energy %s EU, gives %s|ビーム %s EU で %s 個|Энергия пучка %s EU, даёт %s
+beam.none|仓储里没有靶材。放入左边任意一种材料即可。|There is no target in the store. Put in any of the materials on the left.|倉庫に標的がない。左側の素材を入れる。|На складе нет мишени. Положите любой материал слева.
+beam.lacks|选中的产物缺靶材。|The target for the chosen product is missing.|選んだ製品の標的がない。|Нет мишени для выбранного продукта.
+beam.by_itself|正在做：%s（自动）|Makes: %s (automatic)|製造中：%s（自動）|Делает: %s (авто)
+beam.asked|正在做：%s（指定）|Makes: %s (chosen)|製造中：%s（指定）|Делает: %s (выбрано)
 holdup.full|仓储满了|The store is full|倉庫が満杯|Склад полон
 holdup.full.hint|从货物端口运走产物|Take goods out through a goods port|物資ポートから搬出する|Вывезите грузы через грузовой порт
 stored|已存|Stored|蓄電|Запас

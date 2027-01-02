@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CUC",
+    "TWT",
+    "CUC"
+  ],
+  "key": {
+    "U": {
+      "tag": "c:circuits/ultimate"
+    },
+    "T": {
+      "item": "mio_icif:fusion/block_fusion_toroidal_coil"
+    },
+    "W": {
+      "item": "mio_icif:producer/block_machine_hull_advanced"
+    },
+    "C": {
+      "tag": "c:plates/carbon"
+    }
+  },
+  "result": {
+    "id": "si_atlas:hyperion_core",
+    "count": 1
+  }
+}

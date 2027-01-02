@@ -27,6 +27,7 @@ final class Voices {
         "pillar", List.of(new Voice("machine.power.winding", "lift", 1, 0.7f, 1), new Voice("machine.power.induction", "fall", 1, 0.7f, 1)),
         "prometheus", List.of(new Voice("machine.drill.deep", "turn", 1.4f, 0.6f, 0.95f), new Voice("machine.drill.motor", "drive", 0.8f, 0.7f, 1), new Voice("machine.pump.motor", "pump", 0.6f, 0.7f, 0.9f)),
         "daedalus", List.of(new Voice("machine.workshop.belt", "belt", 0.9f, 0.8f, 1), new Voice("machine.workshop.spindle", "busy0", 0.5f, 0.9f, 1.05f), new Voice("machine.workshop.plasma", "busy3", 0.5f, 0.9f, 1.05f)),
+        "hyperion", List.of(new Voice("machine.fusion.magnet", "field", 1.3f, 0.7f, 1.25f), new Voice("machine.power.transfer", "power", 0.9f, 0.7f, 1.1f), new Voice("machine.steam.rotor", "wheel", 0.5f, 0.5f, 0.8f), new Voice("machine.reactor.pump", "heat", 0.6f, 0.7f, 0.9f)),
         "helios", List.of(new Voice("machine.fusion.magnet", "field", 1.5f, 0.6f, 1), new Voice("machine.fusion.plasma", "radius", 2.5f, 0.5f, 0.8f), new Voice("machine.steam.rotor", "hall0", 1.2f, 0.5f, 1), new Voice("machine.power.transfer", "charge", 1.2f, 0.6f, 1.2f), new Voice("machine.reactor.pump", "basin", 0.8f, 0.7f, 0.9f)));
 
     private final Scene scene; private final List<Loop> playing = new ArrayList<>(); private int clock; private byte way = -1; private String phase = ""; private long site = Long.MIN_VALUE; private float flash = Float.NaN;

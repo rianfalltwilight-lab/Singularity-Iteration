@@ -84,7 +84,20 @@ public final class CoreEntity extends FacilityControllerBlockEntity implements M
     boolean armed() { return way != Way.SHUT; }
     IItemHandler goods() { return store; } IFluidHandler fluids() { return work.id().equals("helios") ? water : fuel; }
     /** What the ports push out by themselves: ore from the drill. A factory keeps its goods until somebody takes them. */
-    boolean pushes() { return work.id().equals("prometheus"); } boolean product(String item) { return !item.startsWith(Atlas.ID + ":"); }
+    boolean pushes() { return work.id().equals("prometheus") || work.id().equals("hyperion"); } boolean product(String item) { return work.id().equals("hyperion") ? products.contains(item) : !item.startsWith(Atlas.ID + ":"); }
+
+    // ---- the beam
+    /** What the player wants from the beam, by the name of the recipe; empty: whatever target lies here. {@code beam}: energy that has hit the target and has not yet made a whole piece. */
+    private String aim = ""; private double beam; private net.minecraft.world.item.crafting.RecipeHolder<Transmute> hits; private String target = ""; private java.util.Set<String> products = java.util.Set.of(); private int aimed = -1;
+    private void aim(ServerLevel level) {
+        if (aimed == store.version() && clock % 100 != 0) return; aimed = store.version(); hits = null; target = ""; var all = Transmute.all(level.getRecipeManager()); var keep = all.stream().filter(r -> r.id().toString().equals(aim)).findFirst().orElse(null); var out = new java.util.HashSet<String>();
+        for (var r : all) { if (keep == null || !keep.value().from().test(r.value().to())) out.add(Store.key(r.value().to().getItem())); if (hits != null || keep != null && r != keep || keep == null && r.value().follows(all)) continue; for (var k : store.all().keySet()) if (r.value().from().test(new ItemStack(Store.item(k)))) { hits = r; target = k; break; } } products = out;
+    }
+    /** The beam meets the target: {@code eu} of it are used, or none when there is nothing to hit or no room for what comes of it. */
+    private double hit(ServerLevel level, double eu) {
+        aim(level); if (hits == null) return 0; var r = hits.value(); int n = r.to().getCount(); if (store.limit() - store.total() < n - 1) return 0; beam += eu;
+        while (beam >= r.eu() && store.limit() - store.total() >= n - 1 && store.remove(target, 1) == 1) { store.add(Store.key(r.to().getItem()), n); beam -= r.eu(); } return eu;
+    }
 
     @Override protected FacilitySpec facilitySpec() { return FacilitySpec.of(Atlas.id(work.id()), Specs.SITE); }
     @Override protected MegaPlan plan() { return entry.plan(); }
@@ -144,7 +157,7 @@ public final class CoreEntity extends FacilityControllerBlockEntity implements M
             if (!s.equals("fuel")) return 0; double worth = Fuels.of(fuel.getFluid()) * spec().fuel(); if (worth <= 0 && fed < n) { double got = fed; fed = 0; return got; }
             if (fed < n) { int mb = Math.min(fuel.getFluidAmount(), (int) Math.ceil((n - fed) / worth)); fuel.drain(mb, IFluidHandler.FluidAction.EXECUTE); fed += mb * worth; } double got = Math.min(fed, n); fed -= got; return got;
         }
-        @Override public double give(String s, double n) { ore += n; if (ore >= 1 && store.total() < store.limit()) { var table = level.getServer().reloadableRegistries().getLootTable(ORE); var with = new LootParams.Builder(level).create(LootContextParamSets.EMPTY); for (int i = 0; i < 64 && ore >= 1; i++, ore--) for (var t : table.getRandomItems(with)) store.add(Store.key(t.getItem()), t.getCount()); } double over = Math.max(0, ore - 64); ore = Math.min(ore, 64); return n - Math.min(n, over); }
+        @Override public double give(String s, double n) { if (s.equals("beam")) return hit(level, n); ore += n; if (ore >= 1 && store.total() < store.limit()) { var table = level.getServer().reloadableRegistries().getLootTable(ORE); var with = new LootParams.Builder(level).create(LootContextParamSets.EMPTY); for (int i = 0; i < 64 && ore >= 1; i++, ore--) for (var t : table.getRandomItems(with)) store.add(Store.key(t.getItem()), t.getCount()); } double over = Math.max(0, ore - 64); ore = Math.min(ore, 64); return n - Math.min(n, over); }
         @Override public float[] sun() { return CoreEntity.sun(level, quarters(), 1); }
         @Override public double daylight() { return sky ? 1 - 0.85 * level.getRainLevel(1) : 0; }
     }
@@ -162,7 +175,7 @@ public final class CoreEntity extends FacilityControllerBlockEntity implements M
     /** What the window shows. */
     public CompoundTag report(ServerLevel level, int seenStore) {
         var t = new CompoundTag(); var f = facility(); if (f == null) return t; var flow = f.average(); t.putLong("stored", f.stored()); t.putLong("capacity", f.capacity()); t.putDouble("made", flow.generated()); t.putDouble("used", flow.consumed()); t.putDouble("out", flow.delivered()); t.putDouble("in", flow.received());
-        t.putString("phase", plant.phase()); t.putString("holdup", plant.holdup()); t.putBoolean("run", plant.ordered()); t.putBoolean("whole", stands); t.putDouble("open", work.unfold(layout) > 0 ? open / work.unfold(layout) : 1); t.putInt("layout", layout); t.putLong("volt", packet < 0 ? spec().packet() : voltage(packet)); t.putInt("ports", f.ports().size());
+        t.putString("phase", plant.phase()); t.putString("holdup", plant.holdup().equals("target") && store.total() >= store.limit() ? "full" : plant.holdup()); if (work.id().equals("hyperion")) { aim(level); t.putString("aim", aim); t.putString("hits", hits == null ? "" : hits.id().toString()); t.putDouble("beam", hits == null ? 0 : Math.clamp(beam / hits.value().eu(), 0, 1)); } t.putBoolean("run", plant.ordered()); t.putBoolean("whole", stands); t.putDouble("open", work.unfold(layout) > 0 ? open / work.unfold(layout) : 1); t.putInt("layout", layout); t.putLong("volt", packet < 0 ? spec().packet() : voltage(packet)); t.putInt("ports", f.ports().size());
         if (spec().fuel() > 0) { t.putInt("tank", fuel.getFluidAmount()); t.putString("liquid", fuel.getFluid().isEmpty() ? "" : fuel.getFluid().getDescriptionId()); } if (work.id().equals("helios")) { t.putInt("tank", water.getFluidAmount()); t.putString("liquid", "block.minecraft.water"); }
         t.putString("job", job.mode().name()); t.putBoolean("paused", job.paused()); t.putDouble("done", job.progress()); t.putString("why", job.why()); var w = job.where(); if (w != null) { var p = place(w[0], w[1], w[2]); t.putIntArray("where", new int[]{p.getX(), p.getY(), p.getZ()}); }
         var s = job.survey(); if (s.complete) { t.putIntArray("survey", new int[]{s.free, s.right, s.soft, s.earth, s.foreign, s.away, s.denied}); } var zones = new ListTag(); int i = 0; var site = site(); for (var z : entry.drawing().zones) { var q = new CompoundTag(); q.putString("id", z.id()); q.putBoolean("optional", z.optional()); q.putBoolean("chosen", job.chosen(i++)); var r = site == null ? null : site.zone(z.id()); q.putDouble("good", r == null ? 0 : r.progress()); zones.add(q); } t.put("zones", zones);
@@ -182,6 +195,7 @@ public final class CoreEntity extends FacilityControllerBlockEntity implements M
             case "volt" -> { packet = Math.clamp((int) o.number(), 0, 13); if (facility() != null) ports(l, facility()); } case "layout" -> layout(who, l, (int) o.number());
             case "take" -> { var i = Store.item(o.text()); int n = (int) Math.min(o.number(), Math.min(i.getDefaultMaxStackSize(), store.has(o.text()))); if (n > 0) { var s = new ItemStack(i, (int) store.remove(o.text(), n)); who.getInventory().add(s); if (!s.isEmpty()) store.add(o.text(), s.getCount()); } }
             case "plan", "make" -> { if (plant instanceof FactoryPlant f && l.getGameTime() - planned >= 4) { planned = l.getGameTime(); long n = Math.clamp(o.number(), 1, 1_000_000); var p = plan(l, o.text(), n); var t = new CompoundTag(); t.putString("item", o.text()); t.putLong("count", n); t.putBoolean("ready", p.ready()); t.putBoolean("large", p.tooLarge()); t.putDouble("eu", p.eu()); t.putInt("steps", p.jobs().size()); var a = new CompoundTag(); p.missing().forEach(a::putLong); t.put("missing", a); var b = new CompoundTag(); p.takes().forEach(b::putLong); t.put("takes", b); if (o.what().equals("make") && p.ready() && f.shop.orders().size() < 32) { f.shop.add(p); t.putBoolean("begun", true); } Net.to(who, new Net.Report(worldPosition, "plan", t)); } }
+            case "aim" -> { if (work.id().equals("hyperion") && (o.text().isEmpty() || Transmute.all(l.getRecipeManager()).stream().anyMatch(r -> r.id().toString().equals(o.text())))) { aim = o.text(); aimed = -1; } }
             case "cancel" -> { if (plant instanceof FactoryPlant f) f.shop.cancel((int) o.number(), store); }
             default -> { }
         }
@@ -208,7 +222,7 @@ public final class CoreEntity extends FacilityControllerBlockEntity implements M
     private static Job.State read(CompoundTag t) { return new Job.State(t.getString("mode").isEmpty() ? "REST" : t.getString("mode"), t.getBoolean("paused"), t.getBoolean("earth"), t.getInt("cells"), t.getLongArray("paid"), t.getLongArray("parts"), t.getLongArray("chosen"), t.getLongArray("credit"), t.getLongArray("spent"), t.getLongArray("stood"), t.getIntArray("front")); }
     @Override protected void state(StateIO s) {
         super.state(s); int l = s.io("layout", layout, StateIO.SYNC); if (s.loading() && l != layout) take(l); if (s.receiving() || s.sending()) return;
-        packet = s.io("volt", packet); open = s.io("open", open); way = s.io("way", way); ore = s.io("ore", ore); heat = s.io("water_due", heat); fed = s.io("fuel_due", fed); stands = s.io("stands", stands);
+        packet = s.io("volt", packet); open = s.io("open", open); way = s.io("way", way); ore = s.io("ore", ore); beam = s.opt("beam", beam, 0.0); aim = s.opt("aim", aim, ""); heat = s.io("water_due", heat); fed = s.io("fuel_due", fed); stands = s.io("stands", stands);
         String name = s.opt("owner_name", owner.getName(), NOBODY.getName()); var id = s.opt("owner", owner.getId()); if (s.loading()) { owner = id == null || id.equals(NOBODY.getId()) ? NOBODY : new GameProfile(id, name); settled = false; }
         s.part("plant", () -> { var t = new CompoundTag(); var m = new HashMap<String, Double>(); plant.save(m); m.forEach(t::putDouble); return t; }, t -> { var m = new HashMap<String, Double>(); for (var k : t.getAllKeys()) m.put(k, t.getDouble(k)); plant.load(m); });
         s.part("job", () -> savedJob != null ? savedJob : write(job.save()), t -> savedJob = t); s.tank("fuel", fuel); s.tank("water", water);

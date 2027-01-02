@@ -1,0 +1,11 @@
+{
+  "type": "si_atlas:transmute",
+  "ingredient": {
+    "tag": "minecraft:coals"
+  },
+  "result": {
+    "id": "mio_icif:resource/item_lithium_dust_small",
+    "count": 1
+  },
+  "eu": 1000000
+}

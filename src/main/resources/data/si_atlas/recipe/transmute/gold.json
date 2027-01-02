@@ -1,0 +1,11 @@
+{
+  "type": "si_atlas:transmute",
+  "ingredient": {
+    "tag": "c:ingots/lead"
+  },
+  "result": {
+    "id": "minecraft:gold_ingot",
+    "count": 1
+  },
+  "eu": 400000
+}

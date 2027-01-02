@@ -5,6 +5,7 @@ import com.miophas.atlas.engine.build.Good;
 import com.miophas.atlas.engine.geom.Kind;
 import com.miophas.atlas.engine.works.Works;
 import com.miophas.atlas.net.Net;
+import com.miophas.atlas.world.Transmute;
 import com.miophas.atlas.world.CoreBlock;
 import com.miophas.atlas.world.CoreEntity;
 import com.miophas.atlas.world.CoreMenu;
@@ -68,6 +69,10 @@ public final class Atlas {
     public static final DeferredHolder<MenuType<?>, MenuType<CoreMenu>> CORE_MENU = MENUS.register("core", () -> IMenuTypeExtension.create(CoreMenu::open));
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("atlas", () -> CreativeModeTab.builder().title(Component.translatable("si_atlas.tab")).icon(() -> new ItemStack(module(Kind.DRIVE))).displayItems((p, out) -> SHOWN.forEach(i -> out.accept(i.get()))).build());
 
+    private static final DeferredRegister<net.minecraft.world.item.crafting.RecipeType<?>> RECIPES = DeferredRegister.create(Registries.RECIPE_TYPE, ID); private static final DeferredRegister<net.minecraft.world.item.crafting.RecipeSerializer<?>> READERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, ID);
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<Transmute>> TRANSMUTE = RECIPES.register("transmute", () -> net.minecraft.world.item.crafting.RecipeType.simple(id("transmute")));
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, Transmute.Serializer> TRANSMUTE_READER = READERS.register("transmute", Transmute.Serializer::new);
+
     public static ModuleBlock module(Kind k) { return MODULES.get(k).get(); }
     public static PowerBlock power(boolean battery) { return battery ? BATTERY.get() : (PowerBlock) module(Kind.POWER); }
     public static List<DeferredBlock<CoreBlock>> cores() { return CORES; }
@@ -77,7 +82,7 @@ public final class Atlas {
         // the lattice view came with 0.1.11.482; an older main mod simply has none
         try { Class.forName("com.miophas.singularity_iteration.core.api.lattice.LatticeRegistry", false, getClass().getClassLoader()); Class.forName("com.miophas.atlas.lattice.Sight").getMethod("begin").invoke(null); }
         catch (ClassNotFoundException e) { com.mojang.logging.LogUtils.getLogger().debug("No lattice view in this version of the main mod"); } catch (ReflectiveOperationException | LinkageError e) { com.mojang.logging.LogUtils.getLogger().warn("The lattice view could not be told about Atlas", e); }
-        BLOCKS.register(bus); ITEMS.register(bus); ENTITIES.register(bus); MENUS.register(bus); TABS.register(bus); bus.addListener(Net::register);
+        BLOCKS.register(bus); ITEMS.register(bus); ENTITIES.register(bus); MENUS.register(bus); TABS.register(bus); RECIPES.register(bus); READERS.register(bus); bus.addListener(Net::register);
         bus.addListener((RegisterCapabilitiesEvent e) -> {
             CoreCapabilityRegistration.registerComponent(e, POWER_ENTITY.get()); CoreCapabilityRegistration.registerComponent(e, PISTON_ENTITY.get());
             e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PISTON_ENTITY.get(), (t, side) -> t.slot); e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CORE_ENTITY.get(), (t, side) -> t.store);
