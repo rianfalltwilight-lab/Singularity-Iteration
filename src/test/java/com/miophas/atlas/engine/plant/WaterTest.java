@@ -19,9 +19,9 @@ class WaterTest {
 
     /** A dam with water in it, and a power house 80 blocks below. */
     private static final class Pair {
-        final Valley valley = new Valley(); final DamPlant dam = new DamPlant(); final Land up = new Land(0, 0), down = new Land(1e7, 4e7); final HydroPlant house; long now; boolean loaded = true;
-        Pair(int wheels, double stream) { house = new HydroPlant(wheels); up.stream = stream; house.order(true); }
-        void tick() { now++; if (loaded) { dam.step(up); valley.tell(7, "me", 100, 180, 0, dam, now); } var d = valley.find("me", 0, 100, 0, house.from()); if (d == null) down.river = null; else { var r = new Valley.Reach(d, 0, 100, 0); r.now = now; down.river = r; } double want = down.demand; if (house.hungry()) down.demand = 0; down.outside(); down.demand = want; house.step(down); }
+        final Valley valley = new Valley(); final DamPlant dam = new DamPlant(); final Land up = new Land(0, 0), down = new Land(1e7, 4e7); final HydroPlant house; double calm; long now; boolean loaded = true;
+        Pair(int wheels, double stream) { house = new HydroPlant(wheels); up.stream = stream; calm = stream; house.order(true); }
+        void tick() { now++; if (loaded) { dam.step(up); valley.tell(7, "me", 100, 180, 0, dam, calm, now); } var d = valley.find("me", 0, 100, 0, house.from()); if (d == null) down.river = null; else { var r = new Valley.Reach(d, 0, 100, 0); r.now = now; down.river = r; } double want = down.demand; if (house.hungry()) down.demand = 0; down.outside(); down.demand = want; house.step(down); }
         void run(int n) { for (int i = 0; i < n; i++) tick(); }
     }
 
@@ -56,12 +56,14 @@ class WaterTest {
     @Test void aDamThatIsFarAwayGoesOn() {
         var q = new Pair(2, 10); q.down.demand = 1e9; q.run(20 * 300); double in = q.dam.water(); q.valley.away(7); q.loaded = false; double from = q.house.sums()[0]; q.run(20 * 100); double used = q.house.sums()[0] - from, left = q.valley.dams.get(7L).water; assertTrue(used > 0); assertEquals(Math.min(DamPlant.HOLDS, in + 10 * 100) - used, left, 12);
         // it comes back out of the save with old numbers, and takes over the new ones
-        var m = new HashMap<String, Double>(); q.dam.save(m); var back = new DamPlant(); back.load(m); back.step(q.up); q.valley.tell(7, "me", 100, 180, 0, back, ++q.now); assertEquals(left, back.water(), 2); assertTrue(q.valley.dams.get(7L).loaded());
+        var m = new HashMap<String, Double>(); q.dam.save(m); var back = new DamPlant(); back.load(m); back.step(q.up); q.valley.tell(7, "me", 100, 180, 0, back, 10, ++q.now); assertEquals(left, back.water(), 2); assertTrue(q.valley.dams.get(7L).loaded());
     }
+    @Test void rainEndsWhileADamIsAway() { var q = new Pair(2, 16); q.calm = 10; q.run(1200); double in = q.dam.water(); assertEquals(16, q.valley.dams.get(7L).stream, 0.1); q.valley.away(7); var d = q.valley.dams.get(7L); assertEquals(10, d.stream, 1e-9); q.loaded = false; q.house.order(false); q.down.river = null; q.now += 2000; double had = d.water; var r = new Valley.Reach(d, 0, 100, 0); r.now = q.now; r.draw(1e-9); assertEquals(had + 10 * 100, d.water, 15); }
+    @Test void aDamagedDamKeepsItsWater() { var p = new DamPlant(); var y = new Land(0, 0); y.stream = 20; run(p, y, 4000); double had = p.water(); assertTrue(had > 1000); y.missing.add("core"); run(p, y, 2000); assertEquals(had, p.water(), 1e-9); assertEquals(0, p.draw(1)); y.missing.clear(); run(p, y, 20); assertTrue(p.water() > had); assertEquals(1, p.draw(1), 1e-9); }
     @Test void aPowerHouseKeepsItsDam() {
-        var v = new Valley(); var a = new DamPlant(); var b = new DamPlant(); v.tell(1, "me", 200, 150, 0, a, 0); assertEquals(1, v.find("me", 0, 70, 0, 0).id); v.tell(2, "me", 50, 120, 0, b, 0); assertEquals(1, v.find("me", 0, 70, 0, 1).id); assertEquals(2, v.find("me", 0, 70, 0, 0).id); assertNull(v.find("you", 0, 70, 0, 0)); assertNull(v.find("me", 0, 170, 0, 0)); assertEquals(1, v.find("me", 0, 140, 0, 2).id); assertNull(v.find("me", 900, 70, 0, 1));
+        var v = new Valley(); var a = new DamPlant(); var b = new DamPlant(); v.tell(1, "me", 200, 150, 0, a, 5, 0); assertEquals(1, v.find("me", 0, 70, 0, 0).id); v.tell(2, "me", 50, 120, 0, b, 5, 0); assertEquals(1, v.find("me", 0, 70, 0, 1).id); assertEquals(2, v.find("me", 0, 70, 0, 0).id); assertNull(v.find("you", 0, 70, 0, 0)); assertNull(v.find("me", 0, 170, 0, 0)); assertEquals(1, v.find("me", 0, 140, 0, 2).id); assertNull(v.find("me", 900, 70, 0, 1));
         // also on flat ground: a dam is high enough by itself
-        v.tell(3, "flat", 60, 64, 0, new DamPlant(), 0); assertEquals(3, v.find("flat", 0, 64 + 6, 0, 0).id);
+        v.tell(3, "flat", 60, 64, 0, new DamPlant(), 5, 0); assertEquals(3, v.find("flat", 0, 64 + 6, 0, 0).id);
     }
     @Test void thePowerHouseComesBackAsItWas() { var q = new Pair(4, 20); q.down.demand = 1e9; q.run(20 * 90); var c = (HydroPlant) again(q.house, new HydroPlant(4)); assertTrue(c.through()); assertEquals(7, c.from()); c.step(q.down); assertTrue(c.used() > 0); var odd = new HydroPlant(2); var m = new HashMap<String, Double>(); odd.load(m); for (long id : new long[]{-1, Long.MIN_VALUE, 0x7fffffff_ffffffffL, -123456789012345L}) { m.put("from_low", (double) (id & 0xffffffffL)); m.put("from_high", (double) (id >> 32)); odd.load(m); assertEquals(id, odd.from()); } }
 

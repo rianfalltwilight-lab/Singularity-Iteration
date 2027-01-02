@@ -17,25 +17,25 @@ public final class Valley {
     public static final double FLOOR = 4;
 
     public static final class Dam {
-        public final long id; public final String owner; public final int x, y, z; public double stream, water; public long time; public boolean on; private DamPlant here;
+        public final long id; public final String owner; public final int x, y, z; /** What runs in now, and what runs in when it does not rain: this goes on while the dam is away. */ public double stream, calm, water; public long time; public boolean on; private DamPlant here;
         public Dam(long id, String owner, int x, int y, int z) { this.id = id; this.owner = owner; this.x = x; this.y = y; this.z = z; }
         public boolean loaded() { return here != null; } public double level() { return (here != null ? here.water() : water) / DamPlant.HOLDS; }
         /** How high its water stands in the world. */
         public double surface() { return y + FLOOR + DamPlant.DEEP * level(); }
         /** What has run in since the last look. */
-        private void catchUp(long now) { if (here == null && on && now > time) water = Math.min(DamPlant.HOLDS, water + stream * (now - time) / 20.0); time = now; }
+        private void catchUp(long now) { if (here == null && on && now > time) water = Math.min(DamPlant.HOLDS, water + calm * (now - time) / 20.0); time = now; }
         double draw(double n, long now) { if (here != null) return here.draw(n); catchUp(now); if (!on || !(n > 0)) return 0; double got = Math.min(n, water); water -= got; return got; }
     }
     public final Map<Long, Dam> dams = new LinkedHashMap<>();
 
     /** A dam that is loaded says how it stands, after each of its ticks. When it comes back it takes over what has happened in the meantime. True: this dam is new here. */
-    public boolean tell(long id, String owner, int x, int y, int z, DamPlant plant, long now) {
+    public boolean tell(long id, String owner, int x, int y, int z, DamPlant plant, double calm, long now) {
         var d = dams.get(id); boolean fresh = d == null || !d.owner.equals(owner) || d.x != x || d.y != y || d.z != z; if (fresh) { d = new Dam(id, owner, x, y, z); dams.put(id, d); }
         else if (d.here != plant && d.on) { d.catchUp(now); plant.fill(d.water); }
-        d.here = plant; d.water = plant.water(); d.stream = plant.stream(); d.on = plant.open(); d.time = now; return fresh;
+        d.here = plant; d.water = plant.water(); d.stream = plant.stream(); d.calm = calm; d.on = plant.open(); d.time = now; return fresh;
     }
     /** The dam is not loaded any more, or only a part of it is. */
-    public void away(long id) { var d = dams.get(id); if (d != null) d.here = null; }
+    public void away(long id) { var d = dams.get(id); if (d != null) { d.here = null; d.stream = d.calm; } }
     /** It was taken down. */
     public boolean gone(long id) { return dams.remove(id) != null; }
 

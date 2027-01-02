@@ -19,9 +19,9 @@ final class Dams extends SavedData {
     void look(ServerLevel l, Valley.Dam d) { var p = new BlockPos(d.x, d.y, d.z); if (!d.loaded() && l.isLoaded(p) && !(l.getBlockEntity(p) instanceof CoreEntity c && c.work.id().equals("achelous")) && valley.gone(d.id)) setDirty(); }
 
     @Override public CompoundTag save(CompoundTag t, HolderLookup.Provider p) {
-        var all = new ListTag(); for (var d : valley.dams.values()) { var e = new CompoundTag(); e.putLong("id", d.id); e.putString("owner", d.owner); e.putIntArray("at", new int[]{d.x, d.y, d.z}); e.putDouble("stream", d.stream); e.putDouble("water", d.water); e.putLong("time", d.time); e.putBoolean("on", d.on); all.add(e); } t.put("dams", all); return t;
+        var all = new ListTag(); for (var d : valley.dams.values()) { var e = new CompoundTag(); e.putLong("id", d.id); e.putString("owner", d.owner); e.putIntArray("at", new int[]{d.x, d.y, d.z}); e.putDouble("stream", d.calm); e.putDouble("water", d.water); e.putLong("time", d.time); e.putBoolean("on", d.on); all.add(e); } t.put("dams", all); return t;
     }
     private static Dams load(CompoundTag t, HolderLookup.Provider p) {
-        var s = new Dams(); for (var x : t.getList("dams", Tag.TAG_COMPOUND)) { var e = (CompoundTag) x; var at = e.getIntArray("at"); if (at.length != 3) continue; var d = new Valley.Dam(e.getLong("id"), e.getString("owner"), at[0], at[1], at[2]); d.stream = e.getDouble("stream"); d.water = e.getDouble("water"); d.time = e.getLong("time"); d.on = e.getBoolean("on"); s.valley.dams.put(d.id, d); } return s;
+        var s = new Dams(); for (var x : t.getList("dams", Tag.TAG_COMPOUND)) { var e = (CompoundTag) x; var at = e.getIntArray("at"); if (at.length != 3) continue; var d = new Valley.Dam(e.getLong("id"), e.getString("owner"), at[0], at[1], at[2]); d.stream = d.calm = e.getDouble("stream"); d.water = e.getDouble("water"); d.time = e.getLong("time"); d.on = e.getBoolean("on"); s.valley.dams.put(d.id, d); } return s;
     }
 }

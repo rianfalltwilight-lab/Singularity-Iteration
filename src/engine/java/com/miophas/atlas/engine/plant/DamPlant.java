@@ -16,7 +16,7 @@ public final class DamPlant implements Plant {
     private final Ramp pond = new Ramp(0.16, 0.08, 0.08), gate = new Ramp(0.35, 0.3, 0.6); private boolean run = true, on; private double water, stream, drawn, drain, spill, lamps; private final double[] sums = new double[3];
     @Override public void order(boolean run) { this.run = run; }
     @Override public boolean ordered() { return run; }
-    /** The basin is let out before the building closes. */
+    /** The basin is let out before the building closes. A dam that is only damaged keeps its water, but nothing runs in or out until it is whole. */
     @Override public boolean opens() { return run || pond.at() > 0.0005 || gate.at() > 0.0005; }
     public double water() { return water; } public double stream() { return stream; } public double level() { return water / HOLDS; } public double drain() { return drain; } public double spill() { return spill; }
     /** Whether its basin is open, so that water can be taken. */
@@ -28,9 +28,9 @@ public final class DamPlant implements Plant {
     /** A power house takes water. This may happen before or after the tick of the dam itself. */
     public double draw(double n) { if (!open() || !(n > 0)) return 0; double got = Math.min(n, water); water -= got; drawn += got; sums[1] += got; return got; }
     @Override public void step(Site s) {
-        on = run && s.ready() && s.zone("core"); pond.step(on ? 1 : 0); drain += (drawn / DT - drain) * 0.05; drawn = 0; double want = on && s.zone("core") ? Math.max(0, s.stream()) : 0; stream += (want - stream) * 0.05; double over = 0;
+        on = run && s.ready() && s.zone("core"); pond.step(on || run && water > 0 ? 1 : 0); drain += (drawn / DT - drain) * 0.05; drawn = 0; double want = on && s.zone("core") ? Math.max(0, s.stream()) : 0; stream += (want - stream) * 0.05; double over = 0;
         if (on && pond.at() > 0.98) { water += want * DT; sums[0] += want * DT; over = Math.max(0, water - HOLDS); water -= over; sums[2] += over; }
-        else if (!on && water > 0) { double out = Math.min(water, HOLDS / LOW * DT); water -= out; sums[2] += out; }
+        else if (!run && water > 0) { double out = Math.min(water, HOLDS / LOW * DT); water -= out; sums[2] += out; }
         spill += (over / DT - spill) * 0.03; gate.step(on && spill > 0.4 ? Math.clamp(0.35 + 0.65 * spill / MUCH, 0, 1) : 0); lamps += Math.clamp((run ? 1 : 0.1) - lamps, -0.02, 0.02);
     }
     private static final List<Channel> CHANNELS = List.of(Channel.state("phase"), Channel.value("level", 1), Channel.value("lamps", 1), Channel.value("pond", 1), Channel.value("drain", 1), Channel.value("spill", 1), Channel.value("gate", 1), Channel.spin("swirl", 8));

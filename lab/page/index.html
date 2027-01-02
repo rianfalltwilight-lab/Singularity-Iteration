@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>擎天计划阶段预览</title>
-<meta name="claude:search" content="擎天计划（PROJECT ATLAS）的阶段预览页：十三座方块工业建筑。含人造恒星点火、驱动阵列、电站施工、变电站拉弧、储能阵列、制造中心和粒子加速器的影片，方块连接和剖面图，以及一个可以转动建筑的交互页。页面为白底、石墨灰与铜色。又名 ATLAS 视觉原型、模组建筑样张。">
+<meta name="claude:search" content="擎天计划（PROJECT ATLAS）的阶段预览页：十六座方块工业建筑。含水坝溢流、水轮机、海上潮汐平台、人造恒星点火、驱动阵列、电站施工、变电站拉弧、储能阵列、制造中心和粒子加速器的影片，方块连接和剖面图，以及一个可以转动建筑的交互页。页面为白底、石墨灰与铜色。又名 ATLAS 视觉原型、模组建筑样张。">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17191b);--ink:light-dark(#1d2023,#eceeef);--soft:light-dark(#5b6268,#a7adb2);--line:light-dark(#d5d8da,#383c40);--cu:light-dark(#a8511d,#e58a4c)}
@@ -14,7 +14,7 @@ ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12p
 table{border-collapse:collapse;width:100%;margin-top:14px}td,th{border-top:1px solid var(--line);padding:10px 12px 10px 0;text-align:left;vertical-align:top}th{font-weight:500;color:var(--soft)}
 .in p>a{display:inline;padding:0}b{font-weight:500;color:var(--cu)}a{color:var(--cu);display:inline-block;padding:6px 0}
 </style></head><body>
-<section class="band dark"><div class="in"><h1>擎天计划阶段预览</h1><p>单体是方块，成型后才有形态，运行后才有动作。这里是十三座建筑，最新的是<a href="#argus">变电站</a>和<a href="#volta">储能阵列</a>。<a href="try.html">打开交互页，自己转着看</a>。</p>
+<section class="band dark"><div class="in"><h1>擎天计划阶段预览</h1><p>单体是方块，成型后才有形态，运行后才有动作。这里是十六座建筑，最新的是<a href="#dam">水坝</a>、<a href="#house">水电站</a>和<a href="#sea">海上平台</a>。<a href="try.html">打开交互页，自己转着看</a>。</p>
 <video id="star" src="helios.mp4" poster="hday.jpg" controls muted playsinline preload="metadata"></video>
 <ol id="sk"></ol>
 <p style="margin-top:22px;color:var(--soft)">全部画面来自独立实验室：几何、贴图、时间轴和运行模型就是模组要用的那一套，代码也已经接进模组，但<b>还没有在 Minecraft 里运行过</b>。影片有剪接，并压缩了部分等待时间。</p></div></section>
@@ -45,30 +45,40 @@ table{border-collapse:collapse;width:100%;margin-top:14px}td,th{border-top:1px s
 <video src="daedalus.mp4" controls muted playsinline preload="metadata" poster="d2.jpg"></video>
 <div class="g"><figure class="w"><img src="k2.jpg" alt="制造中心剖面" loading="lazy"><figcaption>剖面：行车、两座炉子、六个工位和货架</figcaption></figure></div></div></section>
 
-<section class="band" id="argus"><div class="in"><h2>变电站</h2><p>把几张电网接到一起，4 到 12 条线路。每条线路单独选方向、电压和重要程度，各有一对铜尖断路臂：合上才通电，带电拉开会起电弧。电不够时先断“可延后”的线路，“重要”的一直接着；电够了自动接回。设的电压超过导线能承受的，就不接通。</p>
+<section class="band" id="dam"><div class="in"><h2>水坝</h2><p>建在高处，拦住溪流和雨水，供给低处的水电站。周围的山越高、湖和河越多，来水越多；平地也有，只是少。水满了，闸门提起，多的水从四级台阶流下去。下面用水时，水面中央会出现一个方形旋涡。水是画出来的，不是游戏里的流体。</p>
+<video src="achelous.mp4" controls muted playsinline preload="metadata" poster="ac1.jpg"></video>
+<div class="g"><figure><img src="ac2.jpg" alt="水池中央的方形旋涡" loading="lazy"><figcaption>水电站用水时的水池：一圈圈环板下降，中间的塞子沉到底</figcaption></figure><figure><img src="ac3.jpg" alt="傍晚溢流的坝面" loading="lazy"><figcaption>傍晚溢流（光影模式）</figcaption></figure></div></div></section>
+<section class="band dark" id="house"><div class="in"><h2>水电站</h2><p>发电 = 流量 × 落差。先花电从水坝打一条隧洞，打通后开阀。每台水轮由 5×5 的方块展开成 16 个水斗，水柱打在水斗上。用多少电开几台，剩下的水留在坝里。把电站建在地下，落差就更大，不一定要有高山。</p>
+<video src="alpheus.mp4" controls muted playsinline preload="metadata" poster="al1.jpg"></video>
+<div class="g"><figure class="w"><img src="al2.jpg" alt="水轮近景" loading="lazy"><figcaption>近景：铜色喷嘴和转动的水轮</figcaption></figure></div></div></section>
+<section class="band" id="sea"><div class="in"><h2>海上平台</h2><p>水轮横梁从甲板下降进海里，涨潮、落潮各转一个方向，平潮时停。两侧的浮子随浪起伏。吸附架浸在海里吸锂，提起来洗干净再放回去；塔从海水里取重水。潮汐和本体的水力机器一致。</p>
+<video src="nereus.mp4" controls muted playsinline preload="metadata" poster="ne1.jpg"></video>
+<div class="g"><figure><img src="ne2.jpg" alt="水下的潮汐水轮" loading="lazy"><figcaption>水下：潮汐水轮</figcaption></figure><figure><img src="ne3.jpg" alt="甲板上的吸附架" loading="lazy"><figcaption>甲板：吸附架移到洗槽上方</figcaption></figure></div></div></section>
+
+<section class="band dark" id="argus"><div class="in"><h2>变电站</h2><p>把几张电网接到一起，4 到 12 条线路。每条线路单独选方向、电压和重要程度，各有一对铜尖断路臂：合上才通电，带电拉开会起电弧。电不够时先断“可延后”的线路，“重要”的一直接着；电够了自动接回。设的电压超过导线能承受的，就不接通。</p>
 <video src="argus.mp4" controls muted playsinline preload="metadata" poster="ar1.jpg"></video>
 <div class="g"><figure><img src="ar2.jpg" alt="断路臂拉开时的电弧" loading="lazy"><figcaption>带电断开一条线路，后面几条照常送电</figcaption></figure><figure><img src="ar3.jpg" alt="变电站夜间" loading="lazy"><figcaption>夜间（光影模式）：罩子升起，露出铜绕组</figcaption></figure></div></div></section>
-<section class="band dark" id="volta"><div class="in"><h2>储能阵列</h2><p>伏打电堆：极板和电解质一层隔一层。启动后 16 层向上拉开，顶到铜母线。每排 400 亿 EU，可以从 1 排扩到 4 排。放着不漏电；满功率充一次再放一次，大约能拿回 88.7 %，排数越多、用得越轻，损失越小。</p>
+<section class="band" id="volta"><div class="in"><h2>储能阵列</h2><p>伏打电堆：极板和电解质一层隔一层。启动后 16 层向上拉开，顶到铜母线。每排 400 亿 EU，可以从 1 排扩到 4 排。放着不漏电；满功率充一次再放一次，大约能拿回 88.7 %，排数越多、用得越轻，损失越小。</p>
 <video src="volta.mp4" controls muted playsinline preload="metadata" poster="vo1.jpg"></video>
 <div class="g"><figure><img src="vo2.jpg" alt="电堆之间的走廊" loading="lazy"><figcaption>电堆之间：光柱多高，就存了多少电</figcaption></figure><figure><img src="vo3.jpg" alt="储能阵列夜间" loading="lazy"><figcaption>夜间（光影模式）：正面的长条是总电量，从左往右涨</figcaption></figure></div></div></section>
 
-<section class="band"><div class="in"><h2>货运站</h2><p>塔分三级，平时收在一起，启动后像望远镜一样升起。货舱从大厅滑到塔底，被线圈射上天；另一座站用同样的线圈接住。你只写“这里要有多少”，有余货的站会自己送来。</p>
+<section class="band dark"><div class="in"><h2>货运站</h2><p>塔分三级，平时收在一起，启动后像望远镜一样升起。货舱从大厅滑到塔底，被线圈射上天；另一座站用同样的线圈接住。你只写“这里要有多少”，有余货的站会自己送来。</p>
 <video src="hermes.mp4" controls muted playsinline preload="metadata" poster="he1.jpg"></video>
 <div class="g"><figure><img src="he0.jpg" alt="货运站停机" loading="lazy"><figcaption>停机：塔收拢</figcaption></figure><figure><img src="he1.jpg" alt="货运站运行" loading="lazy"><figcaption>运行：三级塔升到 41 格高</figcaption></figure></div></div></section>
-<section class="band dark"><div class="in"><h2>抽水蓄能电站</h2><p>水面多高，就存了多少电，从四面的玻璃缝也能看出来。下雨，或者旁边的山比水库高，水会自己流进来，白送电。水面是画出来的，不是游戏里的流体。</p>
+<section class="band"><div class="in"><h2>抽水蓄能电站</h2><p>水面多高，就存了多少电，从四面的玻璃缝也能看出来。下雨，或者旁边的山比水库高，水会自己流进来，白送电。水面是画出来的，不是游戏里的流体。</p>
 <div class="g"><figure class="w"><img src="te1.jpg" alt="抽水蓄能电站正面" loading="lazy"><figcaption>正面：两道闸门提起，下面是低处的水池</figcaption></figure><figure class="w"><img src="te2.jpg" alt="水库俯瞰" loading="lazy"><figcaption>高处的水库</figcaption></figure></div></div></section>
-<section class="band"><div class="in"><h2>地热电站</h2><p>不烧燃料，日夜发电。短时间能给到四倍功率，之后岩石变凉，要等它慢慢热回来。底下岩浆越多，发的电越多。</p>
+<section class="band dark"><div class="in"><h2>地热电站</h2><p>不烧燃料，日夜发电。短时间能给到四倍功率，之后岩石变凉，要等它慢慢热回来。底下岩浆越多，发的电越多。</p>
 <div class="g"><figure class="w"><img src="vu1.jpg" alt="地热电站" loading="lazy"><figcaption>龙门架、分离塔、汽轮机和阶梯形冷却塔</figcaption></figure><figure class="w"><img src="vu2.jpg" alt="地热竖井" loading="lazy"><figcaption>井盖像风车一样滑开，桅杆降进竖井</figcaption></figure></div></div></section>
-<section class="band dark"><div class="in"><h2>葵园、擎天柱、深层钻机</h2>
+<section class="band"><div class="in"><h2>葵园、擎天柱、深层钻机</h2>
 <div class="g"><figure class="w"><img src="g1.jpg" alt="葵园" loading="lazy"><figcaption>葵园：每面镜子都按太阳位置对准塔顶</figcaption></figure><figure><img src="p1.jpg" alt="擎天柱" loading="lazy"><figcaption>擎天柱：用电把重物升上去，放下来再发电。远看高度就知道还剩多少</figcaption></figure><figure><img src="r1.jpg" alt="深层钻机" loading="lazy"><figcaption>深层钻机：钻杆一节一节接上去，不挖坏地面</figcaption></figure></div></div></section>
 
-<section class="band"><div class="in"><h2>现在到哪一步</h2><table><tr><th>内容</th><th>状态</th></tr>
-<tr><td>十三座建筑和一台小发电机的外形、动作、运行模型</td><td>已完成。离线检查通过：活动部件不穿插，随时中断都能收回原样，能量账目守恒</td></tr>
+<section class="band dark"><div class="in"><h2>现在到哪一步</h2><table><tr><th>内容</th><th>状态</th></tr>
+<tr><td>十六座建筑和一台小发电机的外形、动作、运行模型</td><td>已完成。离线检查通过：活动部件不穿插，随时中断都能收回原样，能量账目守恒</td></tr>
 <tr><td>方块、界面、配方、四种语言、联机同步、自动施工</td><td>已写进模组，能编译，也检查过两遍代码。没有在游戏里试过</td></tr>
 <tr><td>声音</td><td>借用本体已有的声音，还没有在游戏里听过</td></tr>
 <tr><td>游戏内的画面、手感和帧率</td><td>未验证</td></tr>
 <tr><td>跨站货运的存档</td><td>离线模拟了 2,195 次断电，货物没有丢失，也没有变多。没有在游戏里试过</td></tr>
-<tr><td>水力、海洋、防御指挥、跨区域输电</td><td>还没开始</td></tr></table></div></section>
+<tr><td>防御指挥、跨区域输电</td><td>还没开始</td></tr></table></div></section>
 <script>{
 const v=document.getElementById('star'),L=[[0,'唤醒','飞轮和涡轮展开'],[5,'部署','发射头推近，遮板打开'],[9,'注气','探针升起，气体聚拢'],[12,'压缩与点火','先压到四成，再点燃'],[17,'升功率','恒星逐渐长大'],[22,'稳定运行','表面翻涌'],[28,'熄火','缩小，变红，消散']];
 document.getElementById('sk').innerHTML=L.map(x=>`<li><button type="button" data-t="${x[0]}">${x[1]}<small>${x[2]}</small></button></li>`).join('');

@@ -61,7 +61,7 @@ final class Waters {
     // ---- the life of the core
     void tick() { clock++; }
     /** After the tick of a dam: the book of this world learns how it stands. */
-    void after(ServerLevel l) { if (!dam() || !(core.plant() instanceof DamPlant p)) return; long id = Dams.id(at()); var all = Dams.of(l); if (!core.whole() && !all.valley.dams.containsKey(id)) return; if (all.valley.tell(id, owner(), at().getX(), at().getY(), at().getZ(), p, l.getGameTime()) || clock % 40 == 0) all.setDirty(); }
+    void after(ServerLevel l) { if (!dam() || !(core.plant() instanceof DamPlant p)) return; long id = Dams.id(at()); var all = Dams.of(l); if (!core.whole() && !all.valley.dams.containsKey(id)) return; if (all.valley.tell(id, owner(), at().getX(), at().getY(), at().getZ(), p, Math.max(0, flow), l.getGameTime()) || clock % 40 == 0) all.setDirty(); }
     /** A part of it is not loaded, or the core itself is about to go. */
     void away(ServerLevel l) { if (dam()) Dams.of(l).valley.away(Dams.id(at())); }
     void gone(ServerLevel l) { if (dam()) { var all = Dams.of(l); if (all.valley.gone(Dams.id(at()))) all.setDirty(); } }
